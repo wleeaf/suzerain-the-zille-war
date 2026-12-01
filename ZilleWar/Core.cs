@@ -3,7 +3,7 @@ using SuzerainModdingKit;
 using SuzerainModdingKit.VanillaData;
 using UnityEngine.InputSystem;
 
-[assembly: MelonInfo(typeof(ZilleWar.Core), "Suzerain: The Zille War (Wleeaf Edition)", "1.0.0", "Wleeaf", null)]
+[assembly: MelonInfo(typeof(ZilleWar.Core), "Suzerain: The Zille War (Wleeaf Edition)", "1.5.0", "Wleeaf", null)]
 [assembly: MelonGame("Torpor Games", "Suzerain")]
 
 namespace ZilleWar;
@@ -23,6 +23,7 @@ internal sealed class Core : MelonMod
         Step("register variables", () =>
         {
             ZilleOperation.RegisterVariables();
+            ZilleData.RegisterVariables();
             ZilleCampaign.RegisterVariables();
             CityEvents.RegisterVariables();
         });
@@ -31,6 +32,7 @@ internal sealed class Core : MelonMod
         Step("strategic map", StrategicMap.Register);
         Step("war events", WarEvents.Hook);
         Step("AN declaration", AnDeclaration.Register);
+        Step("AN diagnostics", AnDiagnostics.Register);
         Step("scene keeper", FragmentKeeper.Register);
         Step("war flow", WarFlow.Register);
         Step("victory", VictoryParade.Register);
@@ -145,6 +147,23 @@ internal sealed class Core : MelonMod
         }
 
         LoggerInstance.Msg($"Rizia turn {GameState.CurrentTurnNum} step {GameState.CurrentStepNum}");
+        try
+        {
+            ZilleData.MigrateTileSet();
+        }
+        catch (Exception ex)
+        {
+            LoggerInstance.Error($"Tile-set migration failed: {ex}");
+        }
+
+        try
+        {
+            ZilleData.ReleasePanelsIfDone();
+        }
+        catch (Exception ex)
+        {
+            LoggerInstance.Warning($"Releasing the map panels failed: {ex.Message}");
+        }
 
         if (!_converterChecked)
         {

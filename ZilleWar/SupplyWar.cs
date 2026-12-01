@@ -162,6 +162,8 @@ internal static partial class SupplyWar
     private const string VarGrudgeApplied = "ZilleWar.Lespia_GasGrudgeApplied";
     private const string VarStraitTurns = "ZilleWar.Lespia_StraitTurns";
     private const string VarRamiroConfronted = "ZilleWar.Ramiro_Confronted";
+    /// <summary>The King named Ramiro to Alvarez after burning the files: a name with no paper behind it (once).</summary>
+    private const string VarRamiroNamed = "ZilleWar.Ramiro_NamedWithoutFiles";
     private const string VarRamiroOutcome = "ZilleWar.Ramiro_ConfrontOutcome";   // "recalled" | "compensated" | "sentaway" | "free"
     private const string VarAlvarezPalesDone = "ZilleWar.Alvarez_PalesTopic";      // "paid" | "leverage" | "ignored"
     private const string VarAlvarezGasDone = "ZilleWar.Alvarez_GasTopic";          // "paid" | "refused"
@@ -273,7 +275,7 @@ internal static partial class SupplyWar
     {
         VarEmbargoCounted, VarPatienceSet, VarRumburgSaidNo, VarRumburgWantsCeasefire, VarDossier, VarLespiaStrait,
         VarLespiaCaleqabiz, VarLespiaGasDeal, VarLespiaMitz, VarLespiaPaid, VarLespiaWithdrawn, VarRamiroFound,
-        VarRamiroConfronted, VarStraitThin, VarAlvarezGiftDone, VarValgslandPorts, VarSubsGrounded, VarAureusRecalled,
+        VarRamiroConfronted, VarRamiroNamed, VarStraitThin, VarAlvarezGiftDone, VarValgslandPorts, VarSubsGrounded, VarAureusRecalled,
         VarMorellaAircraft, VarSaltanaCalled, VarSaltanaGulf, VarDefector, VarPriorityApplied, VarWarnedApplied, VarGrudgeApplied,
         VarCallLastWon, VarCallHeld, VarCallExtra, VarCallOwnLost, VarBeaToldDossier, VarBeaToldBluds, VarBeaNoEmbargo, VarBeaNoCredit,
         VarBeaNoRaids, VarBeaNoFighters, VarBeaAskedEmbWhy, VarBeaAskedInterest, VarBeaAskedRaidWhy, VarBeaAskedFigWhy, VarAlvRefusedStrait,

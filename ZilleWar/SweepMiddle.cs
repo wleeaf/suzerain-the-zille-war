@@ -88,38 +88,40 @@ internal static class SweepMiddle
 
         // Derdia: Azmal's Golcondists and Smolak's Wehlen.
         Text("Turn07_Decision_DerdiaVisit", () => Active, Append(
-            "The Golcondists of Derdia have no love for President Smolak, and the Supreme Wiseman will know that our army is fighting " +
-            "the Wehzeks in Zille. A friend at Wehlen's back would be worth having, if his price is right."));
+            "Derdia's Golcondists despise President Smolak, and the Supreme Wiseman will not have missed that our army is fighting " +
+            "the Wehzeks in Zille. Having a friend at Wehlen's back is worth courting, provided we can stomach his asking price."));
         Text("Turn07_Decision_DerdiaVisit", () => Over, Append(
-            "The Golcondists of Derdia have no love for President Smolak. After the fighting in Zille, the Supreme Wiseman may see " +
-            "Rizia as a useful neighbor in his own quarrel with Wehlen, or as a dangerous one."));
+            "Derdia's Golcondists despise President Smolak. With the fighting in Zille behind us, the Supreme Wiseman may weigh " +
+            "Rizia as a handy neighbor for his own feud with Wehlen, or as a dangerous power best kept at bay."));
 
         // The Morellan aircraft arrive in the middle of a war.
         Text("Turn07_Decision_NameRoyalJet", () => Active, Append(
-            "With the army fighting in Zille, the Air Staff has asked that every one of the new aircraft be sent north instead."));
+            "While our soldiers fight in Zille, the Air Staff is already pressing for every last one of the new aircraft to be " +
+            "sent north instead."));
 
         // The Pales war decisions, when the Zille war is still being fought (or has just been).
         Text("Turn07_Decision_OP1_MilitiaJoinsWar", () => Active, Append(
-            "Much of the regular army is still committed in Zille, and the reserve has been scraped thin."));
+            "With much of the regular army still committed in Zille, the reserves have been scraped down to the bone."));
         Text("Turn07_Decision_War_Both_EconomicTurmoil", () => Two, Replace(
             "The invasion of Pales has triggered",
             "The invasion of Pales, coming while the war in Zille is still being fought, has triggered",
             "Coming on top of the war in Zille, the strain on ordinary households has doubled."));
         Text("Turn07_Decision_War_Both_RefugeeStory", () => Declared && !Liberated && Variables.GetBool(WarFlags.Occupied("Mave Nortus")), Append(
-            "The shelters of Brenas are already full of families who fled the fighting in Zille and in Wehzek-held Mave Nortus, and " +
-            "the relief services are stretched thin."));
+            "Shelters across Brenas are already packed with families driven out of Zille and Wehzek-held Mave Nortus, and the " +
+            "relief services are running on empty."));
         Text("Turn07_Decision_War_Both_RefugeeStory", () => Declared && !Liberated, Append(
-            "The shelters of Mave Nortus are already full of families who fled the fighting in Zille, and the relief services are " +
-            "stretched thin."));
+            "Shelters in Mave Nortus are already packed with families who fled the guns in Zille, and the relief services have " +
+            "little left to give."));
         Text("Turn07_Decision_War_Both_IndependentJournalism", () => Two, Replace(
             "the war-torn areas of Pales", "the war-torn areas of Pales and Zille",
             "Some of them are also asking to be let into Zille."));
 
         // A second foreign war while the first is fought.
         Text("Turn07_Decision_VendonesamCivilWarEscalates", () => Two, Append(
-            "The General Staff has reminded us that every unit sent to Vendonesam is one fewer for the fronts in Zille and Pales.", true));
+            "The General Staff has made its displeasure plain: every unit shipped to Vendonesam is one missing from the fronts " +
+            "in Zille and Pales.", true));
         Text("Turn07_Decision_VendonesamCivilWarEscalates", () => Active, Append(
-            "The General Staff has reminded us that every unit sent to Vendonesam is one fewer for the Zille front.", true));
+            "The General Staff has put it plainly: every unit shipped to Vendonesam is one missing from the Zille front.", true));
 
         // Brenas carries the war on its doorstep (Mave Nortus lies on the Zille border).
         Text("Turn07_Decision_ProvincialTaxSubsidyTwo", () => Active, Replace(
@@ -133,47 +135,47 @@ internal static class SweepMiddle
             "Brenas adds that its border towns are still paying for the Zille war."));
 
         Text("Turn07_Decision_Protest_LivingStandards", () => Active, Append(
-            "Many of the marchers carry ration cards, and a few carry photographs of sons serving in Zille."));
+            "Many in the crowd brandish ration cards, and a few hold aloft photographs of sons serving in Zille."));
 
         // A royal party on the water while soldiers die, or after a defeat.
         Text("Turn07_Decision_RoyalYachtRestorationFinal", () => Active && !YachtHospital, Append(
-            "A celebration on the water while our soldiers are fighting in Zille would not go unnoticed. The Royal Herald would call it " +
-            "a show of confidence. The Voice of Rizia would call it something else.", true));
+            "Throwing a celebration on the water while our soldiers fight in Zille will not pass quietly. The Royal Herald will " +
+            "hail it as a show of confidence. The Voice of Rizia will have a much uglier name for it.", true));
         Text("Turn07_Decision_RoyalYachtRestorationFinal", () => Lost && !YachtHospital, Append(
-            "With the defeat in Zille still fresh, a celebration on the water would not go unnoticed, least of all by the families of " +
-            "the fallen.", true));
+            "With the sting of defeat in Zille still raw, a celebration out on the water will not sit well with the public, least " +
+            "of all the families of the fallen.", true));
         // divided: Zille city is ours, the rest of the province behind an armistice line
         // (a treaty may have turned the line into a border, or handed over the last Wehzek city: Auremina by the Aure term)
         Text("Turn07_Decision_RoyalYachtRestorationFinal", () => Over && !Liberated && !Lost && !YachtHospital, original =>
         {
             string line = Variables.GetString(ZilleTreaty.VarKind) == "border" ? "the new border" : "the armistice line";
             string lead = Front.Wehzek.Count == 0 ? "With the war in Zille only just settled" : $"With {Front.WehzekWords} still behind {line}";
-            return Append($"{lead} and the casualty lists still fresh in every parish, a celebration " +
-                "on the water would not go unnoticed, least of all by the families of the fallen.", true)(original);
+            return Append($"{lead}, and ink barely dry on the casualty lists in every parish, a celebration out on the water will " +
+                          $"draw bitter stares, above all from the families of the fallen.", true)(original);
         });
 
         // the Rizania went to the Monqiz yards as a hospital ship at Turn 5: nobody is celebrating on her deck
         Text("Turn07_Decision_RoyalYachtRestorationFinal", () => Declared && YachtHospital, Append(
-            "The Rizania is still in the Monqiz yards with wounded men aboard, and a celebration on the water would be a strange thing " +
-            "to hold. The Voice of Rizia would say so.", true));
+            "With wounded men still lying aboard the Rizania in the Monqiz yards, throwing a celebration on the water would look " +
+            "grotesque, and the Voice of Rizia would make sure nobody missed it.", true));
 
         // ---- Turn 8
 
         Text("Turn08_Decision_OP2_MilitiaJoinsWar", () => Active, Append(
-            "The divisions still fighting in Zille cannot be spared for Pales."));
+            "Not one division still fighting in Zille can be spared for Pales."));
         // From Turn 6 on the Zille war is over, but the army that fought it is the army now fighting Pales.
         Text("Turn08_Decision_OP2_MilitiaJoinsWar", () => Over, Append(
-            "Many of the regular divisions have not yet recovered from the fighting in Zille."));
+            "Many of the regular divisions remain battered and unrecovered from the fighting in Zille."));
         Text("Turn08_Decision_War_Both_ConscriptionLaborShortages", () => Two, Append(
-            "With two wars to man, in Zille and in Pales, the shortage is felt twice over."));
+            "Trying to man both Zille and Pales at once has made the shortage bite twice as hard."));
         Text("Turn08_Decision_War_Both_ConscriptionLaborShortages", () => Over, Append(
-            "Many of the men called up for the war in Zille were never released back to their fields and factories."));
+            "Many of the men drafted for Zille are still in uniform, never released back to their fields and factory floors."));
         Text("Turn08_Decision_War_Both_MothersWarProtest", () => Declared && PalesWar, Replace(
             "as their children are sent to war.",
             "as their children are sent to war, first to Zille and now to Pales.",
             "Many of them have already buried sons who fell in Zille."));
         Text("Turn08_Decision_War_Both_RemembranceCeremony", () => Declared, Append(
-            "Families of the soldiers who fell in Zille have asked that their sons be remembered alongside him."));
+            "Families who lost sons in Zille have asked that their boys be honored alongside him."));
 
         Text("Turn08_Decision_War_UpgradeProductionLinesThree", () => Active, Replace(
             "either by preparing for potential conflicts",
@@ -186,43 +188,44 @@ internal static class SweepMiddle
 
         // The army offered to the House of Delegates is the army fighting in Zille.
         Text("Turn08_Decision_HODMilitaryIntervention", () => Active, Append(
-            "With most of the army committed in Zille, the General Staff is less than pleased at the thought of sending soldiers to " +
-            "stand guard in the House."));
+            "With most of the army tied up in Zille, the General Staff bristles at the thought of sparing troops to play sentry " +
+            "in the House."));
 
         Text("Turn08_Decision_Vendonesam_TroopsReturn", () => Active, Append(
-            "The General Staff means to send them north to Zille within weeks of their return."));
+            "No rest awaits them; the General Staff means to ship them north to Zille within weeks of returning."));
 
         // The reform rallies take up the war.
         foreach (string rally in new[] { "Turn08_Decision_ReformMovement_Rally", "Turn08_Decision_ReformMovement_Rally_Radical" })
         {
             Text(rally, () => Active, Append("Among the banners are new ones calling for an end to the war in Zille."));
-            Text(rally, () => Lost, Append("Many of the marchers also want to know who will answer for the defeat in Zille."));
-            Text(rally, () => Over && !Liberated, Append("Among the banners are some asking what the war in Zille was for."));
+            Text(rally, () => Lost, Append("Many in the crowd are also shouting to know who will answer for the defeat in Zille."));
+            Text(rally, () => Over && !Liberated, Append("Several banners raised in the crowd ask plainly what the war in Zille " +
+                                                         "was for."));
         }
 
         // The Auremina concession granted to RRG in the Turn 8 security brief comes with the company.
         foreach (string rrg in new[] { "Turn08_Decision_RRGNationalization", "Turn08_Decision_RRGNationalization_RustyFled" })
         {
             Text(rrg, () => Declared && Variables.GetString(LateT8.VarGold) == "rrg", Append(
-                "The concession for the Auremina gold mines in Zille, granted to the company after the fighting, would pass to the Crown " +
-                "along with it."));
+                "Nationalizing the company would also sweep the Auremina gold mine concession in Zille, granted to it after the " +
+                "fighting, straight into Crown hands."));
         }
 
         // South Merkopa's new alliance, founded without Wehlen.
         Text("Turn08_Decision_IntermerkopumFounding", () => Declared, Append(
-            "Whatever form it takes, the alliance will be founded without Wehlen. In Wraclawitz, President Smolak has already called it " +
-            "a club for Rizia's accomplices."));
+            "Whatever shape the alliance takes, Wehlen will have no seat at the table. From Wraclawitz, President Smolak is already " +
+            "sneering at it as a club for Rizia's accomplices."));
 
         // The wedding committee, in a country at war (or just out of one).
         Text("Turn08_Decision_WeddingCommittee", () => Active, Append(
-            "Some at court have asked whether a lavish wedding is fitting while the war in Zille goes on. Others say the country needs " +
-            "a reason to celebrate now more than ever.", true));
+            "Voices at court have muttered that a lavish wedding sits poorly while blood is still being shed in Zille. Others " +
+            "counter that a weary kingdom needs a reason to celebrate now more than ever.", true));
         Text("Turn08_Decision_WeddingCommittee", () => Liberated, Append(
-            "The liberation of Zille has only added to the mood, and the committee would be expected to find room among the guests " +
-            "for a delegation from Zille.", true));
+            "With Zille liberated, spirits at court are higher still, and the committee will be expected to find proud seats among " +
+            "the guests for a delegation from Zille.", true));
         Text("Turn08_Decision_WeddingCommittee", () => Lost, Append(
-            "With the defeat in Zille still on everyone's mind, the committee would have to strike a careful balance between " +
-            "celebration and mourning.", true));
+            "With the shadow of Zille's defeat still hanging over every conversation, the committee will have to walk a tightrope " +
+            "between royal celebration and national mourning.", true));
     }
 
     private static void ApplyDecisionTexts()
@@ -321,56 +324,52 @@ internal static class SweepMiddle
         if (front == "zille")
         {
             WorldText.News("Turn08_Decision_RH_SurplusOfMedicine_SendToWar", null,
-                "To support our armed forces, the Crown has directed surplus medical supplies to the front lines in Zille. The decision " +
-                "follows previous healthcare investments that boosted production in Bronaz and Valenqir, ensuring that our troops have " +
-                "access to essential treatments.\n\n" +
-                "Army surgeons in the field hospitals behind Mave Nortus report that wounded men who would have been sent home are " +
-                "returning to their units within weeks. With casualty rates decreasing, the Kingdom's commitment to the well-being of its " +
-                "brave soldiers is evident.\n\n" +
-                "By turning surplus into strength, the Crown demonstrates its resolve to bring Zille home, and to bring our soldiers home " +
-                "with it.");
+                "In a decisive show of support for our armed forces, the Crown has sent surplus medical stocks straight to the " +
+                "Zille front. The shipment draws on earlier healthcare investments that expanded output in Bronaz and Valenqir, " +
+                "putting vital treatments right into our soldiers' hands.\n\nSurgeons in the field hospitals behind Mave Nortus " +
+                "report remarkable results: wounded men who once would have been invalided home are recovering and rejoining their " +
+                "units within weeks. With casualty rates falling, the Crown's devotion to its brave defenders stands beyond question.\n\nHis " +
+                "Majesty has turned surplus into strength, proving Rizia's resolve not only to bring Zille home, but to bring " +
+                "our soldiers home with it.");
             WorldText.News("Turn08_Decision_V_SurplusOfMedicine_SendToWar", null,
-                "Sending surplus medical supplies to the troops in Zille may strengthen military morale, but it leaves some citizens " +
-                "wondering why local healthcare wasn't prioritized. With clinics in Porte Drazon still facing shortages, it's fair to ask " +
-                "whether the government is placing too much emphasis on its war.\n\n" +
-                "Nobody begrudges a wounded soldier his bandages. But the war in Zille was the King's choice, and the patients waiting in " +
-                "the corridors of our public hospitals never had one.\n\n" +
-                "Instead of solely focusing on maintaining combat strength, shouldn't the Crown also ensure that ordinary citizens receive " +
-                "the healthcare they deserve?");
+                "Shipping surplus medicine to the troops in Zille may bolster military morale, yet it leaves citizens asking why " +
+                "civilian care once again came second. With clinics in Porte Drazon still grappling with shortages, one has to " +
+                "wonder how much further the Palace will tilt toward its war.\n\nNobody begrudges a wounded soldier his bandages. " +
+                "Still, the war in Zille was the King's choice, while the patients waiting in our public hospital corridors never " +
+                "got one.\n\nKeeping an army patched up for battle cannot be the Crown's sole concern. When will ordinary Rizians " +
+                "finally receive the healthcare they deserve?");
             WorldText.Report("Turn08_PorteDrazon_Decision_SurplusOfMedicine_SendToWar", null,
-                "The recent allocation of surplus medical supplies to the war effort in Zille has significantly improved healthcare for " +
-                "Rizian soldiers. Field hospitals behind Mave Nortus report fewer deaths among the wounded and faster recovery times, " +
-                "allowing troops to return to duty more swiftly.\n\n" +
-                "Military leaders commend the Crown's decision, noting that the improved medical support strengthens morale on the front " +
-                "lines.");
-            Journal("Turn08_Decision_SurplusOfMedicine_SendToWar", "I have decided to allocate surplus medicine to support our troops in Zille.");
+                "Sending surplus medical supplies to the Zille campaign has significantly improved care for Rizian soldiers. Field " +
+                "hospitals behind Mave Nortus report fewer deaths among the wounded and shorter recovery times, returning troops " +
+                "to duty more quickly.\n\nSenior commanders have welcomed the Crown's decision, noting that improved medical support " +
+                "has strengthened morale along the front lines.");
+            Journal("Turn08_Decision_SurplusOfMedicine_SendToWar", "I ordered our surplus medicine sent straight to Zille to support " +
+                                                                   "our troops at the front.");
         }
         else if (front == "both")
         {
             WorldText.News("Turn08_Decision_RH_SurplusOfMedicine_SendToWar", null,
-                "To support our armed forces, the Crown has directed surplus medical supplies to the front lines in Pales and in Zille. " +
-                "The decision follows previous healthcare investments that boosted production in Bronaz and Valenqir, ensuring that " +
-                "troops on both fronts have access to essential treatments.\n\n" +
-                "Military leaders are praising the swift allocation of resources, emphasizing that the improved medical support is saving " +
-                "lives and raising morale among the soldiers. With casualty rates decreasing, the Kingdom's commitment to the well-being " +
-                "of its brave defenders is evident.\n\n" +
-                "By leveraging surplus for the greater good, the Crown demonstrates both foresight and dedication to securing our " +
-                "country's interests on the battlefield.");
+                "The Crown has dispatched surplus medical stocks straight to the front lines in Pales and Zille to back our armed " +
+                "forces in the field. Earlier healthcare investments boosted production in Bronaz and Valenqir, ensuring troops " +
+                "on both fronts have the vital treatments they need.\n\nCommanders have been quick to praise the swift order, " +
+                "crediting the fresh supplies with saving lives and lifting spirits across the ranks. With casualty rates dropping, " +
+                "no Rizian can doubt the Kingdom's devotion to its brave defenders.\n\nHis Majesty has put surplus to noble use, " +
+                "displaying both foresight and firm dedication to securing Rizia's interests on the battlefield.");
             WorldText.News("Turn08_Decision_V_SurplusOfMedicine_SendToWar", null,
-                "Sending surplus medical supplies to the troops in Pales and Zille may strengthen military morale, but it leaves some " +
-                "citizens wondering why local healthcare wasn't prioritized. With clinics in Porte Drazon still facing shortages, it's " +
-                "fair to ask whether a country fighting two wars at once has any medicine left for anyone else.\n\n" +
-                "Boosting troop readiness is important, but does it always have to come at the expense of public health back home? The " +
-                "decision may be strategic, but it leaves some questioning the balance between military needs and civilian care.\n\n" +
-                "Instead of solely focusing on maintaining combat strength, shouldn't the Crown also ensure that ordinary citizens receive " +
+                "Diverting surplus medicine to the troops in Pales and Zille may lift military morale, yet it leaves citizens " +
+                "wondering why local healthcare took a back seat again. While clinics in Porte Drazon still struggle with shortages, " +
+                "it is fair to ask whether a kingdom fighting two wars at once has any medicine left for anyone else.\n\nKeeping " +
+                "troops combat-ready matters, certainly, but must it always come out of public health back home? The move may " +
+                "look strategic from the Palace, yet plenty of Rizians are questioning the balance between military demands and " +
+                "civilian care.\n\nCombat strength cannot be the Crown's sole concern. When will ordinary citizens finally get " +
                 "the healthcare they deserve?");
             WorldText.Report("Turn08_PorteDrazon_Decision_SurplusOfMedicine_SendToWar", null,
-                "The recent allocation of surplus medical supplies to the war effort in Pales and Zille has significantly improved " +
-                "healthcare for Rizian soldiers on both fronts. Field hospitals report fewer casualties and faster recovery times, " +
-                "allowing troops to return to duty more swiftly.\n\n" +
-                "Military leaders commend the Crown's decision, noting that the improved medical support strengthens morale on the front " +
-                "lines.");
-            Journal("Turn08_Decision_SurplusOfMedicine_SendToWar", "I have decided to allocate surplus medicine to support our troops in Pales and Zille.");
+                "Surplus medical supplies dispatched to Pales and Zille have markedly improved care for Rizian soldiers on both " +
+                "fronts. Field hospitals report fewer casualties and faster recoveries, allowing troops to return to duty more " +
+                "quickly.\n\nSenior commanders have commended the Crown's decision, noting that improved medical support has strengthened " +
+                "morale along the front lines.");
+            Journal("Turn08_Decision_SurplusOfMedicine_SendToWar", "I ordered our surplus medicine sent to support our troops " +
+                                                                   "fighting in Pales and Zille.");
         }
         else
         {

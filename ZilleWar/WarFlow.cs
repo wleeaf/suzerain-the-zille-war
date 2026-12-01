@@ -50,6 +50,9 @@ internal static class WarFlow
                      ("news reload", NewsWire.Reinstall), ("war flags", WarFlags.Sync), ("war decrees", WarDecrees.OnStep), ("vanilla edits", Vanilla.Apply), ("lua check", LuaLint.RunOnce), ("turns 4-7", VanillaEarly.OnStep),
                      ("turns 8-10", VanillaLate.OnStep), ("world", WorldSystems.OnStep),
                      ("sweep 4-6", SweepEarly.OnStep), ("sweep 7-8", SweepMiddle.OnStep), ("sweep 9-10", SweepLate.OnStep), ("audit", Audit.OnStep), ("strategic map", StrategicMap.OnStep), ("finish", Finish.OnStep),
+                     // last of the per-step work: our stories in each paper put in order among themselves, vanilla's untouched
+                     // (also redone right before a paper is shown, NewsOrder's patch on NewsPanel.SortNewsByIndex)
+                     ("news order", NewsOrder.Apply),
                  })
         {
             Run(what, step);

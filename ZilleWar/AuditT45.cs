@@ -37,7 +37,8 @@ internal static class AuditT45
     // Turn 5, while the war is fought and before Phase II (after it, the scenes read Phase II itself through Front.Last).
     public static readonly string FrontHolding = $"{Fighting} and not ({PhaseTwoFought}) and {HeldThisTurn}";
     public static readonly string FrontBeforeCity = $"{Fighting} and not ({PhaseTwoFought}) and not ({HeldThisTurn}) and {City}";
-    public static readonly string FrontBeforeNoCity = $"{Fighting} and not ({PhaseTwoFought}) and not ({HeldThisTurn}) and not ({City})";
+    public static readonly string FrontBeforeNoCity = $"{Fighting} and not ({PhaseTwoFought}) and not ({HeldThisTurn}) and not " +
+                                                      $"({City})";
 
     private static readonly List<string> Latches = new();
 
@@ -88,7 +89,8 @@ internal static class AuditT45
         var t = new Talk("Rizia/Turn 4/Drinking Game", "ZilleWar.A45.Drinking.");
         // [668] after turning Lucita away: vanilla's "slept more soundly than I had in months" deliberately loses its "more soundly".
         t.Variant("Sleep668", 668, new[] { 670, 765, 826, 827 }, WarFlags.LDeclared, Narrator,
-            "I shut the door and got back into bed. I lay awake a while, thinking of the trains. When I finally slept, it was badly.", new[] { "#2" });
+            "I eased the door shut and climbed back into bed. I lay staring at the ceiling, picturing the trains. Sleep came late, " +
+            "shallow and restless.", new[] { "#2" });
         t.Register();
     }
 
@@ -99,7 +101,7 @@ internal static class AuditT45
         var t = new Talk("Rizia/Turn 5/FPnT_MITZHegelCall", "ZilleWar.A45.Hegel.");
         // [21] "...He informed me that Chancellor Emmerich Hegel was on the line." A king at war, woken at night.
         t.Line("Front", Narrator,
-            "For a moment, before he said the name, I had been certain it was news from Zille.", new[] { "#153" },
+            "Before he spoke the name, my chest went tight. For one second, I was certain it was news from Zille.", new[] { "#153" },
             condition: Fighting, hooks: From(21));
         t.Register();
     }
@@ -111,15 +113,15 @@ internal static class AuditT45
         var t = new Talk("Rizia/Turn 5/FPnT_MorellaNegotiations", "ZilleWar.A45.Morella.");
 
         // [127]/[155] "Neither of us want to resort to military measures." Said to a king who has just started a war.
-        const string measures = "\"You have shown that you are not shy of military measures, Your Majesty. Morella prefers other kinds. So I " +
-                                "will say this.\"";
+        const string measures = "\"Clearly you have no hesitation about military measures, Your Majesty. Morella still prefers " +
+                                "other instruments. So I will be plain.\"";
         t.Variant("Measures127", 127, new[] { 126 }, WarFlags.LDeclared, "Alma Saltana", measures, new[] { "#128" });
         t.Variant("Measures155", 155, new[] { 154 }, WarFlags.LDeclared, "Alma Saltana", measures, new[] { "#156" });
 
         // [267] "...speak out against Wehlen's decision." The decision has become a war.
         t.Variant("Support", 267, new[] { 235, 249 }, WarFlags.LDeclared, Romus,
-            "\"Only your diplomatic support. We need as many countries as possible to say in Konstantium that Wehlen chose this war " +
-            "when it refused to give Zille back.\"", new[] { "#274" });
+            "\"Only your diplomatic backing. We need as many nations as we can rally in Konstantium putting it on the record: " +
+            "Wehlen chose this war when it refused to return Zille.\"", new[] { "#274" });
         t.Register();
     }
 
@@ -132,39 +134,40 @@ internal static class AuditT45
         // "Since we failed to reach an agreement with Wehlen..." once the guns have stopped (EarlyT5 covers the war itself).
         string stopped = $"{Stopped} and {WarFlags.LNot(WarFlags.Liberated)}";
         string liberated = $"{Stopped} and {WarFlags.L(WarFlags.Liberated)}";
-        const string internalStopped = "Now that the guns are silent, pressure from inside Zille is the only lever we have left.";
+        const string internalStopped = "With the guns quiet, pressure from inside Zille is the only lever left in our hand.";
         const string externalStopped = "With the guns silent and nothing signed, ";
         t.Variant("Internal", 376, new[] { 377 }, stopped, esq,
-            "\"" + internalStopped + " Smolak will not give up another village at a conference table.\"", new[] { "#387" });
+            $"\"{(internalStopped)} Smolak will not part with another village across a negotiating table.\"", new[] { "#387" });
         t.Variant("External", 384, new[] { 383 }, stopped, esq,
-            "\"" + externalStopped + "we need every friend we can find in Konstantium. Wehlen will tell the Alliance that the line of " +
-            "contact is the border now.\"", new[] { "#387" });
+            $"\"{(externalStopped)}we need every friend we can muster in Konstantium. Wehlen will lose no time telling the Alliance " +
+            $"that the line of contact is the border now.\"", new[] { "#387" });
         t.Variant("Crates", 629, new[] { 627 }, stopped, esq,
-            "\"A wise request, Your Majesty. Smolak will not give up another village at a conference table, so the people inside the " +
-            "line are the only ones who can move him.\"", new[] { "#636" });
+            "\"A shrewd request, Your Majesty. Smolak will not surrender another village across a negotiating table. If anything " +
+            "moves him now, it will be the people inside the line.\"", new[] { "#636" });
         t.Variant("Neighbors", 635, new[] { 633 }, stopped, esq,
-            "\"A wise request, Your Majesty. Wehlen's neighbors have been waiting for a reason to speak, and the armistice line " +
-            "gives them one.\"", new[] { "#508" });
+            "\"Well judged, Your Majesty. Wehlen's neighbors have been looking for an excuse to speak up, and the armistice line " +
+            "hands them a tidy one.\"", new[] { "#508" });
 
         // Zille liberated before the turn was out: the requests are about keeping it.
-        const string internalFree = "Zille is ours now, Your Majesty. Whatever Morella ships across the Gulf will help the people " +
-                                    "there rebuild, not resist.";
-        const string externalFree = "With Zille ours, we need friends in Konstantium to recognize it. Wehlen is already calling it " +
-                                    "an annexation.";
+        const string internalFree = "Zille is back in our hands, Your Majesty. Happily, whatever Morella ships across the Gulf " +
+                                    "will help the people there rebuild, not resist.";
+        const string externalFree = "Taking Zille was one thing. Getting friends in Konstantium to recognize it is another, with " +
+                                    "Wehlen already crying annexation.";
         t.Variant("InternalFree", 376, new[] { 377 }, liberated, esq, "\"" + internalFree + "\"", new[] { "#387" });
         t.Variant("ExternalFree", 384, new[] { 383 }, liberated, esq, "\"" + externalFree + "\"", new[] { "#387" });
         t.Variant("CratesFree", 629, new[] { 627 }, liberated, esq,
-            "\"A wise request, Your Majesty. Whatever Morella ships across the Gulf will help the people there rebuild, not resist.\"",
+            "\"A prudent request, Your Majesty. Whatever Morella ships across the Gulf now can help the people there rebuild rather " +
+            "than resist.\"",
             new[] { "#636" });
         t.Variant("PledgeStopped", 507, new[] { 505 }, stopped, esq,
             "\"Ms. Saltana has pledged to speak in our favor when the AN next convenes, if the guns stay silent until then.\"",
             new[] { "#630" });
         t.Variant("PledgeFree", 507, new[] { 505 }, liberated, esq,
-            "\"Ms. Saltana has pledged to speak in our favor when the AN next convenes, should Wehlen ask the Alliance to undo what " +
-            "our army has done.\"", new[] { "#630" });
+            "\"Ms. Saltana has given her word to take the floor for us when the AN next convenes, if Wehlen tries to have the " +
+            "Alliance undo what our army has won.\"", new[] { "#630" });
         t.Variant("NeighborsFree", 635, new[] { 633 }, liberated, esq,
-            "\"A wise request, Your Majesty. Ms. Saltana's voice will carry further now that Zille is ours, and Wehlen is already " +
-            "calling it an annexation.\"", new[] { "#508" });
+            "\"A timely request, Your Majesty. With Zille back in our hands, Ms. Saltana's voice will carry further, and we will " +
+            "need it with Wehlen already branding it an annexation.\"", new[] { "#508" });
         t.Register();
     }
 
@@ -176,7 +179,7 @@ internal static class AuditT45
         // [97] -> [183] Hugo: "Perhaps we should have agreed on Mr. Smolak's Bludish ban after all." (in wartime [97] is replaced
         // by EarlyT5's boats; this is the ceasefire path).
         t.Variant("Ban", 183, new[] { 97 }, WarFlags.LDeclared, "Hugo Toras",
-            "\"Taking advantage of our open borders, while every patrol boat we own is watching the Wehzek coast.\"",
+            "\"Helping themselves to our open borders, while every patrol boat to our name is stuck watching the Wehzek coast.\"",
             new[] { "#178", "#176", "#177", "#179" });
         t.Register();
     }
@@ -198,19 +201,19 @@ internal static class AuditT45
         RegisterLatch("ATASupplies");
         RegisterLatch("SOSupplies");
         Report("Turn05_Zille_ATASuppliesReceived", (_, o) => !Latch("ATASupplies", CityNow) ? o : P(
-                "To aid the Ariana Toras Association behind the Wehzek lines, we have organized a shipment of short-wave radios, printing " +
-                "supplies and medical kits. With Zille harbor in our hands, the crates came in on Morellan manifests from the port of M'orn " +
-                "and are being carried north to the Association's people in the towns Wehlen still holds."),
+                "To aid the Ariana Toras Association behind the Wehzek lines, we have organized a shipment of short-wave radios, " +
+                "printing supplies and medical kits. With Zille harbor now in our hands, the crates arrived under Morellan manifests " +
+                "from the port of M'orn and are being moved north to the Association's people in the towns Wehlen still holds."),
             when: s => s == StActive);
         Report("Turn05_Zille_SOSuppliesReceived", (_, o) => !Latch("SOSupplies", CityNow) ? o : P(
-                "Supplies have started reaching the Su Omina cells behind the Wehzek lines, bought through Gulf coast fishermen who will " +
-                "not say where the money came from. With Zille harbor in our hands, the first lot was unloaded there and taken north by " +
-                "night to the cells still operating in the towns Wehlen holds."),
+                "Supplies have begun reaching the Su Omina cells behind the Wehzek lines, purchased through Gulf coast fishermen " +
+                "who will not say where the money came from. With Zille harbor now in our hands, the first shipment was unloaded " +
+                "there and moved north by night to the cells still operating in the towns Wehlen holds."),
             when: s => s == StActive);
 
         // The Morellan aircraft, bought in wartime.
         AppendReport("Turn05_Terador_AirplaneDeal", _ =>
-            "With the army fighting in Zille, the Air Staff has asked for the first of them to be sent north as soon as their crews " +
-            "have been trained.", s => s == StActive);
+            "With the army fighting in Zille, the Air Staff has asked for the first of them to be sent north as soon as their " +
+            "crews have been trained.", s => s == StActive);
     }
 }

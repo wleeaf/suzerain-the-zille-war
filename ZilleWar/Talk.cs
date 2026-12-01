@@ -39,6 +39,12 @@ internal sealed class Talk
             return new EntrySelector(int.Parse(parts[0]), parts.Length > 1 ? parts[1] : null);
         }
 
+        // "=Full.Node.Name": a node of another Talk on the same conversation (its prefix included)
+        if (n.StartsWith("=", StringComparison.Ordinal))
+        {
+            return new ConversationNodeModdedNameSelector(n.Substring(1));
+        }
+
         return new ConversationNodeModdedNameSelector(_prefix + n);
     }
 
@@ -56,6 +62,7 @@ internal sealed class Talk
     public Talk Line(string name, string speaker, string text, string[] next, string condition = null, string script = null,
         string sequence = null, bool conversant = false, ConversationNodeHook[] hooks = null)
     {
+        Claim(name);
         if (conversant)
         {
             script = $"AddConversant(\"{speaker}\"); " + script;
@@ -93,6 +100,19 @@ internal sealed class Talk
     }
 
     private readonly List<LineSpec> _lines = new();
+    private readonly HashSet<string> _names = new(StringComparer.Ordinal);
+
+    /// <summary>
+    /// Node names are what links point at: a name used twice in one conversation makes every link to it ambiguous (the War
+    /// Council once looped forever that way). Reported loudly so it is caught on the first start.
+    /// </summary>
+    private void Claim(string name)
+    {
+        if (!_names.Add(name))
+        {
+            Core.Log.Error($"Conversation '{_conversation}': node name '{name}' is used twice; links to it are ambiguous.");
+        }
+    }
     private readonly List<string> _otherRefs = new();   // next names used by choices and logic nodes
 
     /// <summary>
@@ -224,6 +244,7 @@ internal sealed class Talk
     public Talk Choice(string name, string text, string[] next, string condition = null, string script = null, string menu = null,
         string cost = null, ConversationNodeHook[] hooks = null)
     {
+        Claim(name);
         _otherRefs.AddRange(next ?? Array.Empty<string>());
         if (!string.IsNullOrEmpty(cost))
         {
@@ -256,6 +277,7 @@ internal sealed class Talk
     public Talk Logic(string name, string[] next, string condition = null, string script = null, ConversationNodeHook[] hooks = null,
         string sequence = null)
     {
+        Claim(name);
         _otherRefs.AddRange(next ?? Array.Empty<string>());
         // PlaySceneMusic is a sequencer command, not a Lua function: called from a script it fails and no music plays.
         if (script != null && script.Contains("PlaySceneMusic(", StringComparison.Ordinal))
@@ -290,6 +312,7 @@ internal sealed class Talk
     /// <summary>Ends the conversation like vanilla does: an empty node running End().</summary>
     public Talk End(string name = "End")
     {
+        Claim(name);
         _inj.AddNode(new ConversationNode(
             name: _prefix + name,
             speakerSelector: new CharacterNameSelector(Technical),

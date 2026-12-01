@@ -66,15 +66,18 @@ internal static class SweepMiddleT8
         var t = new Talk(conv, "ZilleWar.SM.T8.Security.");
         t.Logic("Front", C("Busy"), condition: ZilleOnly, hooks: Talk.From(3));
         Councilor(t, "Busy", "", new[] { "BusyR1", "BusyR2" },
-            lucita: "\"With respect, Your Majesty, most of our divisions are in Zille, and the figures change by the hour. I would rather keep them for the war table, where the maps are.\"",
-            taddeus: "\"Half the army is in Zille, Your Majesty, and the other half is packing to join it. Any figure I give you now will be wrong by supper. The war table will have them.\"",
-            titus: "\"Sir, with most of our divisions committed in Zille, the general staff would rather brief you at the war table directly.\"");
+            lucita: "\"Respectfully, Your Majesty, most of our divisions are in Zille, and the tally shifts by the hour. I'd rather " +
+                    "brief you over the maps at the war table than recite stale ink here.\"",
+            taddeus: "\"Half the army is in Zille, Your Majesty, and the other half is strapping on kit to follow. Any count I " +
+                     "give you now will be wrong by supper. You'll get the real numbers at the war table.\"",
+            titus: "\"Sir, most of our divisions are tied up in Zille. The general staff asked to hold the briefing until we're " +
+                   "standing over the war table.\"");
         t.Choice("BusyR1", "\"Very well. At the war table, then.\"", new[] { "#2" });
-        t.Choice("BusyR2", "\"Just tell me we're winning.\"", C("Win"));
+        t.Choice("BusyR2", "\"Plain answer. Are we winning?\"", C("Win"));
         Councilor(t, "Win", "", new[] { "#2" },
-            lucita: "\"We are, Your Majesty. Slowly, and at a price. I'll show you both.\"",
-            taddeus: "\"We are, Your Majesty. Ask me again after the next push.\"",
-            titus: "\"The general staff says so, sir. I'll believe it when the flags go up.\"");
+            lucita: "\"We are, Your Majesty. Inch by inch, and it's costing us dearly. I'll show you both.\"",
+            taddeus: "\"We are, Your Majesty. Ask me again on the other side of the next push.\"",
+            titus: "\"So the general staff claims, sir. I'll trust it the day I see our flags go up.\"");
         t.Register();
     }
 
@@ -90,10 +93,19 @@ internal static class SweepMiddleT8
         // After it: the bill.
         foreach ((string sfx, string state, string text) in new[]
                  {
-                     ("PartAll", AllHeld, "\"The treaty stopped the shelling, Your Majesty, but not the spending. We are paying to garrison all of Zille now, and the war pensions are a permanent line in my budget.\""),
-                     ("Lib", Lib, "\"Zille has come home, Your Majesty, and the bill came with it. We are still paying for the shells and the fuel, and the pensions for the widows will be with us for a generation. The Auremina mines may pay some of it back, in a few years.\""),
-                     ("Part", And(Part, $"not ({AllHeld})"), "\"The armistice stopped the shelling, Your Majesty, but not the spending. We are paying to garrison our side of the line in Zille, and the war pensions are now a permanent line in my budget.\""),
-                     ("Lost", And(Lost, Front.LWehzekExactly(Front.Cities)), "\"I won't dress it up, Your Majesty. The Zille campaign emptied the war chest, and all we have to show for it are the pensions for the widows.\""),
+                     ("PartAll", AllHeld, "\"Ink on a treaty stops the artillery, Your Majesty, not the invoices. We're footing " +
+                                          "the garrison bill for all of Zille now, and the war pensions will sit in my budget " +
+                                          "from here on out.\""),
+                     ("Lib", Lib, "\"We brought Zille home, Your Majesty, and the invoice walked right through the door behind " +
+                                  "it. I'm still settling bills for shells and fuel, and widows' pensions will weigh on us for " +
+                                  "a generation. In a few years, the Auremina mines might claw some of it back.\""),
+                     ("Part", And(Part, $"not ({AllHeld})"), "\"The armistice put the guns to rest, Your Majesty, not the Treasury's " +
+                                                             "bills. We're paying to garrison our side of the line in Zille, and " +
+                                                             "the war pensions are a permanent fixture in my budget now.\""),
+                     ("Lost", And(Lost, Front.LWehzekExactly(Front.Cities)), "\"There is no polite way to read this ledger, Your " +
+                                                                             "Majesty. The Zille campaign drained the war chest " +
+                                                                             "dry, and the only thing left on our books to show " +
+                                                                             "for it is widows' pensions.\""),
                  })
         {
             t.Line("Bill" + sfx, Elena, text, new[] { "#68" }, condition: And(state, NoPales), hooks: Talk.From(56));
@@ -104,7 +116,9 @@ internal static class SweepMiddleT8
         {
             var wehzek = Front.Cities.Where(c => !held.Contains(c)).ToList();
             t.Line("BillLostH" + string.Concat(held.Select(c => c[0])), Elena,
-                $"\"I won't dress it up, Your Majesty. The Zille campaign emptied the war chest. We still hold {Front.Join(held)}, and we pay to garrison {(held.Count > 1 ? "them" : "it")}, and the pensions for the widows will be with us for a generation.\"",
+                $"\"There's no gentle way to read these books, Your Majesty. The Zille campaign bled the war chest dry. Yes, we " +
+                $"still hold {Front.Join(held)}, which means we pay to garrison {(held.Count > 1 ? "them" : "it")}, while the widows' " +
+                $"pensions sit on the Treasury for a generation.\"",
                 new[] { "#68" }, condition: And(Lost, Front.LWehzekExactly(wehzek), NoPales), hooks: Talk.From(56));
         }
 
@@ -131,7 +145,8 @@ internal static class SweepMiddleT8
     {
         const string conv = "Rizia/Turn 8/A_Reform_Manus";
         var t = new Talk(conv, "ZilleWar.SM.T8.Reform.");
-        t.Line("Rearview", Manus, "\"Of course, I'm hoping the war in Zille will be far in our rearview mirror before the reforms pass. A constitution shouldn't be born in a casualty list.\"",
+        t.Line("Rearview", Manus, "\"Naturally, I hope the war in Zille is well behind us by the time these reforms pass. No constitution " +
+                                  "should share its ink with a casualty list.\"",
             new[] { "#210" }, condition: ZilleOnly, hooks: Talk.From(814));
         t.Register();
     }
@@ -144,29 +159,34 @@ internal static class SweepMiddleT8
         var t = new Talk(conv, "ZilleWar.SM.T8.HugoLeaves.");
         // "I must... congratulate you on negotiating the successful return of Zille." / "...your negotiations with Wehlen did not result
         // in Zille's return." Then "Despite the terrible cost that has been paid."
-        Swap(t, conv, "Congrats107", 107, new[] { 105 }, Hugo, new S(Lib: "\"I must... congratulate you on the liberation of Zille.\""), new[] { "#108" });
+        Swap(t, conv, "Congrats107", 107, new[] { 105 }, Hugo, new S(Lib: "\"Permit me to... congratulate you, Your Majesty, on " +
+                                                                          "liberating Zille.\""), new[] { "#108" });
         Swap(t, conv, "Sorry109", 109, new[] { 106 }, Hugo, new S(
-            Ongoing: "\"I was... sorry to hear that the fighting in Zille drags on.\"",
-            Lib: "\"I was... glad to hear the guns have finally stopped in Zille.\""), new[] { "#110" });
-        Swap(t, conv, "Sorry109P", 109, new[] { 106 }, Hugo, new S(Part: "\"I was... sorry to hear that Zille remains cut in two.\""), new[] { "#110" },
+            Ongoing: "\"It pained me... to hear the fighting in Zille still has no end in sight.\"",
+            Lib: "\"It was a relief... to hear the guns have fallen quiet in Zille at last.\""), new[] { "#110" });
+        Swap(t, conv, "Sorry109P", 109, new[] { 106 }, Hugo, new S(Part: "\"It grieved me... to hear Zille has been left torn " +
+                                                                         "in two.\""), new[] { "#110" },
             when: $"not ({AllHeld})");
         // every city of Zille is Rizian, the last one by treaty
-        Swap(t, conv, "Sorry109A", 109, new[] { 106 }, Hugo, new S(Part: "\"I was... glad to hear that all of Zille is ours again, at last.\""), new[] { "#110" },
+        Swap(t, conv, "Sorry109A", 109, new[] { 106 }, Hugo, new S(Part: "\"It was a comfort... to hear all of Zille is back in " +
+                                                                         "Rizian hands, at last.\""), new[] { "#110" },
             when: AllHeld);
         // a ceasefire without Zille city is no defeat on paper (War_Zille_Defeated stays false)
-        Swap(t, conv, "Sorry109L", 109, new[] { 106 }, Hugo, new S(Lost: "\"I was... sorry to hear of our defeat in Zille.\""), new[] { "#110" },
+        Swap(t, conv, "Sorry109L", 109, new[] { 106 }, Hugo, new S(Lost: "\"My heart sank... when word came of our defeat in Zille.\""), new[] { "#110" },
             when: $"not ({Ceasefire})");
-        Swap(t, conv, "Sorry109C", 109, new[] { 106 }, Hugo, new S(Lost: "\"I was... sorry to hear that the guns stopped with Zille city still in Wehzek hands.\""),
+        Swap(t, conv, "Sorry109C", 109, new[] { 106 }, Hugo, new S(Lost: "\"It pained me... to hear the guns went silent while " +
+                                                                         "Zille city still answers to Wehlen.\""),
             new[] { "#110" }, when: Ceasefire);
         // The King's answers assumed Rico was traded for Zille.
         Swap(t, conv, "Sacrifice15", 15, new[] { 113 }, R, new S(
-            Lib: "\"Our soldiers brought Zille home without him, Uncle. Rico stays where he is until I am sure of him.\""), new[] { "#116" },
+            Lib: "\"Our men won Zille back without Rico, Uncle. He stays right where he is until I know where his loyalties lie.\""), new[] { "#116" },
             when: "Variable[\"RiziaDLC.Rico_Extradited\"] ~= true");
         Swap(t, conv, "Word115", 115, new[] { 114 }, R, new S(
-            Ongoing: "\"Not while this war is being fought, Uncle. Rico stays where he is until it is over.\"",
-            Lib: "\"Our soldiers brought Zille home without him, Uncle. Rico stays where he is until I am sure of him.\"",
-            Part: "\"I did what I thought was right. With Wehlen still on our border, I cannot afford to be wrong about Rico.\"",
-            Lost: "\"I did what I thought was right. After Zille, I cannot afford to be wrong about anyone.\""), new[] { "#116" },
+            Ongoing: "\"Not while I have a war on my hands, Uncle. Rico stays right where he is until it's over.\"",
+            Lib: "\"Our troops took Zille back without needing Rico, Uncle. Until I can trust him, he isn't going anywhere.\"",
+            Part: "\"I made the call I had to make. With Wehlen still staring across our border, I can't afford a mistake where " +
+                  "Rico is concerned.\"",
+            Lost: "\"I stood by what I thought was right. After Zille, I can't afford to misjudge a single soul.\""), new[] { "#116" },
             when: "Variable[\"RiziaDLC.Rico_Extradited\"] ~= true");
         // Rico was handed to Wehlen under the full ceasefire terms the King accepted during the war (the treaty table or LateT8)
         const string gaveWord = "\"I gave Smolak my word to end the war, Uncle. I could not take it back the moment the guns went quiet.\"";
@@ -175,8 +195,9 @@ internal static class SweepMiddleT8
             when: $"Variable[\"RiziaDLC.Rico_Extradited\"] == true and {promised}");
         // or the King granted Smolak's request for him at the treaty table, weeks after the guns went quiet
         Swap(t, conv, "Word115T", 115, new[] { 114 }, R, new S(
-            Part: "\"Smolak asked for him at the table, Uncle, and I needed that treaty more than I needed my cousin.\"",
-            Lost: "\"Wehlen held the stronger hand at the table, Uncle. Rico was part of the price of the treaty.\""), new[] { "#116" },
+            Part: "\"When Smolak asked for Rico at that table, Uncle, I chose the treaty over my cousin.\"",
+            Lost: "\"Wehlen had the upper hand at that table, Uncle. Rico was part of the price they wrung out of me for that " +
+                  "treaty.\""), new[] { "#116" },
             when: $"Variable[\"RiziaDLC.Rico_Extradited\"] == true and not ({promised})");
         t.Register();
     }
@@ -192,15 +213,19 @@ internal static class SweepMiddleT8
 
         // Lucita's proposal: "We've held our ground against Pales. But when it comes to the two of us... I surrender."
         string[] after148 = { "#794", "#88", "#150", "#793" };
-        t.Line("Battle", Lucita, "\"Of course, that was before you and I found ourselves fighting an actual war.\"",
+        t.Line("Battle", Lucita, "\"Granted, that was before you and I had an actual war on our hands.\"",
             new[] { "SurrOn", "SurrLib", "SurrPart", "SurrLost" }, condition: And(War, NoPales), hooks: Talk.From(145));
-        t.Line("SurrOn", Lucita, "\"We've held our ground against the Wehzeks. But when it comes to the two of us... well, Your Majesty, I surrender.\"",
+        t.Line("SurrOn", Lucita, "\"We've stood our ground against the Wehzeks, haven't we? Still... where the two of us are concerned, " +
+                                 "Your Majesty, I surrender.\"",
             after148, condition: Ongoing);
-        t.Line("SurrLib", Lucita, "\"Zille never surrendered to us. We had to take it, town by town. But when it comes to the two of us... well, Your Majesty, I surrender.\"",
+        t.Line("SurrLib", Lucita, "\"Zille never gave in to us. We had to pry it loose, town by town. Between the two of us, though... " +
+                                  "well, Your Majesty, I surrender.\"",
             after148, condition: Lib);
-        t.Line("SurrPart", Lucita, "\"We took Zille city, and we held it. But when it comes to the two of us... well, Your Majesty, I surrender.\"",
+        t.Line("SurrPart", Lucita, "\"We marched into Zille city and refused to let it go. With you, though... well, Your Majesty, " +
+                                   "I surrender.\"",
             after148, condition: Part);
-        t.Line("SurrLost", Lucita, "\"I am not used to losing, Your Majesty. Zille taught me how. So when it comes to the two of us... I surrender.\"",
+        t.Line("SurrLost", Lucita, "\"Losing never came easily to me, Your Majesty. Zille gave me a hard lesson in it. So between " +
+                                   "the two of us... I surrender.\"",
             after148, condition: Lost);
         t.Register();
     }
@@ -222,15 +247,20 @@ internal static class SweepMiddleT8
 
         // Beatrice, who has been paying for part of the war.
         Swap(t, conv, "Bea329", 329, new[] { 328 }, Beatrice, new S(
-            Ongoing: "\"Why, I wouldn't miss it for anything in the world. Not even for your war, Romus, which my ministers now discuss more often than my own budget.\"",
-            Lib: "\"Why, I wouldn't miss it for anything in the world. And congratulations on Zille. Do try to remember who helped you pay for it.\"",
-            Part: "\"Why, I wouldn't miss it for anything in the world. Zille's harbor and a whole wedding. It's more than most kings manage in a reign.\"",
-            Lost: "\"Why, I wouldn't miss it for anything in the world. Your family has had its fill of bad news from Zille, Romus. Let's make today a victory.\""),
+            Ongoing: "\"Why, I wouldn't miss it for the world, my dear. Not even for your war, Romus, which my ministers now spend " +
+                     "more time dissecting than my own budget.\"",
+            Lib: "\"I wouldn't miss it for the world, my dear. And well done on Zille, truly. Just do try to remember whose treasury " +
+                 "helped pick up the tab.\"",
+            Part: "\"I wouldn't miss it for the world, my dear. Zille's harbor and a royal wedding besides: that is more than " +
+                  "most kings manage in an entire reign.\"",
+            Lost: "\"I wouldn't miss it for the world, my dear. Your family has had quite enough grim news out of Zille, Romus. " +
+                  "Let's give them one victory today, shall we?\""),
             new[] { "#330" }, when: BeatriceHelped);
 
         // Rayne's toast to Wehlen's friends (a Sordland game with the Wehzek joint operation, and Zille "returned").
         Swap(t, conv, "Rayne687", 687, new[] { 685 }, Rayne,
-            S.All("\"Sordland has always been a friend of Wehlen, Your Majesty. I would like to think we can be a friend of Rizia too, whatever happened in Zille.\""),
+            S.All("\"Sordland has always called Wehlen a friend, Your Majesty. Still, whatever's happened in Zille, I'd like to " +
+                  "think we can call Rizia one too.\""),
             new[] { "#692" });
         t.Register();
     }

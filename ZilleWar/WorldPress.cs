@@ -75,19 +75,30 @@ internal static class WorldPress
     public static void OnStep()
     {
         bool declared = WorldSystems.Declared;
+        // The second route: the King answered Smolak in the hall without declaring, and declared war the next morning from the
+        // balcony of Palas Rezna (DeclarationSpeech). The AN-day items then end differently.
+        bool balcony = AnDeclaration.FromBalcony, patience = balcony && DeclarationSpeech.OfferedPatience();
         Rewrite("news", "Turn04_G_AN_WehlenAnnoucement", declared, null,
             "At an eventful South Merkopa-focused meeting of the Alliance of Nations, Wehlen showed that it was willing to go to " +
             "extreme lengths to keep its hold on the Rizian region of Zille, invoking a little-cited AN protocol to delay the expected handover.\n\n" +
             "President Wiktor Smolak claimed that national security in Zille was still too compromised to allow for an orderly " +
-            "transition of the region. Though highly unusual, the announcement was within his legal rights. It was also the last " +
-            "thing said in the hall before King Romus Toras rose to answer it with a declaration of war, and the Alliance now has " +
-            "a war between two of its members to answer for.");
+            "transition of the region. Though highly unusual, the announcement was within his legal rights. " +
+            (balcony
+                ? "King Romus Toras answered it twice: in the hall, with " + (patience ? "talk of patience" : "a warning") + ", and " +
+                  "the next morning, from the balcony of his palace in Porte Drazon, with a declaration of war. The Alliance now has " +
+                  "a war between two of its members to answer for."
+                : "Legal or not, nothing else was said in the hall before King Romus Toras rose to reply with a declaration of " +
+                  "war. Now the Alliance must answer for a war between two of its own members, with no protocol left to cite."));
         Rewrite("news", "Turn04_RH_WehlenAnnouncement", declared, "Zille Waits for Liberation",
             "Royal Herald correspondents in Zille say that the region's population was shocked by Wehlen president Wiktor Smolak's " +
             "announcement that the region would not be returned to Rizia on the agreed-upon handover date.\n\n" +
             "Local residents of Zille, many of whom are of Rizian descent and had been anticipating a reunion with the Kingdom, " +
-            "listened to the rest of the broadcast from Konstantium in disbelief, then in tears, as His Majesty answered Smolak with " +
-            "a declaration of war. By nightfall, Wehzek patrols were confiscating radios in the old town.\n\n" +
+            (balcony
+                ? "listened to the rest of the broadcast from Konstantium in disbelief, then in tears. The next morning they gathered " +
+                  "round the same sets to hear His Majesty declare war from the balcony of Palas Rezna. By nightfall, Wehzek patrols " +
+                  "were confiscating radios in the old town.\n\n"
+                : "listened to the rest of the broadcast from Konstantium in disbelief, then in tears, as His Majesty answered Smolak with " +
+                  "a declaration of war. By nightfall, Wehzek patrols were confiscating radios in the old town.\n\n") +
             "The people of Zille have waited twenty-five years. They will not wait much longer.");
         Rewrite("news", "Turn04_G_AN_Hegel", declared, null,
             "What should have been a calm, peaceful Alliance of Nations session exclusively focusing on the issues of the South " +
@@ -96,9 +107,24 @@ internal static class WorldPress
             "Hegel was ostensibly present because of his country's new relationship with the Republic of Morella, whose leader Alma " +
             "Saltana spoke at the proceedings. However, he seemed more interested in weighing in on Palesian-Rizian relations, with " +
             "one particular outburst directed at Palesian Duke Axel Reinhart.\n\n" +
-            "By the end of the day, his interruptions were the least of the session's scandals. After King Romus Toras declared war " +
-            "on Wehlen from the podium, the Chancellor was among the first to leave the hall, telling reporters that Valgsland " +
-            "\"will not forget who spoke for the King tonight.\"");
+            (balcony
+                ? "Within a day, his interruptions were the least of the week's scandals. When King Romus Toras declared war on Wehlen " +
+                  "from his palace balcony the next morning, the Chancellor's answer was the harshest in Merkopa. " +
+                  (patience
+                      ? "\"Mr. Toras preached patience in that hall and declared war before breakfast,\" he told reporters. \"A royal " +
+                        "promise lasts one night. Valgsland's answer will last a great deal longer.\""
+                      : "\"Mr. Toras threatened war in that hall and kept his threat by breakfast,\" he told reporters. \"Very well. " +
+                        "Valgsland keeps its threats too.\"") +
+                  (WorldEmbargo.Exposed
+                      ? " Within hours, Valgsland and its Contanan Security Pact partners had embargoed the Kingdom."
+                      : " Wehlen, he added, \"does not stand alone.\"")
+                : "By the end of the day, his interruptions were the least of the session's scandals. After King Romus Toras declared war " +
+                  "on Wehlen from the podium, the Chancellor walked out behind the Wehzek delegation and announced on the steps of the " +
+                  "hall that " +
+                  (WorldEmbargo.Exposed
+                      ? "Valgsland and the Contanan Security Pact would trade nothing more with Rizia. "
+                      : "Valgsland stood with President Smolak. ") +
+                  "\"Mr. Toras has confessed his crime in front of the whole Alliance,\" he said. \"Now he can pay for it.\""));
         // The consulate files were already published during the war (SupplyVoices): the Alliance session is a follow-up, and
         // Alvarez has long since answered them.
         bool filesPublished = declared && Variables.GetString(SupplyWar.VarRamiro) == "publish";
@@ -115,9 +141,10 @@ internal static class WorldPress
             "cited when he refused to hand Zille back at the lease's expiry, a refusal that led in the end to a war that has since cost " +
             "thousands of lives.\n\n" +
             (WorldSystems.LespiaHelps
-                ? "The allegations are all the more remarkable because Lespian warships patrolled the Strait of Kreleck on Rizia's behalf " +
-                  "during the war. Prime Minister Alvarez's office has thus far chosen not to comment. "
-                : "Prime Minister Alvarez's office has thus far chosen not to comment, awaiting all available facts before making a statement. ") +
+                ? "The allegations sit awkwardly beside recent history: during the war, Lespian warships patrolled the Strait " +
+                  "of Kreleck on Rizia's behalf. For now, Prime Minister Alvarez's office is saying nothing. "
+                : "For now, Prime Minister Alvarez's office is saying nothing, holding off on a statement until all available " +
+                  "facts are on the table. ") +
             "In Wraclawitz, President Smolak has demanded an apology from Porte Drazon, \"and from the Alliance that would not listen.\"");
         Rewrite("news", "Turn08_Decision_RH_SurplusOfMedicine_DistributeToPublic", declared, null,
             "The Crown has taken a decisive step to prioritize public health by distributing surplus medical supplies to communities " +
@@ -133,12 +160,14 @@ internal static class WorldPress
             "details due to national security considerations.\n\n" +
             (IntelHubState() switch
             {
-                "lib" => "It was highlighted that the most important mission of the administration is now the defence of Zille, and that the " +
-                         "expanded intelligence operations will keep watch over the soldiers who guard it.\n\n",
-                "over" => "It was highlighted that the Zille question remains the most important matter of the administration, and that the " +
-                          "expanded intelligence operations will keep watch over the armistice line.\n\n",
-                _ => "It was highlighted that the Zille question remains the most important matter of the administration, and that the " +
-                     "expanded intelligence operations will save the lives of our soldiers at the front.\n\n",
+                "lib" => "On one point, at least, the Palace left no doubt: defending Zille is now the administration's highest " +
+                         "duty, and our expanded intelligence operations will keep watch over the soldiers guarding it.\n\n",
+                "over" => "Even through the secrecy, the Palace made one priority unmistakable: the Zille question remains the " +
+                          "administration's foremost concern, and our expanded intelligence operations will keep a sharp eye on " +
+                          "the armistice line.\n\n",
+                _ => "For all its guarded phrasing, the Palace left no doubt what comes first: the Zille question remains the " +
+                     "administration's foremost concern, and our expanded intelligence operations will save the lives of our soldiers " +
+                     "at the front.\n\n",
             }) +
             "We at the Royal Herald are incredibly excited for all the spy thriller stories that surely will be written about the " +
             "exploits of Rizian operatives many years from now.");

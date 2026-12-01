@@ -8,7 +8,7 @@
 # Usage: tools/release/package.sh [version]   (run from anywhere; the game does not need to be closed)
 set -euo pipefail
 
-VERSION="${1:-1.0.0}"
+VERSION="${1:-1.5.0}"
 ML_VERSION="v0.7.3"
 SMK_VERSION="v2.4"
 SMK_SHA256="8a4af5ba01a167535e91e342c4d75fe834593cc1309927262aca051868fa1e96"

@@ -366,7 +366,13 @@ internal static class Trace_MapManager_LoadMap
     private static void Prefix(MapConfiguration.MapType mapType)
     {
         Core.Log.Msg($"MapManager.LoadMap({mapType})");
-        if (mapType != MapConfiguration.MapType.War)
+        if (mapType == MapConfiguration.MapType.War)
+        {
+            return;
+        }
+
+        // An exception here would cancel the map load itself (the trampoline swallows it and skips the method): never let it.
+        try
         {
             ZilleMapSwap.SetTableProps(true);
             if (SuzerainModdingKit.Variables.GetBool(WarFlags.Declared) && !WarFlow.AtWar)
@@ -377,6 +383,10 @@ internal static class Trace_MapManager_LoadMap
             {
                 WarSaveSlot.RestoreAfterZille();
             }
+        }
+        catch (Exception ex)
+        {
+            Core.Log.Warning($"Map load bookkeeping failed: {ex.Message}");
         }
     }
 }
@@ -424,6 +434,7 @@ internal static class PhaseEnd
             ArmyCarry.Record();
             ZilleCampaign.OnPhaseEnded();
             WarFlow.OnOperationFinished();
+            SuzerainModdingKit.Variables.Set(ZilleData.VarSnapshotStale, false);   // this phase was fought on the new tiles
         }
         catch (Exception ex)
         {

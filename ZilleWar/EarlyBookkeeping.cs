@@ -66,33 +66,34 @@ internal static class EarlyBookkeeping
         [Funding5] = new Rewrite
         {
             Description =
-                "Our army is fighting in Zille, and the Ariana Toras Association and the Zille branch of Su Omina are still at work " +
-                "behind the Wehzek lines. Their help has a new value now. Su Omina's cells can cut rail lines and telephone wires ahead " +
-                "of our next operation, while the Association can hide our wounded, guide our patrols and keep families off the roads. " +
-                "Arming either of them in the middle of a war will not go unnoticed abroad, and whatever they do, they will do in our name.",
+                "While our army fights in Zille, the Ariana Toras Association and the Zille branch of Su Omina are still moving " +
+                "behind Wehzek lines. A shooting war changes what they are worth. Su Omina's cells can tear up rail lines and " +
+                "cut telephone wires ahead of our next operation; the Association can hide our wounded, guide our patrols, and " +
+                "keep families off the roads. Arming either of them mid-war will not slip past foreign eyes, and whatever they " +
+                "do in the dark, they do in our name.",
             Options = new[]
             {
-                "Increase funding to the Ariana Toras Association's shelters and guides (-1 Budget)",
-                "Fund the Ariana Toras Association to shelter civilians and guide our patrols (-2 Budget)",
-                "Arm the Su Omina cells to sabotage Wehzek lines (-1 Budget, -500 Military Equipment)",
-                "Arm a Su Omina branch in Zille to sabotage Wehzek lines (-2 Budget, -250 Military Equipment)",
-                "Fund both organizations behind the front (-2 Authority, -4 Budget, -500 Military Equipment)",
+                "Put more money behind the Ariana Toras Association's shelters and guides (-1 Budget)",
+                "Bankroll the Ariana Toras Association to shelter civilians and guide our patrols (-2 Budget)",
+                "Feed arms to Su Omina's cells to wreck Wehzek lines (-1 Budget, -500 Military Equipment)",
+                "Fund and arm a Zille branch of Su Omina to hit Wehzek lines (-2 Budget, -250 Military Equipment)",
+                "Bankroll both networks behind enemy lines (-2 Authority, -4 Budget, -500 Military Equipment)",
                 "Let the army do its work",
             },
         },
         [Funding7] = new Rewrite
         {
             Description =
-                "The war in Zille has turned the resistance movements into something else: guides, informers, saboteurs and nurses " +
-                "working behind the Wehzek lines. Their leaders are asking for more money and more rifles. More support could shorten " +
-                "the fighting, but every reprisal against a village that hid our partisans will be laid at the Crown's door.",
+                "The war in Zille has hardened the resistance behind Wehzek lines into guides, informers, saboteurs, and nurses. " +
+                "Their leaders are pressing for more money and more rifles. Deeper backing could cut the fighting short, yet every " +
+                "reprisal Wehlen inflicts on a village that hid our partisans will be laid straight at the Crown's door.",
             Options = new[]
             {
-                "Increase funding to the Ariana Toras Association's shelters and guides (-2 Budget)",
-                "Fund the Ariana Toras Association to shelter civilians and guide our patrols (-2 Budget)",
-                "Arm the Su Omina cells for a new sabotage campaign (-2 Budget, -1000 Military Equipment)",
-                "Arm a Su Omina branch in Zille to sabotage Wehzek lines (-4 Budget, -500 Military Equipment)",
-                "Fund both organizations behind the front (-2 Authority, -4 Budget, -1000 Military Equipment)",
+                "Put more money behind the Ariana Toras Association's shelters and guides (-2 Budget)",
+                "Bankroll the Ariana Toras Association to shelter civilians and guide our patrols (-2 Budget)",
+                "Arm Su Omina's cells for a fresh wave of sabotage (-2 Budget, -1000 Military Equipment)",
+                "Fund and arm a Zille branch of Su Omina to hit Wehzek lines (-4 Budget, -500 Military Equipment)",
+                "Bankroll both networks behind enemy lines (-2 Authority, -4 Budget, -1000 Military Equipment)",
                 "Let the army do its work",
             },
         },
@@ -114,27 +115,28 @@ internal static class EarlyBookkeeping
                 "Wiktor Smolak every reason to tighten his grip on the region.",
             Options = new[]
             {
-                "Increase funding to the Ariana Toras Association underground (-1 Budget)",
-                "Fund the Ariana Toras Association to hide those who helped us (-2 Budget)",
-                "Keep the Su Omina cells armed and waiting (-1 Budget, -500 Military Equipment)",
-                "Arm a Su Omina branch in occupied Zille (-2 Budget, -250 Military Equipment)",
-                "Fund both organizations underground (-2 Authority, -4 Budget, -500 Military Equipment)",
+                "Send more guilders to the Ariana Toras Association underground (-1 Budget)",
+                "Back the Ariana Toras Association to hide those who aided us (-2 Budget)",
+                "Keep Su Omina's cells armed and lying low (-1 Budget, -500 Military Equipment)",
+                "Secretly arm a Su Omina branch in occupied Zille (-2 Budget, -250 Military Equipment)",
+                "Bankroll both networks underground (-2 Authority, -4 Budget, -500 Military Equipment)",
                 "Fund neither organization",
             },
         },
         [Funding7] = new Rewrite
         {
             Description =
-                "Since the fighting ended, Wehlen has filled Zille's prisons with anyone suspected of helping our army. What is left of " +
-                "the resistance asks for money to keep its people hidden and its networks alive. Supporting them keeps the question of " +
-                "Zille open; it also hands Wehlen proof that Rizia has not given up on taking the region by force.",
+                "Since the guns stopped, Wehlen has packed Zille's prisons with anyone suspected of aiding our army. What remains " +
+                "of the resistance is asking for money to keep its people out of sight and its networks alive. Backing them keeps " +
+                "the question of Zille open, though it hands Wehlen all the proof it wants that Rizia still means to take the " +
+                "region by force.",
             Options = new[]
             {
-                "Increase funding to the Ariana Toras Association underground (-2 Budget)",
-                "Fund the Ariana Toras Association to hide those who helped us (-2 Budget)",
-                "Keep the Su Omina cells armed and waiting (-2 Budget, -1000 Military Equipment)",
-                "Arm a Su Omina branch in occupied Zille (-4 Budget, -500 Military Equipment)",
-                "Fund both organizations underground (-2 Authority, -4 Budget, -1000 Military Equipment)",
+                "Send more guilders to the Ariana Toras Association underground (-2 Budget)",
+                "Back the Ariana Toras Association to hide those who aided us (-2 Budget)",
+                "Keep Su Omina's cells armed and lying low (-2 Budget, -1000 Military Equipment)",
+                "Secretly arm a Su Omina branch in occupied Zille (-4 Budget, -500 Military Equipment)",
+                "Bankroll both networks underground (-2 Authority, -4 Budget, -1000 Military Equipment)",
                 "Fund none",
             },
         },
@@ -147,34 +149,35 @@ internal static class EarlyBookkeeping
         [Funding5] = new Rewrite
         {
             Description =
-                "The guns have fallen silent along the new line in Zille. The city and its harbor are ours, but beyond the wire Wehlen's " +
-                "security police are hunting everyone who helped our soldiers. The Ariana Toras Association and the Zille branch of " +
-                $"Su Omina have gone underground in {Front.WehzekWords}. Without our money they will be broken within months. With it, they " +
-                "keep the rest of the claim alive, and give Wiktor Smolak every reason to fortify the line.",
+                $"The guns have gone quiet along the new line in Zille. The city and its harbor are ours, yet past the wire Wehlen's " +
+                $"security police are hunting down everyone who aided our soldiers. The Ariana Toras Association and the Zille " +
+                $"branch of Su Omina have slipped underground in {Front.WehzekWords}. Cut off our money and they will be broken " +
+                $"within months. Keep paying, and they hold the rest of our claim alive while handing Wiktor Smolak every excuse " +
+                $"to fortify the line.",
             Options = new[]
             {
-                "Increase funding to the Ariana Toras Association beyond the line (-1 Budget)",
-                "Fund the Ariana Toras Association to hide those who helped us (-2 Budget)",
-                "Keep the Su Omina cells armed and waiting (-1 Budget, -500 Military Equipment)",
-                "Arm a Su Omina branch beyond the line (-2 Budget, -250 Military Equipment)",
-                "Fund both organizations beyond the line (-2 Authority, -4 Budget, -500 Military Equipment)",
+                "Send more guilders to the Ariana Toras Association past the line (-1 Budget)",
+                "Back the Ariana Toras Association to hide those who aided us (-2 Budget)",
+                "Keep Su Omina's cells armed and lying low (-1 Budget, -500 Military Equipment)",
+                "Secretly arm a Su Omina branch past the line (-2 Budget, -250 Military Equipment)",
+                "Bankroll both networks beyond the line (-2 Authority, -4 Budget, -500 Military Equipment)",
                 "Fund neither organization",
             },
         },
         [Funding7] = new Rewrite
         {
             Description =
-                $"Since the armistice, Wehlen has filled the prisons of {Front.WehzekWords} with anyone suspected of helping our army, and " +
-                "families who crossed the line to our side cannot go back. What is left of the resistance on the far side of the line " +
-                "asks for money to keep its people hidden and its networks alive. Supporting them keeps the rest of Zille's question " +
-                "open; it also hands Wehlen proof that Rizia means to move the line again.",
+                $"Since the armistice, Wehlen has packed the prisons of {Front.WehzekWords} with anyone suspected of aiding our " +
+                $"army, and families who crossed to our side have no way back. On the far side of the wire, what remains of the " +
+                $"resistance is asking for money to keep its people hidden and its networks alive. Backing them keeps the rest " +
+                $"of Zille in dispute, yet it hands Wehlen all the proof it wants that Rizia still means to move that line again.",
             Options = new[]
             {
-                "Increase funding to the Ariana Toras Association beyond the line (-2 Budget)",
-                "Fund the Ariana Toras Association to hide those who helped us (-2 Budget)",
-                "Keep the Su Omina cells armed and waiting (-2 Budget, -1000 Military Equipment)",
-                "Arm a Su Omina branch beyond the line (-4 Budget, -500 Military Equipment)",
-                "Fund both organizations beyond the line (-2 Authority, -4 Budget, -1000 Military Equipment)",
+                "Send more guilders to the Ariana Toras Association past the line (-2 Budget)",
+                "Back the Ariana Toras Association to hide those who aided us (-2 Budget)",
+                "Keep Su Omina's cells armed and lying low (-2 Budget, -1000 Military Equipment)",
+                "Secretly arm a Su Omina branch past the line (-4 Budget, -500 Military Equipment)",
+                "Bankroll both networks beyond the line (-2 Authority, -4 Budget, -1000 Military Equipment)",
                 "Fund none",
             },
         },
@@ -300,10 +303,10 @@ internal static class EarlyBookkeeping
             {
                 int t = GameState.CurrentTurnNum ?? 0;
                 NewsWire.Report($"E_Underground_T{t}", SuzerainTokenName.RiziaEventZille, "Zille's Resistance Survives on Crown Money",
-                    "The networks that helped our army in Zille have not been rolled up. Shelters run by the Ariana Toras Association and " +
-                    "Su Omina cells waiting in the villages are still receiving money from the Crown, passed through intermediaries in " +
-                    "Mave Nortus. Wehzek security police have made arrests in the region, but the General Staff believes the networks " +
-                    "will be intact if the line is ever tested again.");
+                    "The networks that aided our army in Zille have not been rolled up. Crown funds continue to reach shelters " +
+                    "run by the Ariana Toras Association and Su Omina cells waiting in the villages through intermediaries in " +
+                    "Mave Nortus. Wehzek security police have made arrests in the region, but the General Staff assesses that " +
+                    "the networks will remain intact if the line is ever tested again.");
             }
 
             return;
@@ -328,19 +331,19 @@ internal static class EarlyBookkeeping
             ZilleCampaign.Strength -= 1;
             NewsWire.Report($"E_SOSabotage_T{turn}", SuzerainTokenName.RiziaEventZille, "Su Omina Cells Strike Behind Wehzek Lines",
                 "Within days of receiving new funds and weapons, Su Omina cells in the Zille region blew up a stretch of the railway " +
-                "between Zille and Nanta and cut the field telephone lines of at least two Wehzek battalions. Wehzek military police " +
-                "have answered with house searches and curfews in the villages along the line, and several men of fighting age have " +
-                "been taken away for questioning. The General Staff expects the garrison to be slower to reinforce its positions ahead " +
-                "of our next operation.");
+                "between Zille and Nanta and severed the field telephone lines of at least two Wehzek battalions. Wehzek military " +
+                "police have responded with curfews and house searches in the villages along the line, detaining several men of " +
+                "fighting age for questioning. The General Staff expects the garrison to be slower to reinforce its positions " +
+                "ahead of our next operation.");
         }
 
         if (ata)
         {
             NewsWire.Report($"E_ATAShelters_T{turn}", SuzerainTokenName.RiziaEventZille, "Ariana Toras Association Opens Shelters in Zille",
-                "Volunteers of the Ariana Toras Association have opened cellars, sanctuary halls and school basements across the Zille " +
-                "region to families caught near the fighting. Association members are also guiding Royal Army patrols along back roads " +
-                "and passing on what they see of Wehzek movements. \"We are not soldiers,\" one volunteer said. \"But we know every " +
-                "lane and every family here, and that is worth something.\"");
+                "Volunteers of the Ariana Toras Association have opened cellars, sanctuary halls, and school basements across " +
+                "the Zille region to families caught near the fighting. Association members are also guiding Royal Army patrols " +
+                "along back roads and reporting observed Wehzek movements. \"We are not soldiers,\" one volunteer said. \"But " +
+                "we know every lane and every family here, and that is worth something.\"");
         }
     }
 

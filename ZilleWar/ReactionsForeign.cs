@@ -138,10 +138,20 @@ internal static class ReactionsForeign
     /// The King's answer once Lespia's navy has left the strait and its flag stays on Caleqabiz. <paramref name="aside"/> is
     /// Laurento's line (on the telephone) or Alvarez's (in person); the replies continue to <paramref name="exit"/>.
     /// </summary>
-    private static void Island(Talk t, string p, string asideSpeaker, string aside, string exit)
+    /// <summary><paramref name="action"/>: what the speaker does before the aside, as its own narrator line.</summary>
+    private static void Island(Talk t, string p, string asideSpeaker, string aside, string exit, string action = null)
     {
-        t.Line(p, asideSpeaker, aside, new[] { p + "Revoke", p + "RevokeR", p + "Rent", p + "Keep" }, condition: IslandOpen);
-        const string revoke = "\"The lease paid for your navy. Your navy has gone home, and so does your flag.\"";
+        string[] menu = { p + "Revoke", p + "RevokeR", p + "Rent", p + "Keep" };
+        if (action == null)
+        {
+            t.Line(p, asideSpeaker, aside, menu, condition: IslandOpen);
+        }
+        else
+        {
+            t.Line(p, Narr, action, new[] { p + "_s" }, condition: IslandOpen);
+            t.Line(p + "_s", asideSpeaker, aside, menu);
+        }
+        const string revoke = "\"That lease bought Lespian warships. Your fleet goes home, and your flag comes down with it.\"";
         string revokeScript = F(SupplyWar.VarLespiaLease) + F(SupplyWar.VarLespiaCaleqabiz) + $"{V(WorldModifiers.CaleqabizRent)} = 0; " +
                               Inc(SupplyWar.NpLespia, -2) + T(VarLeaseRevoked) + S(VarIslandSettled, "revoked");
         t.Choice(p + "Revoke", revoke, new[] { p + "Revoke2" }, condition: Rentless, script: revokeScript,
@@ -149,15 +159,15 @@ internal static class ReactionsForeign
         t.Choice(p + "RevokeR", revoke, new[] { p + "Revoke2" }, condition: Rented, script: revokeScript,
             cost: "Ends the Caleqabiz Lease and Its Rent, Ends -1 Authority Per Turn");
         t.Line(p + "Revoke2", Alvarez,
-            "\"Tear up a signed lease? As you wish. My sailors will be home by Sunday, and my parliament will remember this longer than " +
-            "you will, Your Majesty.\"", new[] { exit });
-        t.Choice(p + "Rent", "\"Then pay rent for it, like any tenant.\"", new[] { p + "Rent2" }, condition: Rentless,
+            "\"Tearing up a signed lease? Suit yourself, Your Majesty. My sailors will be home by Sunday. My parliament, however, " +
+            "has a much longer memory than you do.\"", new[] { exit });
+        t.Choice(p + "Rent", "\"If you're staying, pay rent like any tenant.\"", new[] { p + "Rent2" }, condition: Rentless,
             script: $"{V(WorldModifiers.CaleqabizRent)} = 1; " + Inc(SupplyWar.NpLespia, -1) + S(VarIslandSettled, "rent"),
             cost: "+1 Budget Per Turn");
         t.Line(p + "Rent2", Alvarez,
             "\"Rent, then. Three billion a turn, and not a guilder more. Lespia keeps its pier, and you keep your pride.\"", new[] { exit });
-        t.Choice(p + "Keep", "\"A contract is a contract. Keep it.\"", new[] { p + "Keep2" }, script: S(VarIslandSettled, "kept"));
-        t.Line(p + "Keep2", Alvarez, "\"Spoken like a banker, Your Majesty.\"", new[] { exit });
+        t.Choice(p + "Keep", "\"A royal signature stands. Keep the lease.\"", new[] { p + "Keep2" }, script: S(VarIslandSettled, "kept"));
+        t.Line(p + "Keep2", Alvarez, "\"A king who talks like a banker. I like that.\"", new[] { exit });
     }
 
     private static void RegisterAlvarezCall()
@@ -167,10 +177,10 @@ internal static class ReactionsForeign
 
         // ---- CaleqabizAfterWithdrawal on the telephone: after CSendAwayL2 (he says his sailors stay) or OutLease (the files)
         // spoken right after Alvarez says his ships leave the strait (tonight): they are still there as Laurento speaks
-        const string covered = "Laurento covered the mouthpiece. \"The lease paid for ships in the strait, Your Majesty. From tonight, " +
-                               "there will be none.\"";
-        Island(t, "RF_IslandC", Laurento, covered, "CEnd");
-        Island(t, "RF_IslandO", Laurento, covered, "OutEnd");
+        const string coverAction = "Laurento pressed his palm over the mouthpiece.";
+        const string covered = "\"We gave him that lease for ships in the strait, Your Majesty. After tonight, there won't be one.\"";
+        Island(t, "RF_IslandC", Laurento, covered, "CEnd", coverAction);
+        Island(t, "RF_IslandO", Laurento, covered, "OutEnd", coverAction);
         // the owner's link: CSendAwayL2 -> RF_IslandCGo, OutLease -> RF_IslandOGo (each falls through when already settled)
         t.Logic("RF_IslandCGo", new[] { "RF_IslandC", "CEnd" });
         t.Logic("RF_IslandOGo", new[] { "RF_IslandO", "OutEnd" });
@@ -181,12 +191,12 @@ internal static class ReactionsForeign
         string deal = $"({N(SupplyWar.Count(SupplyWar.Lever.Lespia))} > 0)";
         string surcharged = $"({Rentless} or {N(WorldModifiers.LespiaEscort)} == -4)";
         t.Line("RF_MitzBothDeal", Alvarez,
-            "\"Give me your word, and I'll forgive the Meftiem part of my surcharge. The Aureus part stays until your warships leave my " +
-            "partner's drillship.\"", new[] { "MitzMenu" },
+            "\"Give me your word, and I'll strike the Meftiem share off my surcharge. The Aureus fee stays on the bill until your " +
+            "warships clear my partner's drillship.\"", new[] { "MitzMenu" },
             condition: And(grudge, blockade, surcharged, deal, Not(SupplyWar.VarSurchargeLifted)));
         t.Line("RF_MitzBothNoDeal", Alvarez,
-            "\"Give me your word, and I'll forget what the Meftiem added to my price for the strait. What Aureus adds stays until your " +
-            "warships leave my partner's drillship.\"", new[] { "MitzMenu" },
+            "\"Give me your word, and I'll knock the Meftiem markup off my price for the strait. What Aureus adds stays on the " +
+            "bill until your warships clear my partner's drillship.\"", new[] { "MitzMenu" },
             condition: And(grudge, blockade, $"not {deal}"));
         t.Register();
     }
@@ -199,15 +209,16 @@ internal static class ReactionsForeign
         // ---- AlvarezRentAfterRecall, the reverse premise: the rent began because the warships left Aureus; they are back
         string dearForShips = $"({Eq(SupplyWar.VarDearFor, "blockade")} or {Eq(SupplyWar.VarDearFor, "both")})";
         t.Line("RF_Back", Alvarez,
-            "\"Your warships are back at my partner's drillship at Aureus, I see. So is my old price. Lespia stops paying rent on " +
-            "Caleqabiz from this month.\"", new[] { "WarPaid" },
+            "\"Your warships are back crowding my partner's drillship at Aureus, I hear. Funny how my old price came right back " +
+            "with them. Lespia stops paying rent on Caleqabiz this month.\"", new[] { "WarPaid" },
             condition: And(LK.War, Is(SupplyWar.VarSurchargeLifted), Rented, dearForShips, Is(SupplyWar.BlockDrillship), $"not {Withdrawn}",
                 Not(VarRentWithdrawn)),
             script: $"{V(WorldModifiers.CaleqabizRent)} = 0; " + T(VarRentWithdrawn));
 
         // ---- CaleqabizAfterWithdrawal in person (the files were published, so Alvarez never rang again): after WarOut
         Island(t, "RF_IslandV", Alvarez,
-            "\"The island, of course, is a separate contract. Fifty years, signed and stamped. Lespia keeps its pier on Caleqabiz.\"",
+            "\"The island is a separate contract, naturally. Fifty years, ink dry and seals stamped. Lespia keeps its pier on " +
+            "Caleqabiz.\"",
             "WarRamiro");
         t.Register();
     }
@@ -216,7 +227,7 @@ internal static class ReactionsForeign
 
     private static void RegisterTreaty()
     {
-        // Same prefix as ZilleTreaty. The opening's last lines (Lib5, Part5, Lost4, CeaseL, CeaseS, PalesL, RicoGive2, RicoKeep2)
+        // Same prefix as ZilleTreaty. The opening's last lines (Lib12, Part6, Lost7, the Ceasefire lines, PalesL, RicoGive2, RicoKeep2)
         // go to RF_Open instead of Hub.
         var t = new Talk(ZilleTreaty.Conv, "ZilleWar.Treaty.");
         string lev = V(ZilleTreaty.VarLeverage);
@@ -229,31 +240,34 @@ internal static class ReactionsForeign
 
         // ---- SmolakInterneesAtTreaty
         t.Line("RF_Intern", Smolak,
-            "\"And the Wehzeks you put behind wire. Miners from Brenas, shopkeepers from Iza, a pastry cook, I'm told. They go home before " +
-            "my pen touches anything.\"", new[] { "RF_InFree", "RF_InKeep", "RF_InKeepL" }, condition: intern);
+            "\"First, the Wehzeks you locked behind wire. Brenas miners, shopkeepers from Iza, even a pastry cook, I'm told. Dangerous " +
+            "fellows! They go home before my pen touches paper.\"", new[] { "RF_InFree", "RF_InKeep", "RF_InKeepL" }, condition: intern);
         // the decree's own effect, without the decree panel's count of decrees passed
         string release = T(Dec("ReleaseInternees")) + $"{V(DecTurn("ReleaseInternees"))} = {SupplyWar.TurnLua}; " + Inc(Authority, -1) +
                          Inc(Opinion, -1) + Inc(Democratic, 1) + AddLev(1) + S(VarInterneesAtTable, "released");
-        t.Choice("RF_InFree", "\"They go home this week. The camps close.\"", new[] { "RF_Freed" }, script: release,
+        t.Choice("RF_InFree", "\"I'll shut the camps. They head home this week.\"", new[] { "RF_Freed" }, script: release,
             cost: "-1 Authority, -1 Public Opinion, +1 Negotiation Leverage, Ends the Internment Camps");
-        const string keepText = "\"They stay. Wehlen started this war, and Wehlen does not decide whom Rizia trusts.\"";
+        const string keepText = "\"They stay put. Wehlen started this war, Mr. President, and Wehlen doesn't tell Rizia whom to " +
+                                "trust.\"";
         string keep = Inc(SupplyWar.NpWehlen, -1) + S(VarInterneesAtTable, "kept");
         t.Choice("RF_InKeep", keepText, new[] { "RF_Kept" }, condition: $"not ({LK.Lost})", script: keep + AddLev(-1),
             cost: "-1 Negotiation Leverage");
         t.Choice("RF_InKeepL", keepText, new[] { "RF_Kept" }, condition: LK.Lost, script: keep + AddLev(-2), cost: "-2 Negotiation Leverage");
 
         t.Line("RF_Screen", Smolak,
-            "\"And the fishermen you took off their boats at Sallabes, until the war is over, your order said. It is over. I would like " +
-            "them on the next boat home.\"", new[] { "RF_ScFree", "RF_InKeep", "RF_InKeepL" }, condition: screen);
-        t.Choice("RF_ScFree", "\"They sail on the next boat.\"", new[] { "RF_Freed" },
+            "\"And the fishermen you pulled off their boats at Sallabes. 'Until the war is over,' your order said. Well, Your " +
+            "Majesty, the war is over. Put them on the next boat home.\"", new[] { "RF_ScFree", "RF_InKeep", "RF_InKeepL" }, condition: screen);
+        t.Choice("RF_ScFree", "\"Done. They leave on the next boat.\"", new[] { "RF_Freed" },
             script: AddLev(1) + Inc(Democratic, 1) + S(VarInterneesAtTable, "released"), cost: "+1 Negotiation Leverage");
 
-        t.Line("RF_Freed", Smolak, "\"Good. That is one paragraph I do not have to write.\"", new[] { "RF_Legion" });
-        t.Line("RF_Kept", Smolak, "\"Then I write it in, and you pay for it. Every man behind your wire is a line in this draft.\"",
+        t.Line("RF_Freed", Smolak, "\"Splendid. One less paragraph to cramp my hand over.\"", new[] { "RF_Legion" });
+        t.Line("RF_Kept", Smolak, "\"Have it your way. I'll write it in, and you'll pay for it. Every man behind your wire buys " +
+                                  "me another clause.\"",
             new[] { "RF_Legion" });
         // the protection decree already counts in the opening leverage (WarDecrees, Leverage +1): this is only his word on it
         t.Line("RF_Protect", Smolak,
-            "\"You protected Wehzeks in your cities while my radio said you hanged them. My radio was wrong. Don't tell it I said so.\"",
+            "\"My radio swore you were hanging Wehzeks in your cities, and instead you kept them safe. My radio was wrong. Don't " +
+            "let it hear me say so.\"",
             new[] { "RF_Legion" }, condition: protect);
 
         // ---- LegionFamilies: the cities still Wehzek, named
@@ -264,21 +278,23 @@ internal static class ReactionsForeign
             legion.Add(id);
             string place = w.Count == Front.Cities.Length ? "Zille" : Front.Join(w.Select(c => c == "Zille" ? "Zille city" : c));
             t.Line(id, Smolak,
-                $"\"Your Zillean Legion. I have its enlistment lists from Sallabes, Your Majesty, and my police have the addresses that go " +
-                $"with them, in {place}.\"", new[] { "RF_LegAmnesty", "RF_LegRefuse" },
+                $"\"Ah, your Zillean Legion. The enlistment rolls from Sallabes made their way to my desk, Your Majesty, and my " +
+                $"police have every home address to match them in {place}.\"", new[] { "RF_LegAmnesty", "RF_LegRefuse" },
                 condition: And(Is(Dec("ZilleanLegion")), WarFlags.L(WarFlags.Over), WarFlags.LNot(WarFlags.Liberated), Front.LWehzekExactly(w)));
         }
 
         legion.Add("Hub");
         t.Logic("RF_Legion", legion.ToArray());
         string turn = $"{V(VarLegionTurn)} = {SupplyWar.TurnLua}; ";
-        t.Choice("RF_LegAmnesty", "\"No reprisals against their families. Write it into the treaty.\"", new[] { "RF_LegAmnesty2" },
+        t.Choice("RF_LegAmnesty", "\"You don't touch their families. Write a ban on reprisals into the treaty.\"", new[] { "RF_LegAmnesty2" },
             script: T(ZilleTreaty.Term("LegionAmnesty")) + AddLev(-1) + S(VarLegionFamilies, "amnesty") + turn, cost: "-1 Negotiation Leverage");
         t.Line("RF_LegAmnesty2", Smolak,
-            "\"Written. No questions for their mothers. Their sons may visit, if they come through customs like everybody else.\"", new[] { "Hub" });
-        t.Choice("RF_LegRefuse", "\"They chose their side. So did their families.\"", new[] { "RF_LegRefuse2" },
+            "\"Down it goes. Not a single question for their mothers. The boys are even welcome to visit, provided they clear " +
+            "customs like the rest of us.\"", new[] { "Hub" });
+        t.Choice("RF_LegRefuse", "\"They picked their side. Their families can live with it.\"", new[] { "RF_LegRefuse2" },
             script: S(VarLegionFamilies, "refused") + turn);
-        t.Line("RF_LegRefuse2", Smolak, "\"Then my police will knock on doors, and your Legion can read about it in your newspapers.\"",
+        t.Line("RF_LegRefuse2", Smolak, "\"Fair enough. My police will make their house calls, and your brave Legion can read " +
+                                        "all about it in your papers.\"",
             new[] { "Hub" });
         t.Register();
     }
@@ -338,7 +354,8 @@ internal static class ReactionsForeign
 
         void Build(Talk t, string p, string condition, ConversationNodeHook[] hooks, string exit)
         {
-            t.Line(p, Hegel, "\"Your government wrote me that the miners of Isor would be safe, and my observers welcome.\"",
+            t.Line(p, Hegel, "\"Your government put it in writing, Mr. Toras: Isor's miners would be kept safe, and my observers " +
+                             "welcomed.\"",
                 new[] { p + "Shell", p + "Camp", p + "Oath" }, condition: condition, script: said, hooks: hooks);
             t.Line(p + "Shell", Hegel, "\"Since then your guns have shelled the pitheads at Isor.\"", new[] { p + "Unions" },
                 condition: Eq(VarBreach, "barrage"));
@@ -347,13 +364,17 @@ internal static class ReactionsForeign
             t.Line(p + "Oath", Hegel,
                 "\"Since then the schoolteachers of Isor must swear to your crown or lose their posts. Miners have children, Mr. Toras.\"",
                 new[] { p + "Unions" });
-            t.Line(p + "Unions", Hegel, "\"Valgslandian unions read the same newspapers I do.\"", new[] { p + "Pay", p + "No" });
-            t.Choice(p + "Pay", "\"Rizia will compensate every family, Chancellor, and your observers may count every guilder.\"",
+            t.Line(p + "Unions", Hegel, "\"Every union hall in Valgsland gets the same papers I do, Mr. Toras. They ask me what a " +
+                                        "Toras promise is worth, and I have been telling them the truth.\"", new[] { p + "Pay", p + "No" });
+            t.Choice(p + "Pay", "\"Every family will be compensated by the Crown, Chancellor. Let your observers count every guilder.\"",
                 new[] { p + "Pay2" }, condition: $"{N(Budget)} >= 2", script: Inc(Budget, -2) + Inc(SupplyWar.NpValgsland, 1), cost: "-2 Budget");
-            t.Line(p + "Pay2", Hegel, "\"Then I will tell the unions so, and my observers will hold you to every guilder.\"", new[] { exit });
-            t.Choice(p + "No", "\"Rizia answers to its own people, Chancellor. Not to Valgslandian unions.\"", new[] { p + "No2" },
+            t.Line(p + "Pay2", Hegel, "\"I will carry that to the unions, though they will not believe it either. My observers " +
+                                      "will hold your treasury to every last guilder. Break this promise too, and there will be no " +
+                                      "third.\"", new[] { exit });
+            t.Choice(p + "No", "\"My crown answers to Rizia's people, Chancellor, not to Valgsland's unions.\"", new[] { p + "No2" },
                 script: Inc(SupplyWar.NpValgsland, -2));
-            t.Line(p + "No2", Hegel, "\"I will remember you said so, Mr. Toras. So will the unions.\"", new[] { exit });
+            t.Line(p + "No2", Hegel, "\"A king who answers to no one but himself. Valgsland has heard that boast before, Mr. Toras, " +
+                                     "usually not long before the end. Our unions will remember it, and so will I.\"", new[] { exit });
         }
 
         // the Turn 6 call: the owner puts RF_Guar first in its "Why" branch; once said, "Why" goes on to his other reasons
@@ -379,34 +400,38 @@ internal static class ReactionsForeign
         string amnesty = $"({occ} == \"amnesty\")";
         string oath = Is(Dec("LoyaltyOath"));
         string schools = Is(Dec("WehzekSchools"));
-        const string speeches = " You are writing my speeches for me, Your Majesty.\"";
-        const string fine = " My cabinet is furious. It is very hard to rescue people who keep saying they are fine.\"";
-        const string both = " My cabinet cannot decide whether to be furious or grateful, Your Majesty, so it is both.\"";
+        const string speeches = " Honestly, Your Majesty, you're writing my speeches for free.\"";
+        const string fine = " My cabinet is livid. Do you know how hard it is to rescue people who keep telling everyone they're " +
+                            "fine?\"";
+        const string both = " My cabinet can't decide whether to curse you or thank you, Your Majesty, so they've settled on doing " +
+                            "both.\"";
         t.Logic("RF_Regime", new[] { "RF_RegMS", "RF_RegAO", "RF_RegMO", "RF_RegM", "RF_RegO", "RF_RegAS", "RF_RegA", "RF_RegS", "RF_RegG", "Lib2" });
-        t.Line("RF_RegMS", Smolak, "\"Wehzek schools under a Rizian curfew." + both, new[] { "Lib2" }, condition: And(martial, schools));
-        t.Line("RF_RegAO", Smolak, "\"An amnesty for my conscripts and an oath for the schoolteachers." + both, new[] { "Lib2" },
+        t.Line("RF_RegMS", Smolak, "\"Wehzek schools by day, a Rizian curfew by night." + both, new[] { "Lib2" }, condition: And(martial, schools));
+        t.Line("RF_RegAO", Smolak, "\"An amnesty for my conscripts, and a loyalty oath shoved at the schoolteachers." + both, new[] { "Lib2" },
             condition: And(amnesty, oath));
-        t.Line("RF_RegMO", Smolak, "\"Curfews for grandmothers in Nanta, and oaths for the schoolteachers." + speeches, new[] { "Lib2" },
+        t.Line("RF_RegMO", Smolak, "\"Nanta's grandmothers trapped behind a curfew, and oaths for the schoolteachers." + speeches, new[] { "Lib2" },
             condition: And(martial, oath));
-        t.Line("RF_RegM", Smolak, "\"Curfews for grandmothers in Nanta." + speeches, new[] { "Lib2" }, condition: martial);
-        t.Line("RF_RegO", Smolak, "\"Oaths for the schoolteachers of Zille, or no pension." + speeches, new[] { "Lib2" }, condition: oath);
-        t.Line("RF_RegAS", Smolak, "\"Wehzek schools in Zille. An amnesty." + fine, new[] { "Lib2" }, condition: And(amnesty, schools));
-        t.Line("RF_RegA", Smolak, "\"An amnesty for my conscripts in Zille." + fine, new[] { "Lib2" }, condition: amnesty);
-        t.Line("RF_RegS", Smolak, "\"Wehzek schools in Zille." + fine, new[] { "Lib2" }, condition: schools);
-        t.Line("RF_RegG", Smolak, "\"Your generals govern Zille, I hear. Generals make excellent governors, for about a month.\"", new[] { "Lib2" },
+        t.Line("RF_RegM", Smolak, "\"Nanta's grandmothers locked under curfew." + speeches, new[] { "Lib2" }, condition: martial);
+        t.Line("RF_RegO", Smolak, "\"No oath, no pension for Zille's schoolteachers." + speeches, new[] { "Lib2" }, condition: oath);
+        t.Line("RF_RegAS", Smolak, "\"First Wehzek schools in Zille, now an amnesty." + fine, new[] { "Lib2" }, condition: And(amnesty, schools));
+        t.Line("RF_RegA", Smolak, "\"Giving my Zille conscripts an amnesty, no less." + fine, new[] { "Lib2" }, condition: amnesty);
+        t.Line("RF_RegS", Smolak, "\"You gave Zille Wehzek schools." + fine, new[] { "Lib2" }, condition: schools);
+        t.Line("RF_RegG", Smolak, "\"So you've put your generals in charge of Zille. Marvelous governors, generals. For about " +
+                                  "a month.\"", new[] { "Lib2" },
             condition: $"({occ} == \"generals\")");
 
         // LateT10 reads "trust" as it reads "deal": Nanta stays quiet
         string trust = S(LateT9.VarNanta, "trust") + Inc(SupplyWar.NpWehlen, -1);
-        t.Choice("RF_LibTrust", "\"Ask Nanta's Wehzeks who gave them their schools, Mr. President.\"", new[] { "RF_LibTrust2" },
+        t.Choice("RF_LibTrust", "\"See who Nanta's Wehzeks credit for their schools, Mr. President.\"", new[] { "RF_LibTrust2" },
             condition: And(schools, $"not {martial}"), script: trust);
-        t.Choice("RF_LibTrustA", "\"Ask Nanta's Wehzeks who sent their sons home, Mr. President.\"", new[] { "RF_LibTrust2" },
+        t.Choice("RF_LibTrustA", "\"See who Nanta's Wehzeks thank for sending their sons home, Mr. President.\"", new[] { "RF_LibTrust2" },
             condition: And(amnesty, $"not {schools}", $"not {oath}"), script: trust);
-        t.Line("RF_LibTrust2", Smolak, "\"Gratitude. A poor weapon, Your Majesty, but a very hard one to aim leaflets at. Good night.\"", new[] { "Bye" });
-        t.Choice("RF_LibEase", "\"Martial law in Zille ends this month. Nanta can make up its own mind.\"", new[] { "RF_LibEase2" },
+        t.Line("RF_LibTrust2", Smolak, "\"Gratitude makes a lousy weapon, Your Majesty, though I'll admit it ruins a good leaflet " +
+                                       "drop. Good night.\"", new[] { "Bye" });
+        t.Choice("RF_LibEase", "\"I'll lift martial law in Zille this month, Mr. President. Let Nanta decide for itself.\"", new[] { "RF_LibEase2" },
             condition: And(martial, $"not {oath}"), script: trust + Inc(Authority, -1) + T(VarMartialLifted), cost: "-1 Authority, Ends -1 Global Perception");
         t.Line("RF_LibEase2", Smolak,
-            "\"You would lift a curfew just to spite me? I am flattered. My leaflets will have to find another subject.\"", new[] { "Bye" });
+            "\"Lifting a curfew purely to spite me? I'm touched, Your Majesty. Now my leaflets will have to find a new grudge.\"", new[] { "Bye" });
         t.Register();
     }
 
@@ -432,12 +457,13 @@ internal static class ReactionsForeign
         t.Line("RF_EDLost", Beatrice,
             "\"One more thing, Romus. I asked you for an end date. Smolak offered you one on the telephone, and you sent him away. He keeps " +
             "Zille city all the same.\"", menu, condition: And(refused, LK.Lost));
-        t.Choice("RF_ED1", "\"His terms were an insult to the men in the line.\"", new[] { "RF_ED1r" },
+        t.Choice("RF_ED1", "\"Those terms were a slap to every man holding the line.\"", new[] { "RF_ED1r" },
             script: Inc(SupplyWar.NpRumburg, -1));
-        t.Line("RF_ED1r", Beatrice, "\"The men in the line might have taken the insult and come home, dear. Nobody asked them.\"", new[] { "#1370" });
-        t.Choice("RF_ED2", "\"You were right, Beatrice. I should have taken it.\"", new[] { "RF_ED2r" }, script: Inc(Authority, -1),
+        t.Line("RF_ED1r", Beatrice, "\"Funny how the men in the line might have taken that slap if it meant coming home, dear. " +
+                                    "Nobody asked them.\"", new[] { "#1370" });
+        t.Choice("RF_ED2", "\"You had it right, Beatrice. I should have taken his offer.\"", new[] { "RF_ED2r" }, script: Inc(Authority, -1),
             cost: "-1 Authority");
-        t.Line("RF_ED2r", Beatrice, "\"Do say it in front of my ministers some time.\"", new[] { "#1370" });
+        t.Line("RF_ED2r", Beatrice, "\"Lovely. Do repeat that in front of my ministers sometime.\"", new[] { "#1370" });
         t.Register();
     }
 
@@ -496,10 +522,10 @@ internal static class ReactionsForeign
 
         Variables.Set(VarRevokedNews, true);
         NewsWire.Publish("Lespia_LeaseRevoked", "G", "Rizia Revokes Lespia's Caleqabiz Lease", NewsWire.P(
-            "MONQIZ - Rizia has revoked the fifty-year lease of Caleqabiz it granted Lespia in exchange for the Lespian navy's help in " +
-            "the Strait of Kreleck. Rizian officials say the lease paid for ships that are no longer in the strait.",
-            "Lespia's foreign ministry called the decision \"a breach of a signed contract\" and said its sailors would leave the island " +
-            "under protest. Lawyers in Perla are said to be studying the text."));
+            "MONQIZ - Rizia has canceled the fifty-year Caleqabiz lease it granted Lespia in return for naval help in the Strait " +
+            "of Kreleck. Rizian officials offered a blunt rationale: the lease paid for warships that have left the strait.",
+            "Lespia's foreign ministry denounced the move as \"a breach of a signed contract,\" stating its sailors would vacate " +
+            "the island under protest. Lawyers in Perla are already said to be poring over the text."));
     }
 
     private static void InterneesNews()
@@ -514,13 +540,16 @@ internal static class ReactionsForeign
         NewsWire.Publish("Late_InterneesFreed", "G", camps ? "Rizia Closes Its Internment Camps" : "Wehzek Fishermen Sent Home from Sallabes",
             camps
                 ? NewsWire.P(
-                    "MONQIZ - Rizia has begun closing the camps it opened for Wehzek nationals during the war over Zille. The decision follows " +
-                    "the talks with Wehlen, where President Smolak is understood to have made the internees' release a condition.",
-                    "The first trains have left for Iza and the mining towns of Brenas, carrying men with a railway warrant and a week's pay.")
+                    "MONQIZ - Rizian authorities have begun shutting down the internment camps opened for Wehzek nationals during " +
+                    "the Zille war. The reversal follows the talks with Wehlen, where President Smolak is understood to have made " +
+                    "the internees' release a condition.",
+                    "The first trains have already departed for Iza and the mining towns of Brenas, sending the men back with " +
+                    "a railway warrant and a week's pay.")
                 : NewsWire.P(
-                    "SALLABES - The Wehzek men taken off refugee boats in the Gulf of Moridia and held at Sallabes during the war are being " +
-                    "sent home. The release follows the talks with Wehlen, where President Smolak raised their case.",
-                    "A Wehzek ferry is expected in Sallabes this week. The Rizian navy will escort it to the strait."));
+                    "SALLABES - Wehzek men pulled from refugee boats in the Gulf of Moridia and detained at Sallabes through the " +
+                    "war are finally headed home. Their release comes on the heels of talks with Wehlen, where President Smolak " +
+                    "pressed their case.",
+                    "A Wehzek ferry is due at Sallabes this week; Rizian warships will escort it as far as the strait."));
     }
 
     /// <summary>
@@ -542,15 +571,15 @@ internal static class ReactionsForeign
             ? "Zille"
             : wehzek.Count > 0 ? Front.WehzekWords : "the Wehzek side of the line";
         NewsWire.Publish("Late_LegionMothers", "V", "The Legion's Mothers", NewsWire.P(
-            $"Every week the Voice of Rizia receives letters from {where}. They are written by the mothers and wives of the men who " +
-            "enlisted in the King's Zillean Legion, and they tell the same story: a knock at night, a search, a ration card withdrawn, a " +
-            "son's photograph taken down from the wall.",
+            $"Week after week, letters from {where} pile up on our desks at the Voice of Rizia. They come from the mothers and " +
+            $"wives of men who enlisted in the King's Zillean Legion, and every one reads the same: a knock in the dark, a search " +
+            $"of the home, a ration card revoked, a son's photograph pulled down from the wall.",
             unsigned
-                ? "At the talks with Wehlen, the King asked for an amnesty for these families. It was written into a treaty that was never " +
-                  "signed."
-                : "At the talks with Wehlen, President Smolak raised the matter of the Legion's families himself. The King's delegation " +
-                  "would not write their safety into the treaty.",
-            "The Legion was raised to fight for the streets of Zille. Its families are still living in them."));
+                ? "At the Wehlen talks, the King did ask for an amnesty for these families. Much good it did them: it was written " +
+                  "into a treaty nobody ever signed."
+                : "At the talks with Wehlen, President Smolak himself put the Legion's families on the table. Even then, the King's " +
+                  "delegation refused to write a single word into the treaty to keep them safe.",
+            "The Legion was raised to fight for the streets of Zille. Tonight, its families still have to live on them."));
         Variables.Set(Opinion, Variables.GetInt(Opinion) - 1);
     }
 }

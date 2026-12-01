@@ -17,7 +17,7 @@ namespace ZilleWar;
 /// </summary>
 internal static class MainMenuBadge
 {
-    internal const string Version = "1.0.0";
+    internal const string Version = "1.5.0";
     private const string BadgeName = "ZilleWar Badge";
     private static readonly Color Gold = new(0.965f, 0.878f, 0.612f, 1f);        // the game's notification gold
     private static readonly Color Parchment = new(0.86f, 0.82f, 0.72f, 0.92f);

@@ -93,133 +93,145 @@ internal static class SweepLateSystems
 
         // the war is being fought
         Card(small, () => Ongoing, "Few Zilleans Rally to Rizia",
-            "Behind the Wehzek lines, only a small number of Zilleans have openly sided with the Rizian advance. Most keep their " +
-            "shutters closed and wait to see which army will still be standing when the fighting ends.\n\nWehzek military police make " +
-            "an example of anyone caught flying Rizian colors.");
+            "Few Zilleans behind Wehzek lines have risked siding openly with the Royal Army's push. Most keep their shutters bolted " +
+            "and wait to see whose boots still own the street once the guns go quiet.\n\nAnyone caught hanging Rizian colors becomes " +
+            "a public warning from the Wehzek military police.");
         Card(growing, () => Ongoing, "Zilleans Warm to the Rizian Cause",
-            "Support for Rizia is growing among the people of Zille as the Royal Army advances. Rizian flags appear in windows the " +
-            "night before our columns arrive, and the bolder families bring water to the roadside.\n\nThe Wehzek garrison treats every " +
-            "such gesture as treason, which only feeds the sentiment.");
+            "With every mile the Royal Army gains, Zille grows louder for Rizia. Overnight, Rizian flags show up in front windows " +
+            "ahead of our columns, and the braver households wait by the roadside with jugs of water.\n\nThe Wehzek garrison calls " +
+            "every small kindness treason, and wonders why the crowds keep growing.");
         Card(massive, () => Ongoing, "Zille Rises for Rizia",
-            "Across Zille, crowds greet Rizian soldiers as liberators. Strikes have paralyzed the Wehzek administration, and local " +
-            "officials refuse orders from Wraclawitz.\n\nThe Wehzek garrison holds the streets by force alone, and it knows it.");
+            "All over Zille, crowds turn out to meet Rizian soldiers as liberators. Strikes have frozen the Wehzek administration, " +
+            "and local officials simply toss aside orders from Wraclawitz.\n\nNothing holds the streets for the Wehzek garrison " +
+            "now but raw force, and the garrison knows it.");
         Card(weak, () => Ongoing, "Scattered Partisans in Zille",
-            "A handful of pro-Rizian partisans operate behind the Wehzek lines, cutting telephone wires and guiding our scouts through " +
-            "the hills. They are too few and too poorly armed to do more.\n\nThe Royal Army cannot count on them to open the road.");
+            "A thin scattering of pro-Rizian partisans works behind Wehzek lines, snipping telephone wires and walking our scouts " +
+            "down hill tracks. Short on men and shorter on rifles, they can manage little else.\n\nWhatever road the Royal Army " +
+            "needs, it will have to open itself.");
         Card(growingArmed, () => Ongoing, "Partisans Behind Wehzek Lines",
-            "Armed pro-Rizian bands are striking Wehzek supply columns and depots in Zille, tying down garrison troops that would " +
-            "otherwise face our army.\n\nWehzek reprisals against the villages that shelter them have only brought them more recruits.");
+            "Armed pro-Rizian bands are hitting Wehzek supply columns and depots across Zille, pinning down garrison troops that " +
+            "would otherwise face our army.\n\nEvery reprisal against a village that shelters them ends the same way: with fresh " +
+            "recruits taking up rifles.");
         Card(strong, () => Ongoing, "Zillean Partisans Fight Beside the Army",
-            "Pro-Rizian partisans have become a real fighting force in Zille, ambushing Wehzek convoys and holding villages until our " +
-            "columns arrive. Their knowledge of the hills is worth a regiment.\n\nWehlen calls them terrorists. Zilleans call them sons.");
+            "Zille's pro-Rizian partisans have hardened into a genuine fighting force, jumping Wehzek convoys and holding villages " +
+            "until our columns roll in. Knowing every ridge in those hills makes them worth a regiment.\n\nWehlen brands them " +
+            "terrorists. Zille calls them its own sons.");
 
         // Zille liberated: the same scores now measure the province's loyalty to the Crown
         Card(small, () => Lib, "Cold Welcome in Zille",
-            "Zille has been returned to Rizia by force of arms, but few of its people celebrate. A generation grew up under Wehzek " +
-            "rule, and many families have relatives on the other side of the new border.\n\nThe Crown's administrators find doors " +
-            "closed and questions unanswered.");
+            "Arms brought Zille back to Rizia, yet the streets stay noticeably quiet. A whole generation came of age under Wehzek " +
+            "rule, and plenty of families still have kin on the far side of the new border.\n\nWherever the Crown's administrators " +
+            "knock, doors stay shut and questions go unanswered.");
         Card(growing, () => Lib, "Zille Warms to the Crown",
-            "Rizian flags hang from more windows in Zille every month. The families who longed for reunification are finding their " +
-            "voice, while the doubters keep their heads down.\n\nThe province is not yet won over, but it has stopped waiting for the " +
-            "Wehzeks to come back.");
+            "Month by month, more Rizian flags appear along Zille's window ledges. Families who spent years hoping for reunification " +
+            "now say so out loud, while the skeptics keep their opinions to themselves.\n\nThe province is not wholly won over, " +
+            "not yet, but it has stopped looking over its shoulder for Wehlen's return.");
         Card(massive, () => Lib, "Zille Celebrates Its Return",
-            "Zille has embraced its return to Rizia. Old men who remember the province before the lease march beside schoolchildren " +
-            "on feast days, and the Crown's officials are welcomed in towns that cursed Porte Drazon a generation ago.\n\nThe " +
-            "province's loyalty is the best guarantee that it will stay Rizian.");
+            "Zille has taken its return to Rizia to heart. On feast days, old men who remember the years before the lease march " +
+            "beside schoolchildren, and towns that cursed Porte Drazon a generation ago now open their doors to the Crown's officials.\n\nNothing " +
+            "keeps the province Rizian better than a people who mean to stay that way.");
         Card(weak, () => Lib, "Few Zillean Volunteers",
-            "Few Zilleans have taken up arms for the Crown since the liberation. Policing the province and watching the Wehzek " +
-            "border falls entirely to the Royal Army.\n\nThe garrison is stretched thin, and Wehzek agents find it easy to move around.");
+            "Since the liberation, almost no Zilleans have stepped forward to carry a rifle for the Crown. Every patrol on the " +
+            "streets and every post on the Wehzek border falls on the Royal Army alone.\n\nStretched as thin as the garrison is, " +
+            "Wehzek agents slip through the province with little trouble.");
         Card(growingArmed, () => Lib, "Zillean Volunteers Join the Garrison",
-            "Local volunteers who fought beside our army during the war now patrol the hills and the harbor with the garrison. They " +
-            "know every path to the border and every family that still keeps a Wehzek flag in the attic.\n\nTheir help has made the " +
-            "occupation lighter, and the occupied more watchful.");
+            "Local volunteers who fought alongside our troops in the war now walk the hills and harbor with the garrison. They " +
+            "know every footpath to the border, and exactly which attics still keep a Wehzek flag folded away.\n\nThey have made " +
+            "the garrison's burden lighter, and the province far more careful about what it says.");
         Card(strong, () => Lib, "Zillean Militias Stand With the Crown",
-            "The partisans who fought for Zille's liberation have become a loyal militia, guarding the border and rooting out Wehzek " +
-            "holdouts in Isor and Nanta.\n\nSome in Porte Drazon worry about armed men who answer to their own captains before they " +
-            "answer to the King.");
+            "Zille's wartime partisans have turned into a staunch local militia, holding the border and flushing Wehzek holdouts " +
+            "from Isor and Nanta.\n\nIn Porte Drazon, however, a few quiet voices ask what happens when armed men take orders " +
+            "from their own captains first and the King second.");
 
         // war over, Zille city ours, the rest behind an armistice line (or the border a treaty made of it)
         Card(small, () => Part && !BorderSigned, "Divided Zille, Divided Loyalties",
-            "Zille city flies the Rizian flag again, but beyond the armistice line few Zilleans dare to show where they stand. The " +
-            "Wehzek authorities in the occupied towns watch for anyone who looks south.\n\nEven in Zille city, many wait to see " +
-            "whether the line will hold before they choose a side.");
+            "Rizian colors fly over Zille city again, yet past the armistice line almost nobody dares tip their hand. In the occupied " +
+            "towns, Wehzek officials watch closely for any glance turned south.\n\nEven in Zille city itself, cautious households " +
+            "are waiting to see if the line holds before picking a flag.");
         Card(small, () => Part && BorderSigned, "Divided Zille, Divided Loyalties",
-            "Zille city flies the Rizian flag again, but beyond the new border few Zilleans dare to show where they stand. The " +
-            "Wehzek authorities in the towns the treaty left them watch for anyone who looks south.\n\nEven in Zille city, many " +
-            "wait to see whether the border will hold before they choose a side.");
+            "Rizian colors fly over Zille city again, yet past the new border almost nobody dares tip their hand. In the towns " +
+            "the treaty left to Wehlen, Wehzek officials watch closely for any glance turned south.\n\nEven in Zille city itself, " +
+            "cautious households are waiting to see if the border holds before picking a flag.");
         Card(growing, () => Part && !BorderSigned, "Zilleans Look Across the Line",
-            "On the Wehzek side of the armistice line, support for reunification is growing. Families slip across at night to visit " +
-            "relatives in Zille city, and come back with Rizian newspapers.\n\nThe Wehzek garrison has doubled its checkpoints, and " +
-            "the Alliance's observers have started to take notes.");
+            "Across the armistice line, the appetite for reunification is quietly spreading. Families slip south after dark to " +
+            "see kin in Zille city, tucking Rizian newspapers under their coats for the trip back.\n\nWehlen's garrison has doubled " +
+            "its checkpoints, and Alliance observers have begun filling their notebooks.");
         Card(growing, () => Part && BorderSigned, "Zilleans Look Across the Border",
-            "On the Wehzek side of the new border, support for reunification is growing. Families slip across at night to visit " +
-            "relatives in Zille city, and come back with Rizian newspapers.\n\nThe Wehzek garrison has doubled its checkpoints, and " +
-            "the Alliance's observers have started to take notes.");
+            "Across the new border, the appetite for reunification is quietly spreading. Families slip south after dark to see " +
+            "kin in Zille city, tucking Rizian newspapers under their coats for the trip back.\n\nWehlen's garrison has doubled " +
+            "its checkpoints, and Alliance observers have begun filling their notebooks.");
         Card(massive, () => Part && !BorderSigned, "Zille Demands Reunification",
-            "On both sides of the armistice line, Zilleans demand to live under one flag again. Strikes and protests in the " +
-            "Wehzek-held towns have become a daily occurrence.\n\nWehlen accuses Porte Drazon of breaking the spirit of the armistice. " +
-            "Porte Drazon has not tried very hard to deny it.");
+            "Across both sides of the armistice line, Zilleans want one flag over the whole province again. In the Wehzek-held " +
+            "towns, strikes and street protests have become an everyday fixture.\n\nWehlen accuses Porte Drazon of breaking the " +
+            "spirit of the armistice. Porte Drazon barely bothers to look innocent.");
         Card(massive, () => Part && BorderSigned, "Zille Demands Reunification",
-            "On both sides of the new border, Zilleans demand to live under one flag again. Strikes and protests in the " +
-            "Wehzek-held towns have become a daily occurrence.\n\nWehlen accuses Porte Drazon of breaking the spirit of the treaty. " +
-            "Porte Drazon has not tried very hard to deny it.");
+            "Across both sides of the new border, Zilleans want one flag over the whole province again. In the Wehzek-held towns, " +
+            "strikes and street protests have become an everyday fixture.\n\nWehlen accuses Porte Drazon of breaking the spirit " +
+            "of the treaty. Porte Drazon barely bothers to look innocent.");
         Card(weak, () => Part && !BorderSigned, "Quiet Beyond the Armistice Line",
-            "Few partisans remain active in the Wehzek-held part of Zille. Those who fought with our army have come south of the line " +
-            "or laid down their arms.\n\nThe armistice holds, if only because no one on the other side has the means to break it.");
+            "Scarcely a partisan still stirs in the Wehzek-held part of Zille. Those who fought alongside our army have either " +
+            "slipped south of the line or put away their rifles.\n\nThe armistice holds, mostly because nobody left on the other " +
+            "side has the strength to break it.");
         Card(weak, () => Part && BorderSigned, "Quiet Beyond the Border",
-            "Few partisans remain active in the Wehzek-held part of Zille. Those who fought with our army have come south of the " +
-            "border or laid down their arms.\n\nThe treaty holds, if only because no one on the other side has the means to break it.");
+            "Scarcely a partisan still stirs in the Wehzek-held part of Zille. Those who fought alongside our army have either " +
+            "slipped south of the border or put away their rifles.\n\nThe treaty holds, mostly because nobody left on the other " +
+            "side has the strength to break it.");
         Card(growingArmed, () => Part && !BorderSigned, "Partisans Beyond the Armistice Line",
-            "Armed pro-Rizian bands still strike Wehzek patrols in the occupied part of Zille. Every raid risks the armistice, and " +
-            "Wehlen blames Porte Drazon for each one.\n\nThe Alliance's observers have asked the Crown, politely, to rein them in.");
+            "Armed pro-Rizian bands keep hitting Wehzek patrols in the occupied part of Zille. Every raid puts the armistice at " +
+            "risk, and Wehlen lays each one at Porte Drazon's door.\n\nAlliance observers have politely suggested that the Crown " +
+            "pull on the leash.");
         Card(growingArmed, () => Part && BorderSigned, "Partisans Beyond the Border",
-            "Armed pro-Rizian bands still strike Wehzek patrols in the part of Zille the treaty left to Wehlen. Every raid risks the " +
-            "treaty, and Wehlen blames Porte Drazon for each one.\n\nThe Alliance's observers have asked the Crown, politely, to rein them in.");
+            "Armed pro-Rizian bands keep hitting Wehzek patrols in the part of Zille the treaty left to Wehlen. Every raid puts " +
+            "the treaty at risk, and Wehlen lays each one at Porte Drazon's door.\n\nAlliance observers have politely suggested " +
+            "that the Crown pull on the leash.");
         // the garrisons named are the ones Wehlen still has (any of Auremina, Isor and Nanta)
         foreach (List<string> wehzek in Front.Subsets("Auremina", "Isor", "Nanta"))
         {
             List<string> w = wehzek;
             Card(strong, () => PartWith(w) && !BorderSigned, "Partisan War Beyond the Line",
-                "The partisans of Zille have not accepted the armistice. Well armed and well hidden, they keep the Wehzek " +
-                $"{(w.Count > 1 ? "garrisons" : "garrison")} in {Front.Join(w)} under siege in all but name.\n\nWehlen threatens to resume the war " +
-                "if the raids continue, and the partisans seem to hope it will.");
+                $"Zille's partisans never signed the armistice, and they have no intention of keeping it. Well armed and impossible " +
+                $"to pin down, they hold the Wehzek {(w.Count > 1 ? "garrisons" : "garrison")} in {Front.Join(w)} under near-constant " +
+                $"siege.\n\nWehlen threatens to restart the war if the raids go on. The partisans sound like they are counting " +
+                $"on it.");
             Card(strong, () => PartWith(w) && BorderSigned, "Partisan War Beyond the Border",
-                "The partisans of Zille have not accepted the new border. Well armed and well hidden, they keep the Wehzek " +
-                $"{(w.Count > 1 ? "garrisons" : "garrison")} in {Front.Join(w)} under siege in all but name.\n\nWehlen threatens to tear up the treaty " +
-                "if the raids continue, and the partisans seem to hope it will.");
+                $"Zille's partisans never signed off on the new border, and they have no intention of respecting it. Well armed " +
+                $"and impossible to pin down, they hold the Wehzek {(w.Count > 1 ? "garrisons" : "garrison")} in {Front.Join(w)} " +
+                $"under near-constant siege.\n\nWehlen threatens to rip up the treaty if the raids go on. The partisans sound like " +
+                $"they are counting on it.");
         }
 
         // Zille city lost
         Card(small, () => Lost, "Zille Falls Silent",
-            "Since the failed war, the pro-Rizian movement in Zille has all but vanished. Those who welcomed our soldiers have been " +
-            "arrested, have fled south, or have learned to keep quiet.\n\nWehlen's hold on the region is tighter than it has been in " +
-            "a generation.");
+            "After the failed war, Zille's pro-Rizian movement has gone cold. Anyone who cheered our troops is either behind bars, " +
+            "across the southern border, or busy pretending it never happened.\n\nWehlen has not gripped the region this tightly " +
+            "in a generation.");
         Card(growing, () => Lost, "Zilleans Keep the Faith",
-            "Despite the defeat, support for reunification lives on in Zille, quietly. Rizian songs are sung behind closed doors, " +
-            "and the families who fled south still send letters home.\n\nThe Wehzek police know it, and wait for an excuse.");
+            "Defeat drove Zille's hope for reunification indoors, not out of existence. People still sing Rizian songs behind " +
+            "shut doors, and families who fled south still send letters home.\n\nThe Wehzek police know all of it, and are only " +
+            "waiting for a pretext.");
         Card(massive, () => Lost, "Zille Refuses Defeat",
-            "The failed war has not broken Zille's will. Mass protests demand the region's return to Rizia even under the guns of the " +
-            "Wehzek garrison, and whole districts have become ungovernable.\n\nWehlen accuses Porte Drazon of stirring the unrest. For " +
-            "once, it hardly needs to.");
+            "Losing the war did nothing to quiet Zille. Even with Wehzek rifles trained on the squares, huge crowds still demand " +
+            "union with Rizia, and entire districts no longer answer to Wehlen's officials.\n\nWehlen blames Porte Drazon for " +
+            "lighting the match. For once, Porte Drazon barely had to lift a finger.");
         Card(weak, () => Lost, "Partisans Crushed in Zille",
-            "The partisans who rose with our army have been hunted down since the defeat. Those still alive are in Wehzek prisons or " +
-            "in hiding across the border.\n\nNo one in Zille will take up arms for Rizia again soon.");
+            "Ever since the defeat, Wehlen has hunted down the partisans who rose alongside our army. The survivors sit in Wehzek " +
+            "cells or lie low across the border.\n\nIt will be a long time before anyone in Zille picks up a gun for Rizia again.");
         Card(growingArmed, () => Lost, "Partisans Fight On in Zille",
-            "Some of the partisans who fought beside our army refused to lay down their arms after the defeat. They still strike at " +
-            "Wehzek patrols in the hills, and the Wehzek garrison answers with curfews and arrests.\n\nWehlen holds Porte Drazon " +
-            "responsible for every shot.");
+            "Not every partisan who fought beside our army accepted the defeat. Holdouts still ambush Wehzek patrols in the hills, " +
+            "drawing curfews and roundups from the garrison in return.\n\nFor every shot fired, Wehlen sends the bill straight " +
+            "to Porte Drazon.");
         foreach (List<string> held in Front.Subsets("Auremina", "Isor", "Nanta"))
         {
             List<string> h = held;
             Card(strong, () => LostHolding(h), "Zille's Partisan War",
-                $"Rizia's army holds only {Front.Join(h)} now, but the partisans of Zille have not given up the rest. Well armed and well " +
-                "hidden, they keep the Wehzek garrison of Zille city on edge, and they have not stopped asking when the Royal Army is " +
-                "coming back.\n\nWehlen holds Porte Drazon responsible for every ambush.");
+                $"The Royal Army holds only {Front.Join(h)} now, yet Zille's partisans refuse to write off the rest. Well armed " +
+                $"and buried in hiding, they keep Zille city's Wehzek garrison sleeping in its boots, and never stop asking when " +
+                $"our troops are coming back.\n\nWehlen charges every ambush to Porte Drazon's account.");
         }
         Card(strong, () => Lost && Front.Held.Count == 0, "Zille's Partisan War",
-            "Rizia's army has gone home, but the partisans of Zille have not. Well armed and well hidden in the hills, they keep the " +
-            "Wehzek garrison on edge, and they have not stopped asking when the Royal Army is coming back.\n\nWehlen holds Porte " +
-            "Drazon responsible for every ambush.");
+            "The Royal Army marched home, yet Zille's partisans stayed put. Well armed and tucked deep in the hills, they keep " +
+            "the Wehzek garrison sleeping in its boots, and never stop asking when our troops are coming back.\n\nWehlen charges " +
+            "every ambush to Porte Drazon's account.");
     }
 
     // ------------------------------------------------------------------ other situations and policies
@@ -245,8 +257,10 @@ internal static class SweepLateSystems
                     $"The country faces a significant setback with the loss of its ancestral lands of Pales and {share} of " +
                     $"Zille. {Front.Join(held)} {(held.Count > 1 ? "fly" : "flies")} the Rizian flag again, but {Front.Join(w)} {verb} " +
                     (b ? "beyond the new border, in Wehzek hands by treaty." : "beyond an armistice line, in Wehzek hands.") +
-                    (b ? "\n\nA border signed after a war that did not finish satisfies no one, and what was given up weighs on national pride."
-                       : "\n\nA border drawn by the guns satisfies no one, and the unfinished war weighs on national pride and on the treasury."));
+                    (b ? "\n\nNobody celebrates a treaty line drawn over a half-won war, and the land left behind still stings " +
+                         "Rizia's pride."
+                       : "\n\nNobody trusts a line drawn by gunfire, and this unfinished war keeps draining both national pride " +
+                         "and the treasury."));
             }
         }
         foreach (List<string> held in Front.Subsets("Auremina", "Isor", "Nanta"))
@@ -270,32 +284,37 @@ internal static class SweepLateSystems
             "and a province won by conquest rather than handed back will need years of careful governance to stay Rizian.");
 
         SLK.Append("situation", "Diplomacy_GlobalImage_Good", () => War,
-            "Remarkably, this standing has survived the controversy of the war in Zille, though Rizia's critics in Konstantium have " +
-            "not stopped raising it.");
-        SLK.Append("situation", "Diplomacy_GlobalImage_Bad", () => War,
-            "The war in Zille, declared from the floor of the Alliance of Nations, is the first thing foreign editors mention.");
+            "Against the odds, this standing has weathered the uproar over Zille, even if Rizia's critics in Konstantium refuse " +
+            "to let the war drop.");
+        SLK.Append("situation", "Diplomacy_GlobalImage_Bad", () => War && !AnDeclaration.FromBalcony,
+            "Mention Rizia in a foreign newsroom and the first thing up is Zille, a war declared from the Alliance of Nations " +
+            "floor.");
+        // the second route: the war was declared from the balcony of Palas Rezna, the day after the King spoke at the Alliance
+        SLK.Append("situation", "Diplomacy_GlobalImage_Bad", () => War && AnDeclaration.FromBalcony,
+            "In foreign newsrooms, no story on Rizia gets past Zille: the King addressing the Alliance of Nations one day, then " +
+            "declaring war for it from a palace balcony the very next morning.");
         SLK.Append("situation", "Diplomacy_PowerProjection_Weak", () => Lost,
-            "The failure in Zille has made this weakness plain for every neighbor to see.");
+            "The defeat in Zille laid that weakness bare for every neighbor to measure.");
         SLK.Append("situation", "Diplomacy_PowerProjection_Weak", () => Ongoing,
-            "The war in Zille has drawn every eye in the region to the Royal Army, and not every observer is impressed.");
+            "The fighting in Zille has put the Royal Army under every eye in the region, and more than a few observers are unimpressed.");
         SLK.Append("situation", "Diplomacy_PowerProjection_Strong", () => Lib,
-            "The speed of the Zille campaign has not gone unnoticed in Wehlen, Lespia or Valgsland.");
+            "Wehlen, Lespia, and Valgsland all took sharp note of how quickly Rizia swept through Zille.");
         SLK.Append("situation", "Diplomacy_PowerProjection_Overwhelming", () => Lib,
-            "The Zille campaign has shown the region what the Royal Army can do, and no neighbor has forgotten it.");
+            "Zille showed the region what the Royal Army can do when unleashed, and no neighbor has forgotten the lesson.");
         SLK.Append("situation", "Diplomacy_ANSanctions_Weak", () => War,
-            "The war in Zille weighs heavily on the Alliance's view of Rizia.");
+            "In the Alliance's chambers, the war in Zille still hangs heavy over Rizia.");
         SLK.Append("situation", "Diplomacy_ANSanctions_Heavy", () => War,
-            "The war in Zille weighs heavily on the Alliance's view of Rizia.");
+            "Across the Alliance, the war in Zille still darkens every verdict on Rizia.");
         SLK.Append("situation", "Diplomacy_Rumburg_Suzerain", () => War && RumburgHelped,
-            "The help Queen Beatrice lent Rizia in the Zille war was never a gift, and Datefort has begun to collect.");
+            "Queen Beatrice never gives anything away for free, and Datefort has started calling in the Zille war debt.");
         SLK.Append("situation", "Diplomacy_GlobalInfluence_ATO", () => War && WorldSystems.LespiaHelps,
-            "Lespian warships in the Strait of Kreleck, sent to help Rizia's war in Zille, have given the Arcasian alliance a " +
-            "foothold it did not have before.");
+            "Sent into the Strait of Kreleck to back Rizia's fight for Zille, Lespian warships have handed the Arcasian alliance " +
+            "a foothold it never held before.");
         SLK.Append("situation", "Diplomacy_GlobalInfluence_CSP",
             () => War && (Variables.GetString(SupplyWar.VarValgslandCable) is "guarantee" or "mitz" || Variables.GetString(SupplyWar.VarValgslandCall) == "yielded"),
-            "Chancellor Hegel's threats over the Zille war cost the Crown concessions, and the Pact has not forgotten them.");
+            "Chancellor Hegel turned his threats over Zille into hard concessions from the Crown, and the Pact keeps good records.");
         SLK.Append("situation", "Military_NavalInterdictionCapacity_Lacking", () => Ongoing,
-            "Wehzek raiders in the Strait of Kreleck have made the gap painfully clear.");
+            "Wehzek raiders prowling the Strait of Kreleck have exposed that gap to the bone.");
         SLK.Situation("Military_CombatExperience_Waning", () => Fought, null,
             "The Zille campaign gave a few regiments a taste of real fighting, but most of the army has still never heard a shot " +
             "fired in anger. The veterans of Zille are too few to carry the rest.\n\nNewer recruits remain dependent on simulated " +
@@ -303,18 +322,19 @@ internal static class SweepLateSystems
 
         // Wehzek workers in a kingdom at war with Wehlen
         SLK.Append("situation", "Law_TreatmentOfForeigners_Equal", () => War,
-            "Even through the war with Wehlen, the Crown has kept the rights of Wehzek workers intact, to the surprise of many on " +
-            "both sides of the border.");
+            "Through all the fighting with Wehlen, the Crown has kept Wehzek workers' rights intact, catching people on both sides " +
+            "of the border off guard.");
         SLK.Append("situation", "Law_TreatmentOfForeigners_Unequal", () => War,
-            "Since the war with Wehlen began, Wehzek workers in particular have faced suspicion on the factory floor.");
+            "Since the war with Wehlen broke out, Wehzek hands have drawn the coldest stares on the factory floor.");
         SLK.Append("situation", "Law_TreatmentOfForeigners_Unfair", () => War,
-            "Since the war with Wehlen began, Wehzek workers have been watched by the police and shunned by their neighbors, and " +
-            "many have quietly gone home.");
+            "Since the war with Wehlen started, police have kept eyes on Wehzek workers and neighbors have turned away; many quietly " +
+            "packed up and went home.");
         SLK.Append("policy", "Law_LaborHands_Freed", () => War,
-            "The permits have stayed valid through the war with Wehlen, though Wehzek miners in Brenas say the looks they get have changed.");
+            "The war with Wehlen has not voided their permits, though Wehzek miners in Brenas say nobody looks at them the same " +
+            "way anymore.");
         SLK.Append("policy", "Law_LaborHands_Restricted", () => War,
-            "Since the war with Wehlen began, Wehzek guest workers have faced suspicion as well as restrictions, and many have chosen " +
-            "to go home.");
+            "Since the war with Wehlen began, Wehzek guest workers have met sharp suspicion on top of the restrictions, and many " +
+            "have packed for home.");
     }
 
     // ------------------------------------------------------------------ the Mave Nortus intelligence hub
@@ -414,19 +434,25 @@ internal static class SweepLateSystems
     private static void RegisterDecisions()
     {
         SLK.Append("decision", "Turn09_Decision_TourismCampaignResults", () => War,
-            "The war in Zille is still the first thing foreign newspapers mention about Rizia, and travel agents report that many " +
-            "visitors chose other destinations.");
+            "Foreign papers still lead with Zille whenever Rizia comes up, and travel agents say plenty of would-be visitors booked " +
+            "somewhere quieter instead.");
         SLK.Append("decision", "Turn09_Decision_StockExchangeResults", () => Lib,
-            "Brokers expect the gold of liberated Zille to lift mining shares, and RRG's prospectors are already talking about Auremina.");
+            "Brokers are betting liberated Zille's gold will send mining shares climbing, and RRG prospectors are already buzzing " +
+            "about Auremina.");
         SLK.Append("decision", "Turn09_Decision_StockExchangeResults", () => Part && BorderSigned,
-            "Investors are wary of a kingdom whose new border in Zille was drawn by a war, and the brokers know it.");
+            "Investors stay shy of a kingdom whose new Zille border was cut by war, and the trading floor knows it.");
         SLK.Append("decision", "Turn09_Decision_StockExchangeResults", () => Part && !BorderSigned,
-            "Investors are wary of a kingdom whose border in Zille is an armistice line, and the brokers know it.");
+            "Investors stay shy of a kingdom whose Zille border is only an armistice line, and the trading floor knows it.");
         SLK.Append("decision", "Turn09_Decision_StockExchangeResults", () => Lost,
-            "The defeat in Zille has made foreign investors nervous, and the brokers fear they will keep their money at home.");
+            "Defeat in Zille has rattled foreign money, and brokers worry outside capital will stay parked safely at home.");
         SLK.Append("decision", "Turn09_Decision_StockExchangeResults", () => Ongoing,
-            "Foreign investors are reluctant to buy into a kingdom at war, and the brokers fear the war in Zille will scare them off.");
-        SLK.Append("decision", "Turn09_Decision_LeaveAllianceOfNations", () => War,
-            "The Alliance's condemnation of the war in Zille, declared from its own floor in Konstantium, has not been forgotten at court.");
+            "Foreign money hates buying into a kingdom at war, and brokers worry the fighting in Zille will scare investors clean " +
+            "off.");
+        SLK.Append("decision", "Turn09_Decision_LeaveAllianceOfNations", () => War && !AnDeclaration.FromBalcony,
+            "Nobody at court has forgotten the Alliance's condemnation of the Zille war, declared right from its own floor in " +
+            "Konstantium.");
+        SLK.Append("decision", "Turn09_Decision_LeaveAllianceOfNations", () => War && AnDeclaration.FromBalcony,
+            "The court still nurses the sting of the Alliance condemning the Zille war, declared the morning after the King stood " +
+            "before its assembly in Konstantium.");
     }
 }

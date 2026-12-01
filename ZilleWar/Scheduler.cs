@@ -60,10 +60,34 @@ internal static class Scheduler
 
         foreach (string n in names)
         {
-            if (n != null)
+            if (n != null && !JustDone.Contains(n))
             {
                 yield return n;
             }
+        }
+    }
+
+    /// <summary>
+    /// Fragments marked done (GameFlowManager.SetStoryFragmentAsDone) that the game's own pending list may still name: the
+    /// game rebuilds that list inside EvaluateCurrentStep, so in its prefix the scene that has just ended still looks pending.
+    /// Without this, what waits for the last scene of a step (the calls, the war table after the War Council) is added only
+    /// after the step has ended, and lands in the next step beside its vanilla scenes.
+    /// </summary>
+    internal static readonly HashSet<string> JustDone = new(StringComparer.Ordinal);
+
+    internal static void MarkDone(StoryFragmentData fragment)
+    {
+        if (fragment == null)
+        {
+            return;
+        }
+
+        string name = fragment.TryCast<ConversationData>()?.NameInDatabase ?? fragment.TryCast<DecisionData>()?.NameInDatabase ??
+                      fragment.TryCast<BillData>()?.NameInDatabase ?? fragment.TryCast<NarrationData>()?.NameInDatabase ??
+                      fragment.TryCast<WarFragmentData>()?.NameInDatabase;
+        if (name != null)
+        {
+            JustDone.Add(name);
         }
     }
 
@@ -214,7 +238,11 @@ internal static class Scheduler
     }
 
     /// <summary>A save was loaded or a new game started: nothing queued belongs to it.</summary>
-    public static void Clear() => Queue.Clear();
+    public static void Clear()
+    {
+        Queue.Clear();
+        JustDone.Clear();
+    }
 }
 
 [HarmonyPatch(typeof(SuzerainModdingKit.GameState), nameof(SuzerainModdingKit.GameState.AddCustomStoryFragment))]
@@ -222,6 +250,23 @@ internal static class Patch_ScheduleFragments
 {
     private static bool Prefix(CustomStoryFragmentData customStoryFragmentData, AddStoryFragmentOptions options, ref bool __result) =>
         Scheduler.Intercept(customStoryFragmentData, options, ref __result);
+}
+
+/// <summary>A scene has just been marked done: remember it until the game's own pending list catches up.</summary>
+[HarmonyPatch(typeof(GameFlowManager), nameof(GameFlowManager.SetStoryFragmentAsDone))]
+internal static class Patch_RememberDone
+{
+    private static void Postfix(StoryFragmentData storyFragment)
+    {
+        try
+        {
+            Scheduler.MarkDone(storyFragment);
+        }
+        catch (Exception ex)
+        {
+            Core.Log.Warning($"Remembering a finished scene failed: {ex.Message}");
+        }
+    }
 }
 
 /// <summary>Before the game decides whether the step is complete, add what has become ready.</summary>

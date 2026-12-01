@@ -19,10 +19,10 @@ internal static class ZilleReports
         string name = ZilleCampaign.OperationTitle;
         Add(Clone(vw, WonName, "0x5A111E0000000301", $"{name} Successful",
             $"{name}, the campaign to return Zille to the Crown, has been declared a success by the General Staff. The Golden Banner " +
-            "flies over Zille, Auremina, Isor and Nanta, and the last Wehzek garrisons are laying down their arms."));
+            $"flies over Zille, Auremina, Isor and Nanta, and the last Wehzek garrisons are laying down their arms."));
         Add(Clone(vl ?? vw, LostName, "0x5A111E0000000401", $"{name} Ends Short of Its Objectives",
-            $"{name}, the campaign to return Zille to the Crown, has ended short of its objectives. The front has settled where the " +
-            "last phase left it, and Wehlen still holds part of the region."));
+            $"{name}, the campaign to return Zille to the Crown, has ended short of its objectives. The front has settled where " +
+            $"the last phase left it, and Wehlen still holds part of the region."));
         return (WonName, LostName);
     }
 
@@ -34,7 +34,7 @@ internal static class ZilleReports
     {
         string name = $"Operation_Zille_Phase{phase}_Report";
         Add(Clone(Find(vanillaWon), name, $"0x5A111E00000005{phase:X2}", $"{ZilleCampaign.PhaseTitle(phase)}: After-Action Report",
-            $"The General Staff's report on {ZilleCampaign.PhaseWords(phase)} of {ZilleCampaign.OperationCodename} is being written."));
+            $"The General Staff is still compiling its report on {ZilleCampaign.PhaseWords(phase)} of {ZilleCampaign.OperationCodename}."));
         return name;
     }
 

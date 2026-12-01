@@ -146,10 +146,10 @@ internal static class LateState
 
         Variables.Set(VarImperiiNews, true);
         NewsWire.Publish("L9_ZilleImperii", "RH", "Zille Incorporated Into Rizia Imperii",
-            "The Palace has announced that now that Zille is returned to Rizia, the area will not be reincorporated into Brenas, of which " +
-            "it was a part historically. Instead, Rizia Imperii will assume control over the region.\n\nTying it to Rizia's central region " +
-            "is politically clever by King Romus, essentially securing Zille as part of Rizia proper, tying it administratively to the " +
-            "capital region to ensure no one can ever doubt its status again.");
+            "The Palace has made its decision clear: Zille, back under the Rizian flag, will not rejoin its historical province " +
+            "of Brenas. Administration of the region goes directly to Rizia Imperii instead.\n\nKing Romus has played a shrewd " +
+            "hand. Folding Zille straight into the Kingdom's central capital region anchors it firmly inside Rizia proper, settling " +
+            "its status beyond any further question.");
     }
 
     private static void ApplyOutcome()
@@ -349,27 +349,27 @@ internal static class LateState
     {
         // Turn08_G_LespiaEvidenceReleased is rewritten by WorldPress (one owner, so the text never flips).
         new(true, "Turn09_RH_ZilleReturnSpeech_Negociations", () => Liberated, "Zille Reunites with Rizia: A Triumph of Arms",
-            "After a quarter of a century under a foreign flag, Zille has formally rejoined the Kingdom. The ceremony in the city's main " +
-            "square, its Wehzek name already gone from the street signs, sealed what the Royal Army won in the field.\n\nHis Majesty " +
-            "honored the soldiers who fell between the river and the sea, and thousands of Zilleans cheered the King who would not " +
-            "wait for Wehlen's permission to bring them home."),
+            "A quarter of a century under a foreign flag is over, and Zille has formally rejoined the Kingdom. In the city's main " +
+            "square, its Wehzek name already pried off the street signs, today's ceremony set the royal seal on what the Royal " +
+            "Army won in battle.\n\nHis Majesty paid tribute to the soldiers who fell between the river and the sea, while thousands " +
+            "of Zilleans roared for the King who refused to wait on Wehlen's leave to bring them home."),
         new(false, "Turn09_Nanta_StreetFestival", () => Liberated, "Nanta Holds Its First Festival Since The Shelling",
-            "A hastily organized street festival filled Nanta with music for two days, the first since the fighting reached the city. " +
-            "Rizian and Wehzek families shared the same tables, if not always the same songs, and the harbor district hung lanterns " +
-            "from windows that still had no glass."),
+            "For two days, music carried across Nanta in a street festival pulled together on short notice, the first since the " +
+            "fighting reached the city. Rizian and Wehzek families sat side by side at the same tables, even when they did not " +
+            "sing the same songs, and down in the harbor district, lanterns swung from window frames still missing their glass."),
         new(false, "Turn10_Report_NewGov_SmolakReef", () => Liberated, "Smolak Reef Initiative",
-            "The decision to remove dozens of Smolak's statues and sink them in the Gulf of Moridia as artificial reefs has met wide " +
-            "approval from the Zillean public, though the Wehzek minority in Nanta called it a victor's vandalism. Fishermen in Zille " +
-            "have already started calling the spot Wiktor's Rest."),
+            "Hauling down dozens of Smolak's statues and sinking them in the Gulf of Moridia as artificial reefs has gone over " +
+            "warmly across Zille. Nanta's Wehzek minority sees it differently, condemning the move as a victor's vandalism, though " +
+            "that has not stopped Zillean fishermen from christening the site Wiktor's Rest."),
         // Turn 10 Foreign Affairs epic choice (Part or Lost games): no Rizian camp in a town Wehzek troops hold
         new(false, "Turn10_Report_NewGov_Epic_OperationSanctuary", () => Declared && Variables.GetBool(WarFlags.Occupied("Mave Nortus")),
             "Operation Sanctuary",
-            "Rizia's campaign to support Zillean refugees and resistance members has led thousands of families to cross the border, " +
-            "with temporary camps now established in Sallabes and Elle Nors, since Mave Nortus remains under Wehzek occupation."),
+            "Thousands of families have crossed the border under Rizia's drive to aid Zillean refugees and resistance members. " +
+            "Because Wehzek forces still occupy Mave Nortus, temporary camps have been pitched in Sallabes and Elle Nors instead."),
         new(false, "Turn10_Report_NewGov_Epic_OperationSanctuary", () => Declared && !Variables.GetBool(WarFlags.Occupied("Mave Nortus")),
             "Operation Sanctuary",
-            "Rizia's campaign to support Zillean refugees and resistance members has led thousands of families to cross the border, " +
-            "with temporary camps now established in Sallabes and Mave Nortus."),
+            "Thousands of families have crossed the border under Rizia's drive to aid Zillean refugees and resistance members, " +
+            "filling newly pitched temporary camps in Sallabes and Mave Nortus."),
     };
 
     private static readonly Dictionary<string, (string title, string text)> Originals = new(StringComparer.Ordinal);
@@ -478,11 +478,11 @@ internal static class LateState
         string casualties = null;
         if (ours > 0 && theirs > 0)
         {
-            casualties = $"During the Zille War, {o} Rizian and {t} Wehzek soldiers were killed, wounded or went missing.";
+            casualties = $"By the end of the Zille War, {o} Rizian and {t} Wehzek soldiers were dead, wounded, or missing.";
         }
         else if (ours > 0)
         {
-            casualties = $"During the Zille War, {o} Rizian soldiers were killed, wounded or went missing.";
+            casualties = $"By the end of the Zille War, {o} Rizian soldiers were dead, wounded, or missing.";
         }
 
         // offensives actually fought (a T5 hold leaves two offensives under a Phase III number)
@@ -494,7 +494,7 @@ internal static class LateState
         var everTaken = Front.Cities.Where(c => fought.Any(p => p.Gained.Contains(c))).ToList();
         var wonBack = everTaken.Where(c => !Variables.GetBool(ZilleOperation.CapturedVar(c)) && fought.Any(p => p.Lost.Contains(c))).ToList();
         string operation = phases <= 0 ? null
-            : $"Operation Northern Crown was fought in {(phases == 1 ? "one offensive" : phases == 2 ? "two offensives" : "three offensives")}" +
+            : $"Rizia waged Operation Northern Crown over {(phases == 1 ? "one offensive" : phases == 2 ? "two offensives" : "three offensives")}" +
               (paused ? ", with a month's pause between them" : string.Empty) + ", and Rizian forces took " +
               $"{Cities(everTaken.Count)} of the four cities of the Zille province" +
               (wonBack.Count > 0 ? $", though Wehzek counterattacks won back {Front.Join(wonBack)}." : ".");
@@ -502,8 +502,9 @@ internal static class LateState
         // the King's own ceasefire, or Smolak's offer accepted on the telephone on Smolak's terms
         bool smolakCease = Variables.GetString(SupplyWar.VarCeasefireTerms) is "full" or "reduced" or "rights";
         string ceasefire = !Variables.GetBool(WarFlags.Ceasefire) ? null
-            : smolakCease ? "The King accepted President Smolak's offer of a ceasefire, and the guns fell silent on the line of contact."
-            : "The King sought a ceasefire, and the guns fell silent on the line of contact.";
+            : smolakCease ? "President Smolak put a ceasefire on the table, the King accepted, and the firing died out along the " +
+                            "line of contact."
+            : "At the King's initiative, a ceasefire took hold and the guns fell quiet on the line of contact.";
 
         string kind = Variables.GetString(ZilleTreaty.VarKind) ?? string.Empty;
         bool signed = Variables.GetBool(ZilleTreaty.VarSigned);
@@ -514,7 +515,7 @@ internal static class LateState
         string treaty;
         if (!signed || kind is "" or "none")
         {
-            treaty = "No peace treaty was signed over Zille.";
+            treaty = "The Zille War ended without a peace treaty.";
         }
         else
         {
@@ -523,43 +524,47 @@ internal static class LateState
                 "renounced" => "At the Treaty of Kreleck, Wehlen renounced every claim to Zille" + (wehlenPays ? " and agreed to pay reparations." : "."),
                 "border" when ZilleCampaign.Liberated => "At the Treaty of Kreleck, Wehlen recognized the Strait of Kreleck as the border" + (wehlenPays ? " and agreed to pay reparations." : "."),
                 "border" => "The Mave Nortus Treaty turned the armistice line into the border" + (wehlenPays ? ", and Wehlen agreed to pay reparations." : "."),
-                "accord" => "The armistice commission at Mave Nortus agreed on prisoners and damages, and Rizia kept its claim to all of Zille.",
+                "accord" => "At Mave Nortus, the armistice commission settled prisoners and damages while leaving Rizia's claim " +
+                            "to all of Zille intact.",
                 "recognized" => "At Wraclawitz, Rizia recognized Wehzek sovereignty over Zille" +
                                 (suspended ? " and agreed to pay reparations, until the King suspended them." : riziaPays ? " and paid reparations." : "."),
                 "terms" => "At Wraclawitz, Rizia signed Wehzek terms" +
                            (suspended ? ", agreed to pay reparations until the King suspended them," : riziaPays ? ", paid reparations" : "") +
                            " and kept its claim to Zille on paper.",
-                _ => "No peace treaty was signed over Zille.",
+                _ => "The Zille War ended without a peace treaty.",
             };
         }
 
         // after a lost war the treaty's "held" and "released" speak of Rizian soldiers in Wehzek camps
         string pow = Lost ? Variables.GetString(LateT8.VarPrisoners) switch
         {
-            _ when Variables.GetBool("ZilleWar.Decree_RansomSoldiers") => "Rizia ransomed its soldiers taken prisoner in Zille.",
-            "released" => "Wehlen sent home the Rizian soldiers taken prisoner in Zille.",
-            "held" => "Wehlen still held Rizian soldiers taken prisoner in Zille.",
+            _ when Variables.GetBool("ZilleWar.Decree_RansomSoldiers") => "Rizia paid ransom to bring home its soldiers captured " +
+                                                                          "in Zille.",
+            "released" => "Wehlen freed the Rizian soldiers captured in Zille and sent them home.",
+            "held" => "Rizian soldiers captured in Zille remained in Wehzek captivity.",
             _ => null,
         } : Variables.GetString(LateT8.VarPrisoners) switch
         {
-            "released" => "The Wehzek prisoners of the Zille War were released and sent home.",
-            "ransomed" => "The Wehzek officers captured in Zille were ransomed, and the rest sent home.",
-            "exchanged" => "Prisoners of the Zille War were exchanged man for man.",
-            "held" => "Rizia still held its Wehzek prisoners of war.",
+            "released" => "Wehzek troops captured in the Zille War were freed and sent back home.",
+            "ransomed" => "Captured Wehzek officers from Zille were released for ransom, while the rest went home free.",
+            "exchanged" => "Both sides traded their Zille War prisoners man for man.",
+            "held" => "Wehzek prisoners of war remained in Rizian custody.",
             _ => null,
         };
 
-        string embargo = Variables.GetBool(LateT9.VarEmbargoLifted) ? "Rumburg lifted its embargo on Wehzek oil after the war, at Queen Beatrice's request."
-            : SupplyWar.RumburgOilCut ? "Rumburg bought no Wehzek oil for the length of the war."
-            : SupplyWar.RumburgOilHalved ? "Rumburg halved its purchases of Wehzek oil for the length of the war."
+        string embargo = Variables.GetBool(LateT9.VarEmbargoLifted) ? "With the war over, Rumburg dropped its embargo on Wehzek " +
+                                                                      "oil at Queen Beatrice's request."
+            : SupplyWar.RumburgOilCut ? "Throughout the war, Rumburg refused to buy a drop of Wehzek oil."
+            : SupplyWar.RumburgOilHalved ? "Throughout the war, Rumburg cut its Wehzek oil orders in half."
             : null;
 
         string square = Variables.GetString(VictoryParade.VarSquare) switch
         {
-            "fedo" => "The square in Zille city that Wehlen had named for Smolak got its old name back: Fedo Square.",
-            "liberation" => "The square in Zille city that Wehlen had named for Smolak was renamed Liberation Square.",
-            "romus" => "The square in Zille city that Wehlen had named for Smolak was renamed Romus Square.",
-            "fallen" => "The square in Zille city that Wehlen had named for Smolak was renamed the Square of the Fallen.",
+            "fedo" => "In Zille city, the square Wehlen had dedicated to Smolak shed his name and took back its old one: Fedo " +
+                      "Square.",
+            "liberation" => "In Zille city, the square Wehlen had dedicated to Smolak shed his name to become Liberation Square.",
+            "romus" => "In Zille city, the square Wehlen had dedicated to Smolak shed his name to become Romus Square.",
+            "fallen" => "In Zille city, the square Wehlen had dedicated to Smolak shed his name to become the Square of the Fallen.",
             _ => null,
         };
 
@@ -567,9 +572,12 @@ internal static class LateState
         bool lease = Variables.GetBool(SupplyWar.VarLespiaLease);
         bool gas = Variables.GetBool(SupplyWar.VarLespiaGasDeal) && !Variables.GetBool(SupplyWar.VarLespiaWithdrawn);
         string strait = lease && gas
-            ? "To close the Strait of Kreleck, the King leased Caleqabiz to Lespia for fifty years and sold it Aureus gas at a discount for the rest of his reign."
-            : lease ? "To close the Strait of Kreleck, the King leased the island of Caleqabiz to Lespia for fifty years."
-            : gas ? "To close the Strait of Kreleck, the King sold Aureus gas to Lespia at a discount for the rest of his reign."
+            ? "As the price for closing the Strait of Kreleck, the King leased Caleqabiz to Lespia for fifty years and sold it " +
+              "discounted Aureus gas for the rest of his reign."
+            : lease ? "As the price for closing the Strait of Kreleck, the King leased the island of Caleqabiz to Lespia for fifty " +
+                      "years."
+            : gas ? "As the price for closing the Strait of Kreleck, the King sold Lespia discounted Aureus gas for the rest of " +
+                    "his reign."
             : null;
 
         string[] sums = { casualties, operation, ceasefire, treaty, pow, embargo, square, strait };
@@ -580,15 +588,17 @@ internal static class LateState
 
         var lines = new List<(string cond, string text)>
         {
-            (SummaryLib, "Zille was taken by force of arms after a quarter of a century of Wehzek rule."),
+            (SummaryLib, "After a quarter of a century under Wehzek rule, Rizia took Zille back by force of arms."),
             // the treaty's Auremina term can leave no city Wehzek; a border treaty replaces the armistice line
             (SummaryPart, Front.Wehzek.Count == 0
-                ? "The Zille War ended with every city of the province in Rizian hands, the last of them returned by the Mave Nortus Treaty."
-                : $"The Zille War ended along {(Variables.GetString(ZilleTreaty.VarKind) == "border" ? "a new border" : "the armistice line")}, " +
-                  $"with {Front.HeldWords} in Rizian hands and {Front.WehzekWords} still Wehzek."),
+                ? "By the close of the Zille War, every city in the province was back in Rizian hands, the last of them returned " +
+                  "under the Mave Nortus Treaty."
+                : $"The Zille War divided the province along {(Variables.GetString(ZilleTreaty.VarKind) == "border" ? "a new border" : "the armistice line")}, " +
+                  $"leaving {Front.HeldWords} in Rizian hands and {Front.WehzekWords} still Wehzek."),
             (SummaryLost, Front.Held.Count > 0
-                ? $"The war for Zille was lost: Zille city stayed Wehzek, though {Front.HeldWords} remained behind Rizian lines."
-                : "The war for Zille was lost, and Wehlen tightened its hold on the region."),
+                ? $"Rizia lost the war for Zille: Zille city remained under Wehzek control, even though {Front.HeldWords} stayed " +
+                  $"behind Rizian lines."
+                : "Rizia lost the war for Zille, leaving Wehlen with a tighter grip on the region."),
         };
         for (int i = 0; i < sums.Length; i++)
         {

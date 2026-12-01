@@ -236,11 +236,12 @@ internal static class WorldCodex
     {
         "History_ImportantEvents_ZilleWar" => ZilleWarText(),
         "Locations_Regions_StraitOfKreleck" => P(
-            "The Strait of Kreleck is the narrow sea passage that separates the Zille region from mainland Wehlen. Since the " +
-            "dissolution of the Markian Empire in the 1600s, Rizia and Wehlen have jointly controlled boat traffic through it, and " +
-            "for centuries it carried most of the trade between the two countries.",
-            "After the Zille Agreement of 1927, the strait became the lifeline between Wehlen and its administration in Zille. " +
-            "Troops, officials and supplies crossed it from the Wehzek ports on the mainland, as did the refugees of the Wehlen Civil War.",
+            "A narrow stretch of sea, the Strait of Kreleck separates the Zille region from mainland Wehlen. Since the Markian " +
+            "Empire fell apart in the 1600s, Rizia and Wehlen have shared control over boat traffic through the passage, which " +
+            "for centuries carried the bulk of trade between both countries.",
+            "The 1927 Zille Agreement turned the crossing into Wehlen's lifeline to its administration in Zille. Troops, officials " +
+            "and supplies streamed out of mainland Wehzek ports to hold the territory, along with the refugees driven across by " +
+            "the Wehlen Civil War.",
             WorldSystems.Declared
                 ? (WorldSystems.LespiaHelps
                     ? "During the Zille War, the strait was the decisive theater at sea. Lespian warships patrolling it under the banner " +
@@ -250,45 +251,50 @@ internal static class WorldCodex
                       "ship in the passage.")
                 : null),
         "Organisations_Political_BludishFreedomFront_Rizia" => P(
-            "The Bludish Freedom Front (BFF) is a Bludish separatist militant organization active in Sordland and in the northeast " +
-            "of Wehlen, where it maintains bases in the mountains around Vernen. Emerging after the 1933 ban on the Bludish Freedom Party, it seeks " +
-            "an independent state for the Bludish people.",
-            "Wehlen and Sordland designate the group a terrorist organization, and President Smolak's government has waged repeated " +
-            "military campaigns against it. The BFF is widely believed to receive money and weapons from the Kingdom of Rumburg and " +
-            "from Derdia, an accusation Wehlen makes loudly and the Rumburgian government has never confirmed.",
+            "Born from the 1933 ban on the Bludish Freedom Party, the Bludish Freedom Front (BFF) is a militant separatist organization " +
+            "fighting for an independent state for the Bludish people. Active in both Sordland and northeastern Wehlen, it operates " +
+            "from mountain bases around Vernen.",
+            "Both Wehlen and Sordland brand the BFF a terrorist organization, and President Smolak's government has launched campaign " +
+            "after campaign against it. Money and weapons are widely believed to reach the group from the Kingdom of Rumburg and " +
+            "Derdia, a charge Wehlen presses loudly and the Rumburgian government has never confirmed.",
             Lever(SupplyWar.Lever.BffRaids) > 0 || Lever(SupplyWar.Lever.BffFighters) > 0
-                ? "During the Zille War, BFF raids on the Wehzek ports facing the Strait of Kreleck tied down units that might otherwise " +
-                  "have reinforced Zille." + (Lever(SupplyWar.Lever.BffFighters) > 0
+                ? "Striking the Wehzek ports facing the Strait of Kreleck during the Zille War, BFF raids pinned down units that " +
+                  "might otherwise have reinforced Zille." + (Lever(SupplyWar.Lever.BffFighters) > 0
                       ? " Bludish fighters brought in through Rumburg's contacts also served under Rizian officers, a decision criticized at " +
                         "home and abroad."
                       : string.Empty)
                 : WorldSystems.Declared
-                    ? "Wehzek officials have accused Rizia of making common cause with the group since the outbreak of the Zille War."
+                    ? "Since the Zille War began, Wehzek officials have accused Rizia of throwing in its lot with the BFF."
                     : null),
         "Locations_Cities_Auremina" => P(
-            "Auremina is a mining town in the hills at the heart of the Zille region. It grew around the gold deposits discovered in " +
-            "the region after 1918, when the open-pit mines and refinery of Rizian Royal Gold made it the richest town in Zille, " +
-            "until the 1927 Zille Agreement placed its mines under Wehzek administration.",
-            "Many of Auremina's miners are ethnic Rizians whose families stayed on through the years of the lease, working the same " +
-            "pits under Wehzek overseers.",
+            "Tucked into the hills at the heart of the Zille region, Auremina is a mining town built on gold. Deposits found after " +
+            "1918 brought the open-pit mines and refinery of Rizian Royal Gold, making it the richest town in Zille until the " +
+            "1927 Zille Agreement placed the mines under Wehzek administration.",
+            "A large share of Auremina's miners are ethnic Rizians whose families stayed through the lease years, digging the " +
+            "same pits under Wehzek overseers.",
             Taken("Auremina") && Variables.GetBool(ZilleTreaty.VarSigned) && Variables.GetBool(ZilleTreaty.Term("Aure"))
-                ? "After the Zille War, Wehlen withdrew from Auremina and its gold hills under the Mave Nortus Treaty, and the town passed to Rizia."
+                ? "Under the Mave Nortus Treaty that followed the Zille War, Wehlen pulled out of Auremina and its gold hills, " +
+                  "returning the town to Rizian hands."
                 : Taken("Auremina")
-                ? $"During the Zille War, Auremina was taken by Rizian forces in {TakenIn("Auremina") ?? "one of the phases"} of Operation Northern Crown." +
+                ? $"Auremina fell to Rizian forces during the Zille War, captured in {TakenIn("Auremina") ?? "one of the phases"} " +
+                  $"of Operation Northern Crown." +
                   (Flag("Auremina_MinersFreed") ? " The miners came out of the pits to greet the soldiers." : string.Empty) +
                   (Flag("Auremina_MinesSecured") ? " The mines were placed under military guard until the end of the fighting." : string.Empty)
-                : Retaken("Auremina") ? "During the Zille War, Rizian forces took Auremina, but a Wehzek counterattack won the town back."
-                : WorldSystems.Declared ? "During the Zille War, the town and its mines were one of the objectives of Operation Northern Crown." : null),
+                : Retaken("Auremina") ? "Rizian forces captured Auremina during the Zille War, only to lose the town again to " +
+                                        "a Wehzek counterattack."
+                : WorldSystems.Declared ? "The town and its mines figured among the objectives of Operation Northern Crown during " +
+                                          "the Zille War." : null),
         "Locations_Cities_Isor" => P(
-            "Isor is a fishing port on the western coast of the Zille region, facing the Strait of Kreleck. Its fishing families are " +
-            "among the oldest Rizian communities in the region, and many kept Rizian names and customs throughout the years of " +
-            "Wehzek administration.",
-            "The port's small boats have long carried passengers, fish and, by reputation, contraband across the strait.",
+            "Facing the Strait of Kreleck from Zille's western coast, Isor is a fishing port whose families count among the oldest " +
+            "Rizian communities in the region. Many held on to their Rizian names and customs through all the years of Wehzek " +
+            "administration.",
+            "Its small craft have long worked the strait, ferrying fish, passengers and, by local reputation, contraband.",
             Taken("Isor")
-                ? $"Isor was taken by Rizian forces in {TakenIn("Isor") ?? "one of the phases"} of Operation Northern Crown." +
+                ? $"Isor fell to Rizian forces during {TakenIn("Isor") ?? "one of the phases"} of Operation Northern Crown." +
                   (Flag("Isor_Fishermen") ? " Its fishermen hung the old Rizian colors from their boats on the day the troops arrived." : string.Empty)
-                : Retaken("Isor") ? "During the Zille War, Rizian forces took Isor, but a Wehzek counterattack won the port back."
-                : WorldSystems.Declared ? "During the Zille War, Isor and Nanta were the last objectives of Operation Northern Crown." : null),
+                : Retaken("Isor") ? "Rizian troops took Isor during the Zille War, only for a Wehzek counterattack to wrest the " +
+                                    "port back."
+                : WorldSystems.Declared ? "Operation Northern Crown set Isor and Nanta as its final objectives in the Zille War." : null),
         _ => null,
     };
 
@@ -297,9 +303,12 @@ internal static class WorldCodex
         bool over = WorldSystems.WarEnded;
         string opening =
             $"The Zille War {(over ? "was" : "is")} an armed conflict between the Kingdom of Rizia and the Republic of Wehlen over the " +
-            "Zille region, which Wehlen had administered since the Zille Agreement of 1927. It began when King Romus Toras declared " +
-            "war at a session of the Alliance of Nations in Konstantium, moments after President Wiktor Smolak announced that Wehlen " +
-            "would not return the territory at the end of its lease.";
+            "Zille region, which Wehlen had administered since the Zille Agreement of 1927. " +
+            AnDeclaration.Route(
+                "It began when King Romus Toras declared war at a session of the Alliance of Nations in Konstantium, moments after " +
+                "President Wiktor Smolak announced that Wehlen would not return the territory at the end of its lease.",
+                "It began when King Romus Toras declared war from the balcony of Palas Rezna in Porte Drazon, the morning after " +
+                "President Wiktor Smolak told the Alliance of Nations that Wehlen would not return the territory at the end of its lease.");
 
         // planned in three phases; a liberation or a ceasefire can end it after one or two
         int fought = Front.All.Count();
@@ -395,10 +404,12 @@ internal static class WorldCodex
 
     // ------------------------------------------------------------------ war paragraphs for vanilla entries
 
-    private const string Declaration =
+    private static string Declaration =>
         "When the twenty-five-year term of the Zille Agreement expired, President Wiktor Smolak invoked the AN Threat Mitigation " +
-        "Protocol to postpone the handover, citing the Friendship Day bombing. King Romus Toras answered from the floor of the " +
-        "Alliance of Nations in Konstantium with a declaration of war.";
+        "Protocol to postpone the handover, citing the Friendship Day bombing. " +
+        AnDeclaration.Route(
+            "King Romus Toras answered from the floor of the Alliance of Nations in Konstantium with a declaration of war.",
+            "King Romus Toras answered the next morning with a declaration of war, read from the balcony of Palas Rezna in Porte Drazon.");
 
     private static string Edit(string name, string original)
     {
@@ -484,9 +495,9 @@ internal static class WorldCodex
                                   "was one of Wehlen's lifelines across the strait during the Zille War.");
             case "History_ImportantEvents_ZilleAgreement":
                 return P(original,
-                    "The agreement's term expired without a handover. President Smolak's invocation of the AN Threat Mitigation Protocol " +
-                    "was answered the same day by Rizia's declaration of war, and the lease ended on a battlefield " +
-                    "instead of at the treaty table.",
+                    "When the agreement's term ran out, no handover came. The same day President Smolak invoked the AN Threat " +
+                    "Mitigation Protocol, Rizia answered with a declaration of war, ending the lease on the battlefield instead " +
+                    "of at the treaty table.",
                     Outcome("The war over its terms continues.",
                         TreatyKind == "renounced"
                             ? "Rizia regards the agreement as ended by force of arms. Wehlen has since renounced all claim to the region in a treaty signed with Rizia."
@@ -538,20 +549,23 @@ internal static class WorldCodex
             case "Characters_ForeignLeaders_PatricioAlvarez_1953":
                 return P(original,
                     WorldSystems.LespiaHelps
-                        ? "During the Zille War, Alvarez's government deployed the Lespian navy to stop Wehzek shipping in the Strait of " +
-                          "Kreleck, " + WorldSystems.LespiaPrice + ". Lespian officials described the operation as a contribution to regional stability."
+                        ? $"Alvarez's government sent the Lespian navy into the Strait of Kreleck during the Zille War to halt " +
+                          $"Wehzek shipping, {(WorldSystems.LespiaPrice)}. Lespian officials, for their part, styled the operation " +
+                          $"a contribution to regional stability."
                         : Variables.GetBool(SupplyWar.VarLespiaFuel)
-                            ? "Lespian harbors refueled Wehzek tankers bound for Zille during the Zille War, after Alvarez held Rizia's conduct at the Meftiem against it."
-                            : "Lespia remained formally neutral in the Zille War, calling on both parties to keep the sea lanes open to neutral shipping.",
+                            ? "Alvarez held Rizia's conduct at the Meftiem against the kingdom; during the Zille War, Lespian " +
+                              "harbors refueled Wehzek tankers bound for Zille."
+                            : "Lespia kept to formal neutrality in the Zille War, pressing both belligerents to leave the sea " +
+                              "lanes open to neutral shipping.",
                     lespiaPublic
-                        ? "Rizian investigators have since linked a Lespian intelligence officer stationed in Zille to the Friendship Day " +
-                          "bombing that preceded the war. Alvarez has denied any involvement."
+                        ? "Rizian investigators have since linked a Lespian intelligence officer posted in Zille to the prewar " +
+                          "Friendship Day bombing. Alvarez has denied any hand in it."
                         : null);
             case "Locations_Rizia_Countries_Lespia":
             case "Locations_Rizia_Countries_Lespia_1950":
                 return WorldSystems.LespiaHelps
-                    ? P(original, "During the Zille War, the Lespian navy patrolled the Strait of Kreleck and turned back Wehzek shipping, " +
-                                  "a service Lespia provided to Rizia at a price.")
+                    ? P(original, "Lespian warships patrolled the Strait of Kreleck during the Zille War and turned back Wehzek " +
+                                  "shipping, a service Lespia did not extend to Rizia for free.")
                     : null;
             case "Characters_ForeignLeaders_BeatriceLivingston":
                 return SupplyWar.RumburgEmbargo || Lever(SupplyWar.Lever.BffRaids) > 0 || Lever(SupplyWar.Lever.BffFighters) > 0
@@ -560,30 +574,31 @@ internal static class WorldCodex
                                   (Lever(SupplyWar.Lever.BffRaids) > 0 || Lever(SupplyWar.Lever.BffFighters) > 0
                                       ? ", and she was widely believed to have arranged Bludish Freedom Front raids in northern Wehlen, though the Rumburgian government has never confirmed it."
                                       : "."))
-                    : P(original, "During the Zille War she declared Rumburg's support for her brother-in-law's claim to Zille.");
+                    : P(original, "She publicly declared Rumburg's backing for her brother-in-law's claim to Zille during the " +
+                                  "Zille War.");
             case "Characters_ForeignLeaders_EmmerichHegel":
                 return P(original,
-                    "Hegel condemned Rizia's declaration of war on Wehlen in the strongest terms, calling for sanctions against the Rizian " +
-                    "monarchy and promising that Valgsland would stand ready to assist the Wehzek people in their self-defense.");
+                    "Rizia's declaration of war on Wehlen drew fierce condemnation from Hegel, who demanded sanctions against " +
+                    "the Rizian monarchy and pledged that Valgsland stood ready to aid the Wehzek people in their self-defense.");
             case "Locations_Cities_MaveNortus":
                 return P(original,
-                    "During the Zille War, the town served as the main staging area for Rizian forces. Its customs halls were converted " +
-                    "into barracks and its schoolhouse into a field hospital.");
+                    "The Zille War made the town the main staging ground for Rizian forces, turning its customs halls into barracks " +
+                    "and its schoolhouse into a field hospital.");
             case "Locations_Cities_Qabiz":
                 return WorldSystems.LespiaCaleqabiz
-                    ? P(original, "During the Zille War, as part of an agreement securing Lespian naval support in the Strait of Kreleck, " +
-                                  "Lespian warships were granted berthing and refueling rights at the island's marine refueling center.")
+                    ? P(original, "As the price of Lespian naval support in the Strait of Kreleck during the Zille War, Lespian " +
+                                  "warships gained berthing and refueling rights at the island's marine refueling center.")
                     : null;
             case "Organisations_Political_SuOmina":
                 return P(original,
-                    "During the Zille War, Su Omina members volunteered for the Royal Army in large numbers, and its cells inside the region " +
-                    "carried out sabotage behind Wehzek lines. Its role has been praised by nationalists and condemned by human rights " +
-                    "organizations, which accuse its members of reprisals against Wehzek civilians.");
+                    "Su Omina members flocked to the Royal Army in the Zille War, while its cells inside the region ran sabotage " +
+                    "behind Wehzek lines. Nationalists hailed that record; human rights organizations condemned it, accusing the " +
+                    "group's members of reprisals against Wehzek civilians.");
             case "Organisations_Political_ArianaTorasAssociation":
                 return P(original,
-                    "During the Zille War, the association's Zille branch was banned by the Wehzek authorities and several of its organizers " +
-                    "were detained. Its volunteers later served the advancing Rizian army as guides and interpreters, and ran shelters for " +
-                    "families displaced by the fighting.");
+                    "Wehzek authorities outlawed the association's Zille branch in the Zille War and detained several of its organizers. " +
+                    "Its volunteers later guided and interpreted for the advancing Rizian army, and ran shelters for families " +
+                    "displaced by the fighting.");
             case "Organisations_Governmental_RizianNavy":
             {
                 var parts = new List<string>();
@@ -599,13 +614,14 @@ internal static class WorldCodex
 
                 string deeds = parts.Count == 0 ? "watched the approaches to Zille harbor from Sallabes" : JoinAnd(parts);
                 return P(original,
-                    $"The Zille War was the navy's first major campaign since the mutiny of 1926. The fleet {deeds}." +
+                    $"The Zille War brought the navy its first major campaign since the 1926 mutiny. The fleet {deeds}." +
                     (WorldSystems.LespiaHelps ? " Much of the work of closing the strait, however, was done by the Lespian navy." : string.Empty));
             }
             case "Locations_Countries_UnitedContana":
                 return P(original,
-                    "During the Zille War, United Contana condemned what it called the aggression of the Rizian monarchy against Wehlen and " +
-                    "sent money, arms and advisers to the Wehzek government, most of it by sea across the Strait of Kreleck.");
+                    "United Contana denounced what it termed the Rizian monarchy's aggression against Wehlen during the Zille " +
+                    "War, supplying the Wehzek government with money, arms and advisers, most of it sent by sea across the Strait " +
+                    "of Kreleck.");
             case "Locations_Countries_Rumburg":
             case "Locations_Countries_RumburgOMECExpelled":
                 return P(original,

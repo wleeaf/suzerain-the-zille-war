@@ -16,16 +16,20 @@ internal static class AuditT910
     {
         var t = new Talk(NatDes, "ZilleWar.A910.NatDes.");
         t.Variant("VagueHugo", 1638, new[] { 1636 }, War, "Hugo Toras",
-            "\"Keeping it vague will prevent any diplomatic fallout. After Zille, the people will draw their own conclusions.\"",
+            "\"Keep it vague and spare us a diplomatic uproar. After Zille, our subjects will pick their own culprit without a " +
+            "word from us.\"",
             new[] { "#1653" });
         t.Variant("VagueLucita", 1639, new[] { 1634 }, War, "Lucita Azaro",
-            "\"This lets us control the narrative without naming anyone. After Zille, the people will draw their own conclusions.\"",
+            "\"No names on the record, and the story stays ours to steer. After Zille, the public won't need us to spell anything " +
+            "out.\"",
             new[] { "#1653" });
         t.Variant("VagueTitus", 1640, new[] { 1637 }, War, "Titus Gordion",
-            "\"Keep the accusation general and the Alliance quiet. Nobody in Zille will believe the official story anyway.\"",
+            "\"A broad accusation keeps the Alliance quiet, Your Majesty. As for Zille, nobody there will buy the official line " +
+            "anyway.\"",
             new[] { "#1653" });
         t.Variant("VagueTaddeus", 1645, new[] { 1635 }, War, "Taddeus Azaro",
-            "\"This avoids retaliation from abroad, and after Zille the public will draw its own conclusions without being told.\"",
+            "\"Why invite retaliation from abroad? After Zille, the people aren't blind. They'll make up their own minds without " +
+            "being told.\"",
             new[] { "#1653" });
         t.Register();
     }

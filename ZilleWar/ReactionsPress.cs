@@ -115,29 +115,29 @@ internal static class ReactionsPress
         {
             Variables.Set(PerceptionBoats, -1);
             NewsWire.Publish("Boats", "V", "The Boat Off Sallabes", P(
-                "A fishing boat carrying Wehzek families from the Zille coast capsized in the Gulf of Moridia last week, hours after a " +
-                "Rizian navy patrol turned it back off Sallabes. Nine people drowned, all of them women and children. Fishermen " +
-                "brought the bodies ashore the next morning.",
-                "Wehzek radio has read out the name of the patrol boat every hour since. The Admiralty says only that its crew followed " +
-                "orders. Nobody in Porte Drazon disputes that. The orders are the trouble.",
-                "The Palace told the navy to turn the boats back because the navy had a war to fight. " +
+                "Nine people drowned in the Gulf of Moridia last week, every last one of them a woman or a child. The next morning, " +
+                "fishermen brought their bodies ashore after a fishing boat carrying Wehzek families from the Zille coast capsized. " +
+                "Hours earlier, a Rizian navy patrol off Sallabes had turned it back.",
+                "Every hour since, Wehzek radio has read out the patrol boat's name. All the Admiralty offers in reply is that " +
+                "the crew followed orders. Nobody in Porte Drazon doubts the sailors obeyed. The orders are what stink.",
+                "The Palace told the navy to turn those boats away, arguing the fleet had a war to fight. " +
                 (WarFlow.AtWar
-                    ? "The King has a war to fight. So, it seems, has the sea."
-                    : "The guns in Zille have fallen silent. The sea, it seems, has not.")));
+                    ? "His Majesty still has his war. Apparently, so does the sea."
+                    : "In Zille, the guns have finally gone quiet. The sea has not.")));
             return;
         }
 
         Variables.Set(PerceptionBoats, 1);
         NewsWire.Publish("Boats", "G", "Alliance Relief Officials Praise Rizia's Gulf Corridor", P(
-            "PORTE DRAZON - Several thousand Wehzek civilians from the Zille coast have reached Rizia through the corridor across the " +
-            "Gulf of Moridia that the Rizian government opened to families fleeing the fighting, Alliance of Nations relief officials " +
-            "said this week.",
-            "\"In a war, a government is rarely judged by what it does for the enemy's civilians,\" one official told Geopolitico. " +
-            "\"Porte Drazon has given us one decision we can praise without reservation.\" The families are housed in reception " +
-            "centers in Brenas, at the Rizian treasury's expense.",
-            "Wraclawitz takes a different view. Wehzek state radio claims that Rizian intelligence officers walk the reception centers " +
-            "recruiting informers among the refugees, and calls the corridor \"a door left open for spies.\" The Rizian government " +
-            "dismissed the claim. Neither side's account could be independently verified."));
+            "PORTE DRAZON: Alliance of Nations relief officials reported this week that several thousand Wehzek civilians from " +
+            "the Zille coast have reached Rizia via the Gulf of Moridia corridor opened by the Rizian government for families " +
+            "fleeing the fighting.",
+            "\"Wartime governments are seldom measured by how they treat an adversary's civilians,\" one official told Geopolitico. " +
+            "\"For once, Porte Drazon has handed us a policy we can endorse without caveats.\" The families are being housed in " +
+            "reception centers in Brenas, with the Rizian treasury footing the bill.",
+            "Wraclawitz, predictably, sees darker motives. Wehzek state radio alleges that Rizian intelligence officers are working " +
+            "the reception centers to recruit informers among the refugees, branding the corridor \"a door left open for spies.\" " +
+            "The Rizian government brushed the charge aside. Neither side's account could be independently verified."));
     }
 
     /// <summary>
@@ -152,12 +152,14 @@ internal static class ReactionsPress
         string cond = $"{WarFlags.LDeclared} and Variable[\"{EarlyT5.VarRefugeePolicy}\"] == \"closed\" and " +
                       $"Variable[\"{NewsBoats}\"] == true and Variable[\"RiziaDLC.Lucita_Arrested\"] ~= true";
         t.Line("Boats", Narrator,
-            "In the car, she took a folded newspaper from her coat and laid it on my knee, open at the Voice of Rizia's story about the boat off Sallabes.",
+            "As the car pulled away, she drew a folded Voice of Rizia from her coat and set it across my knee, already creased " +
+            "open to the story on the boat off Sallabes.",
             new[] { "Boats2" }, condition: cond, hooks: From(778));
         t.Line("Boats2", Lucita,
-            "\"I asked you to remember the order, Your Majesty, when the first one didn't make it home. Nine, this time.\"",
+            "\"When you gave that order, Your Majesty, I asked you to remember it the day the first one didn't make it home. Nine, " +
+            "this time.\"",
             new[] { "Boats3" });
-        t.Line("Boats3", Narrator, "She said nothing more until the car stopped.", new[] { "#8" });
+        t.Line("Boats3", Narrator, "She turned to the window, silent until the car stopped.", new[] { "#8" });
         t.Register();
     }
 
@@ -185,42 +187,48 @@ internal static class ReactionsPress
                 case "martial":
                     Variables.Set(PerceptionOccupation, -1);
                     NewsWire.Publish("Occupation", "V", "Zille Under Curfew", P(
-                        "In the Wehzek streets of Zille's harbor district, the curfew now begins at eight. The shutters come down at half " +
-                        "past seven, and the army patrols that follow them have orders to detain anyone still outdoors.",
+                        "Along the Wehzek streets of Zille's harbor district, curfew falls at eight. By half past seven the shutters " +
+                        "are pulled tight, leaving empty lanes to army patrols with orders to detain anyone still caught outdoors.",
                         (schools
-                            ? "The King's own decree guarantees Wehzek schools in Zille. On Tuesday the army arrested a Wehzek schoolteacher " +
-                              "anyway, for teaching his class a Wehzek song."
+                            ? "His Majesty's own decree supposedly guarantees Wehzek schools in Zille. That did not stop the army " +
+                              "from arresting a Wehzek schoolteacher on Tuesday for teaching his pupils a Wehzek song."
                             : oath
-                            ? "The loyalty oath was meant to make the teachers of Zille the Crown's men. On Tuesday the army arrested one of " +
-                              "them for teaching his class a Wehzek song."
-                            : "On Tuesday the army arrested a schoolteacher. His offense, his neighbors say, was teaching his class a Wehzek song.") +
-                        " He is held without charge under the emergency decrees.",
-                        "The Palace says martial law will stay until the last Wehzek rifle is handed in. The Voice of Rizia would like to " +
-                        "know how many songs that will take."));
+                            ? "The loyalty oath was meant to turn Zille's teachers into the Crown's own men. Much good it did " +
+                              "one of them on Tuesday, when the army arrested him for teaching his class a Wehzek song."
+                            : "On Tuesday, the army arrested a schoolteacher. According to his neighbors, the man's great crime " +
+                              "was teaching his class a Wehzek song.") +
+                        " Under the emergency decrees, he sits in custody without charge.",
+                        "The Palace insists martial law stays until the last Wehzek rifle is turned in. The Voice of Rizia has " +
+                        "only one question: just how many songs does that take?"));
                     NewsWire.Publish("Occupation", "RH", "Order in the North", P(
-                        "Martial law will remain in force in Zille until the last Wehzek rifle has been handed in, the Palace confirmed this " +
-                        "week. The army reports that the streets of the liberated city are quiet after dark, and that weapons hidden during " +
-                        "the war are surrendered every day.",
-                        "\"Zille has known enough disorder,\" an officer of the garrison told the Herald. \"The people of the city want to " +
-                        "sleep at night. His Majesty has made sure they can.\""));
+                        "The Palace confirmed this week that martial law will stand in Zille until the last Wehzek rifle is turned " +
+                        "in. Army commanders report calm, orderly streets across our liberated city after dark, with weapons hidden " +
+                        "during the war surrendered daily.",
+                        "\"Zille has suffered more than its share of chaos,\" one garrison officer told the Herald. \"Ordinary " +
+                        "citizens only ask to sleep soundly in their beds. Thanks to His Majesty, they finally can.\""));
                     break;
 
                 case "amnesty":
                     Variables.Set(PerceptionOccupation, 1);
                     NewsWire.Publish("Occupation", "RH", "An Amnesty for Zille", P(
-                        "His Majesty has granted an amnesty to every Wehzek conscript in Zille who lays down his arms. No man who hands in " +
-                        "his rifle will be prosecuted for having served under the Wehzek flag.",
-                        "\"The King came to Zille as a liberator, not a jailer,\" a palace spokesman said. \"Those who wish to live in peace " +
-                        "under the Crown of Rizia will be welcome to do so.\""));
+                        "In an act of royal clemency, His Majesty has extended amnesty to every Wehzek conscript in Zille who " +
+                        "lays down his arms. Any man who turns in his rifle will face no prosecution for having served under the " +
+                        "Wehzek flag.",
+                        "\"His Majesty entered Zille as a liberator, never a jailer,\" a palace spokesman declared. \"Anyone prepared " +
+                        "to live in peace beneath the Crown of Rizia will find a welcome here.\""));
                     NewsWire.Publish("Occupation", "V", "A Kinder Peace", P(
-                        "The Voice of Rizia has not often had reason to praise the Palace's conduct in Zille. This week it has one. The " +
-                        "amnesty for Wehzek conscripts is the right decision, and it was not the easy one: the generals wanted martial law.",
+                        "Few readers look to the Voice of Rizia for applause directed at the Palace, least of all over Zille. " +
+                        "This week, credit is due. Extending amnesty to Wehzek conscripts was the right call, and no easy one " +
+                        "when the generals were clamoring for martial law.",
                         (Policy == "closed"
-                            ? "The Crown that turned the Wehzek boats back in the Gulf during the war has found some mercy since, and we are glad of it. "
+                            ? "The same Crown that turned Wehzek boats away in the Gulf during the war has found a measure of " +
+                              "mercy since, and we welcome it. "
                             : "") +
                         (oath
-                            ? "It sits oddly beside the oath now demanded of every teacher and clerk in Zille. But a kinder peace is still a peace worth having."
-                            : "A kinder peace is still a peace worth having. We hope it lasts longer than the Palace's patience.")));
+                            ? "Such clemency sits awkwardly beside the oath now demanded of every teacher and clerk in Zille. " +
+                              "Even so, a kinder peace is still worth having."
+                            : "A kinder peace is worth having, however late it comes. One only hopes it outlives the Palace's " +
+                              "patience.")));
                     break;
 
                 default:
@@ -228,19 +236,22 @@ internal static class ReactionsPress
                     NewsWire.Publish("Occupation", "V", "Who Governs Zille?", P(
                         admin switch
                         {
-                            "brenas" => "Zille is to return to the province of Brenas, the King told the House of Delegates. Until it does, the " +
-                                        "army governs it, and the Palace now says it will leave the city to the generals for the time being.",
-                            "imperii" => "Zille is to be governed from Porte Drazon, the King told the House of Delegates. Porte Drazon has yet " +
-                                         "to send anyone to do it, and the Palace now says it will leave the city to the generals for the time being.",
-                            "undecided" => "The House of Delegates argued over who should govern Zille and the King decided that it could wait. " +
-                                           "It is still waiting. The Palace now says it will leave the city to the generals for the time being.",
-                            _ => "Months after the liberation, no civilian official governs Zille. The Palace says it will leave the city to " +
-                                 "the generals for the time being.",
+                            "brenas" => "King Romus assured the House of Delegates that Zille would return to the province of " +
+                                        "Brenas. Fine words, yet the army still runs the place, and the Palace has now announced " +
+                                        "it will leave the city in the generals' hands for the time being.",
+                            "imperii" => "King Romus told the House of Delegates that Porte Drazon itself would govern Zille. " +
+                                         "Yet the capital has not sent a single official to do the job, and the Palace now admits " +
+                                         "it will leave the city in the generals' hands for the time being.",
+                            "undecided" => "When the House of Delegates squabbled over who should govern Zille, King Romus ruled " +
+                                           "that the matter could wait. Wait it has. Now the Palace says it will leave the city " +
+                                           "in the generals' hands for the time being.",
+                            _ => "Months after Zille's liberation, not one civilian official governs the city. The Palace seems " +
+                                 "content to leave the place in the generals' hands for the time being.",
                         },
-                        "So colonels decide who may open a shop, which schools may teach, and whose house is billeted. They did not ask for " +
-                        "the work, and the people of Zille were not asked at all.",
-                        "A province is not a barracks. The Voice of Rizia asks the Palace a simple question: who governs Zille, and when " +
-                        "will he arrive?"));
+                        "That leaves colonels deciding which shops may open, which schools may teach, and whose house is billeted. " +
+                        "The officers never asked for the job, and the people of Zille were never asked at all.",
+                        "A province is not a barracks. The Voice of Rizia has one plain question for the Palace: who actually " +
+                        "governs Zille, and when does he mean to show up?"));
                     break;
             }
         });

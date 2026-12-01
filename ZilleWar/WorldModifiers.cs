@@ -110,7 +110,7 @@ internal static class WorldModifiers
         new("Rizia_Energy_Modifier_LesPowerDiscountGas", Energy, LespiaGas, Neg(LespiaGas), "{0} per turn from Discounted Gas Sales to LesPower"),
         new("Rizia_Energy_Modifier_RumburgWarGas", Energy, RumburgGas, Neg(RumburgGas), "{0} per turn from Gas Shipments to Rumburg"),
         new("Rizia_Energy_Modifier_ZillePowerStations", Energy, ZilleEnergy, Pos(ZilleEnergy), "{0} per turn from Zille Power Stations"),
-        new("Rizia_Energy_Modifier_TreatyOil", Energy, ZilleTreaty.ModOil, Pos(ZilleTreaty.ModOil), "{0} per turn from Wehzek Oil under the Treaty"),
+        new("Rizia_Energy_Modifier_TreatyOil", Energy, ZilleTreaty.ModOil, Pos(ZilleTreaty.ModOil), "{0} per turn from Wehzek Oil and Coal under the Treaty"),
         // authority
         new("Rizia_Authority_Modifier_ZilleWarFervor", Authority, Fervor, Pos(Fervor), "{0} per turn from Zille War Fervor"),
         new("Rizia_Authority_Modifier_ZilleVictory", Authority, Victory, Pos(Victory), "{0} per turn from Victory in Zille"),
@@ -133,49 +133,80 @@ internal static class WorldModifiers
     private static readonly Card[] Situations =
     {
         new("ZilleWar_Diplomacy_Wehlen_War", "Diplomacy", "High", WarState.VarActive, "State of War with the Republic of Wehlen",
-            "The declaration of war against the Republic of Wehlen, made before the Alliance of Nations in Konstantium, ended a quarter " +
-            "century of uneasy lease and began a campaign to restore the territory of Zille to the Crown. \n\nThe conflict turns the " +
-            "border at Mave Nortus into a front line and puts Rizian shipping within reach of Wehzek raiders in the Strait of Kreleck. " +
-            "Success depends on swift operations in Zille and on keeping the friends who lend their navies, their credit and their oil."),
+            "Declared before the Alliance of Nations in Konstantium, war with the Republic of Wehlen ends a quarter century of " +
+            "uneasy lease in a bid to restore Zille to the Crown.\n\nThe border at Mave Nortus is a front line now, and Rizian " +
+            "shipping through the Strait of Kreleck sails within reach of Wehzek raiders. Winning demands swift operations in " +
+            "Zille, and enough diplomacy to keep the friends lending navies, credit and oil from walking away."),
         new("ZilleWar_Military_TwoFronts", "Military", "High", WarFlags.TwoWars, "War on Two Fronts",
-            "The Royal Army is fighting in Pales and in Zille at the same time. Divisions, fuel and shipping are split between two " +
-            "theaters hundreds of kilometers apart, and every reinforcement sent to one front is denied to the other. \n\nThe strain " +
-            "is felt at home as much as at the front, in the ministries, the factories and the families who have sons in both armies."),
+            "Fighting in Pales and Zille at once has split the Royal Army's divisions, fuel and shipping across two theaters hundreds " +
+            "of kilometers apart. Every reinforcement bound for one front leaves the other short.\n\nBehind the lines, the strain " +
+            "bites just as hard: ministries and factories are pulled in two directions, and Rizian families wait on sons serving " +
+            "in both armies."),
         new("ZilleWar_Military_ZilleOccupation", "Military", "Medium", SitOccupation, "Military Administration in Zille",
-            "Rizian troops hold the city of Zille and its harbor. Wehzek officials have fled or been interned, and army officers now " +
-            "run the bread queues, the water supply and the police in a city that has not answered to Porte Drazon in a generation. " +
-            "\n\nOrder holds, but it is held by soldiers, and the city's Wehzek residents are waiting to see what kind of masters they have."),
+            "Rizian troops hold the city of Zille and its harbor. With Wehzek officials fled or interned, army officers have stepped " +
+            "in to run the bread queues, the water supply and the police in a city that has not answered to Porte Drazon for a " +
+            "generation.\n\nThe streets stay quiet, though it is a soldier's quiet. Zille's Wehzek residents watch closely, waiting " +
+            "to learn what kind of masters they have drawn."),
         new("ZilleWar_Order_ZilleRefugees", "Order", "Medium", SitRefugees, "Refugees from Zille",
-            "Families fleeing the fighting in Zille, Rizian and Wehzek alike, crowd the roads into Mave Nortus, Dapalle and Jales. " +
-            "Relief stations run by the army and the sanctuaries struggle to cope. \n\nOld resentments travel with the refugees, and " +
-            "the Wehzek quarters of Brenas feel them first."),
+            "Rizian and Wehzek families alike are fleeing the fighting in Zille, choking the roads into Mave Nortus, Dapalle and " +
+            "Jales. Relief stations run by the army and the sanctuaries can barely keep up.\n\nOld grudges travel right alongside " +
+            "the refugees, and the Wehzek quarters of Brenas feel them first."),
         new("ZilleWar_Economy_ZilleReconstruction", "Economy", "Medium", SitReconstruction, "Reconstruction of Zille",
-            "The harbor, the rail line to Nanta and the power stations that serve the mines were damaged in the fighting. Engineers " +
-            "of the Royal Army and contractors from Brenas are clearing rubble and rebuilding piers. \n\nUntil the work is done, " +
-            "Zille costs the treasury more than it returns. Once it is done, its gold will flow south again."),
+            "The fighting left Zille's harbor, the rail line to Nanta and the power stations serving the mines in need of repair. " +
+            "Royal Army engineers have joined contractors from Brenas to haul away rubble and rebuild the piers.\n\nUntil the " +
+            "repairs are finished, Zille drains more from the treasury than it brings in. Once they are, its gold will flow south " +
+            "again."),
         new("ZilleWar_Military_ZilleDefeat", "Military", "High", SitLost, "Defeat in Zille",
-            "The campaign in Zille has failed. Wehzek forces hold the region more firmly than before, and the army has come home " +
-            "with its losses and its questions. \n\nAbroad, the failure is read as the limit of the Rizian crown's reach. At home, " +
-            "it is read as the King's."),
+            "The Zille campaign has ended in defeat. Wehzek forces hold the region more firmly than before, and the army has come " +
+            "home carrying its losses and hard questions.\n\nForeign capitals take the failure as the outer edge of the Rizian " +
+            "crown's reach. At home, the kingdom sees the limits of its King."),
         new("ZilleWar_Military_ZilleDividedArmistice", "Military", "Medium", SitDivided, "Armistice Line in Zille",
-            "The armistice line, watched by Alliance observers, runs where the armies stopped. Rizian troops hold Zille city and its harbor, " +
-            "and Wehzek forces hold the ports and the hills. \n\nNeither government calls this peace, and both armies are still " +
-            "dug in within sight of each other."),
+            "Where the armies halted, an armistice line now divides the ground under the watch of Alliance observers. Rizian troops " +
+            "hold Zille city and its harbor, while Wehzek forces keep the ports and the hills.\n\nNeither capital pretends this " +
+            "is peace. Both armies remain dug in, still within sight of each other."),
         new("ZilleWar_Military_ZilleArmistice", "Military", "Medium", SitCeasefire, "Armistice Line in Zille",
-            "The guns in Zille are silent under a ceasefire supervised by the Alliance of Nations. The line of contact runs through " +
-            "the region, and families on either side of it cannot cross. \n\nNeither government calls this peace, and both armies " +
-            "are still dug in within sight of each other."),
+            "Under a ceasefire supervised by the Alliance of Nations, the guns in Zille have fallen quiet. The line of contact " +
+            "cuts straight through the region, leaving families on either side unable to cross.\n\nNeither capital pretends this " +
+            "is peace. Both armies remain dug in, still within sight of each other."),
     };
 
     private static readonly Card[] Policies =
     {
         new("ZilleWar_Diplomacy_ZLLA_Repudiated", "Diplomacy", null, PolRepudiated, "Zille Agreement Repudiated",
-            "By royal declaration, the Kingdom of Rizia no longer recognizes the Zille Agreement of 1927 or any extension of it. The " +
-            "Crown regards Zille as Rizian soil under foreign occupation, and every Wehzek office in the region as illegitimate."),
+            "By royal declaration, the Kingdom of Rizia refuses to recognize the 1927 Zille Agreement or any extension of it. " +
+            "As far as the Crown is concerned, Zille is Rizian soil under foreign occupation, and every Wehzek office in the region " +
+            "governs without legitimacy."),
     };
 
     /// <summary>Extra rows in vanilla's recompute-from-scratch conditional instructions (condition, instruction).</summary>
-    private static readonly (string ci, string cond, string instr)[] Rows =
+    private static readonly (string ci, string cond, string instr)[] Rows = FixedRows().Concat(FieldArmyRows()).ToArray();
+
+    /// <summary>
+    /// Between the phases of the Zille operation the army stands on the war map (the game's snapshot keeps every unit where it
+    /// stood), counted as deployed. Vanilla's other army checks count the deployed units, but its army-size rule for power
+    /// projection (PowerProjection_UnitTotal) reads only the reserve, so a fielded army looked like none. While the war is fought,
+    /// that rule's bracket for the reserve alone is taken back and the bracket for the reserve plus the field army given instead.
+    /// </summary>
+    private static IEnumerable<(string ci, string cond, string instr)> FieldArmyRows()
+    {
+        const string T = "RiziaDLC.Army_Unit_GrandTotal_Total", D = "RiziaDLC.Army_Unit_GrandTotal_Deployed";
+        (int? lo, int? hi, int pp)[] brackets =
+        {
+            (null, 5, -2), (6, 10, -1), (11, 15, 2), (16, 19, 3), (20, 24, 4), (25, 29, 5), (30, 34, 6), (35, 39, 7), (40, null, 8),
+        };
+        string In(string x, int? lo, int? hi) => string.Join(" && ", new[] { lo is int l ? $"{x} >= {l}" : null, hi is int h ? $"{x} <= {h}" : null }.Where(c => c != null));
+        string Add(int v) => $"RiziaDLC.Country_Military_PowerProjection {(v >= 0 ? "+=" : "-=")} {Math.Abs(v)};";
+        string inField = $"ZilleWar.War_Active == true && {D} >= 1";
+        foreach ((int? lo, int? hi, int pp) in brackets)
+        {
+            yield return ("PowerProjection_War_Outcome", $"{inField} && {In(T, lo, hi)}", Add(-pp));
+            yield return ("PowerProjection_War_Outcome", $"{inField} && {In($"({T} + {D})", lo, hi)}", Add(pp));
+        }
+    }
+
+    private const string TreatyPP = ZilleTreaty.VarPowerProjection;
+
+    private static (string ci, string cond, string instr)[] FixedRows() => new[]
     {
         // vanilla already charges the Pales war (-3 growth, -2 living standards, -3 perception); never stack the Zille war on top
         ("Economy_General", "ZilleWar.War_Active == true && RiziaDLC.Pales_War == false", "RiziaDLC.Country_EconomicGrowth -= 2;"),
@@ -196,16 +227,50 @@ internal static class WorldModifiers
         ("Diplomacy_GlobalPerceptionMisc", "ZilleWar.Mod_RefugeeStance <= -1", "RiziaDLC.Country_GlobalPerception -= 1"),
         // a liberation weighs more than vanilla's Pales victory (+4): a Merkopan army beaten and a province taken back
         ("PowerProjection_War_Outcome", "ZilleWar.War_Zille_Liberated == true", "RiziaDLC.Country_Military_PowerProjection += 5;"),
+        // The Treaty of Kreleck: a Merkopan power made to sign a dictated peace. The signing alone lifts the Kingdom's standing
+        // by ten, the hardest terms by up to nine more, so a harsh treaty reaches Overwhelming (25) from where a won war stands.
+        // ZilleTreaty.KreleckPowerProjection keeps the same sum for the upkeep rows below.
+        ("PowerProjection_War_Outcome", "ZilleWar.War_Zille_Liberated == true && ZilleWar.Treaty_Signed == true", "RiziaDLC.Country_Military_PowerProjection += 10;"),
+        ("PowerProjection_War_Outcome", "ZilleWar.War_Zille_Liberated == true && ZilleWar.Treaty_Signed == true && ZilleWar.Treaty_T_Renounce == true", "RiziaDLC.Country_Military_PowerProjection += 2;"),
         ("PowerProjection_War_Outcome", "ZilleWar.War_Zille_Liberated == true && ZilleWar.Treaty_Signed == true && ZilleWar.Treaty_T_Army == true", "RiziaDLC.Country_Military_PowerProjection += 2;"),
-        ("PowerProjection_War_Outcome", "ZilleWar.War_Zille_Liberated == true && ZilleWar.Treaty_Signed == true && ZilleWar.Treaty_T_Demil == true", "RiziaDLC.Country_Military_PowerProjection += 1;"),
+        ("PowerProjection_War_Outcome", "ZilleWar.War_Zille_Liberated == true && ZilleWar.Treaty_Signed == true && ZilleWar.Treaty_T_Demil == true", "RiziaDLC.Country_Military_PowerProjection += 2;"),
+        ("PowerProjection_War_Outcome", "ZilleWar.War_Zille_Liberated == true && ZilleWar.Treaty_Signed == true && ZilleWar.Treaty_T_DemilTerm == true", "RiziaDLC.Country_Military_PowerProjection += 1;"),
+        ("PowerProjection_War_Outcome", "ZilleWar.War_Zille_Liberated == true && ZilleWar.Treaty_Signed == true && ZilleWar.Treaty_T_Fleet == true", "RiziaDLC.Country_Military_PowerProjection += 2;"),
+        ("PowerProjection_War_Outcome", "ZilleWar.War_Zille_Liberated == true && ZilleWar.Treaty_Signed == true && ZilleWar.Treaty_T_Isles == true", "RiziaDLC.Country_Military_PowerProjection += 1;"),
+        // Upkeep follows the army, not the prestige: vanilla prices military spending by the power projection level, so with
+        // the treaty's share the Kingdom would pay for an army it never raised. Priced again (rows run after vanilla's) by the
+        // level it would have without that share.
+        ("Budget_MilitaryExpenditure", $"{TreatyPP} >= 1 && RiziaDLCSetup.CurrentTurn >= 2 && (RiziaDLC.Country_Military_PowerProjection - {TreatyPP}) >= 25",
+            "RiziaDLC.Budget_Modifier_MilitaryExpenditures = -6;\nRiziaDLC.Budget_Modifier_WarExpenditures = -5;"),
+        ("Budget_MilitaryExpenditure", $"{TreatyPP} >= 1 && RiziaDLCSetup.CurrentTurn >= 2 && (RiziaDLC.Country_Military_PowerProjection - {TreatyPP}) >= 15 && (RiziaDLC.Country_Military_PowerProjection - {TreatyPP}) <= 24",
+            "RiziaDLC.Budget_Modifier_MilitaryExpenditures = -5;\nRiziaDLC.Budget_Modifier_WarExpenditures = -4;"),
+        ("Budget_MilitaryExpenditure", $"{TreatyPP} >= 1 && RiziaDLCSetup.CurrentTurn >= 2 && (RiziaDLC.Country_Military_PowerProjection - {TreatyPP}) >= 1 && (RiziaDLC.Country_Military_PowerProjection - {TreatyPP}) <= 14",
+            "RiziaDLC.Budget_Modifier_MilitaryExpenditures = -3;\nRiziaDLC.Budget_Modifier_WarExpenditures = -3;"),
+        ("Budget_MilitaryExpenditure", $"{TreatyPP} >= 1 && RiziaDLCSetup.CurrentTurn >= 2 && (RiziaDLC.Country_Military_PowerProjection - {TreatyPP}) <= 0",
+            "RiziaDLC.Budget_Modifier_MilitaryExpenditures = -2;\nRiziaDLC.Budget_Modifier_WarExpenditures = -2;"),
         ("PowerProjection_War_Outcome", "ZilleWar.War_Zille_Defeated == true && ZilleWar.ZilleCity_Held == false", "RiziaDLC.Country_Military_PowerProjection -= 4;"),
         // turning down Smolak's ceasefire shows nerve, unless the war is then lost
         ("PowerProjection_War_Outcome", "ZilleWar.Smolak_RefusedCeasefire == true", "RiziaDLC.Country_Military_PowerProjection += 1;"),
         ("PowerProjection_War_Outcome", "ZilleWar.Smolak_RefusedCeasefire == true && ZilleWar.War_Zille_Defeated == true && ZilleWar.ZilleCity_Held == false", "RiziaDLC.Country_Military_PowerProjection -= 1;"),
+        // while the war is fought, the region judges the army by the ground it wins and loses: the harbor as vanilla's first Pales
+        // operation won (+2), each further city taken +1, each Rizian town Wehlen holds -1 (the outcome rows above take over at the end)
+        ("PowerProjection_War_Outcome", "ZilleWar.War_Active == true && ZilleWar.ZilleCity_Held == true", "RiziaDLC.Country_Military_PowerProjection += 2;"),
+        ("PowerProjection_War_Outcome", "ZilleWar.War_Active == true && ZilleWar.War_Objective_Captured_Auremina == true", "RiziaDLC.Country_Military_PowerProjection += 1;"),
+        ("PowerProjection_War_Outcome", "ZilleWar.War_Active == true && ZilleWar.War_Objective_Captured_Isor == true", "RiziaDLC.Country_Military_PowerProjection += 1;"),
+        ("PowerProjection_War_Outcome", "ZilleWar.War_Active == true && ZilleWar.War_Objective_Captured_Nanta == true", "RiziaDLC.Country_Military_PowerProjection += 1;"),
+        ("PowerProjection_War_Outcome", "ZilleWar.War_Active == true && ZilleWar.MaveNortus_Occupied == true", "RiziaDLC.Country_Military_PowerProjection -= 1;"),
+        ("PowerProjection_War_Outcome", "ZilleWar.War_Active == true && ZilleWar.Dapalle_Occupied == true", "RiziaDLC.Country_Military_PowerProjection -= 1;"),
+        ("PowerProjection_War_Outcome", "ZilleWar.War_Active == true && ZilleWar.Balle_Occupied == true", "RiziaDLC.Country_Military_PowerProjection -= 1;"),
+        ("PowerProjection_War_Outcome", "ZilleWar.War_Active == true && ZilleWar.Jales_Occupied == true", "RiziaDLC.Country_Military_PowerProjection -= 1;"),
         // the war stopped with Zille city Rizian, by a ceasefire or an armistice after the last phase, and nothing signed yet
         ("PowerProjection_War_Outcome", "(ZilleWar.War_Zille_Ceasefire == true || ZilleWar.War_Zille_Defeated == true) && ZilleWar.ZilleCity_Held == true && ZilleWar.War_Zille_Liberated == false && ZilleWar.Treaty_Signed == false", "RiziaDLC.Country_Military_PowerProjection += 1;"),
         // House Sazon (Brenas lost Zille in 1927) never forgives a signature that gives Zille, or part of it, away: Wehzek Zille
         // recognized (the Terms of Wraclawitz, or Smolak's Turn 9 call), or the line made a border (Mave Nortus, or the call)
+        // the reform movement (vanilla rebuilds its strength every step, Reform_Movement): a won war takes the wind out of it, a
+        // war that ended with Zille city held a little, a lost war feeds it (vanilla's own ZilleReturn_Success row adds -1 later)
+        ("Reform_Movement_Political", "ZilleWar.War_Zille_Liberated == true", "RiziaDLC.Reform_Movement_Strength -= 3; RiziaDLC.Reform_Movement_Radicalism -= 2;"),
+        ("Reform_Movement_Political", "ZilleWar.War_Zille_Defeated == true && ZilleWar.War_Zille_Liberated == false && ZilleWar.ZilleCity_Held == true", "RiziaDLC.Reform_Movement_Strength -= 1;"),
+        ("Reform_Movement_Political", "ZilleWar.War_Zille_Defeated == true && ZilleWar.ZilleCity_Held == false", "RiziaDLC.Reform_Movement_Strength += 2; RiziaDLC.Reform_Movement_Radicalism += 1;"),
         ("HouseOpinions_DialoguesTwelve", "ZilleWar.Late_RecognizedWehzekZille == true", "RiziaDLC.Country_HouseSazon -= 3;"),
         ("HouseOpinions_DialoguesTwelve", "ZilleWar.Late_LinePermanent == true", "RiziaDLC.Country_HouseSazon -= 2;"),
     };
@@ -399,17 +464,17 @@ internal static class WorldModifiers
     private static void UpdateCardTexts(bool ended, bool cityHeld, bool ceasefire)
     {
         string towns = OccupiedTowns();
-        string townsLine = towns.Length > 0 ? $" On the Rizian side of the old border, Wehzek troops still hold {towns}." : string.Empty;
+        string townsLine = towns.Length > 0 ? $" Across the old border on Rizian soil, Wehzek troops still occupy {towns}." : string.Empty;
         if (ceasefire)
         {
             // the line of contact runs through the region only when Rizia holds part of it
             SetCardText(CeasefireCard, Front.Held.Count > 0
-                ? "The guns in Zille are silent under a ceasefire supervised by the Alliance of Nations. The line of contact runs through " +
-                  $"the region: Rizian troops hold {Front.HeldWords}, and Wehzek forces hold {Front.WehzekWords}.{townsLine} \n\nNeither " +
-                  "government calls this peace, and both armies are still dug in within sight of each other."
-                : "The guns in Zille are silent under a ceasefire supervised by the Alliance of Nations. The line of contact runs close to " +
-                  $"the old border, and Wehlen holds every city in Zille.{townsLine} \n\nNeither government calls this peace, and both " +
-                  "armies are still dug in within sight of each other.");
+                ? $"Under a ceasefire supervised by the Alliance of Nations, the guns in Zille have fallen quiet. The line of contact " +
+                  $"cuts through the region: Rizian troops hold {Front.HeldWords}, while Wehzek forces keep {Front.WehzekWords}.{townsLine}\n\nNeither " +
+                  $"capital pretends this is peace. Both armies remain dug in, still within sight of each other."
+                : $"Under a ceasefire supervised by the Alliance of Nations, the guns in Zille have fallen quiet. The line of contact " +
+                  $"sits close to the old border, with every city in Zille still held by Wehlen.{townsLine}\n\nNeither capital " +
+                  $"pretends this is peace. Both armies remain dug in, still within sight of each other.");
         }
 
         if (!ended)
@@ -420,20 +485,21 @@ internal static class WorldModifiers
         if (cityHeld)
         {
             SetCardText(DividedCard,
-                "The armistice line, watched by Alliance observers, runs where the armies stopped. Rizian troops hold " +
-                $"{Front.HeldWords}, and Wehzek forces hold {Front.WehzekWords}.{townsLine} \n\nNeither government calls this peace, and " +
-                "both armies are still dug in within sight of each other.");
+                $"Where the armies halted, an armistice line now divides the ground under the watch of Alliance observers. Rizian " +
+                $"troops hold {Front.HeldWords}, while Wehzek forces keep {Front.WehzekWords}.{townsLine}\n\nNeither capital pretends " +
+                $"this is peace. Both armies remain dug in, still within sight of each other.");
         }
         else
         {
             List<string> held = Front.Held;
             SetCardText(LostCard, held.Count > 0
-                ? "The campaign in Zille has failed. Wehzek forces hold Zille city, and Rizian troops hold only " +
-                  $"{Front.HeldWords} behind an armistice line watched by Alliance observers.{townsLine} \n\nAbroad, the failure is read " +
-                  "as the limit of the Rizian crown's reach. At home, it is read as the King's."
-                : "The campaign in Zille has failed. Wehzek forces hold the region more firmly than before, and the army has come home " +
-                  $"with its losses and its questions.{townsLine} \n\nAbroad, the failure is read as the limit of the Rizian crown's reach. " +
-                  "At home, it is read as the King's.");
+                ? $"The Zille campaign has ended in defeat. Zille city remains in Wehzek hands, leaving Rizian troops clinging " +
+                  $"only to {Front.HeldWords} behind an armistice line under the watch of Alliance observers.{townsLine}\n\nForeign " +
+                  $"capitals take the failure as the outer edge of the Rizian crown's reach. At home, the kingdom sees the limits " +
+                  $"of its King."
+                : $"The Zille campaign has ended in defeat. Wehzek forces hold the region more firmly than before, and the army " +
+                  $"has come home carrying its losses and hard questions.{townsLine}\n\nForeign capitals take the failure as the " +
+                  $"outer edge of the Rizian crown's reach. At home, the kingdom sees the limits of its King.");
         }
     }
 
@@ -447,9 +513,9 @@ internal static class WorldModifiers
         }
 
         SetCardText(RefugeesCard,
-            $"Families fleeing the fighting in Zille, Rizian and Wehzek alike, crowd the roads into {Front.Join(towns)}. " +
-            "Relief stations run by the army and the sanctuaries struggle to cope. \n\nOld resentments travel with the refugees, and " +
-            "the Wehzek quarters of Brenas feel them first.");
+            $"Rizian and Wehzek families alike are fleeing the fighting in Zille, choking the roads into {Front.Join(towns)}. Relief " +
+            $"stations run by the army and the sanctuaries can barely keep up.\n\nOld grudges travel right alongside the refugees, " +
+            $"and the Wehzek quarters of Brenas feel them first.");
     }
 
     private const string RefugeesCard = "ZilleWar_Order_ZilleRefugees";

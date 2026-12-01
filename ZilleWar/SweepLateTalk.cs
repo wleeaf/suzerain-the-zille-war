@@ -61,23 +61,28 @@ internal static class SweepLateTalk
         // Hegel's verdict: vanilla 65 speaks of "violent actions in Zille" (the referendum), 64 of the Pales war only.
         var h = new Talk(Hegel, "ZilleWar.SL.T9.Hegel.");
         Swap(h, Hegel, "Boot65", 65, new[] { 63 }, "Emmerich Hegel (R)", new S(
-            Ongoing: "\"And with your war of conquest in Zille, Rizia is wearing the biggest boot of all.\"",
-            Lib: "\"And with your war of conquest in Zille, Rizia is wearing the biggest boot of all.\"",
-            Lost: "\"And with your failed war of conquest in Zille, Rizia has shown everyone the boot it would like to wear.\""),
+            Ongoing: "\"And now you've dragged Zille into a war of conquest. Nobody wears a heavier boot than Rizia.\"",
+            Lib: "\"And after that war of conquest in Zille, Mr. Toras, Rizia wears the heaviest boot of all.\"",
+            Lost: "\"You may have lost your war of conquest in Zille, Mr. Toras, but everyone saw the size of the boot you tried " +
+                  "to wear.\""),
             new[] { "#86", "#81", "#82", "#94" });
         // A divided end holds one to four of the Zille cities (all four after the treaty's Auremina term): no fraction.
         Swap(h, Hegel, "Boot65Some", 65, new[] { 63 }, "Emmerich Hegel (R)", new S(
-            Part: "\"And with your war of conquest in Zille, Rizia is wearing the biggest boot of all. Part of a province is still a conquest.\""),
+            Part: "\"And after your war in Zille, Rizia wears the heaviest boot of all. Carving off part of a province does not " +
+                  "make it less of a conquest.\""),
             new[] { "#86", "#81", "#82", "#94" }, when: $"not ({AllHeld})");
         Swap(h, Hegel, "Boot65All", 65, new[] { 63 }, "Emmerich Hegel (R)", new S(
-            Part: "\"And with your war of conquest in Zille, Rizia is wearing the biggest boot of all. A province taken by war and kept by treaty is still a conquest.\""),
+            Part: "\"And after your war in Zille, Rizia wears the heaviest boot of all. Taking a province by force and stamping " +
+                  "a treaty on it is still conquest.\""),
             new[] { "#86", "#81", "#82", "#94" }, when: AllHeld);
         Swap(h, Hegel, "Boot64", 64, new[] { 62 }, "Emmerich Hegel (R)",
             new S(
-                Ongoing: "\"And with two wars of conquest, one in Pales and one in Zille, Rizia is wearing the biggest boot of all.\"",
-                Lib: "\"And with two wars of conquest, one in Pales and one in Zille, Rizia is wearing the biggest boot of all.\"",
-                Part: "\"And with two wars of conquest, one in Pales and one in Zille, Rizia is wearing the biggest boot of all.\"",
-                Lost: "\"And with two wars, one in Pales and one in Zille that you lost, Rizia is still wearing the biggest boot of all.\""),
+                Ongoing: "\"Two wars of conquest, Pales and Zille both. Nobody on this continent wears a heavier boot than Rizia.\"",
+                Lib: "\"Pales and Zille both. Two wars of conquest, Mr. Toras, and Rizia wears the heaviest boot of all.\"",
+                Part: "\"Two wars of conquest, in Pales and in Zille. Dress it up however you like, Rizia wears the heaviest boot " +
+                      "of all.\"",
+                Lost: "\"Losing in Zille changes nothing when you also dragged Pales to war. Two wars, Mr. Toras: Rizia still " +
+                      "wears the heaviest boot of all.\""),
             new[] { "#86", "#78", "#81", "#82", "#94" });
 
         // The strait was bought with a fifty-year lease of Caleqabiz (SupplyAlvarez): there is no island left to offer the CSP.
@@ -88,10 +93,12 @@ internal static class SweepLateTalk
             Vanilla.Require(Hegel, gate, $"not ({leased})");
         }
 
-        h.Line("Leased106", "Emmerich Hegel (R)", "\"You expect me to believe that, after you leased your island to Lespia for fifty years?\"",
+        h.Line("Leased106", "Emmerich Hegel (R)", "\"You expect me to swallow that after handing Lespia a fifty-year lease on " +
+                                                  "your own island?\"",
             new[] { "#110" }, condition: And(leased, "Variable[\"RiziaDLC.Policy_Diplomacy_Caleqabiz_LespiaATO\"] ~= true"), hooks: Talk.From(106));
         h.Logic("Leased140", new[] { "#76" }, condition: And(leased, "Variable[\"RiziaDLC.Policy_Diplomacy_Caleqabiz_LespiaATO\"] ~= true"), hooks: Talk.From(140));
-        h.Line("Leased144", "Emmerich Hegel (R)", "\"You leased your own island to Lespia for fifty years. No offer under the sun would convince me.\"",
+        h.Line("Leased144", "Emmerich Hegel (R)", "\"Fifty years you gave Lespia on your own island. Save your offers: nothing " +
+                                                  "under the sun would sway me.\"",
             new[] { "#129" }, condition: And(leased, "Variable[\"RiziaDLC.Policy_Diplomacy_Caleqabiz_LespiaATO\"] ~= true"), hooks: Talk.From(144));
         h.Register();
 
@@ -99,9 +106,9 @@ internal static class SweepLateTalk
         // fought; once it is over he has other things on his mind.
         var m = new Talk(Mitz, "ZilleWar.SL.T9.Mitz.");
         Swap(m, Mitz, "Waste", 285, new[] { 284 }, R, new S(
-            Lib: "\"I'm ready for Morella to stop wasting my time. I have a province to rebuild.\"",
-            Part: "\"I'm ready for Morella to stop wasting my time. I have a garrison in Zille to answer for.\"",
-            Lost: "\"I'm ready for Morella to stop wasting my time. I have enough to answer for at home.\""),
+            Lib: "\"Enough games from Morella. I have a whole province to put back together.\"",
+            Part: "\"Let Morella stop stalling. I have a garrison sitting in Zille that I have to answer for.\"",
+            Lost: "\"I've had enough of Morella stalling. I have plenty waiting to answer for back home.\""),
             new[] { "#290" });
         m.Register();
     }
@@ -113,7 +120,8 @@ internal static class SweepLateTalk
         // Lucita's news: vanilla only remembers the Pales war or a referendum fight in Zille. (Only while Zille is fought, which
         // can no longer happen in Turn 10: the war ended years before her pregnancy.)
         var a = new Talk(Announcement, "ZilleWar.SL.T10.Announce.");
-        a.Line("ZilleBlur", "Lucita Azaro", "\"Time's been a blur since the war in Zille began. I thought I was throwing up from nerves.\"",
+        a.Line("ZilleBlur", "Lucita Azaro", "\"The weeks have blurred together since the war in Zille began. Here I was, blaming " +
+                                            "the nausea on nerves.\"",
             new[] { "#37" }, condition: And(Ongoing, NoPalesWar), hooks: Talk.From(46));
         a.Register();
 
@@ -123,37 +131,48 @@ internal static class SweepLateTalk
         // toast (vanilla 514, "Camp Domus").
         var g = new Talk(Gather, "ZilleWar.SL.T10.Gather.");
         string noPalesVictory = "Variable[\"RiziaDLC.Pales_War\"] == true and Variable[\"RiziaDLC.War_Objective_Captured_Pales\"] ~= true and Variable[\"RiziaDLC.War_WehlenJoined\"] ~= true";
-        g.Line("ToastOn", "Taddeus Azaro", "\"Happy birthday, Your Royal Highness. Your strength is an inspiration to our men and women at the Zille front.\"",
+        g.Line("ToastOn", "Taddeus Azaro", "\"Happy birthday, Your Royal Highness. Our men and women out on the Zille front look " +
+                                           "to your grit and stand taller for it.\"",
             new[] { "#41", "#39", "#533" }, condition: And(Ongoing, noPalesVictory), hooks: Talk.From(506));
-        g.Line("ToastLib", "Taddeus Azaro", "\"Happy birthday, Your Royal Highness. Your strength carried our troops all the way home to Zille.\"",
+        g.Line("ToastLib", "Taddeus Azaro", "\"Happy birthday, Your Royal Highness. It was your spirit that marched our troops " +
+                                            "all the way home to Zille.\"",
             new[] { "#41", "#39", "#533" }, condition: And(Lib, noPalesVictory), hooks: Talk.From(506));
-        g.Line("ToastPart", "Taddeus Azaro", "\"Happy birthday, Your Royal Highness. Your strength is an inspiration to our men and women serving in Zille.\"",
+        g.Line("ToastPart", "Taddeus Azaro", "\"Happy birthday, Your Royal Highness. Our men and women still on duty in Zille " +
+                                             "take heart from a spine like yours.\"",
             new[] { "#41", "#39", "#533" }, condition: And(Part, noPalesVictory), hooks: Talk.From(506));
         Swap(g, Gather, "Carlos514", 514, new[] { 513 }, "Carlos Robles Azaro", new S(
-                Lib: "\"Happy birthday, Your Royal Highness. Your strength is an inspiration to the men and women who brought Zille home.\"",
-                Part: "\"Happy birthday, Your Royal Highness. Your strength is an inspiration to our men and women serving in Zille.\""),
+                Lib: "\"Happy birthday, Your Royal Highness. Every man and woman who brought Zille home took strength from your " +
+                     "example.\"",
+                Part: "\"Happy birthday, Your Royal Highness. Our men and women serving in Zille still look to your steady example.\""),
             new[] { "#38", "#530", "#515" }, when: NoPalesWar);
         g.Register();
 
         // The Hearing of Petitions: the Zille war is part of every soldier's case.
         var p = new Talk(Petitions, "ZilleWar.SL.T10.Petitions.");
-        p.Line("TaddeusZille", "Taddeus Azaro", "\"Do not forget that it was my soldiers who carried your banner into Zille.\"",
+        p.Line("TaddeusZille", "Taddeus Azaro", "\"Your banner flies over Zille because my soldiers carried it there. Do not forget " +
+                                                "it.\"",
             new[] { "#333" }, condition: And(Lib, PalesNotWon), hooks: Talk.From(343));
-        p.Line("TitusZille", "Titus Gordion", "\"You trusted House Azaro, and they led our army to defeat in Zille. I swear that would never have happened under my watch.\"",
+        p.Line("TitusZille", "Titus Gordion", "\"You handed the army to House Azaro, and they marched it straight into defeat " +
+                                              "in Zille. Under my command, that would never have happened.\"",
             new[] { "#355" }, condition: And(Lost, PalesNotLost, "Variable[\"RiziaDLC.Council_Security_Titus\"] ~= true"), hooks: Talk.From(351));
         Swap(p, Petitions, "Someday", 276, new[] { 439 }, "Taddeus Azaro", new S(
-                Part: "\"The line in Zille will not hold forever, sire. When it breaks, I am ready to die a thousand deaths for my proud kingdom.\"",
-                Lost: "\"Zille is not finished with us, sire, nor we with it. When war comes again, I am ready to die a thousand deaths for my proud kingdom.\""),
+                Part: "\"That line in Zille is borrowed time, sire. The day it snaps, I will gladly die a thousand deaths for " +
+                      "this proud kingdom.\"",
+                Lost: "\"Zille is an open wound, sire. When the next war comes to settle it, I am ready to die a thousand deaths " +
+                      "for my proud kingdom.\""),
             new[] { "#333" });
         p.Register();
 
         // House Azaro's spare unit: vanilla says "no wars on the horizon" whenever the Pales war is not on.
         var az = new Talk(Azaro, "ZilleWar.SL.T10.Azaro.");
         Swap(az, Azaro, "Unit", 273, new[] { 134 }, "Taddeus Azaro", new S(
-            Ongoing: "\"We can offer a unit from our provincial army. The rest of our men are in Zille, but these have been begging for something to do.\"",
-            Lib: "\"We can offer a unit from our provincial army. They came home from Zille with their blood still up, and they've been looking for a fight.\"",
-            Part: "\"We can offer a unit from our provincial army. Many of our regiments are still garrisoned in Zille, but I can spare one.\"",
-            Lost: "\"We can offer a unit from our provincial army. They came back from Zille with something to prove.\""),
+            Ongoing: "\"I can spare a unit from our provincial army. Most of our men are tied up in Zille, and this lot has been " +
+                     "itching for real work.\"",
+            Lib: "\"Take a unit from our provincial army. They marched back from Zille with their blood hot and nothing to swing " +
+                 "at since.\"",
+            Part: "\"We can lend you a unit from our provincial army. Plenty of our regiments are still stuck on garrison duty " +
+                  "in Zille, but I can shake one loose.\"",
+            Lost: "\"Take a unit from our provincial army. They came home from Zille angry, with plenty left to prove.\""),
             new[] { "#117", "#268", "#213" });
         az.Register();
 
@@ -161,33 +180,41 @@ internal static class SweepLateTalk
         // Pales war, a weak army hears 1144 and a strong one 1140, neither of which knows about Zille.
         var hod = new Talk(Hod, "ZilleWar.SL.T10.Hod.");
         Swap(hod, Hod, "Setback", 1144, new[] { 1142 }, "Lucita Azaro", new S(
-            Lib: "\"Zille cost us more men and machines than we admit in public. But with the establishment of this headquarters, we could rebuild our military strength and set us on that path.\"",
-            Part: "\"Zille cost us more men and machines than we admit in public. But with the establishment of this headquarters, we could rebuild our military strength and set us on that path.\"",
-            Lost: "\"Losing Zille set us back considerably. But with the establishment of this headquarters, we could rebuild our military strength and set us on that path.\""),
+            Lib: "\"Taking Zille bled us of more men and machines than the palace cares to announce. Give us this headquarters, " +
+                 "and we rebuild our strength and get back on that path.\"",
+            Part: "\"The fighting in Zille cost us more men and machines than we dare admit outside this room. With this headquarters, " +
+                  "we rebuild our strength and put ourselves back on that path.\"",
+            Lost: "\"Losing Zille gutted our momentum; there's no polite way to dress it up. Still, with this headquarters, we " +
+                  "can rebuild the military and get back on that path.\""),
             new[] { "#1151" }, when: NoPalesWarEver);
         Swap(hod, Hod, "Strong", 1140, new[] { 1138 }, "Lucita Azaro", new S(
-            Lost: "\"Zille did not go our way, but the Rizian Armed Forces are still strong, and the Delegates are out of our way... we could make it happen tomorrow.\""),
+            Lost: "\"Zille went sideways, yes, but the Rizian Armed Forces still have teeth, and with the Delegates out of the " +
+                  "way... we could make it happen tomorrow.\""),
             new[] { "#1132" });
         hod.Register();
 
         // Daria on giving Zille to Brenas, months after the army took it.
         var rf = new Talk(Reform, "ZilleWar.SL.T10.Reform.");
         Swap(rf, Reform, "Unstable", 875, new[] { 878 }, "Daria de Rava", new S(Lib:
-            "\"That's not something I can promise either, Your Majesty. Zille is still far too unstable for yet another ownership change. The scars of the war have barely healed.\""),
+            "\"I cannot offer you that promise either, Your Majesty. The ground in Zille has barely cooled since the fighting, " +
+            "and the province is far too fragile to change hands yet again.\""),
             new[] { "#876" });
         rf.Register();
 
         // The reform mural on the motorcade route: someone added a soldier to its Zille.
         var pm = new Talk(PrimeMinister, "ZilleWar.SL.T10.PM.");
-        pm.Line("Soldier", Narr, "Over the painted harbor of Zille, someone had added a single Rizian soldier. Someone else had already painted over his rifle.",
+        pm.Line("Soldier", Narr, "I caught a lone Rizian soldier added over the painted harbor of Zille. Someone else had already " +
+                                 "painted out his rifle.",
             new[] { "#272" }, condition: Lib, hooks: Talk.From(271));
         pm.Register();
 
         // The Pales victory parade: the regiments back from Zille march too (vanilla 204 shows Wehzek troops instead).
         var pa = new Talk(Parade, "ZilleWar.SL.T10.Parade.");
-        pa.Line("ZilleWon", Narr, "Behind them marched the regiments that had fought in Zille, new battle honors stitched onto their colors. The crowd cheered them even louder.",
-            new[] { "#60" }, condition: Lib, hooks: Talk.From(203));
-        pa.Line("ZillePart", Narr, "Behind them marched the regiments back from Zille, fewer than had gone. Their colors were still stained from the line, and the crowd cheered them quietly.",
+        pa.Line("ZilleWon", Narr, "Behind them came the Zille regiments, fresh battle honors bright on their colors. The roar " +
+                                  "from the crowd swelled a notch higher as they passed.",
+            new[] { "#60" }, condition: Lib, hooks: Talk.From(203), script: "PlaySoundEffect(\"CheerCrowd\");");
+        pa.Line("ZillePart", Narr, "Behind them came the regiments back from Zille, thinner in the ranks than when they had marched " +
+                                   "out. Their colors still carried the stain of the line, and the crowd's cheers fell quiet.",
             new[] { "#60" }, condition: Part, hooks: Talk.From(203));
         pa.Line("ZilleLost", Narr, "Behind them marched the regiments that had fought in Zille. The cheering faltered for a moment, then picked up again, a little too loudly.",
             new[] { "#60" }, condition: Lost, hooks: Talk.From(203));
@@ -202,29 +229,38 @@ internal static class SweepLateTalk
 
         // Carlos Azaro's recommendation on the Rumburg-Sordland war: vanilla only remembers Rumburgian help in Pales.
         Swap(f, ForeignAffairs, "Rumburg", 804, new[] { 802 }, Narr, S.All(
-            "\"Queen Beatrice's help in Zille came when no one else would lift a finger, and Datefort has not forgotten it. It is my recommendation that we return the favor before she has to ask.\""),
+            "\"When no one else would lift a finger for us in Zille, Queen Beatrice came through, and Datefort remembers its debts. " +
+            "My recommendation is that we repay the favor before she has to call it in.\""),
             new[] { "#309" }, when: RumburgHelped);
 
         // Zille liberated: the report on its reintegration says nothing about the war that brought it back.
         f.Line("Damage", Narr,
-            "\"The harbor district of Zille city is still being rebuilt after the fighting, and Wraclawitz has yet to accept that the province is gone. Wehzek radio still calls our administration an occupation.\"",
+            "\"Crews are still clearing and rebuilding Zille city's harbor district after the fighting, while Wraclawitz refuses " +
+            "to admit the province is lost. Over the border, Wehzek radio still calls our administration an occupation.\"",
             new[] { "Prisoners", "PrisonersTreaty", "#228" }, condition: Lib, hooks: Talk.From(217, 218));
-        f.Line("Prisoners", Narr, "\"The Wehzek prisoners of war in our camps still wait on an exchange that President Smolak refuses to discuss.\"",
+        f.Line("Prisoners", Narr, "\"Our camps still hold Wehzek prisoners of war waiting on an exchange that President Smolak " +
+                                  "won't even sit down to discuss.\"",
             new[] { "#228" }, condition: $"{V(LateT8.VarPrisoners)} == \"held\" and {V(ZilleTreaty.VarSigned)} ~= true");
-        f.Line("PrisonersTreaty", Narr, "\"The Wehzek prisoners in our camps will go home as Wehlen pays what it owes under the Treaty of Kreleck.\"",
+        f.Line("PrisonersTreaty", Narr, "\"The Wehzek prisoners in our camps are set to go home in step with Wehlen's payments " +
+                                        "under the Treaty of Kreleck.\"",
             new[] { "#228" }, condition: $"{V(LateT8.VarPrisoners)} == \"held\" and {V(ZilleTreaty.VarSigned)} == true");
 
         // The military report.
         Swap(f, ForeignAffairs, "Buildup", 341, new[] { 344 }, Narr, new S(Lib:
-            "\"At the same time, your reign has overseen a formidable military buildup that has solidified Rizia’s position as a regional power. The speed of the Zille campaign has not gone unnoticed in Valgsland or Lespia.\""),
+            "\"At the same time, your reign's military buildup has put Rizia squarely in the ranks of the region's serious powers. " +
+            "Both Valgsland and Lespia took quiet note of how quickly the Zille campaign was settled.\""),
             new[] { "#347" });
         Swap(f, ForeignAffairs, "Weak", 342, new[] { 345 }, Narr, new S(Lost:
-            "\"At the same time, Rizia’s diminished military capabilities, and the failure in Zille, have led to a perception of vulnerability. Few nations still believe in our peaceful intentions, and fewer in our ability to defend our interests.\""),
+            "\"At the same time, a hollowed-out army and the defeat in Zille have left Rizia looking exposed. Hardly anyone abroad " +
+            "buys our talk of peaceful intentions now, and fewer still think we have the muscle to defend our interests.\""),
             new[] { "#357" });
         Swap(f, ForeignAffairs, "Intentions", 348, new[] { 342 }, Narr, new S(
-            Ongoing: "\"After Zille, none of our neighbors doubts our intentions. They doubt our ability to defend our interests.\"",
-            Lib: "\"After Zille, our neighbors take our army seriously. Some still doubt our intentions, and none can ignore our guns.\"",
-            Part: "\"After Zille, none of our neighbors doubts our intentions. They doubt our ability to defend our interests.\""),
+            Ongoing: "\"After Zille, our neighbors no longer wonder what we intend. They wonder whether we have the strength to " +
+                     "defend our interests.\"",
+            Lib: "\"After Zille, nobody in the neighborhood laughs off our army. A few still question our intentions, but none " +
+                 "can afford to ignore our guns.\"",
+            Part: "\"After Zille, no neighbor has any illusions about our intentions. What they question now is our ability to " +
+                  "defend our interests.\""),
             new[] { "#357" });
         f.Register();
     }
@@ -234,67 +270,89 @@ internal static class SweepLateTalk
     private static void RegisterEndings()
     {
         var c = new Talk(Continued, "ZilleWar.SL.End.Continued.");
-        const string baton = "\nThe orchestra conductor lifted his baton, awaiting your signal.";
+        const string baton = "\nThe orchestra conductor raised his baton, eyes fixed on you for the nod.";
         Swap(c, Continued, "Praise", 625, new[] { 623 }, Narr, new S(
-            Ongoing: "The hall filled with silence as Lucita stepped forward and praised Rizia's troops for their bravery and service, and asked the hall to remember the men still fighting in Zille." + baton,
-            Lib: "The hall filled with silence as Lucita stepped forward and praised Rizia's troops for their bravery and service, and named the regiments that took Zille harbor, one by one." + baton,
-            Part: "The hall filled with silence as Lucita stepped forward and praised Rizia's troops for their bravery and service, and named the regiments that held Zille harbor, one by one." + baton,
-            Lost: "The hall filled with silence as Lucita stepped forward and praised Rizia's troops for their bravery and service, and asked the hall to remember the men who never came back from Zille." + baton),
+            Ongoing: "A hush fell across the hall as Lucita stepped forward, honoring Rizia's troops for their courage and service, " +
+                     "then asking the room to remember the men still fighting in Zille." + baton,
+            Lib: "The chatter died away as Lucita stepped forward, praising Rizia's soldiers for their courage and service before " +
+                 "reading out, one by one, the regiments that took Zille harbor." + baton,
+            Part: "The hall went quiet as Lucita stepped forward, praising Rizia's soldiers for their bravery and service before " +
+                  "naming, one by one, the regiments that held Zille harbor." + baton,
+            Lost: "A heavy quiet fell over the hall as Lucita stepped forward, commending Rizia's troops for their bravery and " +
+                  "service before asking the room to remember the men who never came home from Zille." + baton),
             new[] { "#621" });
         c.Register();
 
         var d = new Talk(Death, "ZilleWar.SL.End.Death.");
-        const string last = "\nIn your last moments, you thought it was...";
+        const string last = "\nWith your last breath, you thought it was...";
         Swap(d, Death, "Beach", 93, new[] { 91 }, Narr, new S(
-            Ongoing: "You blinked and you were a child again, running on the Zille beach, a beach your soldiers were still fighting for. You were holding up a Rizian flag, its colors bold against the blue sky." + last,
-            Lib: "You blinked and you were a child again, running on the Zille beach, the same beach your soldiers would one day storm. You were holding up a Rizian flag, its colors bold against the blue sky." + last,
-            Part: "You blinked and you were a child again, running on the Zille beach, the same beach your soldiers would one day storm. You were holding up a Rizian flag, its colors bold against the blue sky." + last,
-            Lost: "You blinked and you were a child again, running on the Zille beach, a beach your soldiers would one day die trying to reach. You were holding up a Rizian flag, its colors bold against the blue sky." + last),
+            Ongoing: "You blinked and were a child again, racing across the Zille beach your soldiers were still fighting for. " +
+                     "You held a Rizian flag high, its colors bright against the blue sky." + last,
+            Lib: "You blinked and were a child again, racing across the Zille beach your soldiers would one day storm. You held " +
+                 "a Rizian flag aloft, its colors fierce and bright against the blue sky." + last,
+            Part: "You blinked and were a child again, running along the Zille beach your soldiers would one day storm. A Rizian " +
+                  "flag streamed from your hand, its colors stark against the open blue sky." + last,
+            Lost: "You blinked and were a child again, running along the Zille beach your soldiers would one day die trying to " +
+                  "reach. In your hand, a Rizian flag flared bright against the blue sky." + last),
             new[] { "#40", "#41", "#42" });
         d.Register();
 
         var p = new Talk(Prison, "ZilleWar.SL.End.Prison.");
-        p.Line("ZilleLib", Narr, "A guard let slip that the new government had kept Zille. Your one victory had outlived your reign.",
+        p.Line("ZilleLib", Narr, "A loose-lipped guard told you the new government had kept Zille. At least your one victory outlived " +
+                                 "your crown.",
             new[] { "#304" }, condition: Lib, hooks: Talk.From(340));
-        p.Line("ZillePart", Narr, "A guard let slip that the armistice line in Zille still held, and that the new government had kept Zille city. Nobody told you what they had promised Wehlen for it.",
+        p.Line("ZillePart", Narr, "Word slipped from a guard that the armistice line in Zille still held, with Zille city still " +
+                                  "in the new government's hands. Whatever they had promised Wehlen in return, no one bothered " +
+                                  "to tell you.",
             new[] { "#304" }, condition: And(Part, $"Variable[\"{ZilleTreaty.VarKind}\"] ~= \"border\""), hooks: Talk.From(340));
-        p.Line("ZillePartBorder", Narr, "A guard let slip that the border you signed at Mave Nortus still held, and that the new government had kept Zille city. Nobody had asked your opinion of it.",
+        p.Line("ZillePartBorder", Narr, "A guard let slip that the border you signed at Mave Nortus still held and Zille city " +
+                                        "remained under the new government. Naturally, nobody came down to ask what you thought " +
+                                        "of it.",
             new[] { "#304" }, condition: And(Part, $"Variable[\"{ZilleTreaty.VarKind}\"] == \"border\""), hooks: Talk.From(340));
         string kind = $"Variable[\"{ZilleTreaty.VarKind}\"]";
         string signedT = $"Variable[\"{ZilleTreaty.VarSigned}\"] == true";
-        p.Line("ZilleLost", Narr, "A guard let slip that the new government had recognized Wehzek sovereignty over Zille. Nobody in the prison had been surprised.",
+        p.Line("ZilleLost", Narr, "Word reached you through a guard that the new government had recognized Wehzek sovereignty " +
+                                  "over Zille. Behind these walls, it surprised no one.",
             new[] { "#304" }, condition: And(Lost, WarFlags.L(LateT9.VarRecognized), $"{kind} ~= \"recognized\""), hooks: Talk.From(340));
-        p.Line("ZilleLostTreaty", Narr, "A guard let slip that the new government had recognized Wehzek sovereignty over Zille. The terms were signed in Wraclawitz, in a palace hung with Wehzek flags, and nobody in the prison had been surprised.",
+        p.Line("ZilleLostTreaty", Narr, "A guard let slip that the new government had signed away Zille, recognizing Wehzek sovereignty " +
+                                        "in a Wraclawitz palace draped in Wehzek flags. Not a single soul in the prison looked " +
+                                        "surprised.",
             new[] { "#304" }, condition: And(Lost, $"{kind} == \"recognized\""), hooks: Talk.From(340));
-        p.Line("ZilleLostTerms", Narr, "A guard let slip that the King had signed Wehzek terms in Wraclawitz and kept his claim to Zille on paper. Nobody in the prison believed the claim would last.",
+        p.Line("ZilleLostTerms", Narr, "Word came through a guard that the King had put his name to Wehzek terms in Wraclawitz " +
+                                       "while keeping the claim to Zille on paper. Nobody in the prison gave that paper much of " +
+                                       "a future.",
             new[] { "#304" }, condition: And(Lost, WarFlags.LNot(LateT9.VarRecognized), $"{kind} == \"terms\""), hooks: Talk.From(340));
-        p.Line("ZilleLostNo", Narr, "A guard let slip that the new government had stopped talking about Zille. Nobody had signed anything, and nobody had asked for the province back.",
+        p.Line("ZilleLostNo", Narr, "A guard mentioned in passing that the new government no longer spoke of Zille at all. Nothing " +
+                                    "had been signed, and no one was asking for the province back.",
             new[] { "#304" }, condition: And(Lost, WarFlags.LNot(LateT9.VarRecognized), $"not ({signedT})"), hooks: Talk.From(340));
         p.Register();
 
         // The Turn 11 speech has a Zille line only when Zille came back.
         var s = new Talk(Speech, "ZilleWar.SL.End.Speech.");
-        s.Choice("LostHonest", "\"I will not pretend that Zille was won. But I will never pretend that it was not worth fighting for.\"",
+        s.Choice("LostHonest", "\"I will not stand here and pretend we won Zille. Nor will I ever tell you it was not worth fighting " +
+                               "for.\"",
             new[] { "#203" }, condition: Lost, hooks: Talk.From(163));
-        s.Choice("LostOwn", "\"We tried to bring Zille home, and we failed. That failure is mine, not our soldiers'.\"",
+        s.Choice("LostOwn", "\"We fought to bring Zille home and came up short. Put that failure on my crown, not on our soldiers.\"",
             new[] { "#203" }, condition: Lost, hooks: Talk.From(163));
         // Part: an armistice line, or a border signed at the treaty; every city Rizian after the treaty's Auremina term.
         string partSome = And(Part, $"not ({AllHeld})");
         string partLine = And(partSome, $"not ({BorderKind})");
         string partBorder = And(Part, BorderKind);
-        const string cityText = "\"Zille city is Rizian again. The rest of Zille will follow, in time.\"";
-        const string lineText = "\"Our soldiers brought Zille city home. The armistice line will not last forever.\"";
-        const string borderText = "\"Our soldiers brought Zille city home, and I signed the border that keeps it ours.\"";
-        const string allText = "\"Every city of Zille is Rizian again, won by our soldiers and kept at the table.\"";
+        const string cityText = "\"Zille city is Rizian again. In time, the rest of the province will come home too.\"";
+        const string lineText = "\"Our soldiers bled to bring Zille city home. That armistice line will not stand forever.\"";
+        const string borderText = "\"Our soldiers brought Zille city back, and my signature fixed the border that keeps it Rizian.\"";
+        const string allText = "\"Every city in Zille stands under our flag again, won by our soldiers and locked in at the table.\"";
         s.Choice("PartCity", cityText, new[] { "#203" }, condition: partSome, hooks: Talk.From(163));
         s.Choice("PartLine", lineText, new[] { "#203" }, condition: partLine, hooks: Talk.From(163));
         s.Choice("PartBorder", borderText, new[] { "#203" }, condition: partBorder, hooks: Talk.From(163));
         s.Choice("AllHeld", allText, new[] { "#203" }, condition: AllHeld, hooks: Talk.From(163));
         foreach ((string sfx, int from) in new[] { ("B", 177), ("C", 668) })
         {
-            s.Choice("LostHonest" + sfx, "\"I will not pretend that Zille was won. But I will never pretend that it was not worth fighting for.\"",
+            s.Choice("LostHonest" + sfx, "\"I will not stand here and pretend we won Zille. Nor will I ever tell you it was not " +
+                                         "worth fighting for.\"",
                 new[] { "#178" }, condition: Lost, hooks: Talk.From(from));
-            s.Choice("LostOwn" + sfx, "\"We tried to bring Zille home, and we failed. That failure is mine, not our soldiers'.\"",
+            s.Choice("LostOwn" + sfx, "\"We fought to bring Zille home and came up short. Put that failure on my crown, not on " +
+                                      "our soldiers.\"",
                 new[] { "#178" }, condition: Lost, hooks: Talk.From(from));
             s.Choice("PartCity" + sfx, cityText, new[] { "#178" }, condition: partSome, hooks: Talk.From(from));
             s.Choice("PartLine" + sfx, lineText, new[] { "#178" }, condition: partLine, hooks: Talk.From(from));

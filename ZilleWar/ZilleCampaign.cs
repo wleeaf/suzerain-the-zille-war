@@ -47,9 +47,12 @@ internal static class ZilleCampaign
 
     public static readonly ObjectiveInfo[] Objectives =
     {
-        new(Objective.Harbor, "the battle for Zille", "Zille", "Drive down the river to the Gulf of Moridia and take the city of Zille and its harbor.", new[] { "Zille" }),
-        new(Objective.Wall, "the battle for Auremina", "Auremina", "Break into the hills and take Auremina and its gold mines.", new[] { "Auremina" }),
-        new(Objective.Ports, "the battle for the ports", "Isor and Nanta", "Take the ports of Isor and Nanta and cut Wehlen's last lifelines across the strait.", new[] { "Isor", "Nanta" }),
+        new(Objective.Harbor, "the battle for Zille", "Zille", "Strike down the river to the Gulf of Moridia. Seize the city of " +
+                                                               "Zille, harbor and all.", new[] { "Zille" }),
+        new(Objective.Wall, "the battle for Auremina", "Auremina", "Punch into the hills: claim Auremina, and its gold mines with " +
+                                                                   "it.", new[] { "Auremina" }),
+        new(Objective.Ports, "the battle for the ports", "Isor and Nanta", "Sever Wehlen's last lifelines across the strait by " +
+                                                                           "capturing the ports of Isor and Nanta.", new[] { "Isor", "Nanta" }),
     };
 
     // ---- one operation in three phases, like vanilla's Golden Shield: Phase I on Turn 4, II on Turn 5, III on Turn 6.
@@ -97,6 +100,7 @@ internal static class ZilleCampaign
             Variables.Register(PlayerDeadVar(k));
             Variables.Register(ReportTextVar(k));
             Variables.Register(PhaseOfVar(k));
+            Variables.Register(StaffVar(k));
             foreach (string v in new[] { PartialVar(k), GainedVar(k), LostVar(k), AimVar(k), GainsVar(k), LossesVar(k) })
             {
                 Variables.Register(v);
@@ -114,6 +118,8 @@ internal static class ZilleCampaign
     public static string ResultVar(int k) => k == 0 ? "ZilleWar.War_Zille_Operation_Won" : $"ZilleWar.War_Zille_Operation{k}_Won";
     public static string EnemyDeadVar(int k) => $"ZilleWar.War_Zille_Operation{k}_TotalEnemy_Dead";
     public static string PlayerDeadVar(int k) => $"ZilleWar.War_Zille_Operation{k}_TotalPlayer_Dead";
+    /// <summary>Bool: the k-th phase was fought by the General Staff under the King's full authority (no war map; <see cref="AutoResolve"/>).</summary>
+    public static string StaffVar(int k) => $"ZilleWar.War_Zille_Operation{k}_Staff";
 
     // ---- what each phase did, city by city (set in OnPhaseEnded; read by the reports, the press, the councils and the calls)
     /// <summary>Bool: the k-th phase took part of a two-city aim but not all of it (e.g. Nanta, not Isor).</summary>
@@ -396,7 +402,9 @@ internal static class ZilleCampaign
     /// objective is taken; a phase that misses its aim is a setback, and the next phase goes for the same aim. Safe to call
     /// twice for the same phase (the engine's finish and end-of-phase hooks both call it on the last phase).
     /// </summary>
-    public static void OnPhaseEnded()
+    /// <param name="resolved">The front at the phase's end when it was not fought on the war map (the General Staff's
+    /// auto-resolve): used instead of reading the live map, which may still hold an older phase's tiles.</param>
+    public static void OnPhaseEnded(Dictionary<string, bool> resolved = null)
     {
         (int k, Objective objective, int phase) = CurrentOperation();
         if (k <= 0 || Variables.GetInt(VarPhaseDone) >= k)
@@ -406,9 +414,20 @@ internal static class ZilleCampaign
 
         Variables.Set(VarPhaseDone, k);
         Dictionary<string, bool> owners = CurrentOwners();
-        WarTileManager tm = Managers.Instance?.WarTileManager;
+        WarTileManager tm = resolved == null ? Managers.Instance?.WarTileManager : null;
         int read = 0;
-        if (tm?.allTiles != null)
+        if (resolved != null)
+        {
+            foreach ((string n, bool ours) in resolved)
+            {
+                if (owners.ContainsKey(n))
+                {
+                    owners[n] = ours;
+                    read++;
+                }
+            }
+        }
+        else if (tm?.allTiles != null)
         {
             foreach (WarTile t in tm.allTiles)
             {

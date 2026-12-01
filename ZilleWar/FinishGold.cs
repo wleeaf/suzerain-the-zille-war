@@ -41,61 +41,76 @@ internal static class FinishGold
         // Hugo raises it in a Zille war too (vanilla 279: Pales_War only).
         t.Logic("Open", new[] { "#281" }, condition: Zille, hooks: Talk.From(278));
         t.Variant("Powers", 283, new[] { 282 }, ZilleOver, Hugo,
-            "\"The emergency powers the Crown took for the war in Zille have not yet been lifted. Under them, the Crown may nationalize any " +
-            "corporation deemed essential to the defense and security of the realm.\"", new[] { "#286" });
+            "\"Conveniently, the emergency powers claimed for the war in Zille have yet to be lifted. While they stand, the Crown " +
+            "may nationalize any corporation we deem essential to the realm's defense and security.\"", new[] { "#286" });
 
         // The gold of Auremina.
         string[] menu = { "Ties", "#289", "#294" };
         t.Line("GoldRrg", Hugo,
-            "\"Particularly now that we have handed it the Auremina concession. Mr. Montoro would be digging up the gold our soldiers paid for, and selling it to whoever pays best.\"",
+            "\"All the more so now that we have handed his firm the Auremina concession. Our soldiers paid for that gold; Mr. " +
+            "Montoro would happily dig it up and auction it to the highest bidder.\"",
             menu, condition: And(Zille, Gold("rrg")), hooks: Talk.From(286));
         t.Line("GoldCrown", Hugo,
-            "\"The Crown already holds the Auremina mines. What it lacks are the engineers, the pumps and the refinery in Bronaz. All three belong to Mr. Montoro.\"",
+            "\"The Crown already holds the Auremina mines, yet we lack the means to work them. The engineers, the pumps, the refinery " +
+            "in Bronaz: Mr. Montoro holds all three.\"",
             menu, condition: And(Zille, Gold("crown")), hooks: Talk.From(286));
         t.Line("GoldSazon", Hugo,
-            "\"House Sazon has the Auremina mines now. Mr. Montoro has the pumps, the engineers and the only refinery in Rizia that can take Zille ore. One of the two, at least, ought to answer to the Crown.\"",
+            "\"House Sazon already holds the Auremina mines, while Mr. Montoro controls the pumps, the engineers, and the only " +
+            "refinery in Rizia that can take Zille ore. Surely one of the two ought to answer to the Crown.\"",
             menu, condition: And(Zille, Gold("sazon")), hooks: Talk.From(286));
         t.Line("GoldPledge", Hugo,
-            "\"Mr. Montoro bought himself first claim on the Auremina mines with a check to the war chest. If his company belongs to the Crown, so does his claim.\"",
+            "\"Mr. Montoro wrote a check to the war chest and fancied he had bought first claim on the Auremina mines. If his " +
+            "company belongs to the Crown, then so does that claim.\"",
             menu, condition: And(Zille, NoGold, Pledged), hooks: Talk.From(286));
         t.Line("GoldWar", Hugo,
-            "\"While our soldiers fight for Zille, Montoro's gold leaves Bronaz every week for vaults in Arcasia. Our war chest has not seen an ounce of it.\"",
+            "\"Our soldiers fight for Zille, and every week Mr. Montoro ships his gold out of Bronaz, straight into vaults in " +
+            "Arcasia. Not a single ounce has touched our war chest.\"",
             menu, condition: And(ZilleOn, NoGold, $"not ({Pledged})"), hooks: Talk.From(286));
         t.Line("GoldBill", Hugo,
-            "\"We are still paying for Zille. Mr. Montoro, as far as I can tell, is not.\"",
+            "\"The rest of us are still paying for Zille. Mr. Montoro, curiously, has escaped the bill.\"",
             menu, condition: And(ZilleOver, NoGold, $"not ({Pledged})"), hooks: Talk.From(286));
 
         // The case against Montoro: Arcasia has no quarrel with us over Zille; Lespia is the question.
         t.Variant("Ties", 287, new[] { 286 }, Zille, R,
-            "\"Rusty does have known ties to Arcasia. And nobody at this table can tell me where his gold went while we were paying for Zille.\"",
+            "\"Rusty's ties to Arcasia are no secret. And not one of you at this table can tell me where his gold went while we " +
+            "were footing the bill for Zille.\"",
             new[] { "Laurento" });
         t.Line("Laurento", Laurento,
-            "\"Arcasia has no love for President Smolak, Your Majesty. If anything, Walker would cheer to see Wehlen humbled. Mr. Montoro's Arcasian friends are bankers, not spies.\"",
+            "\"In fairness, Your Majesty, Arcasia wastes no love on President Smolak. If anything, Walker would applaud seeing " +
+            "Wehlen humbled. Mr. Montoro's Arcasian friends are bankers, not spies.\"",
             Cat(C("Lespia"), C("LespiaFree"), C("Quiet")));
         Councilor(t, "Lespia",
-            "\"Lespia closed the Strait of Kreleck for us, and sent us the bill. Everyone knows they're Arcasia's lapdog. I'd rather Montoro's gold sat in our vaults than became the next thing Mr. Alvarez asks for.\"",
+            "\"Bankers or not, Lespia is Arcasia's lapdog, and everyone here knows it. They shut the Strait of Kreleck for us, " +
+            "then charged us for the privilege. I'd rather lock Montoro's gold in our vaults than see Mr. Alvarez come asking " +
+            "for it next.\"",
             new[] { "#310" }, condition: And(LespiaHelped, $"not {LespiaFree}"));
         Councilor(t, "LespiaFree",
-            "\"Lespia closed the Strait of Kreleck for us, but only because we had Mr. Ramiro's file. Everyone knows they're Arcasia's lapdog. I'd rather Montoro's gold sat in our vaults than became the next thing Mr. Alvarez asks for.\"",
+            "\"Bankers or not, Lespia is Arcasia's lapdog, and everyone here knows it. They only shut the Strait of Kreleck for " +
+            "us because we held Mr. Ramiro's file over them. I'd rather lock Montoro's gold in our vaults than see Mr. Alvarez " +
+            "come asking for it next.\"",
             new[] { "#310" }, condition: And(LespiaHelped, LespiaFree));
         Councilor(t, "Quiet",
-            "\"Lespia hasn't lifted a finger for us in Zille, and everyone knows they're Arcasia's lapdog. Montoro has friends in both capitals. I'd rather his gold sat in our vaults.\"",
+            "\"Bankers or not, Lespia is Arcasia's lapdog, and they haven't lifted a finger for us in Zille. Montoro has friends " +
+            "in both capitals. I'd rather see his gold locked tight in our vaults.\"",
             new[] { "#310" }, condition: $"not ({LespiaHelped}) and (Variable[\"ZilleWar.Lever_Lespia\"] or 0) == 0");
 
         // Paying for the war: after it, or for two of them.
-        t.Variant("PayOver", 288, new[] { 290 }, ZilleOver, R, "\"Someone has to pay for the war in Zille. It may as well be Rusty Montoro.\"", C("Funds"));
-        t.Variant("PayTwo", 288, new[] { 290 }, Two, R, "\"If we want to keep funding two wars, such a measure may be necessary.\"", new[] { "#307" });
+        t.Variant("PayOver", 288, new[] { 290 }, ZilleOver, R, "\"The war in Zille has to be paid for. Rusty Montoro might as " +
+                                                               "well pick up the tab.\"", C("Funds"));
+        t.Variant("PayTwo", 288, new[] { 290 }, Two, R, "\"Two wars bleed a treasury dry. To keep funding both, we may have no " +
+                                                        "choice.\"", new[] { "#307" });
         Councilor(t, "Funds",
-            "\"Thank you for bringing this up, Your Grace. The war in Zille emptied our arsenals, and the money from nationalization would help fill them again.\"",
+            "\"I'm glad you raised this, Your Grace. The war in Zille stripped our arsenals bare, and the funds from nationalization " +
+            "would help refill them.\"",
             new[] { "#308" });
-        t.Variant("CanOver", 292, new[] { 291 }, ZilleOver, R, "\"We can pay for Zille without resorting to such measures.\"", new[] { "#299" });
-        t.Variant("CanTwo", 292, new[] { 291 }, Two, R, "\"We can fund both wars without resorting to such measures.\"", new[] { "#299" });
+        t.Variant("CanOver", 292, new[] { 291 }, ZilleOver, R, "\"The Crown can pay for Zille without going to such lengths.\"", new[] { "#299" });
+        t.Variant("CanTwo", 292, new[] { 291 }, Two, R, "\"The Crown can fund both wars without going to such extremes.\"", new[] { "#299" });
 
         // "We can't afford to pull people from the front lines" once the guns in Zille are quiet.
         Swap(t, Conv, "Manpower", 342, new[] { 330, 333 }, R, new S(
-            Lib: "\"That will take manpower. We need every man we have to hold Zille.\"",
-            Part: "\"That will take manpower. We need every man we have on the line in Zille.\"",
-            Lost: "\"That will take manpower, and the army has not yet recovered from Zille.\""),
+            Lib: "\"That takes manpower I cannot spare. We need every soldier we have to hold Zille.\"",
+            Part: "\"That takes manpower I cannot spare. We need every man we have holding the line in Zille.\"",
+            Lost: "\"And pull the manpower from where? The army still hasn't recovered from Zille.\""),
             new[] { "#346" }, when: NoPales);
         t.Register();
     }
@@ -114,16 +129,20 @@ internal static class FinishGold
         string gold = Variables.GetString(LateT8.VarGold);
         string mines = gold switch
         {
-            "rrg" => "The Auremina concession, granted to the company only weeks ago, passes to the Crown along with it.",
-            "crown" => "With the Auremina mines already in royal hands, the Crown now owns everything from the pits in Zille to the refinery in Bronaz.",
-            "sazon" => "House Sazon, which runs the Auremina mines, is said to be watching closely: the company's refinery in Bronaz is the only one in the country that can take Zille ore.",
+            "rrg" => "With the takeover, the Auremina concession granted to the company only weeks ago now returns straight to " +
+                     "the Crown.",
+            "crown" => "Since the Auremina mines already rest in royal hands, the Crown now commands the whole chain, from the " +
+                       "pits of Zille to the refinery in Bronaz.",
+            "sazon" => "House Sazon, which operates the Auremina mines, is said to be watching the takeover closely: the company's " +
+                       "Bronaz refinery remains the only one in the realm able to handle Zille ore.",
             _ => active
-                ? "Officials at the Treasury say the company's proceeds will go first to the war in Zille."
-                : "Officials at the Treasury say the company's proceeds will go first to the bills left by the war in Zille.",
+                ? "According to Treasury officials, the company's proceeds will go first to sustain the war effort in Zille."
+                : "According to Treasury officials, the company's proceeds will go first toward settling the bills left by the " +
+                  "war in Zille.",
         };
         NewsWire.Publish("Fin_RrgWar", "RH", active ? "Royal Gold Goes to War" : "Royal Gold to Pay the War's Bills", NewsWire.P(
-            "The Palace has confirmed that Rizian Royal Gold is now fully under state control, under the emergency powers the Crown took when " +
-            "the war in Zille began. " + mines,
+            "In a decisive stroke, the Crown has brought Rizian Royal Gold fully under state control, the Palace confirmed, invoking " +
+            "the emergency powers assumed when the war in Zille began. " + mines,
             "\"Gold dug from Rizian soil will pay for Rizian soldiers,\" a Palace spokesman told the Herald. Bankers in Thornbourgh and in Arcasia " +
             "were less enthusiastic, and RRG bonds lost a third of their value by the end of the day."));
     }

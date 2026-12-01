@@ -10,3 +10,5 @@ sweep-partial/
 .vs/
 .vscode/
 dist/
+__pycache__/
+tools/rewrite/work/

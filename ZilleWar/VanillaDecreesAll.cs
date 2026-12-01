@@ -272,12 +272,12 @@ internal static class VanillaDecreesAll
 
     private static void RegisterEconomy()
     {
-        // E9: welfare privatization costs more Authority and cannot follow higher welfare funding; both privatizations cost LS
+        // E9: welfare privatization costs more Authority; both privatizations cost LS (it may stand beside higher welfare
+        // funding: the user wants both open at once)
         const string privatize = "Economy_Interventionism_AllowWelfarePrivatization";
         EnactAppend(privatize, "RiziaDLC.Resources_Authority -= 1;");
         ReplaceError(privatize, "RiziaDLC.Resources_Authority <= 2", "RiziaDLC.Resources_Authority <= 3");
         Cost(privatize, "-4 Authority\n+3 Budget\n+1 Energy Per Turn\n+1 Administrative Balance");
-        EnabledAnd(privatize, "RiziaDLC.Policy_RD_Welfare_IncreasedHealthEducationFunds == false");
         WarDecrees.AddRow("LivingStandards_WelfareDecreesTwo",
             "RiziaDLC.Policy_RD_Economy_AllowWelfarePrivatization == true && RiziaDLC.Policy_RD_Economy_PrivatizeCrownLands == true",
             "RiziaDLC.Country_LivingStandards -= 1;");
@@ -335,11 +335,10 @@ internal static class VanillaDecreesAll
             (0, "RiziaDLC.Country_HouseAzaro <= 5 || RiziaDLC.Country_HouseSazon <= 5 || RiziaDLC.Country_HouseToras <= 5"),
             (-1, "RiziaDLC.Country_HouseAzaro <= -10 || RiziaDLC.Country_HouseSazon <= -10 || RiziaDLC.Country_HouseToras <= -10"));
 
-        // E16: higher welfare funding no longer leaves a hidden -1 on the Administrative Balance; not after privatization
+        // E16: higher welfare funding no longer leaves a hidden -1 on the Administrative Balance
         const string welfare = "Welfare_HealthEducation_IncreaseWelfareFunding";
         EnactAppend(welfare, "RiziaDLC.Budget_Modifier_AdministrativeBalanceSheet += 1;");
         Cost(welfare, "-2 Authority\n-4 Budget\n-3 Budget Per Turn");
-        EnabledAnd(welfare, "RiziaDLC.Policy_RD_Economy_AllowWelfarePrivatization == false");
 
         // E17: the cheap free transport needs an efficient network; the expensive one rebuilds a neglected one
         For("Welfare_FreePublicTransportation").EnabledReplace = "RiziaDLC.Situation_Economy_TransportationSystem_Efficient == true";
@@ -492,6 +491,13 @@ internal static class VanillaDecreesAll
     {
         For(name).EnabledAnd.Add(expresso);
         LuaLint.RecordExpresso($"Vanilla decree {name} IsEnabled (and, all games)", expresso);
+    }
+
+    /// <summary>A blocking error row with its message, inserted first: the decree stays on the list and says why it can't pass.</summary>
+    private static void ErrorFirst(string name, string message, string expresso)
+    {
+        For(name).Errors.Add((message, expresso));
+        LuaLint.RecordExpresso($"Vanilla decree {name} error '{message}' (all games)", expresso);
     }
 
     private static void ReplaceError(string name, string from, string to)

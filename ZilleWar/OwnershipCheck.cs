@@ -13,6 +13,7 @@ namespace ZilleWar;
 internal static class OwnershipCheck
 {
     private static IntPtr _checkedFragment = IntPtr.Zero;
+    private static IntPtr _reportedSkip = IntPtr.Zero;
 
     /// <summary>Called when a war fragment is set up, so the next map build is checked again.</summary>
     public static void Reset() => _checkedFragment = IntPtr.Zero;
@@ -25,6 +26,12 @@ internal static class OwnershipCheck
             WarFragmentData onTable = Patch_WarFlowManager_SetupWarFragment.OnTable(flow);
             if (flow == null || !ZilleOperation.IsOurFragment(onTable) || __instance?.allTiles == null)
             {
+                if (onTable != null && ZilleOperation.IsOurFragment(onTable) && onTable.Pointer != _reportedSkip)
+                {
+                    _reportedSkip = onTable.Pointer;
+                    Core.Log.Warning($"Ownership check skipped: flow={(flow != null)} tiles={(__instance?.allTiles != null)}.");
+                }
+
                 return;
             }
 
@@ -33,6 +40,12 @@ internal static class OwnershipCheck
             IntPtr fragment = onTable.Pointer;
             if (flow.isInOperationPhase || fragment == _checkedFragment)
             {
+                if (fragment != _checkedFragment && fragment != _reportedSkip)
+                {
+                    _reportedSkip = fragment;     // never seen it run in a log: say once why it is skipped
+                    Core.Log.Warning("Ownership check skipped: the operation phase had already begun at the first map build.");
+                }
+
                 return;
             }
 
@@ -66,6 +79,28 @@ internal static class OwnershipCheck
             }
 
             Core.Log.Msg($"Ownership check: {held} Zille tiles in Rizian hands carried over, {fixedTiles} tile(s) corrected.");
+
+            // Mountains: the game's own rule (a unit that moves onto a mountain can't move again that turn, mountaineers excepted)
+            // reads the tile's ground type. Make sure every mountain tile of the map carries it, also on a map rebuilt from a save.
+            int mountains = 0, mountainsFixed = 0;
+            foreach (WarTile t in __instance.allTiles)
+            {
+                WarTileData d = t?.currentWarTileData;
+                if (d?.tileName == null || !ZilleData.ByName.TryGetValue(d.tileName, out TileSpec spec) || !spec.Mountain)
+                {
+                    continue;
+                }
+
+                if (d.groundType != WarTile.GroundType.Mountain)
+                {
+                    d.groundType = WarTile.GroundType.Mountain;
+                    mountainsFixed++;
+                }
+
+                mountains += t.IsMountainTile() ? 1 : 0;
+            }
+
+            Core.Log.Msg($"Mountain check: {mountains} mountain tiles on the map ({mountainsFixed} set to mountain ground here).");
         }
         catch (Exception ex)
         {

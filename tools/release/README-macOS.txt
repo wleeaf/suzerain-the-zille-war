@@ -1,5 +1,5 @@
 SUZERAIN: THE ZILLE WAR (WLEEAF EDITION), macOS PACKAGE (EXPERIMENTAL)
-A story mod for Suzerain: Kingdom of Rizia. Version 1.0.0.
+A story mod for Suzerain: Kingdom of Rizia. Version 1.5.0.
 
 At the Turn 4 Alliance of Nations session, King Romus can answer Smolak by
 declaring war on Wehlen. If you never declare war, the story stays vanilla.

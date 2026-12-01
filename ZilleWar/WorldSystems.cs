@@ -27,6 +27,7 @@ internal static class WorldSystems
         }
 
         Run("news archive", NewsWire.Register);
+        Run("news editions", NewsOrder.Register);
         Run("modifiers", WorldModifiers.Register);
         Run("codex", WorldCodex.Register);
         Run("press", WorldPress.Register);

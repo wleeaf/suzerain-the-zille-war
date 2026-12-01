@@ -55,41 +55,43 @@ internal static class SweepEarlyT6War
             "single top-ranking general and admiral in Rizia was in attendance, and the map of Zille had been pushed to the far end " +
             "of the table to make room for Pales.", new[] { "#102" });
         t.Variant("RoomOver", 99, new[] { 511 }, Over, Narrator,
-            "The Council Chambers had never quite gone back to being a council room after Zille. Today it was packed with military " +
-            "staff again. Every single top-ranking general and admiral in Rizia was in attendance.", new[] { "#102" });
+            "After Zille, the Council Chambers had never quite belonged to the councillors again. Today military staff packed " +
+            "the hall once more, boots and gold braid wall to wall: every top-ranking general and admiral in Rizia was there.", new[] { "#102" });
         t.Variant("RoomReclamation", 512, new[] { 510 }, Active, Narrator,
-            "The last time I had seen the room this full was at the start of the Reclamation War. Since Konstantium it had rarely " +
-            "been empty, but today even the map of Zille had been pushed aside for Pales. Every single top-ranking general and " +
-            "admiral in Rizia was in attendance.", new[] { "#102" });
+            "I had not seen this room so crowded since the opening days of the Reclamation War. Since Konstantium it had hardly " +
+            "been empty an hour, yet today even the Zille map had been shoved aside for Pales. Every top-ranking general and admiral " +
+            "in Rizia stood waiting.", new[] { "#102" });
 
         // "...best known for his defense of Porte Drazon during the Uprising." He has run the Zille war from this room.
         t.Variant("CarlosActive", 541, new[] { 543 }, Active, Narrator,
-            "Standing next to them was General Carlos Robles Azaro, best known for his defense of Porte Drazon during the Uprising. " +
-            "Since Konstantium he had been directing the war in Zille from this very room.", new[] { "#542" });
+            "Beside them stood General Carlos Robles Azaro, famous for holding Porte Drazon during the Uprising. Since Konstantium " +
+            "he had barely seemed to leave this room, directing the war in Zille from the very table in front of us.", new[] { "#542" });
         t.Variant("CarlosOver", 541, new[] { 543 }, Over, Narrator,
-            "Standing next to them was General Carlos Robles Azaro, best known for his defense of Porte Drazon during the Uprising, " +
-            "and lately for the campaign in Zille.", new[] { "#542" });
+            "Beside them stood General Carlos Robles Azaro, quiet and straight-backed. Men knew him for holding Porte Drazon during " +
+            "the Uprising; lately, they knew him for the campaign in Zille.", new[] { "#542" });
 
         // The King hands the invasion of Pales to the Staff ([273]). The north is another matter.
         t.Line("North1", Taddeus,
             "\"The south, then. And the north, Your Majesty? Carlos tells me you have been moving the tokens on the Zille map yourself.\"",
             new[] { "North2" }, condition: $"{Active} and {NotSet(AskedNorthCommand)}", script: Set(AskedNorthCommand, "true"),
             hooks: From(273));
-        t.Choice("North2", "\"Zille stays with me, General.\"", new[] { "North3" });
-        t.Line("North3", Taddeus,
-            "\"As you wish.\" He inclined his head. \"The General Staff takes the south, and the King keeps the north. I have seen " +
-            "worse arrangements.\"", new[] { "#264" });
+        t.Choice("North2", "\"Zille stays in my hands, General.\"", new[] { "North3" });
+        t.Line("North3", Taddeus, "\"As you command.\"", new[] { "North3_n" });
+        t.Line("North3_n", Narrator, "Taddeus gave a crisp, soldier's nod.", new[] { "North3_s" });
+        t.Line("North3_s", Taddeus,
+            "\"The General Staff takes the south; the King holds the north. I have seen worse arrangements in my time.\"",
+            new[] { "#264" });
 
         // "And there it was. The Invasion of Pales was about to begin."
         t.Variant("BeginActive", 469, new[] { 468 }, Active, Narrator,
-            "And there it was. The Invasion of Pales was about to begin, and the war in Zille was not yet over.", new[] { "#576" });
+            "And there it was. The Invasion of Pales stood on the doorstep, and the war in Zille was nowhere near finished.", new[] { "#576" });
         t.Variant("BeginWon", 469, new[] { 468 }, Liberated, Narrator,
-            "And there it was. Zille was ours, and the Invasion of Pales was about to begin.", new[] { "#576" });
+            "And there it was. Zille was back in our hands, and the Invasion of Pales was about to begin.", new[] { "#576" });
         t.Variant("BeginLost", 469, new[] { 468 }, AuditT6.Lost, Narrator,
-            "And there it was. The Invasion of Pales was about to begin, before the country had finished mourning Zille.", new[] { "#576" });
+            "And there it was. The Invasion of Pales was about to begin, before Rizia had even put away its mourning for Zille.", new[] { "#576" });
         ForDivided((id, cond, ours, theirs, be) => t.Variant("BeginPart" + id, 469, new[] { 468 }, cond, Narrator,
-            $"And there it was. The Invasion of Pales was about to begin, with {ours} ours again and {theirs} still behind the " +
-            "armistice line.", new[] { "#576" }));
+            $"And there it was. The Invasion of Pales was about to begin, with {ours} back under our flag and {theirs} still stranded " +
+            $"behind the armistice line.", new[] { "#576" }));
         t.Register();
     }
 
@@ -105,17 +107,19 @@ internal static class SweepEarlyT6War
         string endT = $"(Variable[\"{VictoryParade.VarEndTurn}\"] or 0)";
         string earlyEnd = $"({endT} == 4 or {endT} == 5)";
         t.Variant("BegunWon", 78, new[] { 88 }, $"{Liberated} and not {earlyEnd}", Narrator,
-            "And just like that, the Second Pales War had begun. The guns in Zille had barely fallen silent.", new[] { "#90" });
+            "Just like that, the Second Pales War had begun, before the barrels in Zille had even gone cold.", new[] { "#90" });
         t.Variant("BegunWonEarly", 78, new[] { 88 }, $"{Liberated} and {earlyEnd}", Narrator,
-            "And just like that, the Second Pales War had begun. Zille had been ours again for barely a season.", new[] { "#90" });
+            "Just like that, the Second Pales War had begun. Zille had been back under our crown for barely a season.", new[] { "#90" });
         t.Variant("BegunLost", 78, new[] { 88 }, $"{AuditT6.Lost} and {WarFlags.LNot(WarFlags.Ceasefire)}", Narrator,
-            "And just like that, the Second Pales War had begun. I had already lost one war this year. I did not intend to lose another.",
+            "Just like that, the Second Pales War had begun. One defeat this year already burned in my throat. I had no intention " +
+            "of losing a second war.",
             new[] { "#90" });
         t.Variant("BegunCeasefire", 78, new[] { 88 }, $"{AuditT6.Lost} and {WarFlags.L(WarFlags.Ceasefire)}", Narrator,
-            "And just like that, the Second Pales War had begun. I had already stopped one war this year short of its aim. I did not " +
-            "intend to stop another.", new[] { "#90" });
+            "Just like that, the Second Pales War had begun. Once this year I had called a halt before finishing what I started. " +
+            "I was not going to stop short twice.", new[] { "#90" });
         t.Variant("BegunPart", 78, new[] { 88 }, AuditT6.Part, Narrator,
-            "And just like that, the Second Pales War had begun. The war in Zille had ended on an armistice line. This one, I meant to finish.",
+            "Just like that, the Second Pales War had begun. Zille had stopped short at an armistice line, unfinished. This war, " +
+            "I meant to see through.",
             new[] { "#90" });
         t.Register();
     }
@@ -130,34 +134,34 @@ internal static class SweepEarlyT6War
         // Reinhart, after his opening words on the "thaw between Pales and Rizia".
         string[] afterDuke = { "#55", "#54", "#113", "#56" };
         t.Line("DukeActive", Axel,
-            "\"And between us, Your Majesty, it is a relief to sign something with Rizia that does not involve artillery. My generals " +
-            "have been reading the dispatches from Zille with great interest.\"", afterDuke, condition: Active, hooks: From(51, 52));
+            "\"Between the two of us, Your Majesty, it is a genuine relief to trade ink with Rizia instead of artillery. My generals " +
+            "have been studying every dispatch out of Zille like scripture.\"", afterDuke, condition: Active, hooks: From(51, 52));
         t.Line("DukeWon", Axel,
-            "\"I confess my generals followed every dispatch from Zille, Your Majesty. Today, I am very glad to be signing papers " +
-            "with you instead.\"", afterDuke, condition: Liberated, hooks: From(51, 52));
+            "\"I will be candid, Your Majesty: my generals read every dispatch from Zille twice over. I am very glad it is a pen " +
+            "we are sharing today.\"", afterDuke, condition: Liberated, hooks: From(51, 52));
         t.Line("DukeLost", Axel,
-            "\"I was sorry to read the news from Zille, Your Majesty. Truly. On a day like this, it is good to see that Rizia still " +
-            "has friends in the south.\"", afterDuke, condition: AuditT6.Lost, hooks: From(51, 52));
+            "\"I was sorry to read the reports from Zille, Your Majesty, truly I was. All the more reason today matters: Rizia " +
+            "still has friends in the south.\"", afterDuke, condition: AuditT6.Lost, hooks: From(51, 52));
         t.Line("DukePart", Axel,
-            "\"I was sorry to read of the dead in Zille, Your Majesty. Truly. I hear Zille city flies your flag again. On a day like " +
-            "this, it is good to see that Rizia still has friends in the south.\"", afterDuke, condition: AuditT6.Part, hooks: From(51, 52));
+            "\"The casualty lists from Zille made grim reading, Your Majesty, truly they did. Still, word is Zille city flies " +
+            "your banner again. On a day like this, it is good to know Rizia still has friends in the south.\"", afterDuke, condition: AuditT6.Part, hooks: From(51, 52));
 
         // Vina has spent the war in Pales as liaison.
         t.Line("Vina", Vina,
-            "\"Everyone here asks me about Zille, Father. The Duke's ministers, the journalists, even the man who polishes the " +
-            "banisters. I tell them I know no more than they read in the papers. It's mostly true.\"",
+            "\"I can't cross a corridor here without someone asking about Zille, Father. The Duke's ministers, the press, even " +
+            "the man polishing the banisters. I tell them I only know what's in the papers, and honestly, that's barely a lie.\"",
             new[] { "#362", "#44", "#45", "#46" }, condition: Active, hooks: From(43));
 
         // "No time to dwell on that now. We are here to celebrate."
-        const string oneWar = "\"No time to dwell on that now. We are here to celebrate. And frankly, Your Majesty, one war is quite " +
-                              "enough for any kingdom.\"";
+        const string oneWar = "\"Hardly the evening to dwell on that, Your Majesty. We came to celebrate, and frankly, one war " +
+                              "at a time is quite enough for any kingdom.\"";
         t.Variant("Laurento174", 174, new[] { 171 }, Active, Laurento, oneWar, new[] { "#339" });
         t.Variant("Laurento181", 181, new[] { 178 }, Active, Laurento, oneWar, new[] { "#6" });
 
         // Speech option: "we live in a volatile region... Let Rizia and Pales serve as an example."
         t.Variant("Volatile", 270, new[] { 268 }, Active, Romus,
-            "\"I know how Rizia is spoken of in Konstantium these days. " +
-            "But let Rizia and Pales show the region that where a fair bargain can be struck, it need not be struck with guns.\"",
+            "\"I know well enough what they say of Rizia in Konstantium these days. Let Rizia and Pales give the region a better " +
+            "answer: where an honest bargain is on the table, it need never be settled with guns.\"",
             new[] { "#273" });
         t.Register();
     }
@@ -171,11 +175,11 @@ internal static class SweepEarlyT6War
 
         // "They tried to attack me in Zille but failed. Now, a new threat rises from the south."
         t.Variant("ZilleActive", 27, new[] { 160 }, Active, Romus,
-            "\"They tried to kill me in Zille and failed. Now our soldiers are in Zille, and a new threat rises from the south. We will " +
-            "fight our enemies on every front, and we will win.\"", new[] { "#453" });
+            "\"They tried to kill me in Zille, and they failed! Today our soldiers are in Zille, and a new threat bares its teeth " +
+            "from the south. We will face our enemies on every front, and we will win!\"", new[] { "#453" });
         t.Variant("ZilleWon", 27, new[] { 160 }, Liberated, Romus,
-            "\"They tried to kill me in Zille and failed. Today, Zille is ours again. Now a new threat rises from the south, and we " +
-            "will meet it the same way.\"", new[] { "#453" });
+            "\"They tried to kill me in Zille, and they failed! Today Zille is ours again. Now a new threat looms from the south, " +
+            "and we will answer it the exact same way!\"", new[] { "#453" });
         t.Register();
     }
 
@@ -186,19 +190,19 @@ internal static class SweepEarlyT6War
         foreach (string name in new[] { "Turn04_Decision_War_UpgradeProductionLinesOne", "Turn06_Decision_War_UpgradeProductionLinesTwo" })
         {
             Decision(name, _ => !Variables.GetBool(WarFlags.TwoWars) ? null :
-                "The kingdom's new military factories are running day and night, and it is not enough. The army is fighting in Zille " +
-                "and on the Palesian border at once, and both fronts are using up shells, vehicles and spare parts faster than the " +
-                "depots can replace them. The General Staff wants at least one production line expanded without delay. Every upgrade " +
-                "will also draw more power from a grid that is already strained.");
+                "The kingdom's new military factories are running around the clock, and the shelves are still emptying. With the " +
+                "army fighting in Zille and on the Palesian border at once, both fronts are burning through shells, vehicles and " +
+                "spare parts faster than the depots can restock them. The General Staff wants at least one production line expanded " +
+                "immediately, though every upgrade will pull harder on a power grid already near its limit.");
             Decision(name, _ => !IsActive ? null :
-                "The kingdom's new military factories have been running day and night since the declaration of war in Konstantium. " +
-                "The army in the north is using up shells, vehicles and spare parts faster than the depots can replace them, and the " +
-                "General Staff wants at least one production line expanded before the next offensive. Every upgrade will also draw " +
-                "more power from a grid that is already strained.");
+                "Since war was declared in Konstantium, the kingdom's new military factories have hardly shut their doors for " +
+                "an hour. Out north, the army is burning through shells, vehicles and spare parts faster than the depots can restock " +
+                "them. The General Staff is pressing to expand at least one production line before the next offensive, though " +
+                "every upgrade will bite deeper into a power grid already under strain.");
             Decision(name, _ => !IsWon ? null :
-                "The war in Zille is won, but it emptied the army's depots. The kingdom's modern military factories offer a solid " +
-                "foundation to replace what was lost and scale up production of Land and Air Units, either to keep the army ready " +
-                "for the next conflict or to sell what Rizia has shown it can build on the international arms market.");
+                "Victory in Zille left the army's depots stripped bare. With its modern military factories already humming, the " +
+                "kingdom has the base to replace what was spent and scale up production of Land and Air Units, whether to keep " +
+                "the army sharp for the next conflict or to sell battle-tested Rizian arms on the international market.");
             Decision(name, _ =>
             {
                 if (!AuditT6.CityHeldNow || WarFlow.AtWar)
@@ -216,42 +220,42 @@ internal static class SweepEarlyT6War
                        "never short of anything.";
             });
             Decision(name, _ =>
-                "The war in Zille ended without the victory the kingdom was promised, and the army must replace the tanks, aircraft " +
-                "and equipment it left behind in the north. The kingdom's modern military factories offer a solid foundation to " +
-                "rebuild, and the General Staff is adamant that Rizia never again goes to war short of anything.");
+                "The war in Zille ended without the victory the kingdom had been promised, leaving the army to replace the tanks, " +
+                "aircraft and equipment lost in the north. Rizia's modern military factories give it a solid base to rebuild, " +
+                "and the General Staff is adamant that the kingdom never again goes to war short of supply.");
         }
 
         Decision("Turn06_Decision_War_Both_AlertDrills", _ => !IsActive ? null :
-            "With the kingdom fighting Pales in the south and Wehlen in Zille, our fighter squadrons are stretched between the " +
-            "Palesian border and the skies over the northern front. Implementing frequent quick-reaction alert drills could ensure " +
-            "that pilots and aircraft are always prepared to scramble at a moment's notice, increasing potential air support " +
-            "frequency. However, the constant state of alert will strain crews who have already been flying over Zille for weeks.");
+            "Fighting Pales in the south while Wehlen still contests Zille has pulled our fighter squadrons thin between the Palesian " +
+            "border and the northern skies. Putting them on frequent quick-reaction alert drills would keep pilots and airframes " +
+            "poised to scramble at a moment's notice, raising the tempo of air support. The catch is plain on the flight line: " +
+            "constant readiness will grind down crews who have already been flying sorties over Zille for weeks.");
 
         Decision("Turn06_Decision_WarEnlistments", _ => !IsActive ? null :
-            "In the wake of the war declaration, citizens have responded in varying degrees to the call to arms. For many families it " +
-            "is the second call this season: the northern army is still fighting in Zille, and recruitment officers report that some " +
-            "volunteers ask to be sent north rather than south. The official war recruitment report reflects the nation's commitment " +
-            "to the war effort and guides the kingdom's manpower pool for the Palesian campaign.");
+            "Following the declaration of war, the public answer to the call to arms has been uneven. For many households, this " +
+            "is the second summons in a single season: with the northern army still locked in Zille, recruitment officers note " +
+            "that a number of volunteers are asking for postings north instead of south. The official war recruitment report gauges " +
+            "the country's appetite for the fight and sets the manpower pool for the Palesian campaign.");
         Decision("Turn06_Decision_WarEnlistments", _ => !IsWon ? null :
-            "In the wake of the war declaration, citizens have responded in varying degrees to the call to arms. Coming so soon after " +
-            "the victory in Zille, the call has found a confident nation, and veterans of the northern campaign are among the first in " +
-            "line to enlist again. The official war recruitment report reflects the nation's commitment to the war effort and guides " +
-            "the kingdom's manpower pool for the start of the conflict.");
+            "Following the declaration of war, citizens have answered the call to arms in varying numbers. With the triumph in " +
+            "Zille still fresh, the summons has met a buoyant public, and veterans of the northern campaign have been among the " +
+            "first back in the recruitment queues. The official war recruitment report measures the kingdom's resolve for the " +
+            "fight and establishes the manpower pool as the new conflict opens.");
         Decision("Turn06_Decision_WarEnlistments", _ => !AuditT6.CityHeldNow || WarFlow.AtWar ? null :
-            "In the wake of the war declaration, citizens have responded in varying degrees to the call to arms. Coming so soon after " +
-            "the armistice in Zille, the call has met a tired but steady nation: veterans who took Zille city are among the first in line, " +
-            "while families with sons still on the armistice line are slower to send more. The official war recruitment report reflects " +
-            "the nation's commitment to the war effort and guides the kingdom's manpower pool for the start of the conflict.");
+            "Following the declaration of war, the country's answer to the call to arms has been mixed. Coming hard on the heels " +
+            "of the Zille armistice, the summons found a weary but steady public: veterans who marched into Zille city are already " +
+            "lining up again, while families with sons still posted along the armistice line hesitate to give up another. The " +
+            "official war recruitment report tallies the nation's commitment and sets the manpower pool as the conflict begins.");
         Decision("Turn06_Decision_WarEnlistments", _ =>
-            "In the wake of the war declaration, citizens have responded in varying degrees to the call to arms. Coming so soon after " +
-            "the war in Zille ended without victory, the call has met a wary nation, and many families who sent sons north are slow to " +
-            "send them south. The official war recruitment report reflects the nation's commitment to the war effort and guides the " +
-            "kingdom's manpower pool for the start of the conflict.");
+            "Following the declaration of war, citizens have answered the call to arms with uneven enthusiasm. Coming so soon " +
+            "after the war in Zille closed without victory, the summons has met a wary public, and families that already gave " +
+            "sons to the north are reluctant to send them south. The official war recruitment report tracks the kingdom's willingness " +
+            "to fight and sets the manpower pool for the start of the conflict.");
 
         Decision("Turn06_Decision_OperationTutorial", _ =>
-            "General Azaro has requested the participation of the King in a strategic simulation for the upcoming invasion of Pales. " +
-            "The King has already directed operations in Zille, but the General insists that Pales is a different war: a fortified " +
-            "river line, mountain passes in the west, and an enemy that has spent years preparing for us.");
+            "General Azaro wants the King at the table for a strategic simulation ahead of the invasion of Pales. His Majesty " +
+            "has already directed operations in Zille, but the General makes no bones about it: Pales is a different kind of war, " +
+            "with a fortified river line, mountain passes in the west, and an enemy that has spent years preparing for us.");
     }
 
     // ================================================================== press
@@ -261,64 +265,71 @@ internal static class SweepEarlyT6War
         Func<string, bool> active = s => s == StActive;
 
         News("Turn06_RH_PalesWarStart", (s, _) => s == StActive
-                ? P("As the first reports of fighting on the Palesian border started coming in last night, one thing has become clear. " +
-                    "Rizia and Pales are at war once again, even as our brave soldiers in the north press on to bring Zille home.",
-                    "While the Palace hasn't commented yet on these early reports, King Romus has announced he will give a speech later " +
-                    "today. The Royal Herald declares its commitment to our troops on both fronts and prays for their victory, from the " +
-                    "harbor of Zille to the banks of the Alca.",
+                ? P("Dispatches from the Palesian border began pouring in overnight, and by dawn no doubt remained: Rizia and " +
+                    "Pales are at war once more, even as our gallant troops in the north push forward to bring Zille back to the " +
+                    "Crown.",
+                    "The Palace has yet to issue a word on these first reports, though King Romus will address the realm later " +
+                    "today. The Royal Herald stands firmly behind our men on both fronts and lifts its prayers for victory, from " +
+                    "Zille's harbor all the way to the banks of the Alca.",
                     "Glovurius Axa Rizia!")
-                : P("As the first reports of fighting on the Palesian border started coming in last night, one thing has become clear. " +
+                : P("As the first reports of fighting broke along the Palesian border last night, one truth rang out beyond doubt: " +
                     "Rizia and Pales are at war once again! " + AuditT6.ByP(s, "",
-                        "The same army that brought Zille home this year now marches south.",
-                        "The same army that brought Zille city home this year now marches south.",
-                        "The same army that gave its all in Zille this year now marches south, determined to finish what it starts."),
-                    "While the Palace hasn't commented yet on these early reports, King Romus has announced he will give a speech later " +
-                    "today. For now, the Royal Herald declares its commitment to our brave troops and prays for their victory on the battlefield.",
+                        "The very army that returned Zille to the Crown this year now wheels south.",
+                        "The very army that brought Zille city back to the Crown this year now wheels south.",
+                        "Fresh from giving everything it had in Zille this year, that same proud army turns south, ready to finish " +
+                        "what it begins."),
+                    "The Palace has held its silence on the first dispatches, though His Majesty King Romus will address the kingdom " +
+                    "later today. Until then, the Royal Herald pledges its steadfast loyalty to our gallant soldiers and prays " +
+                    "for their triumph on the field.",
                     "Glovurius Axa Rizia!"),
             s => s == StActive ? "Glory To The Troops! Rizia Now Fights On Two Fronts" : null);
 
         News("Turn06_V_PalesWarStart", (s, o) => s != StActive
                 ? P(o, AuditT6.ByP(s, "",
-                    "The King's war in Zille is not yet a season old, and already he has found another. The families who buried their " +
-                    "sons for Zille will now watch the trains leave for the south.",
-                    $"The guns in Zille have barely fallen silent, {Front.WehzekWords} {Front.Is(Front.Wehzek)} still behind Wehzek lines, and already the King has " +
-                    "found another war. The families who buried their sons for Zille city will now watch the trains leave for the south.",
-                    "The King lost one war this year and has decided to start another. The families who buried their sons for Zille, for " +
-                    "nothing, will now watch the trains leave for the south."))
+                    "The King's Zille war is not even a season old, and already he has dragged us into another. Families who just " +
+                    "buried their sons for Zille can now watch the trains pull out for the south.",
+                    $"The cannons in Zille have scarcely cooled, {Front.WehzekWords} {Front.Is(Front.Wehzek)} still sitting behind " +
+                    $"Wehzek lines, and the King has already picked himself a fresh war. The families who buried their sons for " +
+                    $"Zille city now get to watch the trains roll south.",
+                    "The King bungled one war this year and his cure is to launch a second. Families who buried their sons for " +
+                    "Zille, and got nothing for their grief, will now watch the trains roll south."))
                 : P(
-                "The unthinkable has happened twice in a single season. With Rizian soldiers still dying in Zille, the King has opened " +
-                "a second war, this time against Pales.",
-                "Palesian civilians living in the border areas woke up terrified as artillery shelling commenced in the middle of the " +
-                "night, with border posts being targeted first. Reports of the first Rizian troops entering Palesian territory have " +
-                "surfaced, in what is starting to look like a full scale invasion.",
-                "We at the Voice of Rizia condemn this barbaric act. Families in Brenas who have not yet buried their sons from the " +
-                "northern front will now watch the trains leave for the south. Our thoughts are with our brother population in Pales, " +
-                "and with everyone forced to serve in either of the King's wars."),
+                "Twice in a single season, the unthinkable has happened. While Rizian soldiers are still dying in Zille, the King " +
+                "has dragged the kingdom into a second war, this time against Pales.",
+                "Palesian families along the border were jolted awake in the dead of night by artillery shells pounding their " +
+                "border posts first. Now word is coming through that Rizian troops have crossed onto Palesian soil, turning an " +
+                "overnight barrage into what looks every bit like a full-scale invasion.",
+                "The Voice of Rizia condemns this barbaric act outright. In Brenas, families who have not yet buried their sons " +
+                "from the northern front must now watch the trains pull out for the south. Our thoughts remain with our brother " +
+                "population in Pales, and with everyone forced to serve in either of the King's wars."),
             s => s == StActive ? "Not One War, But Two" : null);
 
         News("Turn06_G_PalesWarStart", (s, o) => s != StActive
                 ? P(o, AuditT6.ByP(s, "",
-                    "The invasion comes only weeks after Rizia took Zille from Wehlen by force. \"Konstantium had hoped one war would " +
-                    "satisfy the King,\" one diplomat told Geopolitico. \"It seems to have given him a taste for it.\"",
-                    "The invasion comes only weeks after Rizia's war with Wehlen over Zille ended in an armistice that left " +
-                    $"{Front.HeldWords} in Rizian hands and {Front.WehzekWords} with Wehlen. In Wraclawitz, President Wiktor Smolak's office said only " +
-                    "that Wehlen \"takes note\" of where the Rizian army is going.",
-                    "The invasion comes only weeks after Rizia's war with Wehlen over Zille ended without the Kingdom taking the city. " +
-                    "\"A king who could not win in the north is looking for a victory in the south,\" one diplomat in Konstantium said."))
+                    "The assault follows mere weeks after Rizia wrested Zille from Wehlen by force of arms. \"Konstantium had " +
+                    "hoped a single campaign would quiet the King's ambitions,\" one diplomat told Geopolitico. \"Instead, it " +
+                    "appears to have whetted his appetite.\"",
+                    $"The offensive opens just weeks after Rizia's Zille war with Wehlen froze along an armistice that left {Front.HeldWords} " +
+                    $"under Rizian control and {Front.WehzekWords} in Wehzek hands. In Wraclawitz, President Wiktor Smolak's office " +
+                    $"offered a single dry line: Wehlen \"takes note\" of where the Rizian army is headed.",
+                    "Rizia's war with Wehlen over Zille ended only weeks ago, with the Kingdom still shut out of the city, yet " +
+                    "the invasion is already underway. \"Denied a victory in the north, a king goes hunting for one in the south,\" " +
+                    "one diplomat in Konstantium remarked."))
                 : P(
-                "Last night, first reports started emerging of Palesian border posts being shelled by Rizian troops, as well as " +
-                "violations of Palesian airspace and the first tank columns entering border areas. Everything indicates a full scale " +
-                "invasion, launched while the Rizian army is still at war with Wehlen over the Zille region.",
-                "King Romus is expected to formally declare the war in a speech scheduled for this afternoon. CSP and ATO " +
-                "representatives have already condemned the aggression and called for an immediate retreat of Rizian troops. In " +
-                "Wraclawitz, the office of President Wiktor Smolak said only that Wehlen \"takes note\" of Rizia's decision to divide " +
-                "its army."),
+                "Overnight dispatches report Rizian forces shelling Palesian border posts, breaching Palesian airspace, and rolling " +
+                "the first tank columns across the frontier. Every indicator points to a full-scale invasion, launched while Rizia's " +
+                "army is still locked in combat with Wehlen over the Zille region.",
+                "King Romus is slated to issue a formal declaration of war in an address this afternoon. Both CSP and ATO envoys " +
+                "have swiftly denounced the incursion and demanded an immediate Rizian withdrawal. In Wraclawitz, President Wiktor " +
+                "Smolak's office kept its response to a frosty minimum: Wehlen \"takes note\" of Rizia's choice to split its army."),
             s => s == StActive ? "Rizia Opens Second Front, Invades Pales" : null);
 
         News("Turn06_V_Decision_OperationTutorial", (_, _) => P(
-                "Military exercises held by the Rizian armed forces, coordinated by King Romus himself with the help of General Taddeus " +
-                "Azaro, have led to an embarrassing situation as the King threw wave after wave of troops into well fortified positions.",
-                "We had hoped that one real war in Zille would be enough to cure the King of his appetite for them. Clearly, it was not."),
+                "Recent military exercises by the Rizian armed forces, directed by King Romus himself with General Taddeus Azaro " +
+                "at his elbow, turned into an embarrassment as His Majesty hurled wave after wave of troops straight into well-fortified " +
+                "positions.",
+                "We had hoped one real war in Zille would cure the King of his taste for bloodshed. Evidently, he still wants " +
+                "seconds."),
             _ => "The King Plays at War, Again");
 
         foreach (string name in new[] { "Turn06_G_WarSpeech_CautiousPublic", "Turn06_G_WarSpeech_GalvanizedPublic", "Turn06_G_WarSpeech_UnitedPublic" })
@@ -347,9 +358,10 @@ internal static class SweepEarlyT6War
         }
 
         NewsWire.Report("SE6_Volunteers", "Rizia_City_MaveNortus", "Mave Nortus Volunteers Ask to Be Sent North", P(
-            "Recruitment offices in Mave Nortus have been overwhelmed since the King's balcony speech, though not quite in the way the " +
-            "General Staff intended. Many of the young men queuing outside asked to join the northern army in Zille rather than the " +
-            "divisions bound for Pales, and several recruiting officers admitted they had stopped asking.",
-            "\"My brother is outside Zille,\" one volunteer told reporters. \"I am not going to the Alca while he is still up there.\""));
+            "Recruitment offices in Mave Nortus have been overwhelmed since the King's balcony speech, though not quite as the " +
+            "General Staff intended. Many of the young men queuing outside asked to join the northern army in Zille rather than " +
+            "the divisions bound for Pales, and several recruiting officers admitted they had stopped asking.",
+            "\"My brother is outside Zille,\" one volunteer told reporters. \"I am not going to the Alca while he is still up " +
+            "there.\""));
     }
 }

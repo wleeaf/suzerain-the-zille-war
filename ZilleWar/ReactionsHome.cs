@@ -63,18 +63,18 @@ internal static class ReactionsHome
 
     /// <summary>Carlos, opening the council the day the King refused Smolak, when a Zille city is ours.</summary>
     public const string CouncilRefusalTook =
-        "\"Wraclawitz offered terms today, I'm told, and you sent them back. The men will hear it by nightfall. They'll fight like men " +
-        "whose King won't sell what they took.\"";
+        "\"I hear Wraclawitz offered terms today, and you turned them down flat. Word will reach the ranks by nightfall. Men fight " +
+        "harder for a King who won't barter away what they took.\"";
 
     /// <summary>The same, when no Zille city is ours yet.</summary>
     public const string CouncilRefusalNone =
-        "\"Wraclawitz offered terms today, I'm told, and you sent them back. The men will hear it by nightfall. They'll fight like men " +
-        "whose King won't bargain with Wraclawitz.\"";
+        "\"I hear Wraclawitz offered terms today, and you turned them down flat. Word will reach the ranks by nightfall. Men fight " +
+        "harder for a King who won't haggle with Wraclawitz.\"";
 
     /// <summary>Laurento's answer to a ceasefire asked for in the same council (replaces "Smolak will refuse the first offer").</summary>
     public const string LaurentoAfterRefusal =
-        "\"He offered terms today, Your Majesty, and you refused them. I'll speak to the Secretary-General tonight, but if you ask now, " +
-        "he will name a higher price.\"";
+        "\"He offered terms today, Your Majesty, and you shut the door on him. I'll speak to the Secretary-General tonight, certainly, " +
+        "but go knocking now and he will name a steeper price.\"";
 
     // ------------------------------------------------------------------ registration
 
@@ -185,29 +185,31 @@ internal static class ReactionsHome
             script: $"AddConversant(\"{Carlos}\"); if {court} and ({CouncilLucita}) then AddConversant(\"{Lucita}\") end; PlaySceneMusic(Security);");
 
         // the court-martial
-        t.Line("C1", Narr, "General Carlos asked to see me in my study. He came in full uniform, with the charge sheet folded under his arm, " +
-                           "and did not take the chair I offered him.", new[] { "C2" }, condition: court);
-        t.Line("C2", Carlos, "\"The charge sheet names six of my officers, Your Majesty. Every order they carried bore my signature, and some bore yours.\"",
+        t.Line("C1", Narr, "General Carlos asked for an audience in my study. He walked in wearing full uniform, the charge sheet " +
+                           "tucked tight under one arm, and ignored the chair I offered him.", new[] { "C2" }, condition: court);
+        t.Line("C2", Carlos, "\"Six of my officers are on this charge sheet, Your Majesty. Not a single order they carried lacked " +
+                             "my signature, and some of them bore yours.\"",
             new[] { "C3", "C4", "Menu" });
-        t.Line("C3", Carlos, "\"And you are taking them from their regiments while the Duke's guns are still firing.\"", new[] { "C4", "Menu" },
+        t.Line("C3", Carlos, "\"Worse, you're pulling them away from their regiments while the Duke's guns are still firing.\"", new[] { "C4", "Menu" },
             condition: palesFiring);
-        t.Line("C4", Lucita, "\"Half of Montaklar has a son or a cousin in that army, Your Majesty. They are asking me who will be next.\"",
+        t.Line("C4", Lucita, "\"Half of Montaklar has a son or a cousin in those ranks, Your Majesty. They're already asking me " +
+                             "who you'll come for next.\"",
             new[] { "Menu" }, condition: CouncilLucita);
         t.Logic("Menu", new[] { "Court", "Defend" });
-        t.Choice("Court", "\"The court tries the men who lost the battles, General. Not you, and not me.\"", new[] { "Court2" },
+        t.Choice("Court", "\"The men who lost those battles stand trial, General. Neither of us is in that dock.\"", new[] { "Court2" },
             cost: "-1 House Azaro While the Court-Martial Stands", script: Set(VarCarlosCourt, "true"));
-        t.Line("Court2", Carlos, "\"Then I'll sit in the front row every day of it.\"", new[] { "Court3" });
-        t.Line("Court3", Narr, "He saluted and left. The charge sheet stayed on my desk, where he had put it down.", new[] { "End" });
-        t.Choice("Defend", "\"Defend them yourself, in open court. I'll hear every word.\"", new[] { "Defend2" }, cost: "-1 Authority",
+        t.Line("Court2", Carlos, "\"Then expect me in the front row, every single day.\"", new[] { "Court3" });
+        t.Line("Court3", Narr, "He gave a stiff salute and walked out. The charge sheet stayed where he had laid it on my desk.", new[] { "End" });
+        t.Choice("Defend", "\"Then make their case in open court yourself. I'll listen to every word.\"", new[] { "Defend2" }, cost: "-1 Authority",
             script: Add(Authority, -1) + Set(VarCarlosDefended, "true"));
-        t.Line("Defend2", Carlos, "\"I will, Your Majesty. And when I read out the orders, I'll read all of them.\"", new[] { "Defend3" });
-        t.Line("Defend3", Narr, "He saluted, picked up the charge sheet and left without another word.", new[] { "End" });
+        t.Line("Defend2", Carlos, "\"I intend to, Your Majesty. And when I read the orders aloud, I won't leave a single one out.\"", new[] { "Defend3" });
+        t.Line("Defend3", Narr, "He gave a crisp salute, took the charge sheet back, and walked out in silence.", new[] { "End" });
 
         // the royal commission of inquiry
-        t.Line("I1", Narr, "General Carlos asked to see me in my study. He had brought his own copies of every order he gave in Zille, " +
-                           "bound in three volumes, and set them down on my desk.", new[] { "I2" }, condition: inquiry);
-        t.Line("I2", Carlos, "\"A commission. Good. Let them read my orders, and yours, and decide.\"", new[] { "I3" });
-        t.Line("I3", Narr, "He saluted and left the volumes where they were.", new[] { "End" });
+        t.Line("I1", Narr, "General Carlos asked for an audience in my study. He carried in three bound volumes, his own copies " +
+                           "of every order he issued in Zille, and set them down on my desk with a dull thud.", new[] { "I2" }, condition: inquiry);
+        t.Line("I2", Carlos, "\"A commission. Good. Lay my orders beside yours, let them read the lot, and judge.\"", new[] { "I3" });
+        t.Line("I3", Narr, "He gave a crisp salute and left the volumes sitting there.", new[] { "End" });
         t.End();
         t.Register();
     }
@@ -237,16 +239,17 @@ internal static class ReactionsHome
 
             string list = ZilleCampaign.JoinNames(held);
             s.Line($"Towns{mask}", Leona,
-                $"\"{list} still {(held.Count > 1 ? "fly" : "flies")} Smolak's flag, Your Majesty. Brenas sent its sons north to win back Zille, " +
-                "and lost ground of its own doing it.\"",
+                $"\"{list} still {(held.Count > 1 ? "fly" : "flies")} Smolak's flag, Your Majesty. Brenas marched its sons north " +
+                $"to win Zille back, only to lose its own ground in the bargain.\"",
                 new[] { "TownsSwear" }, condition: And(conds.ToArray()), hooks: Talk.From(18));
         }
 
-        s.Choice("TownsSwear", "\"Brenas will have every inch of it back. I swear it on my father's grave.\"", new[] { "TownsSwear2" });
-        s.Line("TownsSwear2", Leona, "\"Your father swore things about Zille too.\"", new[] { "#19", "#20" });
+        s.Choice("TownsSwear", "\"I swear it on my father's grave: Brenas is getting every last inch of it back.\"", new[] { "TownsSwear2" });
+        s.Line("TownsSwear2", Leona, "\"Your father swore his share of oaths over Zille.\"", new[] { "#19", "#20" });
 
         // After Angelica's pardon: the island is Lespia's on the war-time lease, though the ATO airfield was refused at Turn 8.
-        s.Choice("Caleq1234", "\"I'm sure Alvarez's sailors were getting sick of a disgraced Rizian noble on their pier, anyway.\"", new[] { "#1235" },
+        s.Choice("Caleq1234", "\"I imagine Alvarez's sailors were getting tired of tripping over a disgraced Rizian noble on their " +
+                              "pier anyway.\"", new[] { "#1235" },
             condition: LeaseNoAto, hooks: Talk.From(1233));
         s.Register();
     }
@@ -272,21 +275,22 @@ internal static class ReactionsHome
     {
         string due = And(WarFlags.LDeclared, WarFlags.L(LateT9.VarRecognized), WarFlags.LNot(VarEstelaSaid));
         string home = WarFlags.L(LateT8.VarEstelaHome);
-        const string signed = "\"You signed it, darling. Wehzek Zille, on paper, with no expiry date. My father never signed anything about Zille " +
-                              "in his life, and I grew up three streets from that harbor.\"";
-        const string signedHome = "\"You signed it, darling. Wehzek Zille, on paper, with no expiry date, and my father's house thrown in. I grew up " +
-                                  "in that house, three streets from the harbor.\"";
-        const string promise = "\"Don't promise me, darling. Promise the boys who'll have to do it.\"";
+        const string signed = "\"You actually put your name to it, darling. Wehzek Zille, on paper, with no expiry date. My father " +
+                              "never signed a word about Zille in his life, and I grew up three streets from that harbor.\"";
+        const string signedHome = "\"You actually put your name to it, darling. Wehzek Zille, on paper, with no expiry date, and " +
+                                  "my father's house tossed into the bargain. I grew up under that roof, three streets from the " +
+                                  "harbor.\"";
+        const string promise = "\"I don't need your promise, darling. Save it for the boys who'll have to do it.\"";
 
         // Recognized at the treaty (the Terms of Wraclawitz, Turns 5 to 7): at the royal wedding, as the family takes the head table.
         var w = new Talk(Wedding, "ZilleWar.RH.Wedding.");
-        w.Line("Rec0", Narr, "Before I could sit down, my mother caught my sleeve and leaned close.", new[] { "Rec1", "Rec1H" },
+        w.Line("Rec0", Narr, "Just as I reached my chair, my mother's fingers closed on my sleeve and she leaned in.", new[] { "Rec1", "Rec1H" },
             condition: due, script: Set(VarEstelaSaid, "true"), hooks: Talk.From(127));
         w.Line("Rec1", Estela, signed, new[] { "War", "Back" }, condition: $"not ({home})");
         w.Line("Rec1H", Estela, signedHome, new[] { "War", "Back" }, condition: home);
-        w.Choice("War", "\"It was that or another war, Mother.\"", new[] { "War2" }, script: Add("RiziaDLC.Relations_Estela", -1));
-        w.Line("War2", Narr, "She let go of my sleeve and sat down without another word.", new[] { "#128", "#129" });
-        w.Choice("Back", "\"I'll get it back. Not this year.\"", new[] { "Back2" });
+        w.Choice("War", "\"It was my signature or another war, Mother.\"", new[] { "War2" }, script: Add("RiziaDLC.Relations_Estela", -1));
+        w.Line("War2", Narr, "She uncurled her fingers from my sleeve and took her seat in silence.", new[] { "#128", "#129" });
+        w.Choice("Back", "\"I'll win it back. Just not this year.\"", new[] { "Back2" });
         w.Line("Back2", Estela, promise, new[] { "#128", "#129" });
         w.Register();
 
@@ -296,9 +300,9 @@ internal static class ReactionsHome
             hooks: Talk.From(293, 299));
         g.Line("Rec1H", Estela, signedHome, new[] { "War", "Back" }, condition: And(due, home), script: Set(VarEstelaSaid, "true"),
             hooks: Talk.From(293, 299));
-        g.Choice("War", "\"It was that or another war, Mother.\"", new[] { "War2" }, script: Add("RiziaDLC.Relations_Estela", -1));
-        g.Line("War2", Narr, "She drew on her cigarette and looked away, toward the window.", new[] { "#361" });
-        g.Choice("Back", "\"I'll get it back. Not this year.\"", new[] { "Back2" });
+        g.Choice("War", "\"I signed, or we went back to war, Mother.\"", new[] { "War2" }, script: Add("RiziaDLC.Relations_Estela", -1));
+        g.Line("War2", Narr, "She took a slow drag on her cigarette and turned away toward the window.", new[] { "#361" });
+        g.Choice("Back", "\"I'll take it back. Just not this year.\"", new[] { "Back2" });
         g.Line("Back2", Estela, promise, new[] { "#361" });
         g.Register();
     }

@@ -104,6 +104,36 @@ internal static class WarSaveSlot
     }
 
     /// <summary>
+    /// A phase is fought by the General Staff, off the map: the map saved at the end of the phase before it no longer shows
+    /// the front, so clear it (the next phase the King directs is then set up fresh from the saved front). Returns true when
+    /// a Zille snapshot was cleared, i.e. the army was still deployed on it.
+    /// </summary>
+    public static bool DropZilleSnapshot()
+    {
+        try
+        {
+            if (!HoldsZilleSnapshot() && !ZilleOperation.IsOurFragmentName(Save?.warSaveData?.warFragmentName))
+            {
+                return false;
+            }
+
+            Singleton<PersistenceManager>.Instance.SetWarSaveData(new WarSaveData());
+            if (_stashed == null)
+            {
+                SuzerainModdingKit.Variables.Set(AnyOperationInProgress, false);
+            }
+
+            Core.Log.Msg("The General Staff fights this phase off the map: the Zille map snapshot was cleared.");
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Core.Log.Warning($"Could not clear the Zille map snapshot: {ex.Message}");
+            return false;
+        }
+    }
+
+    /// <summary>
     /// The Zille war is over (last phase played, every objective taken, or a ceasefire before the last phase): clear the Zille
     /// snapshot and mark the operation finished, as the game does when an operation ends. Idempotent.
     /// </summary>

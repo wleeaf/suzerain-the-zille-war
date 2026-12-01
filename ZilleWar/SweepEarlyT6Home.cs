@@ -58,7 +58,8 @@ internal static class SweepEarlyT6Home
 
         // "Any threats I should be aware of today, Titus?"
         t.Line("Titus", Titus,
-            "\"With the war on, we've doubled the checks at the gates as well. A crowd this size would be a fine prize for a Wehzek agent.\"",
+            "\"We doubled the gate checks too, with the war on. Put a crowd this size in one stadium and a Wehzek agent doesn't " +
+            "need to be clever.\"",
             new[] { "#48" }, condition: Active, hooks: From(43, 47));
 
         // Lucita and Taddeus among the Azaro nobles.
@@ -68,52 +69,56 @@ internal static class SweepEarlyT6Home
 
         // The opening ceremony.
         t.Line("Silence", Narrator,
-            "Before she began, the announcer had asked the stadium to stand for a minute's silence for the soldiers who had fallen in " +
-            "Zille. Thousands of people had risen as one, and for a full minute the only sound was the flags snapping above the stands. " +
-            "Then she gave her speech.",
+            "Before she began, the announcer asked the whole stadium to stand for a minute's silence for the soldiers fallen in " +
+            "Zille. Thousands rose around me, the chatter dying tier by tier until nothing filled that minute but the flags cracking " +
+            "above the stands. Then she gave her speech.",
             new[] { "#485" }, condition: Declared, hooks: From(85));
 
         // "She spoke of rising polio numbers in Wehlen..."
         t.Variant("Polio", 499, new[] { 493 }, Active, Narrator,
-            "She spoke of rising polio numbers in Wehlen and among the families fleeing the fighting in Zille, and of the importance of " +
-            "vaccination in preventing a pandemic here in Rizia.", new[] { "#497" });
+            "She did not soften the figures: polio was climbing in Wehlen and among the families fleeing the fighting in Zille, " +
+            "and only vaccination could keep a pandemic from crossing into Rizia.", new[] { "#497" });
 
         // "A cause like a war? They can't protest if they're called to the front."
         t.Variant("Front", 1098, new[] { 1087, 1088 }, Active, Romus,
-            "\"A cause like the war in Zille? They can't strike while they're at the front.\"", new[] { "FrontA" });
+            "\"A cause like the war in Zille? Hard to stage a strike from the front line.\"", new[] { "FrontA" });
         t.Line("FrontA", Rusty,
-            "\"Sure. Neither can they dig. Half my night shift in Argno got their call-up papers last month.\"", new[] { "#287" });
+            "\"Sure. Hard to swing a pick from there, too. Half my Argno night shift got their call-up papers last month.\"", new[] { "#287" });
 
         // Rusty's deep pockets meet the war chest: first claim on the Auremina mines.
-        t.Line("Gold1", Rusty, "\"Speaking of deep pockets. I hear that little war of yours up north isn't coming cheap.\"",
+        t.Line("Gold1", Rusty, "\"Speaking of deep pockets, word gets around. That little war of yours up north isn't coming cheap, " +
+                               "is it?\"",
             new[] { "Gold2Held", "Gold2" }, condition: $"{Active} and {RustyUnasked}", hooks: From(1100, 1120, 1124, 1073));
         t.Line("Gold2Held", Rusty,
-            "\"Our boys are in Auremina now. Those hills are what brought RRG north in the first place, before the Wehzeks took over the " +
-            "pits. So here's my offer. RRG puts six billion guilders into the war chest today, and when the shooting stops, RRG gets " +
-            "first claim on the Auremina concession.\"",
+            "\"Our boys are holding Auremina right now. Those hills are the whole reason RRG ever headed north, back before the " +
+            "Wehzeks muscled into the pits. So here's my deal. RRG drops six billion guilders into your war chest today, and once " +
+            "the shooting stops, RRG gets first claim on the Auremina concession.\"",
             new[] { "Pledge", "Refuse", "Later" }, condition: AureminaHeld);
         t.Line("Gold2", Rusty,
-            "\"Those hills around Auremina are what brought RRG north in the first place, before the Wehzeks took over the pits. So " +
-            "here's my offer. RRG puts six billion guilders into the war chest today, and when our boys plant the flag over Auremina, RRG " +
-            "gets first claim on the concession.\"",
+            "\"Those hills around Auremina are the whole reason RRG ever headed north, back before the Wehzeks muscled into the " +
+            "pits. So here's my deal. RRG drops six billion guilders into your war chest today, and the day our boys plant the " +
+            "flag over Auremina, RRG gets first claim on the concession.\"",
             new[] { "Pledge", "Refuse", "Later" }, condition: $"not ({AureminaHeld})");
-        t.Choice("Pledge", "\"Rizian Royal Gold will have first claim on Auremina. Send the money.\"", new[] { "PledgeA" }, cost: "+2 Budget",
+        t.Choice("Pledge", "\"Done. Rizian Royal Gold gets first claim on Auremina. See that the money arrives.\"", new[] { "PledgeA" }, cost: "+2 Budget",
             script: Set(VarRustyZilleGold, "\"pledged\"") + Inc("RiziaDLC.Resources_Budget", 2));
         t.Line("PledgeA", Rusty,
-            "\"Pleasure doing business, Your Majesty. My accountants will be at the Treasury by Monday. Ms. Werner's going to love that.\"",
+            "\"Always a pleasure, Your Majesty. My accountants will be at the Treasury by Monday. Wait till Ms. Werner gets a " +
+            "look at them.\"",
             new[] { "#651" });
-        t.Choice("Refuse", "\"Our soldiers are not dying for your shareholders, Rusty.\"", new[] { "RefuseA" },
+        t.Choice("Refuse", "\"Rizian soldiers aren't dying to line your shareholders' pockets, Rusty.\"", new[] { "RefuseA" },
             script: Set(VarRustyZilleGold, "\"refused\""));
         t.Line("RefuseA", Rusty,
-            "\"Course not. They're dying for Rizia. I just figured Rizia could use somebody to pay for the pumps once they're done.\"",
+            "\"Course not. They're dying for Rizia. I just figured Rizia might want someone else picking up the tab for the pumps " +
+            "afterward.\"",
             new[] { "#651" });
-        t.Choice("Later", "\"Not today, Rusty. The Treasury will manage.\"", new[] { "LaterA" }, script: Set(VarRustyZilleGold, "\"later\""));
-        t.Line("LaterA", Rusty, "\"Course it will. Ms. Werner always does. The pumps will wait. I'm a patient man. Not a very patient man, but a patient one.\"", new[] { "#651" });
+        t.Choice("Later", "\"Not yet, Rusty. The Treasury will manage on its own.\"", new[] { "LaterA" }, script: Set(VarRustyZilleGold, "\"later\""));
+        t.Line("LaterA", Rusty, "\"Sure it will. Ms. Werner always pulls a rabbit out of the hat. The pumps can wait, and I'm " +
+                                "a patient man. Well, moderately patient.\"", new[] { "#651" });
 
         // "But the results didn't count. The proper season had yet to begin."
         t.Line("Boxes", Narrator,
-            "On the way out, I passed the collection boxes by the gates. Beside the ones for polio research, someone had set out a second " +
-            "row with hand-lettered signs: For the families of Zille. They were fuller.",
+            "Passing the gates on the way out, I spotted a second row of collection boxes set beside the ones for polio research. " +
+            "Each bore a hand-lettered sign: For the families of Zille. Even at a glance, they were fuller.",
             new[] { "#1077" }, condition: Active, hooks: From(985));
         t.Register();
     }
@@ -124,39 +129,77 @@ internal static class SweepEarlyT6Home
     {
         var t = new Talk(Hod, "ZilleWar.SE.Home.Hod.");
 
+        // The war counts at the polls (c366, the Turn 6 tally; [188] is the last step before RNC and RPP are compared). Phase III
+        // is fought before this council, so the result is known. It moves votes class by class, so Hugo's breakdown of the
+        // middle and lower classes tells the same story as the result: a liberation wins each of them over (one voter from the
+        // RPP and one new one), Zille city held under an armistice the lower class, a lost war hands one of each to the RPP.
+        // The overall tally (VotingCalc) moves with them, vote for vote.
+        const string calc = "Rizia/Turn 6/Calculations";
+        const string rnc = "RiziaDLCIsolated.Turn06_VotingCalc_RNC", rpp = "RiziaDLCIsolated.Turn06_VotingCalc_RPP";
+        string V(string v) => $"(Variable[\"{v}\"] or 0)";
+        string Add(string v, int n) => $"Variable[\"{v}\"] = {V(v)} + {n}; ";
+        // one voter of a class from one party to the other (if that party has any), the tally with it
+        string Move(string cls, string from, string to, string calcFrom, string calcTo) =>
+            $"if {V($"RiziaDLCIsolated.Voting_{cls}_{from}")} > 0 then {Add($"RiziaDLCIsolated.Voting_{cls}_{from}", -1)}" +
+            $"{Add(calcFrom, -1)}end; {Add($"RiziaDLCIsolated.Voting_{cls}_{to}", 1)}{Add(calcTo, 1)}";
+        string Win(string cls) => Move(cls, "RPP", "RNC", rpp, rnc) + Add($"RiziaDLCIsolated.Voting_{cls}_RNC", 1) + Add(rnc, 1);
+        Vanilla.AppendScript(calc, 188,
+            $"if {Liberated} then {Win("MiddleClass")}{Win("LowerClass")}" +
+            $"elseif {AuditT6.Part} then {Move("LowerClass", "RPP", "RNC", rpp, rnc)}" +
+            $"elseif {AuditT6.Lost} then {Move("MiddleClass", "RNC", "RPP", rnc, rpp)}{Move("LowerClass", "RNC", "RPP", rnc, rpp)}end");
+
         // After "The RNC holds the power."
         t.Line("HoldsWar", Hugo,
-            "\"The war helped, of course. A nation with its sons in Zille does not change its government in the middle of the fighting.\"",
+            "\"The war did half our campaigning for us. Few voters with sons fighting in Zille care to change governments while " +
+            "the guns are still hot.\"",
             new[] { "#257" }, condition: Active, hooks: From(249));
+        // The liberation counts at the polls (c366, below): when the middle and lower classes went to the RPP anyway, it is what
+        // kept the RNC in power, and Hugo says so plainly.
+        string classesLost = "(Variable[\"RiziaDLCIsolated.Voting_MiddleClass_RNC\"] <= 2 or Variable[\"RiziaDLCIsolated.Voting_LowerClass_RNC\"] <= 1)";
+        // (replaces [249] "All in all, I don't see anything that should concern us ... The RNC holds the power.")
+        t.Variant("HoldsWonSaved", 249, new[] { 242 }, $"{Liberated} and {classesLost}", Hugo,
+            "\"The RNC holds the House, Your Majesty, but make no mistake: Zille saved us, not the party. The tenements and the " +
+            "workshops voted against us over bread and rent. Everyone else went to the polls with the church bells still ringing " +
+            "for the liberation.\"", new[] { "HoldsWonSaved2" });
+        t.Line("HoldsWonSaved2", Hugo,
+            "\"Gratitude like that does not last until the next election. Whatever ails those districts, it will still be there " +
+            "when the flags come down.\"", new[] { "#257" });
         t.Line("HoldsWon", Hugo,
-            "\"Zille helped, of course. Nothing fills a polling station like a victory.\"",
-            new[] { "#257" }, condition: $"{Liberated} and Variable[\"RiziaDLC.HouseElections_RNCWinsSeats\"] ~= true", hooks: From(249));
+            "\"Zille lent a welcome hand. Nothing draws voters to the polls quite like a victory.\"",
+            new[] { "#257" }, condition: $"{Liberated} and not {classesLost} and Variable[\"RiziaDLC.HouseElections_RNCWinsSeats\"] ~= true",
+            hooks: From(249));
         // the Coalition's landslide (vanilla [13], "over three-quarters of delegates") after a liberation
         t.Line("Landslide", Hugo,
-            "\"Most of it is Zille, Your Majesty. The vote came with the church bells still ringing for the liberation, and the Coalition's posters carried a single picture: our soldiers in the great square of Zille.\"",
+            "\"Thank Zille for the lion's share, Your Majesty. People went to the polls with the church bells still ringing for " +
+            "the liberation, past Coalition posters bearing a single photograph: our soldiers in Zille's great square.\"",
             new[] { "#83" }, condition: Liberated, hooks: From(13));
         t.Line("LandslidePart", Hugo,
-            "\"Zille city carried it, I think. The voters have the harbor back and their sons home, and they thanked the Crown for both.\"",
+            "\"Give Zille city the credit, I'd say. With the harbor back under our flag and their sons back at the table, voters " +
+            "rewarded the Crown.\"",
             new[] { "#83" }, condition: AuditT6.Part, hooks: From(13));
         t.Line("HoldsLost", Hugo,
-            "\"Mercifully, the voters did not punish us for Zille. Not yet.\"",
+            "\"Small mercies, then. The voters held their fire over Zille. For now.\"",
             new[] { "#257" }, condition: AuditT6.Lost, hooks: From(249));
         t.Line("HoldsPart", Hugo,
-            "\"The armistice helped, I think. The voters have Zille city back and their sons coming home. For most of them, that is enough.\"",
+            "\"The armistice earned its keep. Zille city is ours again, and their sons are coming home. For most voters, that " +
+            "settles the account.\"",
             new[] { "#257" }, condition: AuditT6.Part, hooks: From(249));
 
         // After "The RPP has now become a real threat."
         t.Line("ThreatWar", Hugo,
-            "\"Sazon's people went from village to village in Brenas reading out the casualty lists from Zille. It worked.\"",
+            "\"Sazon's people went village to village across Brenas, reading the Zille casualty lists aloud at every stop. Ugly " +
+            "business, and it worked.\"",
             new[] { "#256" }, condition: Active, hooks: From(250));
         t.Line("ThreatWon", Hugo,
-            "\"Not even Zille saved us. It seems the voters thank the soldiers, not the Crown.\"",
+            "\"Even Zille couldn't bail us out. The public saves its gratitude for the soldiers, not the Crown.\"",
             new[] { "#256" }, condition: Liberated, hooks: From(250));
         t.Line("ThreatLost", Hugo,
-            "\"And Zille did us no favors. The RPP has been asking every widow in Brenas what her husband died for.\"",
+            "\"Zille handed them a club, of course. The RPP has been knocking on every widow's door in Brenas, asking what her " +
+            "husband died for.\"",
             new[] { "#256" }, condition: AuditT6.Lost, hooks: From(250));
         t.Line("ThreatPart", Hugo,
-            "\"And the armistice did us no favors. The RPP has been asking every widow in Brenas why the line stopped where it did.\"",
+            "\"The armistice only fed them ammunition. All across Brenas, the RPP is asking every widow why the line stopped where " +
+            "it did.\"",
             new[] { "#256" }, condition: AuditT6.Part, hooks: From(250));
         t.Register();
     }
@@ -167,12 +210,12 @@ internal static class SweepEarlyT6Home
     {
         var t = new Talk(EnergyConv, "ZilleWar.SE.Home.Energy.");
         t.Line("Fuel", Elena,
-            "\"I should say at the outset that the war has changed every figure in this file. The army's fuel orders for the northern " +
-            "front have nearly doubled since the declaration, and the General Staff has first call on every barrel.\"",
+            "\"Before we begin, Your Majesty, the war has thrown off every figure in this dossier. Army fuel requisitions for " +
+            "the northern front have nearly doubled since the declaration, and the General Staff gets first claim on every barrel.\"",
             new[] { "#167" }, condition: Active, hooks: From(50, 51));
         t.Line("FuelOver", Elena,
-            "\"I should say at the outset that the war in Zille has left its mark on every figure in this file. The army burned through a " +
-            "winter's worth of fuel in the north, and the depots still have to be refilled before anything else.\"",
+            "\"Fair warning before we read further, Your Majesty: the Zille campaign is written all over these numbers. The army " +
+            "burned through a full winter's fuel up north, and our depots stand first in line to be refilled.\"",
             new[] { "#167" }, condition: AuditT6.Over, hooks: From(50, 51));
         t.Register();
     }
@@ -184,7 +227,8 @@ internal static class SweepEarlyT6Home
         var t = new Talk(Intro, "ZilleWar.SE.Home.Intro.");
         // "Look at how prepared we are, Madam Queen Mother. Our armies will not falter."
         t.Variant("Prepared", 103, new[] { 107 }, Active, Hugo,
-            "\"Look at how prepared we are, Madam Queen Mother. Even with our best regiments in Zille, our armies will not falter.\"",
+            "\"See how well prepared we stand, Madam Queen Mother. Even with our finest regiments fighting in Zille, our armies " +
+            "will not falter.\"",
             new[] { "#110" });
         t.Register();
     }
@@ -194,22 +238,25 @@ internal static class SweepEarlyT6Home
     private static void Decisions()
     {
         Decision("Turn06_Decision_MalenyevistWorkersStrike", o => !IsActive ? null :
-            "In Argno, workers across all industries have laid down their tools in solidarity, demanding an improvement of working " +
-            "conditions for everyone, regardless of profession. With the army fighting in Zille, the strike has also stopped the railway " +
-            "workshops and depots that keep the supply trains to the front moving. Reports indicate that former Rizian Royal Gold employee " +
-            "Adarfo Sotelato is behind this effort, which has also impacted the RRG-run mines just outside the city. The General Staff " +
-            "wants the trains running again; the strikers say a kingdom that can afford a war can afford to treat its workers better.");
+            "Work has stopped across every trade in Argno. Laborers throughout the city have walked out in solidarity, demanding " +
+            "better conditions for all, regardless of profession. With the army fighting in Zille, the strike has also stalled " +
+            "the railway workshops and depots that keep supply trains moving to the front. Reports point to former Rizian Royal " +
+            "Gold worker Adarfo Sotelato behind the walkout, which has hit the RRG-run mines just outside the city as well. The " +
+            "General Staff demands the trains be put back on the rails; the strikers reply that a kingdom able to pay for a war " +
+            "can afford to treat its workers better.");
         Decision("Turn06_Decision_PublicTransportationWorse_Penalty", o => !IsActive ? null : BeforeTag(o,
-            "Since the war began, the army has requisitioned locomotives, carriages and crews for the northern front, and the civilian " +
-            "timetable has paid the price."));
+            "Since the war broke out, the army has commandeered locomotives, carriages and crews for the northern front, leaving " +
+            "civilian timetables in shreds."));
         Decision("Turn06_Decision_DelaysAtMITZCheckpoints_Penalty", o => !IsActive ? null : o.TrimEnd() +
-            " Morellan officials have let it be known, off the record, that they are searching every truck for war materiel bound for " +
-            "the Zille front.");
+            " Off the record, Morellan officials have made it clear they are combing through every truck for war materiel bound " +
+            "for the Zille front.");
         Decision("Turn06_Decision_MediaCampaign", o =>
-            "Since the King declared war on Wehlen from the podium of the Alliance of Nations, Konstantium has heard a great deal about " +
-            "Rizia, most of it from Wehzek diplomats who call the war over Zille an unprovoked conquest. A significant media campaign " +
-            "centered in Konstantium, Kyrute, known for being a hub of diplomatic activity and international lobbying, could put the " +
-            "Rizian case for Zille before the world's embassies and press, and win back some of the goodwill the declaration cost us.");
+            AnDeclaration.Route(
+                "Ever since the King declared war on Wehlen from the Alliance of Nations podium, Konstantium has talked endlessly ",
+                "Ever since the King declared war on Wehlen from his palace balcony, a day after the Alliance session, Konstantium has talked endlessly ") +
+            "of Rizia, mostly through Wehzek diplomats casting the Zille campaign as an unprovoked conquest. A serious media blitz " +
+            "based in Konstantium, Kyrute, that busy crossroads of international diplomacy and lobbying, could put Rizia's side " +
+            "before foreign embassies and the press and claw back some of the goodwill the declaration cost us.");
     }
 
     // ================================================================== press
@@ -217,38 +264,41 @@ internal static class SweepEarlyT6Home
     private static void Press()
     {
         News("Turn06_G_Decision_MediaCampaign", (s, _) => P(
-                "Rizian diplomats, aided by a small army of hired publicists, have spent the past weeks in Konstantium making the case for " +
-                "King Romus' war over Zille. Glossy brochures recalling the Zille Agreement of 1927, under which Rizia lent the region to " +
-                "Wehlen in gratitude for its help in crushing the uprising of 1926, now lie in the waiting rooms of half the embassies in " +
-                "the city, alongside photographs of Rizian families who have lived in Zille for generations. \"Wehlen was given a loan, " +
-                "not a gift,\" reads one. \"The loan has expired.\"",
-                "Wehzek diplomats have dismissed the campaign as \"gold-plated propaganda\". Still, several delegations that condemned the " +
-                "declaration of war from the floor of the Alliance of Nations are said to have softened their tone in private." +
-                (s == StWon ? " Victory, as one Kyrutian official put it, has a way of making any brochure more persuasive." : "")),
+                "For weeks now, Rizian diplomats and a small battalion of hired publicists have been working the corridors of " +
+                "Konstantium to sell King Romus' war over Zille. Glossy pamphlets now clutter the waiting rooms of half the city's " +
+                "embassies, complete with portraits of Rizian families rooted in Zille for generations and pointed reminders of " +
+                "the 1927 Zille Agreement, under which Rizia lent the territory to Wehlen in thanks for helping put down the 1926 " +
+                "uprising. \"Wehlen was given a loan, not a gift,\" runs one tagline. \"The loan has expired.\"",
+                "Wehzek envoys have brushed the blitz aside as \"gold-plated propaganda.\" Even so, several delegations that thundered " +
+                AnDeclaration.Route(
+                    "against the war declaration on the Alliance of Nations floor are quietly striking a milder note behind closed doors.",
+                    "against the war declaration in the Alliance of Nations hall are quietly striking a milder note behind closed doors.") +
+                (s == StWon ? " As one Kyrutian official dryly observed, nothing sharpens the ink on a pamphlet quite like winning." : "")),
             _ => "Rizia Makes Its Case in Konstantium");
 
         News("Turn06_V_Decision_PublicTransportationWorse", (_, _) => P(
-            "Inexplicably, King Romus has managed to let the public transport crisis get even worse. Only a staggering 36% of trains now " +
-            "depart on time, down from 74% at the start of Romus' reign, and an entire railway connecting millions of Rizian citizens in " +
-            "Porte Drazon, Monqiz and between has been put out of service.",
-            "The railway administration blames the army, which has taken the best locomotives and the most experienced crews north to " +
-            "carry men and shells to Zille. We at the Voice would point out that the trains were late long before anyone marched on Zille.",
-            "The question remains, when will our trains run on time!"), when: s => s == StActive);
+            "Somehow, King Romus has found a way to sink Rizia's public transport even deeper into the ditch. Just 36% of trains " +
+            "now leave on schedule, a collapse from the 74% mark when he took the throne, and an entire rail line carrying millions " +
+            "through Porte Drazon, Monqiz and every town between has simply gone dead.",
+            "Railway bureaucrats are quick to blame the army for stripping away the best locomotives and veteran crews to haul " +
+            "troops and shells north to Zille. Convenient, if you have a short memory: we at the Voice remember Rizians waiting " +
+            "on overdue trains long before a single soldier marched on Zille.",
+            "Enough excuses: when will our trains finally run on time!"), when: s => s == StActive);
 
         News("Turn06_RH_Decision_MalenyevistWorkerStrike_TroubleMakersDispersed", (_, _) => P(
-            "An unacceptable defiance of public duty was carried out by Malenyevist workers in the town of Argno, who not only refused to " +
-            "work while our soldiers are fighting in Zille, but also actively prevented their colleagues from working and getting paid.",
-            "Luckily, the Crown's response was fierce and the strike was dispersed. A kingdom at war cannot afford idle hands, and the men " +
-            "at the front cannot wait for Argno's Malenyevists to decide when they feel like working."), when: s => s == StActive);
+            "In a shameful breach of public duty, Malenyevist workers in the town of Argno laid down their tools even as our soldiers " +
+            "fight in Zille. Worse still, they actively blocked honest colleagues from clocking in and earning their wages.",
+            "Thankfully, the Crown answered swiftly and broke the strike with force. A realm at war has no patience for idle hands, " +
+            "and the men at the front cannot wait for Argno's Malenyevists to recover an appetite for work."), when: s => s == StActive);
 
         // "...and wished us a peaceful future": not while the guns are firing in Zille, nor as if they never had.
         Report("Turn06_Kyrute_CongratulateSuccesfulElections", (s, _) => s == StActive
             ? "The Republic of Kyrute extended its formal congratulations to the Kingdom of Rizia for holding a successful election in time " +
               "of war. It cited a desire for continued diplomatic relations with our Kingdom, and urged King Romus to seek an end to the " +
               "fighting in Zille \"through the institutions of the Alliance of Nations, which sit in Konstantium for a reason.\""
-            : "The Republic of Kyrute extended its formal congratulations to the Kingdom of Rizia for holding a successful election so soon " +
-              "after its war with Wehlen. It cited a desire for continued diplomatic relations with our Kingdom and wished us a peaceful " +
-              "future, \"now that the guns in Zille have fallen silent.\"");
+            : "The Republic of Kyrute has sent formal congratulations to the Kingdom of Rizia on holding a successful election " +
+              "so soon after its war with Wehlen. Its dispatch expressed hope for enduring diplomatic ties with our Kingdom and " +
+              "wished us a peaceful future, \"now that the guns in Zille have fallen silent.\"");
     }
 
     public static void OnStep()
@@ -263,7 +313,8 @@ internal static class SweepEarlyT6Home
             "was seen sharing the royal tribune with King Romus at the charity match in Montaklar. In exchange, sources at the Treasury " +
             "tell the Voice, RRG has been promised first claim on the gold mines of Auremina " +
             (WarFlow.AtWar ? "once the fighting in Zille is over." : "now that the fighting in Zille is over."),
-            (WarFlow.AtWar ? "\"Our sons are dying in Zille so that Montoro can dig,\"" : "\"Our sons died in Zille so that Montoro can dig,\"") +
+            (WarFlow.AtWar ? "\"Our sons are dying in Zille just so Montoro can dig his pits,\"" : "\"Our sons died in Zille just so Montoro " +
+                                                                                          "can dig his pits,\"") +
             " one miner in Argno told us. RRG declined to comment, beyond a " +
             "statement that the company is \"proud to stand behind our boys at the front.\""));
     }

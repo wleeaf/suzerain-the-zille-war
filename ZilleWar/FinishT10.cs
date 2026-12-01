@@ -48,39 +48,51 @@ internal static class FinishT10
         var g = new Talk(Gather, "ZilleWar.Fin.Gather10.");
         string gold = $"Variable[\"{LateT8.VarGold}\"]";
         g.Variant("FarmCrown", 694, new[] { 691 }, And(Lib, $"{gold} == \"crown\""), "Russello Montoro",
-            "\"Yeah. The Crown kept the Auremina pits for itself, so I bought up the land around them instead. Mined out, most of it -- but ripe for rehabilitation as farmland.\"",
+            "\"Yeah. Once the Crown hung onto the Auremina pits for itself, I snapped up the ground around them instead. Mostly " +
+            "mined out, sure, but work that soil a little and it'll farm like a dream.\"",
             new[] { "#700" });
         g.Variant("FarmSazon", 694, new[] { 691 }, And(Lib, $"{gold} == \"sazon\""), "Russello Montoro",
-            "\"Yeah. The Sazons got the Auremina pits, so I bought up the land around them instead. Mined out, most of it -- but ripe for rehabilitation as farmland.\"",
+            "\"Yeah. The Sazons walked off with the Auremina pits, so I snapped up the ground around them instead. Mostly mined " +
+            "out, sure, but work that soil a little and it'll farm like a dream.\"",
             new[] { "#700" });
         Swap(g, Gather, "Farm", 699, new[] { 698 }, "Russello Montoro", new S(
-            Part: "\"Yeah. Some of RRG's old land ended up on our side of the armistice line. All mined out -- but perfect for farming.\"",
-            PartBorder: "\"Yeah. Some of RRG's old land ended up on our side of the new border. All mined out -- but perfect for farming.\"",
-            Lost: "\"Yeah. Turns out the Wehzek colonel running Zille now likes Rizian money as much as the last one did. Got back a patch of old RRG land that's all mined out -- but perfect for farming.\""),
+            Part: "\"Yeah. A patch of RRG's old land wound up on our side of the armistice line. Mined dry, all of it, but it's " +
+                  "just the ticket for farming.\"",
+            PartBorder: "\"Yeah. A patch of RRG's old land fell on our side of the new border. Mined dry, all of it, but it's " +
+                        "just the ticket for farming.\"",
+            Lost: "\"Yeah. Turns out the Wehzek colonel running Zille now has the exact same appetite for Rizian money as the " +
+                  "last one. Got back a patch of old RRG land: mined dry, all of it, but prime for farming.\""),
             new[] { "#700" });
         g.Register();
 
         // The new government's report on Zille's elections: Zille came back at the point of a bayonet.
         var z = new Talk(ZilleBranch, "ZilleWar.Fin.ZilleRef10.");
         Swap(z, ZilleBranch, "SayManus", 6, new[] { 5 }, "Manus Sazon", new S(Lib:
-            "\"However, Zille came back to us by force of arms, and many there feel the decision was made over their heads. It doesn't help that some of the polling stations are in buildings our own artillery shelled during the war.\""),
+            "\"Still, we took Zille back by force of arms, and many there feel their future was settled without them. Placing " +
+            "some of the polling stations inside buildings our own artillery shelled during the war does nothing to win their " +
+            "trust.\""),
             new[] { "#8" });
         Swap(z, ZilleBranch, "SayDaria", 46, new[] { 42 }, "Daria de Rava", new S(Lib:
-            "\"However, Zille came back to us at the point of a bayonet, and a good many Zilleans resent having had no say in it. That has led to some resistance.\""),
+            "\"That said, our bayonets brought Zille home, not its voters. Plenty of Zilleans resent having no say in the matter, " +
+            "and we are meeting some resistance.\""),
             new[] { "#8" });
         Swap(z, ZilleBranch, "SayAdarfo", 47, new[] { 7 }, "Adarfo Sotelato", new S(Lib:
-            "\"Yet nobody asked the people of Zille anything. An army marched in, and now they get a ballot. You can guess how warmly that's been received.\""),
+            "\"Yet nobody bothered asking the people of Zille a single word. First an army marched in, and now we drop a ballot " +
+            "in their laps. You can imagine the welcome.\""),
             new[] { "#8" });
         // Vanilla [5], [42] and [7] describe a finished reintegration; before and without a liberation the war's registers are in pieces.
         // ([3] and [4] need the referendum won, which a war game never has.)
         Swap(z, ZilleBranch, "RollsManus", 5, new[] { 40 }, "Manus Sazon", S.NotLib(
-            "\"The war left Zille's registers in pieces, and we are building the voter rolls from whatever survived. Registration is slow, but those who have come forward vote in numbers.\""),
+            "\"The war tore Zille's registers to shreds, and we are piecing the voter rolls together from whatever survived. Signing " +
+            "voters up is slow going, yet those who come forward are casting ballots in strong numbers.\""),
             new[] { "#6" });
         Swap(z, ZilleBranch, "RollsDaria", 42, new[] { 44 }, "Daria de Rava", S.NotLib(
-            "\"The war left Zille's registers in pieces, so the commission is rebuilding the rolls from whatever survived. Registration is slow, but those who come forward turn out in numbers.\""),
+            "\"The war wrecked Zille's registers, leaving the commission to reconstruct the voter rolls from whatever survived. " +
+            "Registration moves at a crawl, though the citizens who step forward are turning out in solid numbers.\""),
             new[] { "#46" });
         Swap(z, ZilleBranch, "RollsAdarfo", 7, new[] { 45 }, "Adarfo Sotelato", S.NotLib(
-            "\"The war left Zille's registers in pieces, and the commission is rebuilding the rolls from whatever survived. Registration is slow, but those who come forward turn out in numbers.\""),
+            "\"The war smashed Zille's registers to bits, so the commission is scraping together voter rolls from whatever survived. " +
+            "Getting names down is slow work, but the people who step forward are turning out in droves.\""),
             new[] { "#47" });
         z.Register();
 
@@ -89,20 +101,34 @@ internal static class FinishT10
         var e = new Talk(Elections, "ZilleWar.Fin.Election10.");
         // Part may hold Zille city alone or with any of Auremina, Isor and Nanta, so no share of the province is named; after a
         // signed border treaty it is a border, not an armistice line (and the Aure term can leave nothing on the far side of it).
-        const string manusPart = "The armistice in Zille has {0}become a rallying point for voters. Part of a province won and the rest left behind the line, and many ask whether that was worth the price.";
-        const string manusBorder = "The border treaty in Zille has {0}become a rallying point for voters, and many ask whether it was worth the price.";
-        const string manusLost = "The lost war for Zille has {0}become a rallying point for voters, whose anger and deepening frustrations with the current leadership fuel their desire for change.";
-        const string manusLib = "Zille's return has {0}become a rallying point for voters, and many ask why the Crown never asked them what they wanted.";
-        const string dariaPart = "The unfinished war in Zille has {0}become a rallying point for voters. They wanted a victory or a peace, and got a line of trenches.";
-        const string dariaBorder = "The border in Zille has {0}become a rallying point for voters. They wanted a victory or a peace, and got a border, with a treaty to keep it.";
-        const string dariaLost = "The defeat in Zille has {0}become a rallying point for voters, whose anger and deepening frustrations with the current leadership fuel their desire for change.";
-        const string dariaLib = "The return of Zille has {0}become a rallying point for voters, and their pride in the victory is tangled with anger at what it cost.";
-        const string adarfoPart = "The armistice in Zille has {0}become a rallying point for voters. Their sons died for part of a province, and they want to know who decided that was enough.";
-        const string adarfoBorder = "The border treaty in Zille has {0}become a rallying point for voters. Their sons died for that border, and they want to know who decided where it ran.";
+        const string manusPart = "The Zille armistice has {0}given voters a rallying cry. Holding part of a province while the " +
+                                 "rest sits behind the line has left many asking if the price was ever worth paying.";
+        const string manusBorder = "The Zille border treaty has {0}given voters a rallying cry, and many are asking whether it " +
+                                   "was worth what we paid.";
+        const string manusLost = "Losing the war for Zille has {0}rallied voters against the status quo. Deepening frustration " +
+                                 "and anger with the current leadership have left people hungry for change.";
+        const string manusLib = "Zille's return has {0}rallied voters at the polls, with many questioning why the Crown never " +
+                                "once asked what they wanted.";
+        const string dariaPart = "This unfinished war in Zille has {0}mobilized the electorate. Voters wanted either a victory " +
+                                 "or a proper peace. Instead, they were handed a line of trenches.";
+        const string dariaBorder = "The border in Zille has {0}mobilized the electorate. Voters hoped for a clean victory or a " +
+                                   "settled peace, and received a border with a treaty to hold it in place.";
+        const string dariaLost = "Our defeat in Zille has {0}mobilized the electorate, and not in our favor. Frustration with " +
+                                 "the current leadership has curdled into open anger, and voters are looking for a change.";
+        const string dariaLib = "The return of Zille has {0}stirred the electorate, though pride in the victory is knotted tight " +
+                                "with anger over what it cost us.";
+        const string adarfoPart = "That armistice in Zille has {0}fired up the voters. Their sons died for part of a province, " +
+                                  "and they want to know who sat back and decided that was good enough.";
+        const string adarfoBorder = "That border treaty in Zille has {0}fired up the voters. Their sons died for that border, " +
+                                    "and they want to know who got to decide where it runs.";
         // lost: Zille city is Wehzek, but the army may still hold Auremina, Isor or Nanta
-        const string adarfoLostAll = "The lost war in Zille has {0}become a rallying point for voters. Their sons died for nothing, and they know exactly whose war it was.";
-        const string adarfoLostSome = "The lost war in Zille has {0}become a rallying point for voters. Their sons died, Zille city still flies the Wehzek flag, and they know exactly whose war it was.";
-        const string adarfoLib = "Zille's return has {0}become a rallying point for voters. Their sons won it back, and they want to know whether the Crown will ever thank them.";
+        const string adarfoLostAll = "That lost war in Zille has {0}brought voters out in fury. Their sons died for nothing, and " +
+                                     "nobody in this country is confused about whose war it was.";
+        const string adarfoLostSome = "That lost war in Zille has {0}brought voters out in fury. Their sons are in the ground, " +
+                                      "the Wehzek flag still hangs over Zille city, and nobody is confused about whose war it " +
+                                      "was.";
+        const string adarfoLib = "Zille's return has {0}fired up the voters. It was their sons who won it back, and they're wondering " +
+                                 "whether the Crown will ever bother to thank them.";
         string noneHeld = And($"not ({WarFlags.L(ZilleOperation.CapturedVar("Auremina"))})", $"not ({WarFlags.L(ZilleOperation.CapturedVar("Isor"))})",
             $"not ({WarFlags.L(ZilleOperation.CapturedVar("Nanta"))})");
         string Q(string text, string a) => "\"" + string.Format(text, a) + "\"";
@@ -148,7 +174,8 @@ internal static class FinishT10
         // The domestic desk: Zille's resources are the Auremina gold the Wehzeks flooded before they left.
         var d = new Talk(Domestic, "ZilleWar.Fin.Domestic10.");
         Swap(d, Domestic, "Gold", 631, new[] { 629 }, Talk.Narrator, new S(Lib:
-            "\"This is not yet taking into account the gold in the Auremina hills. The Wehzeks flooded the pits before they withdrew, and the engineers are only now pumping the last of them dry.\""),
+            "\"And none of that counts the gold waiting in the Auremina hills. Before they pulled out, the Wehzeks flooded the " +
+            "pits, and the engineers are only just getting the last of them pumped dry.\""),
             new[] { "#190" });
         d.Register();
     }

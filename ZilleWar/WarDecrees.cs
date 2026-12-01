@@ -507,6 +507,7 @@ internal static partial class WarDecrees
     {
         RegisterPostWar();
         RegisterRoyal();
+        RegisterActionPointDecrees();
         if (!Ticks.Contains(FootingTick))
         {
             Ticks.Add(FootingTick);
@@ -576,6 +577,7 @@ internal static partial class WarDecrees
         Run("notifications", Notify);
         Run("post-war", () => PostWarStep());
         Run("royal", () => RoyalStep());
+        ActionPointStep();
         Run("aftermath", Aftermath);
     }
 
@@ -1151,7 +1153,8 @@ internal static partial class WarDecrees
         News("WarCensorship_Cushion", "RH", "An Orderly Withdrawal", NewsWire.P(
             "The General Staff's communique on the end of the fighting in Zille speaks of an orderly withdrawal to prepared positions, " +
             "carried out without the loss of a single gun. Our regiments, it says, have kept their colors and their discipline.",
-            "\"The army has not been beaten,\" a staff officer told the Royal Herald. \"It has been asked to wait.\""));
+            "\"Our army was never beaten,\" a staff officer assured the Royal Herald without blinking. \"It was simply told to " +
+            "wait.\""));
     }
 
     private static void RationingEnds()
@@ -1160,8 +1163,8 @@ internal static partial class WarDecrees
         News("FuelRationing_Ended", "RH", "Coupons Withdrawn", NewsWire.P(
             "With the guns silent in Zille, the Palace has announced the end of wartime fuel rationing. Post offices will stop issuing " +
             "coupons at the end of the week, and private motoring is no longer limited to two days.",
-            "Queues formed at the pumps of Porte Drazon again yesterday, this time to fill up. \"I kept my coupons,\" one driver said. " +
-            "\"I will frame them.\""));
+            "Drivers lined up at Porte Drazon's pumps yesterday in far brighter spirits, topping off full tanks at last. \"I saved " +
+            "my coupons,\" one chuckled. \"Straight into a frame.\""));
     }
 
     private static void PricesEnd()
@@ -1172,25 +1175,25 @@ internal static partial class WarDecrees
         }
 
         News("PriceControls_Ended", "V", "The Black Market Closes Its Doors", NewsWire.P(
-            "The wartime price controls on bread and fuel have lapsed with the war, and the Treasury has stopped paying millers and " +
-            "fuel merchants the difference. In the back streets of Bronaz and Iza, the men who sold flour and coal at twice the fixed " +
-            "price have packed up their stalls.",
-            "Bread now costs what it costs. The Voice of Rizia notes that the families who could not pay the black market's prices " +
-            "during the war are not much better placed to pay the baker's now."));
+            "Down the back alleys of Bronaz and Iza, the profiteers who hawked flour and coal at twice the fixed rate have packed " +
+            "up their stalls. With the war over, bread and fuel price caps have lapsed, and the Treasury is no longer paying millers " +
+            "and fuel merchants the difference.",
+            "Now a loaf costs whatever the market squeezes out of it. As the Voice of Rizia must point out, the families who could " +
+            "not afford the black market's prices all war long are hardly better able to pay the baker today."));
     }
 
     private static void DesertersRemembered() =>
         News("DeserterSafeConduct_After", "G", "Wraclawitz Stops the Pensions of Deserters' Families", NewsWire.P(
-            "WRACLAWITZ, WEHLEN - The Wehzek defense ministry has struck from its pension rolls the families of soldiers who crossed to " +
-            "the Rizian lines in Zille under the safe-conduct offer of King Romus. Several hundred households are affected.",
-            "Most of the deserters are still in Rizian camps. Few of them have asked to be sent home."));
+            "WRACLAWITZ, WEHLEN - Several hundred Wehzek households have been struck from the defense ministry's pension rolls " +
+            "in retaliation against soldiers who crossed to Rizian lines in Zille under King Romus's safe-conduct offer.",
+            "Most of those deserters remain in Rizian holding camps, and remarkably few have asked to go home."));
 
     private static void LegionReprisals() =>
         News("ZilleanLegion_After", "G", "Reprisals Against Legion Families in Zille", NewsWire.P(
-            "ZILLE - Wehzek police have begun arresting the relatives of Zilleans who enlisted in the Rizian Legion during the war. " +
-            "Families in the harbor district report that their homes were searched and their ration cards withdrawn.",
-            "Wraclawitz describes the arrests as \"an inquiry into collaboration with the enemy.\" Alliance observers on the line have " +
-            "asked to visit the detained, so far without an answer."));
+            "ZILLE - Across the harbor district, families report house searches and revoked ration cards as Wehzek police begin " +
+            "arresting relatives of Zilleans who enlisted in the Rizian Legion during the war.",
+            "Wraclawitz insists the sweeps are merely \"an inquiry into collaboration with the enemy.\" Alliance observers stationed " +
+            "along the line have requested visits with the detainees, so far meeting silence."));
 
     // ------------------------------------------------------------------ what each decree does beyond its vanilla script
 
@@ -1202,64 +1205,66 @@ internal static partial class WarDecrees
     private static void OnReserves() => NewsWire.Batch(() =>
     {
         News(Reserves, "RH", "The Reserves of Brenas Answer the Call", NewsWire.P(
-            "By royal decree, the reserve divisions of Brenas have been recalled to the colors for the duration of the campaign in " +
-            "Zille. By noon yesterday the depots in Sallabes and Iza were turning men away for want of uniforms.",
-            "\"They gave Zille away while my father was still working the pits,\" one miner told the Royal Herald outside the Sallabes " +
-            "depot. \"I would like to see it Rizian before I go back down.\""));
+            "Answered with roaring pride, the royal decree recalling Brenas's reserve divisions to the colors for the Zille campaign " +
+            "swamped depots in Sallabes and Iza so fast that by noon yesterday, officers were turning men away for lack of uniforms.",
+            "\"They signed Zille away while my father was still sweating down in the pits,\" one miner told the Royal Herald outside " +
+            "the Sallabes depot. \"I mean to see it Rizian again before I head back down.\""));
         News(Reserves, "V", "Brenas Sends Its Miners to the Front", NewsWire.P(
-            "The call-up of the Brenas reserves has emptied the night shifts of the province's mines. Managers in Zpana and Argno expect " +
-            "output to fall by a fifth before the month is out, while the wives of reservists queue at the paymasters' offices for the " +
-            "first of the Crown's allowances.",
-            "The Voice of Rizia asks how long the treasury can pay an army that grows by the week, and who will dig the coal while it does."));
+            "Night shifts have been hollowed out across Brenas's mines by the reserve call-up. Managers in Zpana and Argno brace " +
+            "for a one-fifth drop in output before month's end, while reservists' wives crowd outside the paymasters' offices " +
+            "waiting for their first Crown allowances.",
+            "The Voice of Rizia has two blunt questions: how long can the treasury bankroll an army swelling by the week, and " +
+            "who exactly is left to dig the coal?"));
     });
 
     private static void OnCensorship() => NewsWire.Batch(() =>
     {
         News(Censorship, "RH", "General Staff to Review War Reporting", NewsWire.P(
-            "Under a royal decree issued yesterday, every dispatch from the Zille front will be read by officers of the General Staff " +
-            "before publication. \"Every word printed about the position of our men is a word read in Wraclawitz,\" a palace " +
-            "spokesman said.",
-            "The Royal Herald welcomes the measure, and will go on bringing its readers the news of our victories as they come."));
+            "Yesterday's royal decree puts General Staff officers in charge of vetting every dispatch from the Zille front before " +
+            "publication. \"Any printed hint of where our men stand goes straight to Wraclawitz,\" a palace spokesman warned.",
+            "The Royal Herald warmly applauds this prudent safeguard, and will continue bringing our readers word of our victories " +
+            "as they come."));
         if (!FreePressRevoked)
         {
             News(Censorship, "V", "White Columns", NewsWire.P(
-                "Readers of this morning's Voice of Rizia will find white columns where our reporting from Zille should have been. The " +
-                "censors of the General Staff removed the casualty figures, the names of two regiments and a photograph of a field " +
-                "hospital outside Iza.",
-                "We have left the spaces empty, so that our readers can see how much of the war they are no longer allowed to see."));
+                "Open this morning's Voice of Rizia and you will meet gaping white columns where our Zille dispatches belong. " +
+                "General Staff censors gutted the page, stripping out casualty tallies, the names of two regiments and a photograph " +
+                "of a field hospital outside Iza.",
+                "We left every gap bare on purpose, so our readers can measure in blank newsprint just how much of this war they " +
+                "are forbidden to see."));
         }
 
         News(Censorship, "G", "Rizia Imposes Military Censorship", NewsWire.P(
-            "PORTE DRAZON, RIZIA - The Rizian government has placed all reporting on its war with Wehlen under military censorship. " +
-            "Foreign correspondents in Iza have been told that their dispatches must be cleared by army officers before they " +
-            "are cabled abroad.",
-            "The Valgish foreign ministry called the decree \"the act of a government with something to hide.\""));
+            "PORTE DRAZON, RIZIA - Porte Drazon has clamped military censorship onto all coverage of its war with Wehlen. Foreign " +
+            "correspondents working out of Iza have been informed that army officers must approve every dispatch before a single " +
+            "word goes over the cable.",
+            "Valgsland's foreign ministry wasted no time branding the decree \"the act of a government with something to hide.\""));
     });
 
     private static void OnShipping() => NewsWire.Batch(() =>
     {
         News(Shipping, "RH", "The Merchant Fleet Joins the War Effort", NewsWire.P(
-            "Freighters and ferries of the merchant marine are being repainted in navy grey in the yards of Monqiz and Fort Ales, after " +
-            "the Crown requisitioned them for the campaign in Zille. The Admiralty reports that their crews have volunteered almost to " +
-            "a man.",
-            "The first of them has already sailed north with a battalion of the Royal Marines aboard."));
+            "Fresh coats of navy grey are going onto merchant freighters and ferries across the yards of Monqiz and Fort Ales, " +
+            "newly requisitioned by the Crown for the Zille campaign. Better still, the Admiralty reports their crews volunteered " +
+            "almost to a man.",
+            "The first converted vessel is already steaming north, carrying a battalion of Royal Marines."));
         News(Shipping, "V", "Monqiz Shipowners Count Their Losses", NewsWire.P(
-            "The trading houses of Monqiz will be paid for their ships at the Admiralty's rates, which their owners say come to barely " +
-            "a third of what the vessels earn in peacetime.",
-            "Cargoes bound for Sordland and Rumburg are waiting on the quays for hulls that now carry soldiers, and the dockers who " +
-            "loaded them are waiting with them."));
+            "Monqiz's trading houses must settle for whatever compensation the Admiralty sets, a sum shipowners protest comes " +
+            "to barely a third of their peacetime earnings.",
+            "Freight bound for Sordland and Rumburg sits stranded on the quays while its hulls haul troops north, and the dockers " +
+            "who used to load it stand idle right beside it."));
     });
 
     private static void OnRationing() => NewsWire.Batch(() =>
     {
         News(Rationing, "RH", "Every Drop for the Front", NewsWire.P(
-            "Ration coupons for petrol and heating oil went on sale at post offices across the Kingdom yesterday, as the royal decree " +
-            "on wartime fuel rationing came into force. Private motoring is now limited to two days a week.",
-            "\"It is a small sacrifice next to the one our soldiers are making,\" a Porte Drazon taxi driver told the Royal Herald, " +
-            "standing beside his car."));
+            "Across the Kingdom yesterday, post offices began selling petrol and heating oil coupons as His Majesty's wartime " +
+            "fuel rationing decree took effect, trimming private motoring to two days a week.",
+            "\"Hardly a hardship next to what our soldiers are giving,\" a Porte Drazon taxi driver told the Royal Herald, leaning " +
+            "cheerfully beside his car."));
         News(Rationing, "V", "Queues at the Pumps", NewsWire.P(
-            "Queues stretched around the block at petrol stations in Porte Drazon, Montaklar and Bronaz on the first day of fuel " +
-            "rationing. Farmers in Cardesse-Montaklar warn that the harvest cannot be brought in on two days of diesel a week.",
+            "Day one of fuel rationing sent tailbacks curling around the block at petrol pumps in Porte Drazon, Montaklar and " +
+            "Bronaz. Out in Cardesse-Montaklar, angry farmers warn nobody can bring in a harvest on two days of diesel a week.",
             "Taxi drivers in the capital say they will be out of work by the end of the month. The fuel, the Palace assures them, is " +
             "going to the front."));
     });
@@ -1276,35 +1281,36 @@ internal static partial class WarDecrees
         NewsWire.Batch(() =>
         {
             News(Deserters, "RH", "Safe Conduct Offered to Wehzek Soldiers", NewsWire.P(
-                "Army aircraft dropped leaflets over the Wehzek lines in Zille last night, printed in Wehzek and signed in the King's " +
-                "name, promising safe conduct, food and a reward to any soldier of the garrison who lays down his arms. The army's radio " +
-                "repeats the offer every hour.",
-                "Officers at the front report that the first men came over before dawn, cold, hungry and glad to be done with " +
-                "Smolak's war."));
+                "Royal aircraft showered Wehzek positions in Zille with leaflets last night, printed in Wehzek under the King's " +
+                "own name, promising safe conduct, food and a reward to any garrison soldier who lays down his arms. Army radio " +
+                "beams the offer every hour.",
+                "Front-line officers report the first stragglers crossed before daybreak, shivering, starved and thoroughly glad " +
+                "to be finished with Smolak's war."));
             News(Deserters, "G", "Wehzek Soldiers Cross the Lines in Zille", NewsWire.P(
                 // the dateline is a Rizian town on the line: Mave Nortus unless Wehzek troops hold it
                 (Variables.GetBool(WarFlags.Occupied("Mave Nortus")) ? "IZA" : "MAVE NORTUS") + ", RIZIA - Rizia's offer of safe conduct to Wehzek deserters appears to be bearing fruit. Small groups of " +
                 "soldiers from the Zille garrison have been seen crossing to Rizian positions under white flags.",
-                "Wraclawitz radio called the offer \"bribery\" and announced that the families of deserters would lose their state pensions."));
+                "Wraclawitz radio dismissed the offer as \"bribery,\" declaring that any deserter's family will forfeit its state " +
+                "pension."));
         });
     }
 
     private static void OnProtect() => NewsWire.Batch(() =>
     {
         News(Protect, "RH", "The King's Protection for His Wehzek Subjects", NewsWire.P(
-            "By royal decree, the Crown has placed its subjects of Wehzek descent under its protection, during the war and after it. " +
-            "Police posts now stand at the entrances of Little Wraclawitz in Iza, and attacks on Wehzek homes, shops and sanctuaries " +
-            "will be prosecuted as offences against the Crown.",
-            "\"His Majesty is at war with an army, not with a people,\" a palace spokesman said."));
+            "In a magnanimous decree, the Crown has placed every subject of Wehzek descent under royal protection, now and after " +
+            "the war ends. Police posts now guard the entrances to Little Wraclawitz in Iza, and any attack on Wehzek homes, shops " +
+            "or sanctuaries will be prosecuted as an offence against the Crown.",
+            "\"His Majesty wages war on an enemy army, never on a people,\" a palace spokesman declared."));
         News(Protect, "V", "Little Wraclawitz Opens Its Shutters", NewsWire.P(
-            "For the first time since the declaration of war, the shops of Little Wraclawitz opened their shutters yesterday. A " +
-            "policeman stood outside the bakery whose window was broken in the first days of the war.",
-            "\"I put my sign back up,\" the baker told our reporter. \"In Wehzek and in Rizian, both.\""));
+            "Shutters finally rattled up along Little Wraclawitz yesterday, the first time since war was declared. Outside the " +
+            "bakery whose front glass was smashed in the war's opening days, a policeman stood watch.",
+            "\"I hung my sign back out,\" the baker told our reporter, nodding up at the lintel. \"Wehzek and Rizian, both.\""));
         News(Protect, "G", "Rizia Shields Its Wehzek Minority", NewsWire.P(
-            "PORTE DRAZON, RIZIA - King Romus Toras has decreed the protection of Rizia's Wehzek minority, after weeks of attacks on " +
-            "Wehzek property in Iza and Brenas.",
-            "The Valgish foreign ministry, which had warned of reprisals against Wehzeks in Rizia, said in a short statement that it " +
-            "\"took note\" of the decree."));
+            "PORTE DRAZON, RIZIA - After weeks of attacks on Wehzek property in Iza and Brenas, King Romus Toras has issued a " +
+            "decree placing Rizia's Wehzek minority under formal protection.",
+            "Valgsland's foreign ministry, having warned of reprisals against Wehzeks inside Rizia, answered with cool brevity, " +
+            "stating only that it \"took note\" of the decree."));
     });
 
     private static void OnIntern() => NewsWire.Batch(() =>
@@ -1317,17 +1323,17 @@ internal static partial class WarDecrees
         if (!FreePressRevoked)
         {
             News(Intern, "V", "The Trucks Came Before Dawn", NewsWire.P(
-                "Police trucks drove into Little Wraclawitz before dawn yesterday. By morning, the men of the quarter between eighteen " +
-                "and fifty were gone, among them shopkeepers who have paid Rizian taxes for thirty years and sons who were born in Iza.",
-                "In the mining towns of Brenas, foremen say a third of the night shift did not come to work. Nobody will say where the " +
-                "camps are."));
+                "Police trucks rolled into Little Wraclawitz before daybreak yesterday. By sunrise, every man between eighteen " +
+                "and fifty was gone: shopkeepers who paid Rizian taxes for thirty years, hauled off alongside sons born in Iza.",
+                "Out in Brenas's mining towns, foremen report a third of the night shift never turned up at the gates. Nobody " +
+                "in authority will say where the camps are."));
         }
 
         News(Intern, "G", "Rizia Interns Its Wehzeks", NewsWire.P(
-            "PORTE DRAZON, RIZIA - Rizia has begun interning Wehzek nationals and members of its Wehzek minority in camps away from " +
-            "the front, in a measure the Rizian government describes as a wartime security precaution.",
-            "Valgsland summoned the Rizian ambassador and called the camps \"a disgrace that Merkopa will not forget.\" Wraclawitz radio " +
-            "has broadcast little else since."));
+            "PORTE DRAZON, RIZIA - Porte Drazon has begun detaining Wehzek nationals and members of its own Wehzek minority in " +
+            "camps far from the front, a policy officials characterize as a wartime security precaution.",
+            "Valgsland swiftly summoned Rizia's ambassador, condemning the camps as \"a disgrace that Merkopa will not forget.\" " +
+            "Wraclawitz radio has broadcast virtually nothing else since."));
     });
 
     private static void OnPensions()
@@ -1340,38 +1346,38 @@ internal static partial class WarDecrees
         NewsWire.Batch(() =>
         {
             News(Pensions, "RH", "The Crown Remembers Its Soldiers", NewsWire.P(
-                "Every soldier who served in the Zille campaign will receive a royal pension and a medal struck at the Porte Drazon mint, " +
-                "under a decree signed by His Majesty yesterday. The widows and orphans of the fallen will be pensioned by the Crown " +
+                "With a stroke of His Majesty's pen yesterday, every soldier who served in the Zille campaign was granted a royal " +
+                "pension and a medal struck at the Porte Drazon mint. Widows and orphans of the fallen will draw Crown pensions " +
                 "for life.",
                 quote));
             News(Pensions, "V", "A Pension, at Last", NewsWire.P(
-                "The Voice of Rizia has counted the cost of the war in Zille line by line, and the pensions decreed yesterday will add to " +
-                "it for years.",
-                "This time, we do not object. Of all the war's bills, it is the one most honestly owed."));
+                "The Voice of Rizia has tracked the Zille war's cost line by bitter line, and yesterday's pension decree will " +
+                "weigh on that ledger for years.",
+                "For once, we have no complaint. Out of every bill this war ran up, none was ever more honestly owed."));
         });
     }
 
     private static void OnStandDown() => NewsWire.Batch(() =>
     {
         News(StandDown, "RH", "The Brenas Divisions Come Home", NewsWire.P(
-            "The reserve divisions of Brenas held their last pay parade in Sallabes yesterday, before boarding the trains that will take " +
-            "them home to the mines and farms of the province. Their rifles have been handed in at the depots.",
-            "A band played them out of the station. \"They answered when the Crown called,\" their commanding officer said. \"Now Brenas " +
-            "can have them back.\""));
+            "Brenas's reserve divisions marched through their final pay parade in Sallabes yesterday, turning their rifles back " +
+            "into the depots before boarding trains home to the province's mines and farms.",
+            "A band played them clear of the station platform. \"They came without flinching when the Crown called,\" their commanding " +
+            "officer declared. \"Now Brenas can have them back.\""));
         if (!FreePressRevoked)
         {
             News(StandDown, "V", "Back to the Pits", NewsWire.P(
                 "The night shifts are full again in Zpana and Argno, and the mine managers who spent the war short of hands are " +
                 "relieved. The Crown's allowances to the reservists' wives end with this month's payment.",
-                "Not every family will see a son come home. In the mining towns, the Voice of Rizia met widows who will collect the " +
-                "last allowance and nothing after it."));
+                "Not every doorstep will welcome a son back. Across the mining towns, the Voice of Rizia spoke with widows collecting " +
+                "that final allowance, facing nothing once it runs dry."));
         }
 
         if ((Part || Lost) && !Variables.GetBool(ZilleTreaty.VarPeace))
         {
             News(StandDown, "G", "Rizia Sends Its Reservists Home", NewsWire.P(
-                "SALLABES, RIZIA - Rizia has released the reserve divisions it called up for the war in Zille.",
-                "Regular troops now hold the line of contact alone, although no peace has been made with Wehlen."));
+                "SALLABES, RIZIA - Porte Drazon has demobilized the reserve divisions called up for the Zille war.",
+                "With no peace reached with Wehlen, regular troops are now left to hold the line of contact alone."));
         }
     });
 
@@ -1383,20 +1389,20 @@ internal static partial class WarDecrees
             if (!FreePressRevoked)
             {
                 News(LiftCensor, "V", "The White Columns Are Filled", NewsWire.P(
-                    "For the first time since the war began, this newspaper goes to print without an officer of the General Staff reading " +
-                    "over our shoulder. Today we publish what the censors held back: the casualty lists, the names of the regiments, " +
-                    "and the photograph from the field hospital outside Iza.",
+                    "For the first time since fighting began, this paper rolls off the press without a General Staff officer hovering " +
+                    "at our elbow. Today we print every scrap the censors locked away: the casualty lists, the regiment names, " +
+                    "and that photograph from the field hospital outside Iza.",
                     Lib
-                        ? "The victory in Zille was real, and so was its price. Our readers may now see both."
+                        ? "The victory in Zille was real, and so was its butcher's bill. At last, our readers can weigh both."
                         : Lost
-                            ? "Our readers will find that the war went worse, and earlier, than they were told."
-                            : "Our readers may now judge for themselves what was won in Zille, and what it cost."));
+                            ? "Readers will see at once that the war went far worse, and far sooner, than they were ever told."
+                            : "At last, our readers can judge for themselves what Rizia gained in Zille, and what it cost."));
             }
 
             News(LiftCensor, "G", "Rizia Ends Military Censorship", NewsWire.P(
-                "PORTE DRAZON, RIZIA - The Rizian government has lifted the military censorship it imposed on reporting from Zille. " +
-                "Foreign correspondents may again cable their dispatches without submitting them to army officers.",
-                "Valgish diplomats welcomed the decision, which they described as \"overdue.\""));
+                "PORTE DRAZON, RIZIA - Porte Drazon has ended the military censorship imposed on coverage from Zille. Foreign " +
+                "correspondents may once again cable their dispatches without submitting them to army officers first.",
+                "Valgish diplomats welcomed the move, pointing out that it was \"overdue.\""));
         });
     }
 
@@ -1405,73 +1411,75 @@ internal static partial class WarDecrees
         if (!FreePressRevoked)
         {
             News(ReleaseInterned, "V", "The Trucks Come Back", NewsWire.P(
-                "The same police trucks that drove into Little Wraclawitz before dawn when the camps were opened drove back into it " +
-                "yesterday afternoon. The men they brought home carried railway warrants, a week's pay and very little else.",
-                "Some of the shops they left will open again on Monday. Others were sold while their owners were in the camps, and " +
-                "the royal administrators who sold them have yet to explain to whom."));
+                "The very police trucks that rolled into Little Wraclawitz before dawn when the camps opened rumbled back into " +
+                "the quarter yesterday afternoon. The men climbing down carried railway warrants, a week's pay and scarcely anything " +
+                "else.",
+                "A few of the shops they left behind will unlock their doors on Monday. Others changed hands while their owners " +
+                "sat in the camps, and the royal administrators who sold them off still decline to say to whom."));
         }
 
         News(ReleaseInterned, "G", "Rizia Closes Its Internment Camps", NewsWire.P(
-            "PORTE DRAZON, RIZIA - Rizia has released the Wehzek nationals and subjects of Wehzek descent it interned during the war " +
-            "in Zille, and has begun returning their property.",
-            "The Valgish foreign ministry said that it \"notes the release,\" and that it had expected it much sooner."));
+            "PORTE DRAZON, RIZIA - Porte Drazon has freed the Wehzek nationals and subjects of Wehzek descent interned during " +
+            "the Zille war, and has started restoring their property.",
+            "Valgsland's foreign ministry replied curtly that it \"notes the release,\" adding it had expected one much sooner."));
     });
 
     private static void OnLoan() => NewsWire.Batch(() =>
     {
         News(Loan, "RH", "The Banks Answer the Crown", NewsWire.P(
-            "The banks of Porte Drazon and Monqiz have subscribed in full the Crown's loan for the campaign in Zille, the Royal " +
-            "Treasury announced yesterday. The money will pay the army's wages and shells for as long as the war lasts.",
-            "\"Rizian capital stands behind Rizian soldiers,\" a Treasury official said after the signing."));
+            "Banking houses across Porte Drazon and Monqiz snapped up the Crown's Zille campaign loan in full, the Royal Treasury " +
+            "proudly announced yesterday. The sum guarantees our army's wages and shells for as long as the war lasts.",
+            "\"Rizian capital stands squarely behind Rizian soldiers,\" a Treasury official declared after the signing."));
         if (!FreePressRevoked)
         {
             News(Loan, "V", "A War Paid for on Credit", NewsWire.P(
-                "The Crown has borrowed to pay for the war in Zille, and will repay the bankers, with interest, for five years after " +
-                "the guns fall silent. The terms of the loan have not been published.",
-                "The Voice of Rizia asks who will pay the installments. Not the men who signed for them, but our children, in schools " +
-                "and hospitals that will not be built."));
+                "The Crown is fighting in Zille on borrowed coin, pledging five years of interest-bearing repayments to the bankers " +
+                "once the guns quiet. Naturally, the terms of the loan remain unpublished.",
+                "Who will foot those installments, the Voice of Rizia asks? Not the men who signed the ledger, but our children, " +
+                "paying in schools and hospitals that will never be built."));
         }
     });
 
     private static void OnSeize() => NewsWire.Batch(() =>
     {
         News(Seize, "RH", "Wehzek Assets Placed Under Sequestration", NewsWire.P(
-            "By royal decree, the accounts of the Wehzek state in Rizian banks, the property of its consulates and the cargoes of its " +
-            "ships in Rizian ports have been placed under royal sequestration for the duration of the war.",
-            "\"Wraclawitz will not pay for its garrison in Zille with money kept in Monqiz,\" a Treasury spokesman said."));
+            "Under a decisive royal decree, Wehlen's state accounts in Rizian banks, its consular properties and the cargoes aboard " +
+            "its vessels in Rizian ports now sit under royal sequestration until the war ends.",
+            "\"Wraclawitz will not bankroll its Zille garrison out of Monqiz vaults,\" a Treasury spokesman stated flatly."));
         News(Seize, "G", "Rizia Seizes Wehzek State Assets", NewsWire.P(
-            "PORTE DRAZON, RIZIA - Rizia has frozen Wehzek state accounts and seized Wehzek ships and cargoes in its ports. " +
-            "Wraclawitz radio called the decree \"theft under the cover of war\".",
-            "Foreign bankers in Monqiz are said to be uneasy, and some have begun to ask whose deposits will be next."));
+            "PORTE DRAZON, RIZIA - Porte Drazon has frozen Wehzek state accounts and impounded Wehzek ships and cargoes lying " +
+            "in its ports. Wraclawitz radio branded the decree \"theft under the cover of war\".",
+            "In Monqiz, foreign bankers are quietly rattled, more than a few wondering aloud whose deposits might sit next in " +
+            "line."));
     });
 
     private static void OnFooting() => NewsWire.Batch(() =>
     {
         News(Footing, "RH", "Iza Works for the Front", NewsWire.P(
-            "The arms works and foundries of Iza have been placed under the orders of the War Office, and the first trains of shells " +
-            "stamped with the city's name left for the Zille front last night.",
-            "\"Every shift in Iza is a shift at the front,\" the director of the largest works told the Royal Herald."));
+            "Iza's foundries and arms works now answer straight to the War Office, and the first trains loaded with shells stamped " +
+            "with the city's name steamed for the Zille front last night.",
+            "\"Every shift worked in Iza is a shift held at the front,\" the director of the largest works told the Royal Herald."));
         if (!FreePressRevoked)
         {
             News(Footing, "V", "Double Shifts and Empty Shelves", NewsWire.P(
-                "Workers in Iza's arms works are now on twelve-hour shifts, and the factories that made pots, bicycles and sewing " +
-                "machines make shell casings instead. The shops of the city have begun to run short of all three.",
-                "The owners of the works will be paid handsomely by the War Office. Their workers, the Voice of Rizia has learned, " +
-                "will be paid as before."));
+                "Iza's arms workers are now grinding through twelve-hour shifts, while the factories that turned out pots, bicycles " +
+                "and sewing machines stamp shell casings instead. Already, city shops are running short of all three.",
+                "The War Office will reward the factory owners handsomely. Their workers, the Voice of Rizia has learned, will " +
+                "draw the exact same pay as before."));
         }
     });
 
     private static void OnLegion() => NewsWire.Batch(() =>
         News(Legion, "RH", "Zilleans Enlist Under the Rizian Flag", NewsWire.P(
-            "Hundreds of Zilleans who left the province during the lease, and the sons of harbor families settled in the south, " +
-            "queued at the recruiting offices of Porte Drazon and Sallabes yesterday to join the new Zillean Legion.",
-            "\"My grandfather built boats in the harbor,\" one volunteer said. \"I would like to see it before I am too old to walk " +
-            "there.\"")));
+            "Hundreds of Zilleans who moved away during the lease, alongside the sons of harbor families settled in the south, " +
+            "crowded outside the recruiting offices of Porte Drazon and Sallabes yesterday to enlist in the new Zillean Legion.",
+            "\"My grandfather built boats in that harbor,\" one volunteer said, eyes bright. \"I want to see it before I am too " +
+            "old to make the walk.\"")));
 
     private static void OnPrices() => NewsWire.Batch(() =>
         News(Prices, "RH", "Bread at Yesterday's Price", NewsWire.P(
-            "By royal decree, the prices of bread, flour, cooking oil, coal and fuel have been fixed at their level on the day war " +
-            "was declared. The Treasury will pay millers, bakers and fuel merchants the difference.",
-            "The Rizian People's Party, which proposed the measure, called it \"the least the Crown owes the families who send their " +
-            "sons to Zille.\" Merchants' associations in Porte Drazon have protested.")));
+            "By royal decree, bread, flour, cooking oil, coal and fuel are frozen at the prices they fetched the day war was declared, " +
+            "with the Treasury covering the difference for millers, bakers and fuel merchants.",
+            "The Rizian People's Party, which put the measure forward, hailed it as \"the least the Crown owes the families who " +
+            "send their sons to Zille.\" Porte Drazon's merchants' associations have already lodged protests.")));
 }

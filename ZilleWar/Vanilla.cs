@@ -689,6 +689,7 @@ internal static class Patch_VanillaDialogue
         {
             DialogueConversation conv = DialogueManager.MasterDatabase?.GetConversation(conversationData?.ConversationProperties?.Dialogue);
             LinkedPatch.PatchWithLinked(conv);
+            AnDiagnostics.OnOpened(conv);
         }
         catch (Exception ex)
         {

@@ -173,7 +173,8 @@ internal sealed class AfterAction
             >= 8 => $"Rizian forces have advanced deep into Zille{back}.",
             >= 4 => $"Rizian forces have pushed the front well forward{back}.",
             > 0 => $"Rizian forces have gained ground in Zille{back}.",
-            _ => TilesLost > 0 ? "Wehzek counterattacks have driven the Rizian lines back." : "The front in Zille has barely moved.",
+            _ => TilesLost > 0 ? "Wehzek counterattacks have driven the Rizian lines back." : "The front in Zille has " +
+                                                                                                            "barely moved.",
         };
     }
 
@@ -308,18 +309,20 @@ internal sealed class AfterAction
         if (liberated && p < ZilleCampaign.LastPhase)
         {
             return p == 1
-                ? $"{name} has done in a single month what the General Staff had planned to do in three. {taken} {takenIs} in Rizian " +
-                  "hands, the Wehzek line has broken behind them, and the garrisons still holding out have asked for terms."
-                : $"{name} has finished the work the General Staff expected to leave to a third phase. {taken} {takenIs} Rizian, and what " +
-                  "remained of the Wehzek garrison has stopped fighting.";
+                ? $"{name} has accomplished in a single month what the General Staff planned for three. {taken} {takenIs} under " +
+                  $"Rizian control, the Wehzek line behind the front has broken, and the garrisons still holding out have asked " +
+                  $"for terms."
+                : $"{name} has completed the campaign that the General Staff expected to require a third phase. {taken} {takenIs} " +
+                  $"Rizian, and what remained of the Wehzek garrison has ceased fighting.";
         }
 
         if (final)
         {
             if (liberated)
             {
-                return $"The final phase of {ZilleCampaign.OperationCodename} is over, and so is Wehlen's hold on Zille. {taken} {takenIs} " +
-                       "in Rizian hands, the General Staff reports, and no Wehzek unit in the region is still fighting.";
+                return $"The final phase of {ZilleCampaign.OperationCodename} has concluded, ending Wehlen's hold on Zille. The " +
+                       $"General Staff reports that {taken} {takenIs} in Rizian hands and no Wehzek unit in the region is still " +
+                       $"fighting.";
             }
 
             string last = p >= ZilleCampaign.LastPhase ? $"The final phase of {ZilleCampaign.OperationCodename}" : name;
@@ -348,15 +351,16 @@ internal sealed class AfterAction
 
                 return $"{last} has been fought to its end without reaching {aim}, the General Staff has reported to the Crown. " +
                        (Loss || TilesLost > TilesGained
-                           ? "The army still holds the city of Zille, and less around it than when the phase began."
+                           ? "The army still holds the city of Zille, though less of the ground around it than when the phase " +
+                             "began."
                            : "The army holds what it took in the earlier phases, and no more.");
             }
 
             return $"{last} has ended with the city of Zille {(BackLost.Contains("Zille") ? "back" : "still")} in Wehzek hands. " +
                    (Gain
-                       ? $"The army {gained} on the way, but the General Staff has informed the Crown that it has nothing " +
-                         "left with which to go for the city again."
-                       : "The General Staff has informed the Crown that the army has nothing left with which to try again.");
+                       ? $"The army {gained} along the way, but the General Staff has informed the Crown that its forces lack the " +
+                         $"strength for another push on the city."
+                       : "The General Staff has informed the Crown that the army has no strength left for another attempt.");
         }
 
         if (p == 1)
@@ -364,15 +368,16 @@ internal sealed class AfterAction
             // Phase I always goes for the city of Zille.
             if (Won)
             {
-                return $"{name} has reached its aim, the General Staff reports from its field headquarters behind the front. {aim} {isAre} " +
-                       $"in Rizian hands.{struck}";
+                return $"{name} has reached its objective, the General Staff reports from its field headquarters behind the front. " +
+                       $"{aim} {isAre} in Rizian hands.{struck}";
             }
 
             return Gain
-                ? $"{name} has ended without taking {aim}, the General Staff has informed the Crown, though the army {gained} on " +
-                  $"the way. {aim} {(AimStart.Count > 1 ? "remain" : "remains")} in Wehzek hands, and the next phase will go for it again.{struck}"
+                ? $"{name} has ended without taking {aim}, the General Staff has informed the Crown, though Rizian forces {gained} " +
+                  $"on the way. {aim} {(AimStart.Count > 1 ? "remain" : "remains")} in Wehzek hands, and the next phase will renew " +
+                  $"the attempt.{struck}"
                 : $"{name} has ended without taking {aim}, the General Staff has informed the Crown. {aim} {(AimStart.Count > 1 ? "remain" : "remains")} " +
-                  "in Wehzek hands, and the next phase will go for it again.";
+                  $"in Wehzek hands, and the army will renew the attempt in the next phase.";
         }
 
         if (tries > 1)
@@ -381,45 +386,45 @@ internal sealed class AfterAction
             string before = tries > 2 ? "every phase before it" : k == 2 ? "the opening phase" : "the last phase";
             if (Won)
             {
-                return $"At the {Nth(tries)} attempt, {aim} {has} fallen. The General Staff reports that {name}, sent against the objective " +
-                       $"{before} could not take, has carried it.{struck}";
+                return $"On the {Nth(tries)} attempt, {aim} {has} fallen. The General Staff reports that {name}, directed against " +
+                       $"the objective {before} could not take, has secured it.{struck}";
             }
 
             if (Partial)
             {
                 return $"At the {Nth(tries)} attempt, {Join(AimTaken)} {Has(AimTaken)} fallen, but " +
                        (AimMissed.Count > 0 ? $"{Join(AimMissed)} {Has(AimMissed)} held. " : $"{Join(AimLost)} {Has(AimLost)} been lost. ") +
-                       $"{name} went for the objective {before} had missed, and has carried part of it.{struck}";
+                       $"{name} advanced against the objective {before} failed to take, and secured part of it.{struck}";
             }
 
             if (Gain)
             {
-                return $"{aim} {has} held again, the General Staff reports, but {name} did not come back empty-handed: it {gained} " +
+                return $"{aim} {has} held once more, the General Staff reports, though {name} was not without gains: it {gained} " +
                        $"instead.{struck}";
             }
 
-            return $"For the {Nth(tries)} time, {aim} {has} held. {name} went for the objective {before} had missed, and the General " +
-                   "Staff reports that it has missed it too.";
+            return $"For the {Nth(tries)} time, {aim} {has} held. {name} renewed the assault on the objective {before} had failed " +
+                   $"to take, and the General Staff reports that it fell short as well.";
         }
 
         if (Won)
         {
             return wonBack
-                ? $"By the last evening of {name}, Rizian troops were back in {aim}. The General Staff's dispatch from the front calls the " +
-                  $"aim of the phase reached.{struck}"
-                : $"By the last evening of {name}, Rizian troops stood in {aim}. The General Staff's dispatch from the front calls the aim " +
-                  $"of the phase reached.{struck}";
+                ? $"By the final evening of {name}, Rizian troops had re-entered {aim}. The General Staff's dispatch from the front " +
+                  $"reports the phase's objective secured.{struck}"
+                : $"By the final evening of {name}, Rizian forces held {aim}. The General Staff's dispatch from the front reports " +
+                  $"the phase objective secured.{struck}";
         }
 
         if (Partial)
         {
-            return $"{name} has taken {Join(AimTaken)}, {ButNot()}, the General Staff reports. Its dispatch calls the aim " +
-                   $"of the phase half reached.{struck}";
+            return $"{name} has taken {Join(AimTaken)}, {ButNot()}, the General Staff reports. Its dispatch describes the phase's " +
+                   $"objective as half met.{struck}";
         }
 
         if (Gain)
         {
-            return $"{name} has been halted short of {aim}, the General Staff reports, but not before it {gained}.{struck}";
+            return $"{name} was halted short of {aim}, the General Staff reports, though its forces {gained} along the way.{struck}";
         }
 
         return $"{name} has been halted short of {aim}. The General Staff's dispatch speaks of hard fighting" +
@@ -454,34 +459,34 @@ internal sealed class AfterAction
         {
             >= 8 => p switch
             {
-                1 => $"Rizian divisions carried the front much further than the Staff had dared to plan{back}.",
-                2 => $"The front has moved further this month than in any month of the war{back}.",
-                _ => $"In the last push the divisions covered more ground than in either phase before it{back}.",
+                1 => $"Rizian divisions took far more ground than the General Staff had planned for{back}.",
+                2 => $"Rizian forces took more ground this month than in any month of the war{back}.",
+                _ => $"In the final push, Rizian divisions took more ground than in either earlier phase{back}.",
             },
             >= 4 => p switch
             {
                 1 => $"Rizian divisions pushed the front well forward{back}.",
-                2 => $"The line now runs miles beyond where the phase began{back}.",
-                _ => $"The divisions moved the line forward one last time{back}.",
+                2 => $"Rizian forces gained miles of ground beyond the starting line{back}.",
+                _ => $"The divisions advanced onto new ground one final time{back}.",
             },
             > 0 => p switch
             {
-                1 => $"Rizian divisions gained ground, though less than the Staff had hoped{back}.",
-                2 => $"The ground gained was measured in villages, not in valleys{back}.",
-                _ => $"What ground was gained came a field at a time{back}.",
+                1 => $"Rizian divisions gained modest ground, less than the General Staff had expected{back}.",
+                2 => $"The ground gained was measured in villages rather than valleys{back}.",
+                _ => $"What ground was gained was taken a field at a time{back}.",
             },
             _ => TilesLost > 0
                 ? p switch
                 {
                     1 => "Wehzek counterattacks drove the Rizian lines back.",
-                    2 => "The Wehzeks came out of their positions and took ground from us.",
+                    2 => "Wehzek units advanced out of their positions and took Rizian ground.",
                     _ => "In the end it was the enemy who moved the line, and not in our favor.",
                 }
                 : p switch
                 {
                     1 => "The front line barely moved.",
-                    2 => "On the map the line is where it was a month ago.",
-                    _ => "The line ended the phase almost where it began it.",
+                    2 => "The front line remains where it stood a month ago.",
+                    _ => "The front line ended the phase almost where it began.",
                 },
         };
     }
@@ -539,31 +544,34 @@ internal sealed class AfterAction
         {
             0 => p switch
             {
-                1 => $"Rizian losses were light. {General}, Commander of the Armed Forces, credited \"the men who planned this as much as " +
-                     "the men who fought it.\"",
-                2 => $"Our losses this month were {(lightest ? "the lightest of the war" : "light")}. \"I will not call it cheap,\" {General} told the Royal Council. " +
-                     "\"I will call it well done, and leave it there.\"",
-                _ => $"The last phase cost us few men. \"Of all the things I will report to His Majesty, that is the one I am proudest of,\" " +
-                     $"{General} said.",
+                1 => $"Rizian casualties were light. {General}, Commander of the Armed Forces, credited \"the men who planned this " +
+                     $"as much as the men who fought it.\"",
+                2 => $"Rizian casualties this month were {(lightest ? "the lightest of the war" : "light")}. \"I will not call " +
+                     $"it cheap,\" {General} told the Royal Council. \"I will call it well done, and leave it there.\"",
+                _ => $"The final phase cost few Rizian lives. \"Of all the things I will report to His Majesty, that is the one " +
+                     $"I am proudest of,\" {General} said.",
             },
             1 => p switch
             {
-                1 => $"Rizian losses are put at {PlayerDeadMen} men killed, wounded or missing. \"It was not cheap,\" {General}, Commander " +
-                     "of the Armed Forces, told the Royal Council. \"I have asked the chaplains to write to every family.\"",
-                2 => $"The phase cost {PlayerDeadMen} men killed, wounded or missing. {General} has asked that the hospital trains be given " +
-                     "priority over ammunition on the northern line for a week. \"The shells can wait,\" he said. \"The wounded cannot.\"",
+                1 => $"Rizian casualties are put at {PlayerDeadMen} men killed, wounded or missing. \"It was not cheap,\" {General}, " +
+                     $"Commander of the Armed Forces, told the Royal Council. \"I have asked the chaplains to write to every family.\"",
+                2 => $"The phase cost {PlayerDeadMen} Rizian soldiers killed, wounded or missing. {General} has requested that " +
+                     $"hospital trains be given priority over ammunition on the northern rail line for a week. \"The shells can " +
+                     $"wait,\" he said. \"The wounded cannot.\"",
                 _ => $"This last phase cost {PlayerDeadMen} men killed, wounded or missing. {General} read the figure to the Royal Council " +
                      "without comment, and then asked for a minute's silence.",
             },
             _ => p switch
             {
-                1 => $"Rizian losses are severe: {PlayerDeadMen} men killed, wounded or missing. \"We paid for every yard,\" {General} told " +
-                     "the Royal Council. \"I will not pretend to His Majesty that we can pay at this rate for long.\"",
-                2 => $"The losses are {(heaviest ? "the heaviest of the war so far" : "severe again")}, {PlayerDeadMen} men killed, wounded or missing. Several battalions " +
-                     $"have been merged with their neighbors because there were not enough men left to call them battalions. \"I have " +
-                     $"broken good units this month,\" {General} said. \"I will have to answer for that, and I will.\"",
-                _ => $"{(heaviest ? "The last phase was the costliest:" : "The last phase cost")} {PlayerDeadMen} men killed, wounded or missing. \"Nobody who was there will call " +
-                     $"it anything but a slaughter,\" {General} said, \"and I will not ask them to.\"",
+                1 => $"Rizian casualties are severe: {PlayerDeadMen} men killed, wounded or missing. \"We paid for every yard,\" " +
+                     $"{General} told the Royal Council. \"I will not pretend to His Majesty that we can pay at this rate for long.\"",
+                2 => $"Rizian losses are {(heaviest ? "the heaviest of the war so far" : "severe again")}, at {PlayerDeadMen} men " +
+                     $"killed, wounded or missing. Several battalions have been merged with neighboring units because too few men " +
+                     $"remained to keep them as separate battalions. \"I have broken good units this month,\" {General} said. \"I " +
+                     $"will have to answer for that, and I will.\"",
+                _ => $"{(heaviest ? "The last phase was the costliest:" : "The last phase cost")} {PlayerDeadMen} Rizian soldiers " +
+                     $"killed, wounded or missing. \"No one who was there will call it anything but a slaughter,\" {General} said, " +
+                     $"\"and I will not ask them to.\"",
             },
         };
 
@@ -572,23 +580,24 @@ internal sealed class AfterAction
             int all = OperationDead(k);
             if (k > 1 && all > PlayerDead)
             {
-                ours += $" Across the whole operation, the Staff counts {Men(all, 3)} men killed, wounded or missing.";
+                ours += $" Across the whole operation, the General Staff counts {Men(all, 3)} Rizian men killed, wounded or missing.";
             }
         }
 
         string theirs = EnemyDead > 0
             ? p switch
             {
-                1 => $" Wehzek losses are estimated at {EnemyDeadMen} men, and the prisoner cages at {RearTown(CitiesLost)} are filling.",
-                2 => $" The enemy lost an estimated {EnemyDeadMen} men. A column of prisoners was marched south through the Rizian lines, " +
-                     "and the townspeople of the border villages came out to watch it pass in silence.",
-                _ => $" The Wehzek garrison lost an estimated {EnemyDeadMen} men in the last phase alone.",
+                1 => $" Wehzek losses are estimated at {EnemyDeadMen} men, and the prisoner cages at {RearTown(CitiesLost)} are " +
+                     $"filling.",
+                2 => $" Wehzek casualties are estimated at {EnemyDeadMen} men. A column of prisoners was marched south through " +
+                     $"Rizian lines, with residents of the border villages turning out to watch it pass in silence.",
+                _ => $" The Wehzek garrison lost an estimated {EnemyDeadMen} men in the final phase alone.",
             }
             : p switch
             {
-                1 => " The enemy gave ground without losing many men, and the Staff expects to meet the same units again.",
-                2 => " The Wehzeks pulled back in good order, which the Staff finds more worrying than if they had run.",
-                _ => " The enemy's losses were slight, and its line is intact.",
+                1 => " Wehzek forces gave ground with few losses, and the Staff expects to face the same units again.",
+                2 => " Wehzek units withdrew in good order, which the General Staff regards as more concerning than a rout.",
+                _ => " Wehlen's losses were slight, and its defensive line remains intact.",
             };
         return ours + theirs;
     }
@@ -611,8 +620,8 @@ internal sealed class AfterAction
         if (landed <= 0)
         {
             return o.Navy == "Strait" || WorldSystems.StraitClosedNow
-                ? "Nothing reached the Wehzek garrison across the Strait of Kreleck between the phases, and its units went into this one " +
-                  "with whatever they had left."
+                ? "Nothing reached the Wehzek garrison across the Strait of Kreleck between phases; its units went into this phase " +
+                  "with whatever strength they had left."
                 : string.Empty;
         }
 
@@ -622,8 +631,8 @@ internal sealed class AfterAction
         string at = ZilleCampaign.Str(PhaseResume.VarLandedAt);
         string where = at.Length > 0 ? $"at {at}" : "near its ports";   // older saves do not know the port
         return landed == 1
-            ? $"Between the phases Wehlen landed a fresh formation {where}, {how}, and it was waiting for us."
-            : $"Between the phases Wehlen landed {landed} fresh formations {where}, {how}, and they were waiting for us.";
+            ? $"Between phases, Wehlen landed a fresh formation {where}, {how}, ready to meet Rizian troops."
+            : $"Between phases, Wehlen landed {landed} fresh formations {where}, {how}, all of them in position when fighting resumed.";
     }
 
     private static string Noun(WarCouncil.Approach a) => a switch
@@ -651,20 +660,36 @@ internal sealed class AfterAction
     {
         // won: the plan carried at least part of the aim; a partial success says where it ran out of strength.
         var s = new List<string>();
-        string by = o.Delegated ? "the General Staff" : "the King";
+        // The King orders the barrage at the council in either mode; with full authority the Staff only fights the phase.
+        const string by = "the King";
+        if (Variables.GetBool(ZilleCampaign.StaffVar(K)))
+        {
+            s.Add(Won
+                ? "The King had left the conduct of the phase to the General Staff, and the Staff fought it from its own headquarters " +
+                  "without once asking the palace for new orders."
+                : Partial
+                    ? "The King had left the conduct of the phase to the General Staff, which fought it under his full authority " +
+                      "and carried part of what it had been asked to take."
+                    : "The King had left the conduct of the phase to the General Staff, and the Staff, which fought it under his " +
+                      "full authority, will have to answer for the result.");
+        }
+
         if (o.Bombard)
         {
             s.Add(p switch
             {
                 1 => won
-                    ? $"The preparatory barrage ordered by {by} did its work: the Wehzek forward positions were rubble by the time the infantry reached them."
-                    : $"Not even the preparatory barrage ordered by {by} could break the Wehzek forward positions.",
+                    ? $"The preparatory barrage ordered by {by} proved effective, reducing the Wehzek forward positions to rubble " +
+                      $"before the infantry arrived."
+                    : $"Even the preparatory barrage ordered by {by} failed to break the Wehzek forward positions.",
                 2 => won
-                    ? "The guns opened the phase again, and this time the Wehzeks had not had a month to dig deeper."
-                    : "The guns opened the phase again, but the Wehzeks had spent the month digging, and the shells found mostly earth.",
+                    ? "The artillery opened the phase again, and this time Wehzek forces had not had a month to dig deeper."
+                    : "The artillery opened the phase again, but Wehzek units had spent the month digging in, and the shells hit " +
+                      "mostly earth.",
                 _ => won
-                    ? "The last of the artillery's stock went into the opening barrage, and none of it was wasted."
-                    : "The artillery fired the last of its stock in the opening barrage, and the positions it was meant to break were still manned when the infantry arrived.",
+                    ? "The last of the artillery's shell reserves went into the opening barrage, and none of it was wasted."
+                    : "The artillery expended the last of its stock in the opening barrage, yet the positions it was meant to " +
+                      "break remained manned when the infantry arrived.",
             });
         }
 
@@ -674,8 +699,8 @@ internal sealed class AfterAction
         switch (o.Adapt)
         {
             case "hills":
-                s.Add($"In the hills the tanks could not lead, so the Staff carried on {chosen} as an infantry push up the valley road, with the " +
-                      $"armor close behind. {(won ? "It was enough." : "It was not enough.")}");
+                s.Add($"In the hills the tanks could not lead, so the Staff carried on {chosen} as an infantry push up the valley " +
+                      $"road, with the armor close behind. {(won ? "It was enough." : "It was not enough.")}");
                 break;
             case "inland":
                 s.Add($"{target} lies far from the sea, so the Staff carried on {chosen} by putting the marines ashore on the coast behind the hills" +
@@ -711,75 +736,87 @@ internal sealed class AfterAction
     {
         WarCouncil.Approach.Feint => won
             ? $"{Cap(chosen)} drew the Wehzek reserves away from {target}."
-            : $"The enemy did not take the bait of {chosen}, and their reserves were waiting.",
+            : $"Wehzek commanders were not misled by {chosen}, and their reserves remained in position.",
         WarCouncil.Approach.Landing => won
-            ? $"{Cap(chosen)} went in behind the Wehzek lines and caught the garrison facing the wrong way."
-            : $"{Cap(chosen)} proved costly, and the men who reached the beach could not break out of it.",
+            ? $"{Cap(chosen)} went ashore behind the Wehzek lines, catching the garrison facing the wrong way."
+            : $"{Cap(chosen)} proved costly, and the troops who reached the beach were unable to break out.",
         WarCouncil.Approach.Armor => won
-            ? $"{Cap(chosen)} went straight up the main road and was through the Wehzek line before its garrison knew where to turn."
-            : $"The tanks of {chosen} broke through, but the infantry could not keep pace, and the Wehzeks closed the gap behind them.",
+            ? $"{Cap(chosen)} advanced directly up the main road and breached the Wehzek line before the garrison could redeploy."
+            : $"The tanks of {chosen} broke through the line, but the infantry could not keep pace and Wehzek forces closed the " +
+              $"gap behind them.",
         WarCouncil.Approach.Airborne => won
-            ? $"{Cap(chosen)} put paratroopers behind the Wehzek lines, and they held their ground until the columns reached them outside {target}."
-            : $"{Cap(chosen)} put the paratroopers down where they were meant to be, and they were left there too long. Few of them came back.",
+            ? $"{Cap(chosen)} put paratroopers behind Wehzek lines, where they held their ground until Rizian columns reached them " +
+              $"outside {target}."
+            : $"{Cap(chosen)} set the paratroopers right on their drop zones, then left them stranded without relief. Only a handful " +
+              $"ever made it back.",
         WarCouncil.Approach.Mountain => won
-            ? $"{Cap(chosen)} put the mountain troops on the high ground above the Wehzek positions, where nobody had thought to dig in."
-            : $"{Cap(chosen)} put the mountain troops on the ridges, but the positions below held, and the valleys became a killing ground.",
+            ? $"{Cap(chosen)} placed mountain troops on the high ground overlooking Wehzek positions, where the defenders had not " +
+              $"dug in."
+            : $"{Cap(chosen)} put mountain troops on the ridges, but the Wehzek positions below held and the valleys became a killing " +
+              $"ground.",
         _ => won
-            ? $"{Cap(chosen)} moved fast enough that the Wehzek armor never came up in time."
-            : $"{Cap(chosen)} ran straight into prepared Wehzek positions.",
+            ? $"{Cap(chosen)} advanced quickly enough that Wehzek armor failed to reach the line in time."
+            : $"{Cap(chosen)} ran directly into prepared Wehzek positions.",
     };
 
     // partial: part of the Ports aim taken (target names it); the next sentence says where the push ran out of strength
     private static string SecondPlan(WarCouncil.Approach a, string target, bool won, bool plural, bool partial) => a switch
     {
         WarCouncil.Approach.Feint => won
-            ? $"The Wehzeks had learned to expect a feint, so the Staff made the feint the real attack, and {target} fell to the blow they had been told to ignore."
-            : "The Wehzek commanders had read the first phase too well, and this time they kept their reserves where they were.",
+            ? $"Wehzek commanders had come to expect a feint, so the Staff made the feint the main assault, and {target} fell to " +
+              $"the attack they had been told to ignore."
+            : "Wehzek commanders had read the first phase well, and this time they kept their reserves in position.",
         WarCouncil.Approach.Landing => won
-            ? $"The marines went ashore again, on a beach the Wehzeks had not thought worth mining, and took {target} from the side {(plural ? "they" : "it")} did not face."
-            : "The marines went ashore again, but the Wehzeks had mined every beach within a day's march, and the landing never got off the sand.",
+            ? $"Marines waded onto an unmined stretch of coast Wehlen had dismissed, then took {target} from the blind side {(plural ? "they" : "it")} " +
+              $"left unguarded."
+            : "The marines went ashore again, but Wehzek forces had mined every beach within a day's march, and the landing failed " +
+              "to move off the sand.",
         WarCouncil.Approach.Armor => won
-            ? "The tanks led again, and the Wehzek anti-tank guns, moved up during the lull, were in the wrong valley."
-            : "The tanks led again, into anti-tank guns the Wehzeks had moved up during the lull, and too many of them did not come back.",
+            ? "The tanks led again, while the Wehzek anti-tank guns moved up during the lull were in the wrong valley."
+            : "The tanks led again, into anti-tank guns Wehzek forces had moved up during the lull, and too many did not return.",
         WarCouncil.Approach.Airborne => won
-            ? "The paratroopers dropped a second time, closer to the objective and in better weather, and held the bridges until the columns came up."
-            : "The second drop was scattered by the wind across the hills, and the columns could not reach the men in time.",
+            ? "The paratroopers dropped a second time, closer to the objective and in better weather, and held the bridges until " +
+              "Rizian columns arrived."
+            : "The second drop was scattered across the hills by high winds, and the columns could not reach the troops in time.",
         WarCouncil.Approach.Mountain => won
-            ? "The mountaineers took the ridges again, and the Wehzeks, who had expected them in the valleys this time, were outflanked once more."
-            : "The Wehzeks had put their own men on the ridges this time, and the mountaineers fought them for the high ground for a week without taking it.",
+            ? "Rizian mountain troops took the ridges again, and Wehzek units, having expected them in the valleys this time, " +
+              "were outflanked once more."
+            : "Wehzek forces had placed troops on the ridges this time, and Rizian mountaineers fought for the high ground for " +
+              "a week without taking it.",
         _ => partial
-            ? $"The assault went in on a broad front and broke through in front of {target}, but nowhere else."
+            ? $"The assault advanced on a broad front and broke through before {target}, but nowhere else."
             : won
-            ? "The assault went in on a broad front and kept going, and the Wehzek line gave way in three places at once."
+            ? "The assault advanced on a broad front without slowing, and the Wehzek line gave way in three places at once."
             : "The assault went in on a broad front, and the Wehzek line bent everywhere and broke nowhere.",
     };
 
     private static string LastPlan(WarCouncil.Approach a, string target, bool won, bool plural, bool partial) => a switch
     {
         WarCouncil.Approach.Feint => partial
-            ? $"The last feint of the war drew enough of the garrison away to take {target}."
+            ? $"The final feint drew enough of the Wehzek garrison away to allow the capture of {target}."
             : won
-            ? "The last feint of the war worked as well as the first."
-            : "By the last phase the Wehzeks no longer believed anything the army showed them, and the feint drew nobody away.",
+            ? "The last feint of the war proved as effective as the first."
+            : "In the final phase, Wehzek commanders no longer credited Rizian deceptions, and the feint drew no units away.",
         WarCouncil.Approach.Landing => won
-            ? $"The marines made their last landing of the war on the beaches below {target}, and walked into {(plural ? "both towns" : "the town")} by the harbor road."
-            : $"The last landing went in under the guns of {target}, and the boats that came back were carrying wounded.",
+            ? $"Marines stormed ashore one last time on the beaches below {target}, then marched straight up the harbor road into " +
+              $"{(plural ? "both towns" : "the town")}."
+            : $"The final landing went in under the guns of {target}, and the boats that returned carried wounded.",
         WarCouncil.Approach.Armor => partial
-            ? $"What was left of the tanks led the final push, and it was enough for {target}."
+            ? $"The remaining tanks led the final advance, with sufficient strength to take {target}."
             : won
-            ? "What was left of the tanks led the final push, and it was enough."
-            : "What was left of the tanks led the final push, and there was not enough left of them.",
+            ? "The remaining tanks led the final advance and proved sufficient."
+            : "The remaining tanks led the final advance, though too few were left to carry it.",
         WarCouncil.Approach.Airborne => won
-            ? "The paratroopers made their last drop of the war at dawn, and by evening the columns had reached them."
-            : "The paratroopers made their last drop of the war, and the columns never reached them.",
+            ? "Paratroopers carried out their final drop of the war at dawn, and Rizian columns reached their positions by evening."
+            : "The paratroopers carried out their last drop of the war, and the columns never reached them.",
         WarCouncil.Approach.Mountain => won
-            ? "The mountaineers came down off the ridges for the last time, onto the coast road behind the Wehzek positions."
+            ? "Rizian mountain troops descended from the ridges for the last time, moving onto the coast road behind Wehzek positions."
             : "The mountaineers held the ridges to the end, but the coast road below them stayed Wehzek.",
         _ => partial
-            ? $"The final assault was fought by tired men, and it carried {target}."
+            ? $"Fatigued troops conducted the final assault and succeeded in taking {target}."
             : won
-            ? "The final assault was fought by tired men, and it carried."
-            : "The final assault was fought by tired men against men who were just as tired, and it stalled.",
+            ? "Fatigued troops conducted the final assault, and it succeeded."
+            : "The final assault was fought by fatigued Rizian troops against equally exhausted Wehzek defenders, and stalled.",
     };
 
     /// <summary>
@@ -796,59 +833,77 @@ internal sealed class AfterAction
                 return p switch
                 {
                     1 => won
-                        ? "At sea, the fleet kept Wehzek reinforcements from crossing the strait while the battle was fought."
-                        : "The fleet held the strait, but what the garrison already had in Zille was enough.",
+                        ? "At sea, Rizian warships closed the strait and prevented Wehzek reinforcements from crossing during " +
+                          "the battle."
+                        : "The fleet held the strait, though the forces Wehlen already had in Zille proved sufficient.",
                     2 => o.SubsOut
-                        ? "The fleet stayed on the strait, and the submarines with it. Two Wehzek transports were sunk at night within sight of " +
-                          $"{(!ZilleCampaign.IsEnemy(ZilleCampaign.OwnersAtStart(), ZilleCampaign.TownTile("Nanta")) ? !ZilleCampaign.IsEnemy(ZilleCampaign.OwnersAtStart(), ZilleCampaign.TownTile("Isor")) ? "the Zille coast" : "Isor" : "Nanta")}."
-                        : "The fleet stayed on the strait through the phase, and the convoys that tried to cross turned back.",
-                    _ => "For the last phase the fleet still held the strait, and the Wehzek garrison fought without hope of relief from across it.",
+                        ? $"Surface vessels and submarines maintained patrols in the strait, sinking two Wehzek transports at night " +
+                          $"within sight of {(!ZilleCampaign.IsEnemy(ZilleCampaign.OwnersAtStart(), ZilleCampaign.TownTile("Nanta")) ? !ZilleCampaign.IsEnemy(ZilleCampaign.OwnersAtStart(), ZilleCampaign.TownTile("Isor")) ? "the Zille coast" : "Isor" : "Nanta")}."
+                        : "The fleet remained in the strait through the phase, turning back the convoys that attempted to cross.",
+                    _ => "Throughout the final phase, the fleet continued to hold the strait, leaving the Wehzek garrison without " +
+                         "prospect of relief by sea.",
                 };
             case "Coast":
                 return p switch
                 {
                     1 => won
-                        ? "Offshore, the fleet's guns silenced the Wehzek coastal batteries before the first wave went in."
-                        : "The fleet shelled the coast for two days; the batteries it could not see did the rest.",
+                        ? "Offshore naval gunfire silenced the Wehzek coastal batteries ahead of the first wave."
+                        : "The fleet shelled the coast for two days, but concealed batteries out of sight proved decisive.",
                     2 => aimId == Objective.Wall
-                        ? "The fleet's guns were of little use so far from the sea, and the Staff kept the ships offshore to cover the coast road."
+                        ? "With the fighting beyond the range of naval guns, the General Staff kept the fleet offshore to cover " +
+                          "the coast road."
                         : aim.Length == 0
                         ? won
-                            ? $"The fleet stood in off {port} and kept the Wehzek transports away from its quays while the army went in."
-                            : $"The fleet stood in off {port} and kept the Wehzek transports away from its quays, but the garrison already had what it needed."
+                            ? $"Rizian vessels stood off {port}, keeping Wehzek transports away from its quays during the army's " +
+                              $"advance."
+                            : $"Rizian vessels stood off {port} and kept Wehzek transports from its quays, though the garrison " +
+                              $"already held what it needed."
                         : won
-                            ? $"The fleet came inshore and shelled the batteries at {aim} until their guns stayed silent."
-                            : $"The fleet came inshore, but the batteries at {aim} had been moved out of sight, and the ships shelled empty emplacements.",
+                            ? $"Rizian warships moved inshore and shelled the coastal batteries at {aim} until they were silenced."
+                            : $"The fleet moved inshore, but the batteries at {aim} had been relocated out of sight, and the ships " +
+                              $"shelled empty emplacements.",
                     _ => aimId == Objective.Wall
-                        ? "The fleet's guns could not reach the hills, and for the last phase the ships covered the coast road instead."
+                        ? "Naval guns could not reach the hills, so the fleet was assigned to cover the coast road for the final " +
+                          "phase."
                         : aim.Length == 0
                         ? won
-                            ? $"For the last phase the fleet stood in off {port} and kept the Wehzek transports away from its quays."
-                            : $"For the last phase the fleet stood in off {port}, but the garrison no longer needed the transports it turned away."
+                            ? $"Throughout the final phase, Rizian warships stood off {port} and kept Wehzek transports away from " +
+                              $"its quays."
+                            : $"Rizian warships stood off {port} through the final phase, though the garrison no longer needed " +
+                              $"the transports turned away."
                         : won
-                        ? $"The fleet came close inshore for the last phase and shelled the harbor batteries at {aim} until they fell silent."
-                        : $"The fleet came close inshore for the last phase, and a destroyer was hit by the batteries at {aim} before it could pull back.",
+                        ? $"In the final phase, the fleet moved close inshore and shelled the harbor batteries at {aim} until they " +
+                          $"were silenced."
+                        : $"Rizian warships moved close inshore for the final phase, and the batteries at {aim} struck a destroyer " +
+                          $"before it could withdraw.",
                 };
             default:
                 return p switch
                 {
                     1 => string.Empty,
-                    2 => "The fleet stayed in home waters, and the army fought the phase without it.",
-                    _ => "The fleet never left home waters, and the last phase was fought by the army alone.",
+                    2 => "The fleet remained in home waters, and the army fought the phase alone.",
+                    _ => "The fleet did not leave home waters, and the final phase was fought by the army alone.",
                 };
         }
     }
 
     private static string GarrisonSentence(int p) => (ZilleCampaign.Tier, p) switch
     {
-        ("Strong", 1) => "The Wehzek garrison remains strong. Its convoys still cross the strait every night with fresh men and shells.",
-        ("Strong", _) => "The garrison is as strong as it was at the start of the war. Wehlen has replaced every man it lost.",
-        ("Default", 1) => "The Wehzek garrison is holding its own. Its convoys still arrive, though no longer in growing numbers.",
-        ("Default", _) => "The garrison has made good its losses, but only just, and prisoners say the new men are boys and reservists.",
-        ("Strained", 1) => "The Wehzek garrison is running short of fuel and shells. Its convoys arrive late, and some do not arrive at all.",
-        ("Strained", _) => "Wehzek guns now fire by the dozen where they fired by the hundred, and their trucks are towed by horses.",
-        (_, 1) => "The Wehzek garrison is starving. Deserters speak of half rations, tanks without fuel and rifles without ammunition.",
-        _ => "Deserters now come over every night. They say the garrison eats once a day and has stopped expecting the convoys.",
+        ("Strong", 1) => "The Wehzek garrison remains strong, with convoys continuing to cross the strait nightly carrying fresh " +
+                         "troops and shells.",
+        ("Strong", _) => "The Wehzek garrison remains as strong as at the outset of the war, with Wehlen having replaced its losses " +
+                         "in full.",
+        ("Default", 1) => "The Wehzek garrison continues to hold its own; its convoys still arrive, though no longer in growing " +
+                          "numbers.",
+        ("Default", _) => "The garrison has barely made good its losses, and prisoners report that the new drafts are boys and " +
+                          "reservists.",
+        ("Strained", 1) => "The Wehzek garrison is running short of fuel and shells; its convoys are arriving late, and some do " +
+                           "not arrive at all.",
+        ("Strained", _) => "Wehzek artillery now fires by the dozen where it once fired by the hundred, and enemy trucks are being " +
+                           "towed by horses.",
+        (_, 1) => "The Wehzek garrison is starving; deserters report half rations, tanks without fuel and rifles without ammunition.",
+        _ => "Deserters now cross to Rizian lines every night, reporting that the garrison eats once a day and no longer expects " +
+             "the convoys.",
     };
 
     private string Closing(int p, bool final, bool liberated, bool zilleHeld, ObjectiveInfo info)
@@ -856,26 +911,29 @@ internal sealed class AfterAction
         if (liberated)
         {
             string stragglers = RizianHeld.Count > 0
-                ? $" The Wehzek units still in {Join(RizianHeld)} have been ordered by their own commanders to lay down their arms as well."
+                ? $" Wehzek units remaining in {Join(RizianHeld)} have also been ordered by their own commanders to lay down their " +
+                  $"arms."
                 : string.Empty;
             return p < ZilleCampaign.LastPhase
-                ? "Officers of the Wehzek garrison have come through the lines under a white flag to ask how their men may lay down their " +
-                  $"arms.{stragglers} \"I had {(p == 1 ? "two more phases" : "a third phase")} planned to the last detail,\" General Robles Azaro " +
-                  "said. \"I am very happy to put them in a drawer.\""
-                : "Officers of the last Wehzek garrisons have come through the lines under a white flag, and the Staff is arranging their " +
-                  $"surrender.{stragglers} \"For the first time since the lease, Zille has no foreign army in it,\" General Robles Azaro said. " +
-                  "\"The men are singing, and I have not had the heart to stop them.\"";
+                ? $"Officers of the Wehzek garrison have come through the lines under a white flag to ask terms for their men to " +
+                  $"lay down their arms.{stragglers} \"I had {(p == 1 ? "two more phases" : "a third phase")} planned to the last " +
+                  $"detail,\" General Robles Azaro said. \"I am pleased to put those plans in a drawer.\""
+                : $"Officers of the last Wehzek garrisons have crossed the lines under a white flag, and the Staff is arranging " +
+                  $"their surrender.{stragglers} \"For the first time since the lease, there is no foreign army in Zille,\" General " +
+                  $"Robles Azaro said. \"The men are singing, and I have not had the heart to stop them.\"";
         }
 
         if (final)
         {
             return zilleHeld
-                ? "The Staff has advised the Royal Council that the army has no further push in it this year. The men are exhausted, the " +
-                  "stocks of shells are spent, and the Alliance's observers are already asking both armies where they stand. \"We hold the " +
-                  "city and the harbor,\" General Robles Azaro said. \"The rest will be decided by people who were not there.\""
-                : "The Staff has advised the Royal Council that the army cannot mount another offensive, and has urged that the fighting stop " +
-                  $"before it is carried {(RizianHeld.Count > 0 ? "any further onto" : "onto")} the Rizian side of the border. \"The army has given " +
-                  "everything it had,\" General Robles Azaro said. \"The failure is mine, and I will answer for it.\"";
+                ? "The Staff has advised the Royal Council that the army has no further offensive left in it this year. The men " +
+                  "are exhausted, shell stocks are spent, and the Alliance's observers are already asking both armies where their " +
+                  "lines stand. \"We hold the city and the harbor,\" General Robles Azaro said. \"The rest will be decided by " +
+                  "people who were not there.\""
+                : $"The Staff has advised the Royal Council that the army cannot mount another offensive and has urged that the " +
+                  $"fighting end before it extends {(RizianHeld.Count > 0 ? "any further onto" : "onto")} the Rizian side of the " +
+                  $"border. \"The army has given everything it had,\" General Robles Azaro said. \"The failure is mine, and I will " +
+                  $"answer for it.\"";
         }
 
         // The next aim as it stands now ("Isor" once Nanta is ours); a city lost this phase comes back as the aim.
@@ -893,23 +951,25 @@ internal sealed class AfterAction
         return p switch
         {
             1 => $"{garrison} " + (winBack
-                ? $"The second phase must first win back {next}. \"We took {(next.Contains(" and ") ? "them" : "it")} once,\" General Robles Azaro said. \"The men know the way.\""
+                ? $"The first objective of the second phase is to retake {next}. \"We took {(next.Contains(" and ") ? "them" : "it")} " +
+                  $"once,\" General Robles Azaro said. \"The men know the way.\""
                 : again
-                ? $"The Staff asks to go for {next} again in the second phase. \"We know their positions now,\" General Robles Azaro said. " +
-                  "\"They know ours. Next month it comes down to who has used the time better.\""
-                : $"The second phase, against {next}, can begin as soon as the King gives the order. \"The Wehzeks will use every night we " +
-                  "give them,\" General Robles Azaro said. \"Their convoys do not keep office hours.\""),
+                ? $"For the second phase, the Staff has requested another advance on {next}. \"We know their positions now, and " +
+                  $"they know ours,\" General Robles Azaro said. \"Next month comes down to who uses the time better.\""
+                : $"The second phase, directed against {next}, is ready to begin as soon as the King gives the order. \"The Wehzeks " +
+                  $"will use every night we give them,\" General Robles Azaro said. \"Their convoys do not keep office hours.\""),
             _ => $"{garrison} " + (winBack
-                ? $"One phase remains, and it must win back {next}. \"The men know it is the last push,\" General Robles Azaro said. " +
-                  "\"I have told them it is, and I mean to keep my word.\""
+                ? $"One phase remains, and its task is to retake {next}. \"The men know this is the last push,\" General Robles " +
+                  $"Azaro said. \"I have given them my word, and I intend to keep it.\""
                 : again && Partial
-                ? $"The final phase will go for {next}, the part of the objective still in Wehzek hands. \"One more try is all the army has " +
-                  "in it,\" General Robles Azaro told the Royal Council, \"so it had better be the right one.\""
+                ? $"In the final phase, the army will advance on {next}, the part of the objective still held by Wehlen. \"One " +
+                  $"more attempt is all the army has in it,\" General Robles Azaro told the Royal Council, \"so it had better be " +
+                  $"the right one.\""
                 : again
-                ? $"The final phase will have to go for {next} once more. \"One more try is all the army has in it,\" General Robles Azaro " +
-                  "told the Royal Council, \"so it had better be the right one.\""
-                : $"One phase remains, against {next}. \"The men know it is the last push,\" General Robles Azaro said. \"I have told " +
-                  "them it is, and I mean to keep my word.\""),
+                ? $"In the final phase, the army must advance against {next} once more. \"One more attempt is all the army has " +
+                  $"left in it,\" General Robles Azaro told the Royal Council, \"so it had better be the right one.\""
+                : $"One phase remains, directed against {next}. \"The troops know it is the final push,\" General Robles Azaro " +
+                  $"said. \"I told them as much, and I intend to keep my word.\""),
         };
     }
 
@@ -940,17 +1000,22 @@ internal sealed class AfterAction
             }
         }
 
-        Note("Zille_BannerRaised", "In Zille, on the King's order, the Golden Banner was raised over the square that once bore Duke Fedo Sazon's name, and the crowd sang until dark.");
-        Note("Zille_Restraint", "In Zille, Rizian troops are under royal orders to protect Wehzek residents, and foreign correspondents have taken note.");
-        Note("Nanta_PortSeized", "At Nanta, the Wehzek supply ships were taken intact, and their stores are already feeding Rizian troops.");
-        Note("Nanta_PortSabotaged", "At Nanta, the piers have been blown, and nothing will land there until the war is over.");
-        Note("Isor_Fishermen", "The fishing families of Isor have hung the old colors from their boats.");
-        Note("Isor_Pilots", "Skippers from Isor are now guiding our patrol boats through the shoals of the western strait.");
-        Note("Auremina_MinesSecured", "The Auremina gold mines are under Rizian guard, on the King's order.");
-        Note("Auremina_MinersFreed", "In Auremina, miners came up out of the pits to cheer the news that they were free men of Rizia.");
-        Note("Evacuation", "Where Rizian troops had to give ground, civilians were brought out first.");
-        Note("Counterattack", "Wherever a position was lost, Rizian commanders went straight back for it, as ordered.");
-        Note("Withdrawal", "Where the line could not be held, the army fell back in good order rather than be cut off.");
+        Note("Zille_BannerRaised", "In Zille, on the King's order, the Golden Banner was raised over the square formerly named " +
+                                   "for Duke Fedo Sazon, and the crowd sang until dark.");
+        Note("Zille_Restraint", "In Zille, Rizian troops have been placed under royal orders to protect Wehzek residents, a measure " +
+                                "noted by foreign correspondents.");
+        Note("Nanta_PortSeized", "At Nanta, Wehzek supply ships were captured intact, and their stores are already supplying Rizian " +
+                                 "troops.");
+        Note("Nanta_PortSabotaged", "At Nanta, the piers have been destroyed, and no vessels will land there until the war is " +
+                                    "over.");
+        Note("Isor_Fishermen", "In Isor, local fishing families have hoisted the old colors on their boats.");
+        Note("Isor_Pilots", "Local skippers from Isor are now guiding Rizian patrol boats through the shoals of the western strait.");
+        Note("Auremina_MinesSecured", "On the King's order, the Auremina gold mines have been placed under Rizian guard.");
+        Note("Auremina_MinersFreed", "In Auremina, miners emerged from the pits to cheer the announcement that they were free " +
+                                     "men of Rizia.");
+        Note("Evacuation", "Where Rizian units were forced to yield ground, civilians were evacuated first.");
+        Note("Counterattack", "In accordance with orders, Rizian commanders counterattacked immediately for every position lost.");
+        Note("Withdrawal", "Where the line could not be held, the army withdrew in good order rather than risk being cut off.");
         if (retell == null)
         {
             Variables.Set(VarNotesTold, string.Join(",", told));

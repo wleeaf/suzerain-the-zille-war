@@ -80,7 +80,9 @@ internal static class ZilleOperation
         int k = ZilleCampaign.OperationsDone + 1;
         Objective objective = ZilleCampaign.NextObjective;
         ObjectiveInfo info = ZilleCampaign.Info(objective);
-        bool resume = phase >= 2 && WarSaveSlot.HoldsZilleSnapshot();
+        // A save from the first release's map holds a snapshot on the old tiles: set this phase up fresh from the (migrated) front.
+        // (PhaseEnd.Book clears the mark once a phase has been fought on the new tiles and the game has taken a new snapshot.)
+        bool resume = phase >= 2 && WarSaveSlot.HoldsZilleSnapshot() && !ZilleData.SnapshotStale;
         string opName = phase == 1 || resume ? MainOperation : $"{MainOperation}_R{phase}";
         if (phase >= 2 && !resume)
         {
@@ -657,12 +659,23 @@ internal sealed class Plan
 }
 
 /// <summary>
-/// Wehlen's garrison, sized and composed by the supply-war tier and by how much of Zille Wehlen still
-/// holds; concentrated toward the operation's objective, spread over the rest.
+/// Wehlen's garrison, sized and composed by the supply-war tier (the strength meter: it grows and shrinks with the supply war,
+/// and the garrison's size, its share of militia and its armor follow it) and by how much of Zille Wehlen still holds.
+/// Wehlen meets the offensive at the front: its line stands on every tile that touches Rizian ground, the armor waits right behind
+/// it, and the rest forms a second line behind the first, thickest toward the operation's objective.
 /// </summary>
 internal static class Garrison
 {
-    private const int FullStrength = 17;      // Default tier, all of Zille held (playtested)
+    private const int FullStrength = 20;      // Default tier, all of Zille held (was 17 before the Pales-sized tiles)
+    public const int MinTanks = 3, MaxTanks = 6;
+
+    /// <summary>Tank battalions by tier: six at full strength down to three when starved; a direct assault catches one before it is up.</summary>
+    public static int Tanks(string tier, WarCouncil.Approach approach)
+    {
+        int tanks = tier switch { "Strong" => 6, "Default" => 5, "Strained" => 4, _ => 3 };
+        tanks -= approach == WarCouncil.Approach.Direct ? 1 : 0;
+        return Math.Clamp(tanks, MinTanks, MaxTanks);
+    }
 
     /// <summary>Sea tiles for Wehlen's ships: off the Wehzek-held coast, away from our own waters, spread out.</summary>
     public static List<string> Fleet(Dictionary<string, bool> owners, Plan plan, int count)
@@ -694,114 +707,136 @@ internal static class Garrison
     /// <summary>
     /// The council's orders: a barrage kills part of the forward garrison; a direct assault catches one tank battalion
     /// before it is up; a feint costs time (one more unit across the strait) but pulls the reserves and the armor away
-    /// from the objective; a landing makes Wehlen man the border and leaves the coast behind the objective thinner; an
-    /// airborne drop pulls men off the objective to ring the drop zone; mountaineers leave the hill positions unmanned.
+    /// from the objective; a landing makes Wehlen man the border even harder and leaves the coast behind the objective thinner; an
+    /// airborne drop pulls men off the objective; mountaineers leave the hill positions unmanned.
     /// Whatever nobody stops in the strait arrives before the battle (<see cref="WarCouncil.Orders.Reinforcements"/>).
+    /// Placement: (1) the front line, every Wehzek tile touching Rizian-held land, nearest the objective first; (2) the armor on the
+    /// tiles right behind that line, nearest the objective (the feint draws it away); (3) a second line behind the first, toward the
+    /// objective; only then the cities' surroundings and the rear.
     /// </summary>
     public static List<(string tile, WarUnitTypeData type)> Build(Dictionary<string, bool> owners, Plan plan, string targetTile, UnitTypes ut,
         WarCouncil.Orders orders = null)
     {
         WarCouncil.Approach approach = orders?.Approach ?? WarCouncil.Approach.Direct;
-        var by = ZilleData.ByName;
         bool Enemy(string n) => owners.TryGetValue(n, out bool v) && !v;
         bool Player(string n) => owners.TryGetValue(n, out bool v) && v;
 
-        (float size, float militiaShare, int tanks) = ZilleCampaign.Tier switch
+        string tier = ZilleCampaign.Tier;
+        (float size, float militiaShare) = tier switch
         {
-            "Strong" => (1.15f, 0.25f, 4),
-            "Default" => (1.0f, 0.4f, 3),
-            "Strained" => (0.8f, 0.6f, 2),
-            _ => (0.6f, 0.75f, 1),
+            "Strong" => (1.2f, 0.2f),
+            "Default" => (1.05f, 0.33f),
+            "Strained" => (0.85f, 0.5f),
+            _ => (0.65f, 0.65f),
         };
         int zilleTotal = ZilleData.Tiles.Count(t => t.Region == "zille" && t.Type == "Land");
         int enemyLand = ZilleData.Tiles.Count(t => t.Type == "Land" && Enemy(t.Name));
         var cityTiles = ZilleData.Towns.Where(t => t.Role == "city" && t.Tile != null && Enemy(t.Tile)).Select(t => t.Tile).ToHashSet();
         var free = ZilleData.Tiles.Where(t => t.Type == "Land" && Enemy(t.Name) && !cityTiles.Contains(t.Name)).ToList();
+        int tanks = Tanks(tier, approach);
         int total = (int)Math.Round(FullStrength * size * Math.Min(1f, enemyLand / (float)zilleTotal));
         total += approach == WarCouncil.Approach.Feint ? 1 : 0;
         total += orders?.Reinforcements ?? 0;
         total -= orders?.Bombard == true ? 2 : 0;
+        total = Math.Max(total, tanks + 2);             // never fewer foot soldiers than the armor needs to screen it
         total = Math.Clamp(total, 0, free.Count);
-        tanks -= approach == WarCouncil.Approach.Direct ? 1 : 0;
-        tanks = Math.Clamp(tanks, 0, Math.Max(0, total / 4));
+        tanks = Math.Min(tanks, Math.Max(0, total - 1));
 
         var result = new List<(string, WarUnitTypeData)>();
         var used = new HashSet<string>(cityTiles);
-        var placed = new List<string>(cityTiles);
+        int foot = total - tanks;
+        int militia = (int)Math.Round(foot * militiaShare);
+        int footPlaced = 0;
+
+        // Regulars hold the front, militia fill in behind and on the quiet stretches.
+        WarUnitTypeData NextFoot() => footPlaced++ < foot - militia || ut.Militia == null ? ut.Infantry : ut.Militia;
 
         void Place(string tile, WarUnitTypeData type)
         {
             used.Add(tile);
-            placed.Add(tile);
             result.Add((tile, type));
         }
 
-        // 1. Contact line: Wehlen tiles touching Rizian-held land, infantry first (the wall, then any front).
         bool feint = approach == WarCouncil.Approach.Feint;
         bool mountaineers = approach == WarCouncil.Approach.Mountain;
+        float ToTarget(TileSpec t) => targetTile == null ? 0 : Plan.Dist(t.Name, targetTile);
+
+        // 1. The front line: every Wehzek tile touching Rizian-held land. The wall first, nearest the objective first (a feint has
+        //    drawn them to the far end); with mountaineers on the ridges, the hill posts are the ones left empty.
         var contact = free.Where(t => t.Neighbors.Any(Player))
             .OrderBy(t => mountaineers && t.Mountain ? 1 : 0)
             .ThenByDescending(t => plan.Wall.Contains(t.Name))
-            .ThenBy(t => targetTile == null ? 0 : (feint ? -1 : 1) * Plan.Dist(t.Name, targetTile)).ToList();
-        int contactCap = (int)Math.Ceiling(total * (approach == WarCouncil.Approach.Landing ? 0.55 : 0.45));
-        foreach (TileSpec t in contact.Take(contactCap))
+            .ThenBy(t => (feint ? -1 : 1) * ToTarget(t)).ToList();
+        int frontCap = (int)Math.Ceiling(foot * approach switch
         {
-            Place(t.Name, ut.Infantry);
+            WarCouncil.Approach.Landing => 0.85,
+            WarCouncil.Approach.Airborne => 0.6,
+            _ => 0.75,
+        });
+        foreach (TileSpec t in contact.Take(Math.Min(frontCap, foot)))
+        {
+            Place(t.Name, NextFoot());
         }
 
-        // 2. Tanks: reserves behind the line, next to the objective first, then other cities.
-        var tankAnchors = new List<string>(cityTiles.Where(c => c != targetTile));
-        if (targetTile != null && Enemy(targetTile))
+        var frontSet = contact.Select(t => t.Name).ToHashSet();
+        bool BehindFront(TileSpec t) => !t.Neighbors.Any(Player) && t.Neighbors.Any(frontSet.Contains);
+
+        // 2. The armor, right behind the line: nearest the objective, or (feint) spread toward the other cities.
+        var tankAnchors = new List<string>();
+        if (targetTile != null && Enemy(targetTile) && !feint)
         {
-            if (feint && tankAnchors.Count > 0)
-            {
-                tankAnchors.Add(targetTile);        // the feint draws the armor to the other cities first
-            }
-            else
-            {
-                tankAnchors.Insert(0, targetTile);
-            }
+            tankAnchors.Add(targetTile);
         }
 
-        for (int i = 0; i < tanks && tankAnchors.Count > 0; i++)
+        tankAnchors.AddRange(cityTiles.Where(c => c != targetTile));
+        if (targetTile != null && Enemy(targetTile) && feint)
         {
-            string anchor = tankAnchors[i % tankAnchors.Count];
-            TileSpec spot = free.Where(t => !used.Contains(t.Name) && !t.Neighbors.Any(Player))
-                .OrderBy(t => Plan.Dist(t.Name, anchor)).FirstOrDefault();
+            tankAnchors.Add(targetTile);
+        }
+
+        if (tankAnchors.Count == 0 && contact.Count > 0)
+        {
+            tankAnchors.Add(contact[0].Name);
+        }
+
+        for (int i = 0; i < tanks; i++)
+        {
+            // The first battalions stand right behind the line toward the objective; the next ones spread along it.
+            string anchor = tankAnchors.Count == 0 ? null : tankAnchors[i < 2 ? 0 : i % tankAnchors.Count];
+            TileSpec spot = free.Where(t => !used.Contains(t.Name) && BehindFront(t))
+                                .OrderBy(t => anchor == null ? 0 : Plan.Dist(t.Name, anchor))
+                                .FirstOrDefault()
+                            ?? free.Where(t => !used.Contains(t.Name) && !t.Neighbors.Any(Player))
+                                .OrderBy(t => anchor == null ? 0 : Plan.Dist(t.Name, anchor))
+                                .FirstOrDefault()
+                            ?? free.FirstOrDefault(t => !used.Contains(t.Name));
             if (spot != null)
             {
                 Place(spot.Name, ut.Tank);
             }
         }
 
-        // 3. The rest: half concentrated on the objective, half spread (farthest-point) over Zille.
-        int remaining = total - result.Count;
-        int nearTarget = targetTile == null ? 0 : approach switch
+        // 3. The second line: tiles right behind the front, toward the objective (an airborne drop pulls some away from it).
+        int secondCap = foot - footPlaced;
+        foreach (TileSpec t in free.Where(t => !used.Contains(t.Name) && BehindFront(t))
+                     .OrderBy(t => approach == WarCouncil.Approach.Airborne ? -ToTarget(t) : ToTarget(t)).Take(secondCap).ToList())
         {
-            WarCouncil.Approach.Feint => remaining / 5,
-            WarCouncil.Approach.Landing or WarCouncil.Approach.Airborne => remaining / 3,
-            _ => remaining / 2,
-        };
-        int militia = (int)Math.Round(remaining * militiaShare);
-        int placedRest = 0;
-        WarUnitTypeData NextType() => placedRest++ < remaining - militia || ut.Militia == null ? ut.Infantry : ut.Militia;
-
-        foreach (TileSpec t in free.Where(t => !used.Contains(t.Name)).OrderBy(t => Plan.Dist(t.Name, targetTile ?? t.Name)).Take(nearTarget).ToList())
-        {
-            Place(t.Name, NextType());
+            Place(t.Name, NextFoot());
         }
 
-        while (result.Count < total)
+        // 4. Anything left: the objective's surroundings, then the nearest free ground behind the lines.
+        while (footPlaced < foot)
         {
             TileSpec best = free.Where(t => !used.Contains(t.Name))
-                .OrderByDescending(t => placed.Count == 0 ? 0 : placed.Min(p => Plan.Dist(t.Name, p)) * (t.Town != null ? 1.4f : 1f))
+                .OrderBy(t => t.Neighbors.Any(used.Contains) ? 0 : 1)
+                .ThenBy(ToTarget)
                 .FirstOrDefault();
             if (best == null)
             {
                 break;
             }
 
-            Place(best.Name, NextType());
+            Place(best.Name, NextFoot());
         }
 
         return result;

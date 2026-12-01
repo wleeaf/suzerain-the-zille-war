@@ -4,7 +4,8 @@ usage: strategic.py <zille_brenas.png> <zille_ownstate.png> <tiles7 dir with lab
 The two PNGs are vanilla map layer textures (maplayertextures/rizia_zille_brenas / _ownstate bundles).
 Layer texture <-> zille_region_full: x_l = 0.584 * x_r + 122, y_l = 0.584 * y_r - 365 (fitted on the red road network).
 zille_region_full -> war frame: frame = region - (300, 240 + 372); labels = frame * scale.
-Output: zille_tile_index.png (RGB, R = 1-based index of the Zille land tile under each layer pixel, 0 = Brenas proper)
+Output: zille_tile_index.png (RGB, R = 1-based index of the Zille land tile under each layer pixel, 0 = Brenas proper;
+the islands off Nanta take Nanta's index)
 and zille_tile_index.json (tile names in index order).
 """
 import json, shutil, sys
@@ -36,6 +37,12 @@ idx = lab2idx[lab]
 d, (ny, nx) = ndi.distance_transform_edt(idx == 0, return_indices=True)
 filled = idx[ny, nx]; filled[~inside] = 0; filled[d > 40] = 0
 res = np.where(filled > 0, filled, 0).astype(np.uint8); res[~alpha] = 0
+# The islands off Nanta (Manes, Riuz) are no war tiles but are Zille province land on this layer: every piece of layer art
+# apart from the mainland goes with Nanta's tile, so they change hands with Nanta (index 0 would paint them Rizian always).
+_parts, _pn = ndi.label(alpha)
+if _pn > 1:
+    _main = np.argmax(ndi.sum(alpha, _parts, range(1, _pn + 1))) + 1
+    res[(_parts > 0) & (_parts != _main)] = zille.index("2") + 1
 Image.merge("RGB", [Image.fromarray(res)] * 3).save(f"{out}/zille_tile_index.png")
 json.dump({"tiles": zille, "transform": {"scale": S, "bx": BX, "by": BY}}, open(f"{out}/zille_tile_index.json", "w"))
 shutil.copy(brenas, f"{out}/zille_brenas.png"); shutil.copy(ownstate, f"{out}/zille_ownstate.png")

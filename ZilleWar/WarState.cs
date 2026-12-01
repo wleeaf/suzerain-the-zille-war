@@ -142,6 +142,7 @@ internal static class Patch_WarStateOnLoad
         {
             WarState.ForgetSession();
             WarSaveSlot.ForgetSession();
+            FragmentKeeper.OnLoad();
         }
         catch (Exception ex)
         {

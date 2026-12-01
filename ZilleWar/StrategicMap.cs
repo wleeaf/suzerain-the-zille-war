@@ -16,6 +16,9 @@ namespace ZilleWar;
 /// - Map statuses: Rizian cities held by Wehlen get vanilla's "Under Occupation" badge; the Zille event token shows a
 ///   "Front Line" badge during the fighting and a "Divided Territory" badge after a ceasefire or defeat that leaves Rizia
 ///   part of it; Zille city's own token appears (under military administration) once it is in Rizian hands.
+/// - The Kreleck isles: Rotsla and Wals, Wehzek on the vanilla map (filled with Wehlen's orange), are painted Rizian once the
+///   Treaty of Kreleck returns them (both, or Wals alone), in the colours of whichever vanilla Zille layer is shown (Brenas
+///   green, or the Crown's own). The art is art/build/strategic's zille_isles_*.png, in the Zille layer's texture space.
 /// </summary>
 internal static class StrategicMap
 {
@@ -32,6 +35,10 @@ internal static class StrategicMap
     };
 
     private static Texture2D _brenas, _ownState, _index, _composed;
+    private const string IslesObjectName = "MapLayer Kreleck Isles (ZilleWar)";
+    private const string IslesMaterialName = "ZilleWar Isles Layer";
+    private static Texture2D _isles;
+    private static string _islesKey;
     private static string[] _zilleTiles;
     private static string _composedKey;
 
@@ -60,6 +67,15 @@ internal static class StrategicMap
         if (mgr?.mapLayers == null || !SuzerainModdingKit.GameState.IsCurrentStoryPack(SuzerainModdingKit.VanillaData.SuzerainStoryPackInfo.Rizia))
         {
             return;
+        }
+
+        try
+        {
+            ApplyIsles(mgr);
+        }
+        catch (Exception ex)
+        {
+            Core.Log.Warning($"Kreleck isles layer failed: {ex.Message}");
         }
 
         MapLayer template = null;
@@ -138,6 +154,183 @@ internal static class StrategicMap
         }
 
         ours.SetMapLayerState(true);
+    }
+
+    /// <summary>Which isles the Treaty of Kreleck returned: 0 none, 1 Wals, 2 Rotsla and Wals.</summary>
+    private static int IslesReturned() =>
+        !Variables.GetBool(ZilleTreaty.VarSigned) ? 0
+        : Variables.GetBool(ZilleTreaty.Term("Isles")) ? 2
+        : Variables.GetBool(ZilleTreaty.Term("IslesWals")) ? 1 : 0;
+
+    private static void ApplyIsles(MapLayerManager mgr)
+    {
+        int returned = IslesReturned();
+        // the colours of the Zille layer vanilla shows (MapChange_Zille: Brenas, or the Crown's own administration)
+        bool crown = Variables.GetBool("RiziaDLC.MapLayer_Zille_OwnState") ||
+                     (!Variables.GetBool("RiziaDLC.MapLayer_Zille_Brenas") && Variables.GetString(EarlyT7.VarZilleAdmin) == "imperii");
+        // the national map: drawn in the Zille layer's own texture space
+        IslesLayer(mgr, "MapLayer_Zille_Brenas", IslesObjectName, returned, crown ? "zille_isles_ownstate.png" : "zille_isles_brenas.png",
+            "zille_isles_index.png", (crown ? "C" : "B") + returned, ref _isles, ref _islesKey, 0);
+        // the world map: vanilla's world Zille layer is a small texture and the isles lie just west of it, so they have their
+        // own texture with the content shifted WorldShift px right, and the clone moves back by as much
+        IslesLayer(mgr, "MapLayer_World_Zille_Rizia", WorldIslesObjectName, returned, "world_isles.png", "world_isles_index.png",
+            "W" + returned, ref _worldIsles, ref _worldIslesKey, WorldShift);
+    }
+
+    private const string WorldIslesObjectName = "MapLayer World Kreleck Isles (ZilleWar)";
+    private const int WorldShift = 64;     // tools/mapgen/world_isles.py SHIFT
+    private static Texture2D _worldIsles;
+    private static string _worldIslesKey;
+
+    private static void IslesLayer(MapLayerManager mgr, string templateName, string objectName, int returned, string artFile,
+        string indexFile, string key, ref Texture2D tex, ref string texKey, int shiftPx)
+    {
+        MapLayer template = null;
+        foreach (MapLayer l in mgr.mapLayers)
+        {
+            if (l != null && l.mapLayerNameInDatabase == templateName)
+            {
+                template = l;
+            }
+        }
+
+        Transform parent = template != null ? template.transform.parent : null;
+        Transform existing = parent != null ? parent.Find(objectName) : null;
+        MapLayer ours = existing != null ? existing.GetComponent<MapLayer>() : null;
+        if (returned == 0 || template == null)
+        {
+            ours?.SetMapLayerState(false);
+            return;
+        }
+
+        if (tex == null || texKey != key)
+        {
+            string dir = Path.Combine(ZilleData.Dir, "strategic");
+            Texture2D Load(string file)
+            {
+                var t = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                ImageConversion.LoadImage(t, File.ReadAllBytes(Path.Combine(dir, file)), false);
+                return t;
+            }
+
+            Texture2D art = Load(artFile);
+            Texture2D index = Load(indexFile);
+            if (returned == 1)
+            {
+                // Wals alone: Rotsla's pixels (index 1) go
+                Color32[] px = art.GetPixels32(), ix = index.GetPixels32();
+                for (int p = 0; p < px.Length; p++)
+                {
+                    if (ix[p].r == 1)
+                    {
+                        px[p] = new Color32(0, 0, 0, 0);
+                    }
+                }
+
+                art.SetPixels32(px);
+                art.Apply();
+            }
+
+            UnityEngine.Object.Destroy(index);
+            if (tex != null)
+            {
+                UnityEngine.Object.Destroy(tex);
+            }
+
+            tex = art;
+            texKey = key;
+            Core.Log.Msg($"Kreleck isles drawn on '{templateName}': {(returned == 2 ? "Rotsla and Wals" : "Wals")} Rizian.");
+        }
+
+        if (ours == null)
+        {
+            GameObject clone = UnityEngine.Object.Instantiate(template.gameObject, parent);
+            clone.name = objectName;
+            ours = clone.GetComponent<MapLayer>();
+            ours.mapLayerNameInDatabase = templateName + "_KreleckIsles";
+            // above the vanilla layers (and the divided one)
+            clone.transform.localPosition += new Vector3(0, 0, -0.00004f);
+            if (shiftPx != 0)
+            {
+                ShiftAlongU(clone, template.gameObject, -shiftPx / 256f);
+            }
+        }
+
+        foreach (Renderer r in ours.modelContainer.GetComponentsInChildren<Renderer>(true))
+        {
+            Material cur = r.sharedMaterial;
+            if (cur == null)
+            {
+                continue;
+            }
+
+            string matName = IslesMaterialName + " " + templateName;
+            if (cur.name == matName)
+            {
+                cur.SetTexture("_Diffuse", tex);
+                continue;
+            }
+
+            var mat = new Material(cur) { name = matName };
+            mat.SetTexture("_Diffuse", tex);
+            r.sharedMaterial = mat;
+        }
+
+        ours.SetMapLayerState(true);
+    }
+
+    /// <summary>
+    /// Moves a layer clone by <paramref name="fraction"/> of its texture's width along the texture's u axis, in world space: read
+    /// from the mesh's UVs when the mesh can be read, else along the renderer's world x (the maps lie flat, u to the east).
+    /// </summary>
+    private static void ShiftAlongU(GameObject clone, GameObject template, float fraction)
+    {
+        MeshFilter mf = clone.GetComponentInChildren<MeshFilter>(true);
+        Vector3 du = Vector3.zero;
+        string how = "mesh UVs";
+        try
+        {
+            Mesh mesh = mf != null ? mf.sharedMesh : null;
+            if (mesh != null && mesh.isReadable)
+            {
+                Vector2[] uv = mesh.uv;
+                Vector3[] v = mesh.vertices;
+                for (int i = 0; i < v.Length && du == Vector3.zero; i++)
+                {
+                    for (int j = 0; j < v.Length; j++)
+                    {
+                        float dU = uv[j].x - uv[i].x;
+                        if (Mathf.Abs(dU) > 0.5f && Mathf.Abs(uv[j].y - uv[i].y) < 0.001f)
+                        {
+                            du = mf.transform.TransformVector((v[j] - v[i]) / dU);
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Core.Log.Warning($"Isles layer: mesh UVs unreadable ({ex.Message}); shifting along world x.");
+        }
+
+        if (du == Vector3.zero && mf != null && mf.sharedMesh != null)
+        {
+            // the mesh's own bounds can be read even when its vertices cannot: its local x span, in world space
+            du = mf.transform.TransformVector(new Vector3(mf.sharedMesh.bounds.size.x, 0f, 0f));
+            how = "mesh bounds";
+        }
+
+        if (du == Vector3.zero)
+        {
+            // the vanilla layer (shown when this one is needed) has live bounds; the clone may not be enabled yet
+            Renderer r = template.GetComponentInChildren<Renderer>(true);
+            du = new Vector3(r != null ? r.bounds.size.x : 0f, 0f, 0f);
+            how = "layer bounds";
+        }
+
+        clone.transform.position += du * fraction;
+        Core.Log.Msg($"Isles layer '{clone.name}' moved by {du * fraction} (texture width {du.magnitude:0.#####}, from the {how}).");
     }
 
     private static bool LoadArt()
@@ -285,9 +478,11 @@ internal static class StrategicMap
 
     private static void EnsureBadges()
     {
-        AddBadge(BadgeFront, "Front Line", "Rizian and Wehzek troops face each other across the region. Towns change hands with every offensive.", "RedNegative");
+        AddBadge(BadgeFront, "Front Line", "Rizian and Wehzek troops trade fire across the region. Every offensive redraws the " +
+                                           "line and puts towns under a new flag.", "RedNegative");
         AddBadge(BadgeDivided, "Divided Territory",
-            "The line of contact runs through the region, watched by Alliance observers. Rizia administers the districts it took; Wehlen holds the rest.", "OrangeMild");
+            "An uneasy line of contact splits the region, watched by Alliance observers. Rizia administers the districts it took, " +
+            "while Wehlen keeps its grip on the rest.", "OrangeMild");
     }
 
     private static void AddBadge(string name, string title, string subtitle, string color)

@@ -30,6 +30,36 @@ internal static class AnDeclaration
     public const string VarLespianNote = "ZilleWar.AN_LespianNote";          // "kept" | "burned"
     public const string VarRumburgCable = "ZilleWar.AN_RumburgCable";      // "grateful" | "careful"
     public const string VarAlvarezStance = "ZilleWar.AN_AlvarezStance";    // "backs" (he had called Zille an illegal occupation) | "restraint"
+    /// <summary>How the war was declared: "an" (from the podium in Konstantium) | "speech" (from the balcony of Palas Rezna, see
+    /// <see cref="DeclarationSpeech"/>). Nil in games saved before the second route existed, which all declared at the AN.</summary>
+    public const string VarDeclaredHow = "ZilleWar.War_DeclaredHow";
+    /// <summary>What the King told Laurento in the car when he said he had learned of the war with everyone else.</summary>
+    public const string VarLaurentoCar = "ZilleWar.AN_LaurentoCar";        // "talkedout" | "stage" | "sorry"
+
+    /// <summary>True when the war was declared from the balcony of Palas Rezna (the second route), false for the podium or old saves.</summary>
+    public static bool FromBalcony => SuzerainModdingKit.Variables.GetString(VarDeclaredHow) == "speech";
+    /// <summary>Lua: the war was declared from the balcony.</summary>
+    public const string LuaFromBalcony = "Variable[\"" + VarDeclaredHow + "\"] == \"speech\"";
+    /// <summary>Lua: the war was declared at the AN (or the save predates the second route).</summary>
+    public const string LuaAtTheAn = "Variable[\"" + VarDeclaredHow + "\"] ~= \"speech\"";
+    /// <summary>The text for the route the war was declared on: the podium in Konstantium, or the balcony of Palas Rezna.</summary>
+    public static string Route(string atTheAn, string fromBalcony) => FromBalcony ? fromBalcony : atTheAn;
+
+    // the declaration music, as vanilla's Pales declaration (Rizia/Turn 6/FPnT_DukeWarPhoneCall [89])
+    private const string CrisisMusic = "PlayLoopedMusic(\"R_Crisis\",\"R_Crisis_Loop\"); ";
+
+    /// <summary>
+    /// Lua that starts the war, the same on both routes: the war flags, Wehlen at war, and what the declaration ends in vanilla's
+    /// bookkeeping. <paramref name="how"/> is recorded in <see cref="VarDeclaredHow"/>. The AN route adds its own vanilla AN flag.
+    /// </summary>
+    public static string DeclarationScript(string how) =>
+        $"Variable[\"{VarDeclared}\"] = true; " +
+        $"Variable[\"{VarDeclaredTurn}\"] = 4; Variable[\"{WarState.VarActive}\"] = true; " +
+        $"Variable[\"{VarDeclaredHow}\"] = \"{how}\"; " +
+        "Variable[\"RiziaDLC.CountryRelation_Wehlen_Neutral\"] = false; Variable[\"RiziaDLC.CountryRelation_Wehlen_Unfriendly\"] = false; " +
+        "Variable[\"RiziaDLC.CountryRelation_Wehlen_Friendly\"] = false; Variable[\"RiziaDLC.CountryRelation_Wehlen_Allied\"] = false; " +
+        "Variable[\"RiziaDLC.CountryRelation_Wehlen_Hostile\"] = true; Variable[\"RiziaDLC.CountryRelation_Wehlen_AtWar\"] = true; " +
+        "UpdateCountryRelationship(\"Rizia_Country_Wehlen\", \"AtWar\"); " + EarlyBookkeeping.DeclarationLua;
 
     private const string Smolak = "Wiktor Smolak (R)";
     private const string Esquibel = "Laurento Esquibel";
@@ -47,7 +77,8 @@ internal static class AnDeclaration
 
     public static void Register()
     {
-        foreach (string v in new[] { VarDeclared, VarDeclaredTurn, VarPressStatement, VarLespianNote, VarRumburgCable, VarAlvarezStance, WarState.VarActive })
+        foreach (string v in new[] { VarDeclared, VarDeclaredTurn, VarPressStatement, VarLespianNote, VarRumburgCable, VarAlvarezStance, WarState.VarActive,
+                                     VarDeclaredHow, VarLaurentoCar })
         {
             SuzerainModdingKit.Variables.Register(v);
         }
@@ -58,8 +89,8 @@ internal static class AnDeclaration
         inj.AddNode(new ConversationNode(
             name: P + "Escalate",
             speakerSelector: new CharacterNameSelector(Romus),
-            menuText: "Declare war on Wehlen.",
-            text: "\"This assembly has listened to Wehlen's excuses long enough.\"",
+            menuText: "Answer Wehlen with war.",
+            text: "\"Wehlen has fed this assembly excuses for quite long enough.\"",
             luaCondition: $"Variable[\"{VarDeclared}\"] ~= true",
             hooks: new[]
             {
@@ -69,53 +100,53 @@ internal static class AnDeclaration
             },
             nextNodes: Next("Weight")));
         inj.AddNode(Line("Weight", Narrator,
-            "I gripped the edges of the podium. Every eye in the hall was on me. Once spoken, these words could never be taken back.",
+            "My knuckles went white on the timber of the podium. Hundreds of faces stared up from the floor. Say it once, and " +
+            "there was no calling it back.",
             Next("Declare", "BackOff")));
         inj.AddNode(new ConversationNode(
             name: P + "BackOff",
             speakerSelector: new CharacterNameSelector(Romus),
             menuText: "Hold back.",
-            text: "\"...and Rizia's patience is not without limits.\"",
+            text: "\"...and even Rizia's patience has a breaking point.\"",
+            luaScript: AnDiagnostics.HeldBackScript,
             nextNodes: new ConversationNodeSelector[] { new ConversationNodeArticyIDSelector(TakeMattersIntoOwnHands) }));
         inj.AddNode(new ConversationNode(
             name: P + "Declare",
             speakerSelector: new CharacterNameSelector(Romus),
-            menuText: "\"I hereby declare war on Wehlen.\"",
-            text: "\"Twenty-five years ago my father lent Zille to a friend who had stood by him. The lease has ended, " +
-                  "and the friend keeps what was only ever borrowed and calls it security.\"",
-            luaScript:
-                $"Variable[\"{VarDeclared}\"] = true; " +
-                $"Variable[\"{VarDeclaredTurn}\"] = 4; Variable[\"{WarState.VarActive}\"] = true; " +
-                "Variable[\"RiziaDLC.Diplomacy_Wehlen_ANSpeech_Aggression\"] = true; " +
-                "Variable[\"RiziaDLC.CountryRelation_Wehlen_Neutral\"] = false; Variable[\"RiziaDLC.CountryRelation_Wehlen_Unfriendly\"] = false; " +
-                "Variable[\"RiziaDLC.CountryRelation_Wehlen_Friendly\"] = false; Variable[\"RiziaDLC.CountryRelation_Wehlen_Allied\"] = false; " +
-                "Variable[\"RiziaDLC.CountryRelation_Wehlen_Hostile\"] = true; Variable[\"RiziaDLC.CountryRelation_Wehlen_AtWar\"] = true; " +
-                "UpdateCountryRelationship(\"Rizia_Country_Wehlen\", \"AtWar\"); " + EarlyBookkeeping.DeclarationLua,
-            sequence: Wait(new ConversationNodeSequenceBuilder().PlaySceneMusic("Critical").ToString()),
+            menuText: "\"I declare war on Wehlen, here and now.\"",
+            text: "\"Twenty-five years ago, my father trusted Zille to a friend who had stood by him. The lease is up, and that " +
+                  "friend pockets what was only lent and calls it security.\"",
+            // Vanilla Rizia plays its music from Lua (PlayLoopedMusic); the sequencer's PlaySceneMusic names are Sordland's and play
+            // nothing here. R_Crisis is the track of vanilla's own declaration of war (the Pales call, c368 [89]).
+            luaScript: CrisisMusic + DeclarationScript("an") + "Variable[\"RiziaDLC.Diplomacy_Wehlen_ANSpeech_Aggression\"] = true; ",
             nextNodes: Next("Declare_p2")));
 
-        inj.AddNode(Choice("Declare_p2", "\"Let this Alliance bear witness: in the name of the Rizian Crown, I hereby declare war on Wehlen. " +
-            "Rizia will not lay down its arms until Zille is home.\"", Next("Silence")));
+        inj.AddNode(Choice("Declare_p2", "\"Let the Alliance record my words: in the name of the Rizian Crown, I hereby declare " +
+                                         "war on Wehlen. Not a single Rizian soldier stands down until Zille is home.\"", Next("Silence")));
 
         // --- the hall ---
         inj.AddNode(Line("Silence", Narrator,
-            "For a moment, the only sound in the assembly hall was the rain drumming on the dome.", Next("Uproar")));
+            "The hall went dead quiet. For three heartbeats, nothing moved but rain hammering the dome.", Next("Uproar")));
         inj.AddNode(Line("Uproar", Narrator,
-            "Then the hall erupted. Delegates were on their feet, shouting over one another in a dozen languages. Somewhere behind me, a glass shattered on the marble floor.",
-            Next("Gavel")));
+            "Then the chamber blew apart. Chairs slammed back, delegates leapt up shouting in a dozen tongues, and behind me a " +
+            "glass exploded across the marble.",
+            Next("Gavel"), script: "PlaySoundEffect(\"AssemblyShouting\");"));
         inj.AddNode(Line("Gavel", Nines,
-            "\"Order! Order in the assembly! I will have order!\"", Next("Laurento"), conversant: true));
-        inj.AddNode(Line("Laurento", Esquibel,
-            "\"Your Majesty...\" Laurento had gone pale. \"What have you done?\"", Next("L1", "L2", "L3")));
-        inj.AddNode(Choice("L1", "\"I'm setting right my father's mistake, Laurento. Someone had to.\"", Next("SmolakRises")));
-        inj.AddNode(Choice("L2", "\"What had to be done, Laurento. Now help me see it through.\"", Next("SmolakRises")));
-        inj.AddNode(Choice("L3", "I said nothing and kept my eyes on Smolak.", Next("SmolakRises"), menu: "Say nothing."));
+            "\"Order! Delegates, take your seats! I demand order!\"", Next("Laurento"), conversant: true,
+            script: "PlaySoundEffect(\"GavelBang\");"));
+        inj.AddNode(Line("Laurento", Esquibel, "\"Your Majesty...\"", Next("Laurento_n")));
+        inj.AddNode(Line("Laurento_n", Narrator, "Laurento went chalk-white.", Next("Laurento_s")));
+        inj.AddNode(Line("Laurento_s", Esquibel, "\"What have you just done?\"", Next("L1", "L2", "L3")));
+        inj.AddNode(Choice("L1", "\"I am cleaning up my father's mess, Laurento. Somebody had to do it.\"", Next("SmolakRises")));
+        inj.AddNode(Choice("L2", "\"The only thing left to do, Laurento. Now help me carry it through.\"", Next("SmolakRises")));
+        inj.AddNode(Choice("L3", "I gave him no answer. My eyes never left Smolak.", Next("SmolakRises"), menu: "Say nothing."));
 
         // --- Smolak ---
         inj.AddNode(Line("SmolakRises", Narrator,
-            "Wiktor Smolak rose slowly from his seat. For the first time that day, the grin was gone from his face.", Next("Smolak1")));
+            "Wiktor Smolak pushed himself slowly out of his chair. For the first time all day, that wolfish grin had vanished.", Next("Smolak1")));
         inj.AddNode(Line("Smolak1", Smolak,
-            "\"President Nines, I ask that the Alliance record this moment. The Kingdom of Rizia has declared war on a member state, from this very podium.\"",
+            "\"President Nines, make sure the clerks get every word of that down. The Kingdom of Rizia has just declared war on " +
+            "a member state from your very podium.\"",
             Next("JabScapegoats", "JabApology", "JabDenounce", "JabCooperate", "Smolak2"), conversant: true));
         // Smolak throws the King's own Turn 3 and 4 choices back at him (first matching line plays).
         const string scapegoats = "Variable[\"RiziaDLC.Diplomacy_Wehlen_Scapegoats\"] == true";
@@ -123,53 +154,69 @@ internal static class AnDeclaration
         const string denounce = "Variable[\"RiziaDLC.Decision_Turn03_ZilleIncidentResponse_DenounceSO\"] == true";
         const string cooperate = "Variable[\"RiziaDLC.Decision_Turn04_WehlenInvestigation_Cooperate\"] == true";
         inj.AddNode(Line("JabScapegoats", Smolak,
-            "\"A month ago, His Majesty offered us Su Omina men to take the blame for the bombing in Smolak Square. We accepted in " +
-            "good faith. Now we see what his good faith was worth.\"", Next("Smolak2"), condition: scapegoats));
+            "\"A month back, His Majesty served up Su Omina men on a platter to take the fall for the Smolak Square bombing. We " +
+            "took his hand in good faith. Look what his handshake bought us.\"", Next("Smolak2"), condition: scapegoats));
         inj.AddNode(Line("JabApology", Smolak,
-            "\"Only weeks ago, His Majesty apologized to me for the words he spoke in Zille. I see now what the apology was for. He was " +
-            "sorry I had heard them too early.\"", Next("Smolak2"), condition: $"not ({scapegoats}) and {apology}"));
+            "\"Only weeks ago, His Majesty offered me such a polite apology for his little speech in Zille. Funny how clear it " +
+            "is now: he was only sorry I heard him too soon.\"", Next("Smolak2"), condition: $"not ({scapegoats}) and {apology}"));
         inj.AddNode(Line("JabDenounce", Smolak,
-            "\"His Majesty condemned his own nationalists after the bombing. Today he marches with them. The Alliance may decide which of " +
-            "his two faces it prefers.\"", Next("Smolak2"), condition: $"not ({scapegoats}) and not ({apology}) and {denounce}"));
+            "\"After the bombing, His Majesty stood up and scolded his own nationalists like naughty boys. Today he leads their " +
+            "parade. Let the Alliance pick which face it likes.\"", Next("Smolak2"), condition: $"not ({scapegoats}) and not ({apology}) and {denounce}"));
         inj.AddNode(Line("JabCooperate", Smolak,
-            "\"Only days ago his security men sat across the table from mine and swore we were partners in finding the bombers. I wonder now " +
-            "how many of their questions were about the bombing, and how many were about our barracks.\"", Next("Smolak2"),
+            "\"Just days ago, his security men sat across from mine, smiling like old partners out to catch the bombers. Makes " +
+            "a man wonder: how many of their questions were about the bombing, and how many were measuring our barracks?\"", Next("Smolak2"),
             condition: $"not ({scapegoats}) and not ({apology}) and not ({denounce}) and {cooperate}"));
         inj.AddNode(Line("Smolak2", Smolak,
-            "\"Wehlen did not seek this war. But Wehlen will defend every inch of Zille, and every Wehzek who calls it home.\"", Next("Smolak3")));
+            "\"Wehlen never asked for this fight. Still, we will hold every scrap of Zille, and every Wehzek soul who calls it " +
+            "home.\"", Next("Smolak3")));
         inj.AddNode(Line("Smolak3", Smolak,
-            "\"I hope your army is as eloquent as you are, Your Majesty. You will need it to be.\"", Next("S1", "S2", "S3")));
-        inj.AddNode(Choice("S1", "\"My army will answer you at the border, Mr. President.\"", Next("Walkout")));
-        inj.AddNode(Choice("S2", "\"Zille was never yours to defend.\"", Next("Walkout")));
-        inj.AddNode(Choice("S3", "\"Enjoy your last days in Smolak Square. Its old name is coming back.\"", Next("Walkout")));
+            "\"A lovely speech, Your Majesty. Let us hope your soldiers fight half as well as you talk.\"", Next("S1", "S2", "S3")));
+        inj.AddNode(Choice("S1", "\"You can grade my army yourself at the border, Mr. President.\"", Next("Walkout")));
+        inj.AddNode(Choice("S2", "\"Zille was never Wehzek soil to defend.\"", Next("Walkout")));
+        inj.AddNode(Choice("S3", "\"Enjoy your little plaza, Smolak. We are giving Smolak Square its old name back.\"", Next("Walkout")));
         inj.AddNode(Line("Walkout", Narrator,
-            "Smolak said nothing more. He turned his back on the podium, and one by one the Wehzek delegation rose and followed him " +
-            "out of the hall, leaving their flag standing beside a row of empty chairs.", Next("Delegations")));
+            "Smolak gave no reply. He turned on his heel, buttoned his jacket, and strode for the doors. One by one his delegation " +
+            "rose and filed out behind him, leaving Wehlen's flag beside a row of empty chairs.", Next("Delegations"),
+            script: "PlaySoundEffect(\"Murmuring\");"));
 
         // --- the delegations ---
         // If Alvarez already called Zille an illegal occupation in his own speech ([221]), he cannot call for restraint now.
         const string lespiaSpoke = "Variable[\"RiziaDLC.Diplomacy_Lespia_WehlenHelp\"] == true";
         inj.AddNode(new ConversationNode(
             name: P + "Delegations",
-            text: "The other delegations were already turning to each other, and to their aides, and to the telephones at the back of the hall.",
+            text: "Across the floor, heads snapped together. Ministers hissed into aides' ears while half the back row scrambled " +
+                  "for the wall telephones.",
             speakerSelector: new CharacterNameSelector(Narrator),
             sequence: Wait(null),
             nextNodes: Next("AlvarezBacks", "Alvarez1")));
         inj.AddNode(Line("AlvarezBacks", Alvarez,
-            "\"Lespia has already told this assembly what it thinks of Wehlen's occupation of Zille. What Rizia chooses to do about it is " +
-            "Rizia's business.\"", Next("AlvarezBacks2"), conversant: true, condition: lespiaSpoke,
+            "\"Lespia put its opinion of Wehlen's occupation of Zille on the record already. How Rizia chooses to settle its own " +
+            "account is strictly Rizia's affair.\"", Next("AlvarezBacks2"), conversant: true, condition: lespiaSpoke,
             script: $"Variable[\"{VarAlvarezStance}\"] = \"backs\";"));
         inj.AddNode(Line("AlvarezBacks2", Narrator,
-            "He sat back down without looking at Smolak. Somewhere behind him, a Lespian aide was already writing down every word.", Next("Hegel1")));
+            "He sank back into his chair without sparing Smolak a glance. Behind him, a Lespian aide was already taking down every " +
+            "word.", Next("Hegel1", "Hegel1Shielded")));
         inj.AddNode(Line("Alvarez1", Alvarez,
-            "\"Lespia calls on both parties to show restraint.\"", Next("Alvarez2"), conversant: true, condition: $"not ({lespiaSpoke})",
+            "\"Lespia urges both nations to show a little restraint.\"", Next("Alvarez2"), conversant: true, condition: $"not ({lespiaSpoke})",
             script: $"Variable[\"{VarAlvarezStance}\"] = \"restraint\";"));
         inj.AddNode(Line("Alvarez2", Narrator,
-            "Alvarez's lips twitched as he sat back down. I could not tell whether he was hiding a frown or a smile.", Next("Hegel1")));
+            "The corner of Alvarez's mouth tugged as he took his seat. Whether he was choking back a scowl or a smirk, I could " +
+            "not say.", Next("Hegel1", "Hegel1Shielded")));
+        // Hegel announces the embargo (WorldEmbargo) unless vanilla's exclusions shield Rizia from it; then he only threatens.
         inj.AddNode(Line("Hegel1", Hegel,
-            "\"Valgsland has heard enough to know what it thinks of this, Your Majesty. It will say so when the time comes.\"", Next("Azmal1"), conversant: true));
+            "\"Valgsland has heard enough, Mr. Toras. A king who crosses a border to collect a city is a thief with a crown on. " +
+            "From this hour no Valgslandian ship will carry your cargo and no Valgslandian bank will lend you a guilder, and every " +
+            "nation of the Pact will do the same. Wehlen does not stand alone. Remember that when your soldiers start dying.\"",
+            Next("Hegel2"), conversant: true, condition: WorldEmbargo.LuaExposed));
+        inj.AddNode(Line("Hegel1Shielded", Hegel,
+            "\"Valgsland has heard enough, Mr. Toras. Whatever understanding lies between our governments, it was never a license " +
+            "to march on a friend of Contana. Wehlen does not stand alone. Remember that when your soldiers start dying.\"",
+            Next("Hegel2"), conversant: true, condition: $"not {WorldEmbargo.LuaExposed}"));
+        inj.AddNode(Line("Hegel2", Narrator,
+            "He did not wait for the chair. He gathered his papers and walked out after the Wehzeks, stopping at the doors to " +
+            "shake the hand of the last of Smolak's aides where the whole hall could see it.", Next("Azmal1")));
         inj.AddNode(Line("Azmal1", Azmal,
-            "\"Derdia has long said that the occupation of Zille was a wound that would not close on its own.\"", Next("ReinhartBlockade", "ReinhartFriendly", "Reinhart1"), conversant: true));
+            "\"Derdia said long ago that Zille's occupation was an open wound. It was never going to close by itself.\"", Next("ReinhartBlockade", "ReinhartFriendly", "Reinhart1"), conversant: true));
         // Reinhart's tone follows Rizia's dealings with Pales: a gas deal or good relations soften him. Lespia's 25 percent deal
         // (vanilla c314) comes only when Rizia let Pales sell the field to Lespia, and it clears the Cede flag on one path.
         const string palesFriendly =
@@ -179,156 +226,198 @@ internal static class AnDeclaration
             "Variable[\"RiziaDLC.CountryRelation_Pales_Friendly\"] == true or Variable[\"RiziaDLC.CountryRelation_Pales_Allied\"] == true";
         const string blockade = "Variable[\"RiziaDLC.Diplomacy_Pales_Military_BlockDrillship\"] == true";
         inj.AddNode(Line("ReinhartBlockade", Reinhart,
-            "\"Your warships are sitting around my drillship as we speak, King Romus. Forgive me if I don't take your word on where this " +
-            "war of yours stops.\"", Next("R1", "R1Blockade", "R2", "R3"), conversant: true, condition: blockade));
+            "\"Your warships have my drillship hemmed in as we speak, King Romus. Forgive me if I don't take your word on where " +
+            "this war of yours ends.\"", Next("R1", "R1Blockade", "R2", "R3"), conversant: true, condition: blockade));
         inj.AddNode(Line("ReinhartFriendly", Reinhart,
-            "\"Pales has made its peace with Rizia, King Romus, and I intend to keep it. I only ask that this war stays where it " +
-            "belongs. In Zille, and nowhere near my border.\"", Next("R1", "R2", "R3"), conversant: true, condition: $"not ({blockade}) and ({palesFriendly})"));
+            "\"Pales and Rizia have settled our peace, King Romus, and I mean to hold to it. Just keep this war inside Zille, " +
+            "where it belongs, and far away from my border.\"", Next("R1", "R2", "R3"), conversant: true, condition: $"not ({blockade}) and ({palesFriendly})"));
         inj.AddNode(Line("Reinhart1", Reinhart,
-            "\"And when Rizia is finished with Zille, King Romus? Should Pales start counting its days as well?\"", Next("R1", "R2", "R3"),
+            "\"And once Rizia has swallowed Zille, King Romus? Should Pales start counting down its own days too?\"", Next("R1", "R2", "R3"),
             conversant: true, condition: $"not ({blockade}) and not ({palesFriendly})"));
-        inj.AddNode(Choice("R1", "\"Pales has nothing to fear from us, Duke Reinhart.\"", Next("Suspend"), condition: $"not ({blockade})"));
-        inj.AddNode(Choice("R1Blockade", "\"Our ships are guarding a lawful claim, Duke Reinhart. They are not an army of invasion.\"", Next("R1Blockade2"),
+        inj.AddNode(Choice("R1", "\"My quarrel is with Wehlen, Duke Reinhart, not Pales.\"", Next("Suspend"), condition: $"not ({blockade})"));
+        inj.AddNode(Choice("R1Blockade", "\"Those ships are holding a lawful Rizian claim, Duke Reinhart, not staging an invasion.\"", Next("R1Blockade2"),
             condition: blockade));
         inj.AddNode(Line("R1Blockade2", Narrator,
-            "Reinhart gave a short, joyless laugh. Beside me, Laurento studied the ceiling as if the dome had suddenly become very interesting.",
+            "Reinhart let out a dry bark of a laugh. At my elbow, Laurento stared up at the ceiling as though the dome's plasterwork " +
+            "demanded urgent study.",
             Next("Suspend")));
-        inj.AddNode(Choice("R2", "\"That depends entirely on you.\"", Next("Suspend")));
+        inj.AddNode(Choice("R2", "\"That rests in your hands, Reinhart.\"", Next("Suspend")));
         inj.AddNode(Choice("R3", "I ignored him.", Next("Suspend"), menu: "Ignore him."));
 
         // --- suspension and the press ---
         inj.AddNode(Line("Suspend", Nines,
-            "\"This session is suspended. The Security Committee will convene in emergency session within the hour. Delegations, please clear the floor.\"",
-            Next("SideDoor")));
+            "\"I am suspending this session. The Security Committee will gather in emergency sitting within the hour. All delegations " +
+            "will clear the floor now.\"",
+            Next("SideDoor"), script: "PlaySoundEffect(\"GavelBang\");"));
         inj.AddNode(Line("SideDoor", Narrator,
-            "Guards were already moving through the aisles. Laurento took me by the arm and steered me toward a side door before anyone could reach me.",
-            Next("Saltana0", "Note"), sequence: new ConversationNodeSequenceBuilder().PlaySceneMusic("Suspense").ToString()));
+            "Security guards were already pushing down the aisles. Laurento caught my elbow and hurried me toward a side exit " +
+            "before the pack could close in.",
+            Next("Saltana0", "Note"), script: "PlayLoopedMusic(\"R_Stress\",\"R_Stress_Loop\");"));
         // If the King's speech never reached the Trade Zone, Saltana asks him in the corridor, so Turn 5's MITZ board has its answer.
         const string mitzUnspoken = "Variable[\"RiziaDLCIsolated.Turn04_ANSpeech_Morella\"] ~= true and Variable[\"RiziaDLC.Diplomacy_Morella_ANSpeech_SideWith\"] ~= true " +
                                     "and Variable[\"RiziaDLC.Diplomacy_Morella_ANSpeech_SideAgainst\"] ~= true";
         inj.AddNode(Line("Saltana0", Narrator,
-            "Alma Saltana was waiting for us in the corridor beyond the side door, arms folded, a single aide at her shoulder.",
+            "Just past the side door, Alma Saltana blocked the corridor with her arms crossed and a lone aide hovering at her " +
+            "shoulder.",
             Next("Saltana1"), condition: mitzUnspoken));
         inj.AddNode(Line("Saltana1", Saltana,
-            "\"I won't keep you. I imagine you have a great deal to do now.\"", Next("Saltana2"), conversant: true));
+            "\"I won't keep you long. I imagine your schedule just filled right up.\"", Next("Saltana2"), conversant: true));
         inj.AddNode(Line("Saltana2", Saltana,
-            "\"But I came here to ask the Alliance about the Meftiem, and you never answered me. Your war hasn't made my question go away. " +
-            "Where does Rizia stand on the Trade Zone?\"", Next("M1", "M2", "M3")));
-        inj.AddNode(Choice("M1", "\"With Morella. The Meftiem's wealth belongs to the people who dig it out of the ground.\"", Next("M1a"),
+            "\"Still, I came to Konstantium to ask the Alliance about the Meftiem, and you dodged me. Starting a war does not " +
+            "bury the question. Where does Rizia stand on the Trade Zone?\"", Next("M1", "M2", "M3")));
+        inj.AddNode(Choice("M1", "\"With Morella. What comes out of the Meftiem ought to belong to the workers who mine it.\"", Next("M1a"),
             script: "Variable[\"RiziaDLC.Diplomacy_Morella_ANSpeech_SideWith\"] = true; " +
                     "Variable[\"RiziaDLC.Diplomacy_Morella_NegotiatingPower\"] = (Variable[\"RiziaDLC.Diplomacy_Morella_NegotiatingPower\"] or 0) + 2; " +
                     "Variable[\"RiziaDLCIsolated.Turn04_ANSpeech_Morella\"] = true;"));
         inj.AddNode(Line("M1a", Saltana,
-            "\"Then perhaps you are more than a king who settles his borders with tanks. We shall see at the Meftiem.\"", Next("SaltanaGone")));
-        inj.AddNode(Choice("M2", "\"Rizia will not tear up the Trade Zone, Prime Minister. Not for Morella, and not for anyone.\"", Next("M2a"),
+            "\"Maybe there is more to you than a monarch who redraws maps with tanks. We will find out at the Meftiem.\"", Next("SaltanaGone")));
+        inj.AddNode(Choice("M2", "\"The Trade Zone stays as it is, Prime Minister. Rizia will not gut it for Morella or anyone " +
+                                 "else.\"", Next("M2a"),
             script: "Variable[\"RiziaDLC.Diplomacy_Morella_ANSpeech_SideAgainst\"] = true; " +
                     "Variable[\"RiziaDLC.Diplomacy_Lespia_NegotiatingPower\"] = (Variable[\"RiziaDLC.Diplomacy_Lespia_NegotiatingPower\"] or 0) + 1; " +
                     "Variable[\"RiziaDLCIsolated.Turn04_ANSpeech_Morella\"] = true;"));
         inj.AddNode(Line("M2a", Saltana,
-            "\"So you will take back your land by force and keep a hand in ours. At least you are consistent.\"", Next("SaltanaGone")));
-        inj.AddNode(Choice("M3", "\"Ask me again when the guns have stopped.\"", Next("M3a"),
+            "\"Take your own land back at gunpoint and keep a fist in ours. Well, nobody can accuse you of inconsistency.\"", Next("SaltanaGone")));
+        inj.AddNode(Choice("M3", "\"We can talk trade once the shooting stops.\"", Next("M3a"),
             script: "Variable[\"RiziaDLCIsolated.Turn04_ANSpeech_Morella\"] = true;"));
         inj.AddNode(Line("M3a", Saltana,
             "\"The board meets next month, war or no war. I'll expect an answer by then.\"", Next("SaltanaGone")));
         inj.AddNode(Line("SaltanaGone", Narrator,
-            "She stepped aside to let us pass. Her aide was already scribbling in a notebook.", Next("Note")));
+            "She shifted aside just enough to let us through, her aide already scratching notes.", Next("Note")));
         inj.AddNode(Line("Note", Narrator,
-            "In the corridor, a young Lespian aide brushed past us. When he was gone, Laurento was holding a folded slip of paper.",
+            "Further down the hall, a young Lespian aide clipped past our shoulders. Before his footsteps faded, a folded slip " +
+            "sat in Laurento's palm.",
             Next("NoteRead")));
-        inj.AddNode(Line("NoteRead", Esquibel,
-            "\"From Prime Minister Alvarez.\" He read it twice before handing it to me. \"'Lespia stands ready to discuss practical " +
-            "arrangements. Discreetly.' That man does nothing for free.\"", Next("NoteGas", "NoteMitz", "NoteFavor")));
+        inj.AddNode(Line("NoteRead", Esquibel, "\"Prime Minister Alvarez.\"", Next("NoteRead_n")));
+        inj.AddNode(Line("NoteRead_n", Narrator, "Laurento read the lines twice before handing it over.", Next("NoteRead_s")));
+        inj.AddNode(Line("NoteRead_s", Esquibel,
+            "\"'Lespia is ready to discuss practical arrangements. Discreetly.' That man never pours a drink for free.\"",
+            Next("NoteGas", "NoteMitz", "NoteFavor")));
         const string ownsAureus = "Variable[\"RiziaDLC.Diplomacy_Pales_GasField_Buy\"] == true and Variable[\"RiziaDLC.Diplomacy_Pales_GasField_BuyCancelled\"] ~= true";
         const string noItzPromise = "Variable[\"RiziaDLC.Diplomacy_Lespia_PromiseITZSupport\"] ~= true";
         inj.AddNode(Line("NoteGas", Esquibel,
-            "\"And I can guess the price. We outbid LesPower for the Aureus field. He has wanted that gas ever since the Duke came to us.\"",
+            "\"And I know what the bill will be. We beat LesPower to the Aureus field, and he has coveted that gas ever since " +
+            "the Duke came to us.\"",
             Next("N1", "N2"), condition: ownsAureus));
         inj.AddNode(Line("NoteMitz", Esquibel,
-            "\"I can guess the price. Lespia still has no promise from us on the Meftiem, and the board meets next month.\"",
+            "\"Hardly a mystery what he wants. Lespia still has no promise on the Meftiem, and the board sits next month.\"",
             Next("N1", "N2"), condition: $"not ({ownsAureus}) and {noItzPromise}"));
         inj.AddNode(Line("NoteFavor", Esquibel,
-            "\"He already has your word on the Meftiem. Whatever he asks for next, he hasn't thought of it yet.\"",
+            "\"He already holds your word on the Meftiem. Whatever favor he intends to collect next, he is probably still inventing " +
+            "it.\"",
             Next("N1", "N2"), condition: $"not ({ownsAureus}) and not ({noItzPromise})"));
-        inj.AddNode(Choice("N1", "\"Burn it. I won't have Lespia's fingerprints on this war.\"", Next("PressWarning"),
+        inj.AddNode(Choice("N1", "\"Burn it. I am not fighting a war with Lespia's hands in my pockets.\"", Next("PressWarning"),
             script: $"Variable[\"{VarLespianNote}\"] = \"burned\";"));
-        inj.AddNode(Choice("N2", "\"Keep it. We may need friends we don't trust.\"", Next("PressWarning"),
+        inj.AddNode(Choice("N2", "\"Pocket it. A crooked ally is still an ally in wartime.\"", Next("PressWarning"),
             script: $"Variable[\"{VarLespianNote}\"] = \"kept\";"));
         inj.AddNode(Line("PressWarning", Esquibel,
-            "\"Every camera in Konstantium will be on you in thirty seconds, Your Majesty. What do I tell them?\"", Next("Press1", "Press2")));
-        inj.AddNode(Choice("Press1", "\"Nothing. The King will speak for himself.\"", Next("Flashbulbs")));
-        inj.AddNode(Choice("Press2", "\"Tell them Rizia is taking back what is hers. Nothing more.\"", Next("Car"),
+            "\"Thirty seconds until every lens in Konstantium is shoved in your face, Your Majesty. What line do I give them?\"", Next("Press1", "Press2")));
+        inj.AddNode(Choice("Press1", "\"Leave them to me. A king does not hide behind aides.\"", Next("Flashbulbs")));
+        inj.AddNode(Choice("Press2", "\"Give them one line: Rizia is taking back what is hers, and nothing else.\"", Next("Car"),
             script: $"Variable[\"{VarPressStatement}\"] = \"brief\";"));
         inj.AddNode(Line("Flashbulbs", Narrator,
-            "The doors opened onto a wall of flashbulbs. \"Your Majesty! Is Rizia at war?\" \"Did Rumburg approve this?\" \"What happens to the Wehzeks in Zille?\"",
-            Next("Q1", "Q2", "Q3")));
-        inj.AddNode(Choice("Q1", "\"Rizia is at war with Wehlen's army, and with no one else.\"", Next("Car"),
+            "The doors swung open onto a blinding wash of flashbulbs. \"Your Majesty, is Rizia at war?\" \"Did Rumburg sign off " +
+            "on this?\" \"What happens to the Wehzeks in Zille?\"",
+            Next("Q1", "Q2", "Q3"), script: "PlaySoundEffect(\"CameraShutter\");"));
+        inj.AddNode(Choice("Q1", "\"Rizia marches against Wehlen's army, and against no one else.\"", Next("Car"),
             script: $"Variable[\"{VarPressStatement}\"] = \"occupier\";"));
-        inj.AddNode(Choice("Q2", "\"Every Wehzek family in Zille will be safe under the Rizian crown. You have my word.\"", Next("Car"),
+        inj.AddNode(Choice("Q2", "\"No Wehzek family in Zille has anything to fear under the Rizian crown. That is my word.\"", Next("Car"),
             script: $"Variable[\"{VarPressStatement}\"] = \"assurance\";"));
-        inj.AddNode(Choice("Q3", "I pushed through the crowd without a word.", Next("Car"), menu: "Push through without a word.",
+        inj.AddNode(Choice("Q3", "I kept my jaw shut and shouldered past them.", Next("Car"), menu: "Push through without a word.",
             script: $"Variable[\"{VarPressStatement}\"] = \"silent\";"));
 
         // --- the ride out ---
         inj.AddNode(Line("Car", Narrator,
-            "In the car, Laurento was already on the telephone. I caught only fragments. \"Mobilization.\" \"The border.\" \"Mave Nortus.\"",
-            Next("GeneralStaff")));
+            "Before the car door shut, Laurento had the telephone clamped to his ear. Only clipped words reached me.",
+            Next("Car_s"), script: "PlayLoopedMusic(\"R_Uncertainty\",\"R_Uncertainty_Loop\");"));
+        inj.AddNode(Line("Car_s", Esquibel, "\"Mobilization... The border... Mave Nortus.\"", Next("CarLook")));
+        // He is the foreign minister, and he learned of the war at the same moment as every other delegation in the hall.
+        inj.AddNode(Line("CarLook", Narrator,
+            "Between calls, he rested the heavy receiver across his knees and held my gaze without blinking.", Next("CarLaurento")));
+        inj.AddNode(Line("CarLaurento", Esquibel,
+            "\"Allow me one observation before that bell goes off again, Your Majesty. I found out my country was at war in the " +
+            "exact same breath as the delegate from Kyrute.\"",
+            Next("CarLaurento2")));
+        inj.AddNode(Line("CarLaurento2", Esquibel,
+            "\"By morning, every ambassador we have will swear on his honor that none of this was planned. For once they will " +
+            "be telling the truth, and not a soul will believe them.\"",
+            Next("K1", "K2", "K3")));
+        inj.AddNode(Choice("K1", "\"You know very well you would have talked me out of it, Laurento.\"", Next("K1a"),
+            script: $"Variable[\"{VarLaurentoCar}\"] = \"talkedout\";"));
+        inj.AddNode(Line("K1a", Esquibel, "\"I would certainly have tried, Your Majesty. That is what you pay me for.\"", Next("GeneralStaff")));
+        inj.AddNode(Choice("K2", "\"Smolak picked this stage, Laurento. I met him on it.\"", Next("K2a"),
+            script: $"Variable[\"{VarLaurentoCar}\"] = \"stage\";"));
+        inj.AddNode(Line("K2a", Esquibel,
+            "\"He chose it well, then. He walked into that hall as the injured party, and he walked out of it the same way.\"", Next("GeneralStaff")));
+        inj.AddNode(Choice("K3", "\"Fair enough. You deserved to hear it from me before the chamber did.\"", Next("K3a"),
+            script: $"Variable[\"{VarLaurentoCar}\"] = \"sorry\";"));
+        inj.AddNode(Line("K3a", Esquibel, "\"I appreciate that, Your Majesty. Next time, a day's warning would be nice. Even an " +
+                                          "hour.\"", Next("GeneralStaff")));
         inj.AddNode(Line("GeneralStaff", Esquibel,
-            "\"The General Staff will be waiting for you in Porte Drazon, Your Majesty. They're already drawing up plans.\"", Next("EnvoysIntro", "Receiver")));
-        inj.AddNode(Line("EnvoysIntro", Narrator, "Laurento lowered the receiver for a moment.", Next("Envoys"),
+            "\"The General Staff will meet us in Porte Drazon, Your Majesty. They have already pulled the maps out and begun drafting " +
+            "plans.\"", Next("EnvoysIntro", "Receiver")));
+        inj.AddNode(Line("EnvoysIntro", Narrator, "Laurento paused, his hand tightening on the receiver.", Next("Envoys"),
             condition: "Variable[\"RiziaDLC.Decision_Turn03_DiplomaticEnvoy_Wehlen\"] == true"));
         inj.AddNode(Line("Envoys", Esquibel,
-            "\"My people in Wraclawitz, Your Majesty. The mission we sent this winter was still at the Foreign Ministry when you spoke. " +
-            "I'm told they are being driven to the border as we speak.\"", Next("Receiver"),
+            "\"My people in Wraclawitz, Your Majesty. The mission we sent up this winter was sitting right inside their Foreign " +
+            "Ministry when you spoke. Word just reached me: they are being driven to the border as we speak.\"", Next("Receiver"),
             condition: "Variable[\"RiziaDLC.Decision_Turn03_DiplomaticEnvoy_Wehlen\"] == true"));
         inj.AddNode(Line("Receiver", Narrator,
-            "The telephone rang again. Laurento listened for a moment, then held the receiver out to me. \"The Queen Mother, Your Majesty.\"",
-            Next("Estela1")));
+            "The telephone rang again. Laurento listened for a moment, then held the receiver out to me.",
+            Next("Receiver_s"), script: "PlaySoundEffect(\"PhoneRingPickUp\");"));
+        inj.AddNode(Line("Receiver_s", Esquibel, "\"The Queen Mother, Your Majesty.\"", Next("Estela1")));
         inj.AddNode(Line("Estela1", Estela,
-            "\"I heard it on the radio, darling. The whole palace heard it. The maids are crying in the kitchens.\"", Next("EstelaStab", "Estela2"), conversant: true));
+            "\"I caught it over the radio, darling. The whole palace heard you. Even the maids are weeping down in the kitchens.\"", Next("EstelaHurt"), conversant: true));
+        inj.AddNode(Line("EstelaHurt", Estela,
+            "\"Your father made plenty of blunders in his time, Romus, and still he never left me to hear of them over the wireless.\"",
+            Next("EstelaStab", "Estela2")));
         inj.AddNode(Line("EstelaStab", Estela,
-            "\"I told you to smile, preach unity and stab them in the back. I didn't mean in front of the entire Alliance. But I won't " +
-            "pretend I'm not glad.\"", Next("Estela2"), condition: "Variable[\"RiziaDLCIsolated.Turn04_EstelaTalk_Wehlen\"] == true"));
+            "\"When I told you to smile, preach unity and stick a knife in their back, I didn't mean on stage in front of the " +
+            "whole Alliance. Still, I won't pretend I'm not delighted.\"", Next("Estela2"), condition: "Variable[\"RiziaDLCIsolated.Turn04_EstelaTalk_Wehlen\"] == true"));
         inj.AddNode(Line("Estela2", Estela,
-            "\"Your father lent Zille away to buy a friend's loyalty, and spent twenty-five years telling himself it was only a loan. Someone finally had to collect it.\"", Next("Estela3")));
+            "\"Valero handed Zille over to buy himself a friend, then spent twenty-five years whispering to himself that it was " +
+            "only a loan. It was past time somebody knocked to collect.\"", Next("Estela3")));
         inj.AddNode(Line("Estela3", Estela,
-            "\"Bring me home, Romus. Bring all of them home.\"", Next("E1", "E2", "E3")));
-        inj.AddNode(Choice("E1", "\"I will, Mother. I promise.\"", Next("Cable")));
-        inj.AddNode(Choice("E2", "\"This isn't about our old house, Mother. It's about Rizia.\"", Next("Cable")));
-        inj.AddNode(Choice("E3", "\"Pray that it ends quickly.\"", Next("Cable")));
-        inj.AddNode(Line("Cable", Esquibel,
-            "\"One more, Your Majesty.\" Laurento held up a telegram form. \"From Thornbourgh. It must have been sent the minute the news reached the Queen.\"",
+            "\"Bring me home, Romus. Bring every last one of them home.\"", Next("E1", "E2", "E3")));
+        inj.AddNode(Choice("E1", "\"You have my word, Mother. I will.\"", Next("Cable")));
+        inj.AddNode(Choice("E2", "\"Don't make this about our old house, Mother. This is for Rizia.\"", Next("Cable")));
+        inj.AddNode(Choice("E3", "\"Just pray it ends fast, Mother.\"", Next("Cable")));
+        inj.AddNode(Line("Cable", Esquibel, "\"One last wire, Your Majesty.\"", Next("Cable_n")));
+        inj.AddNode(Line("Cable_n", Narrator, "Laurento held up a telegram sheet.", Next("Cable_s")));
+        inj.AddNode(Line("Cable_s", Esquibel,
+            "\"Thornbourgh. The Queen must have sent it the second the news hit her desk.\"",
             Next("CableRead")));
         inj.AddNode(Line("CableRead", Narrator,
-            "He read it aloud, and by the second sentence he was trying not to smile.", Next("Cable2", "Cable2Half", "Cable2NoEmbargo")));
+            "He read it in his flattest diplomat's voice, and by line two he was fighting a grin.", Next("Cable2", "Cable2Half", "Cable2NoEmbargo")));
         inj.AddNode(Line("Cable2", Beatrice,
-            "\"Romus. I gather from the wireless that you have declared war. One does like to hear these things before the newspapers do. " +
-            "Rumburg stands with you, naturally, and we stopped buying Smolak's oil months ago, so you needn't ask. " +
-            "Do try to win it quickly. Long wars are ruinous for treasuries, and worse for thrones.\"", Next("Cable3"), condition: SupplyWar.LuaOilCut));
+            "\"Romus, my dear. The wireless informs me you have started a war. Really, one prefers to hear family news before " +
+            "the papers print it. Rumburg is behind you, naturally, and we cut off Smolak's oil months ago, so spare yourself " +
+            "the plea. Do wrap it up briskly. Dragged-out wars bleed treasuries dry, and they are uglier still on thrones.\"", Next("Cable3"), condition: SupplyWar.LuaOilCut));
         inj.AddNode(Line("Cable2Half", Beatrice,
-            "\"Romus. I gather from the wireless that you have declared war. One does like to hear these things before the newspapers do. " +
-            "Rumburg stands with you, naturally. We halved our purchases of Smolak's oil months ago, at your request, and I suppose " +
-            "you'll be wanting the other half. Ring me when you've finished making speeches.\"", Next("Cable3"), condition: SupplyWar.LuaOilHalved));
+            "\"Romus, my dear. The wireless informs me you have started a war. Really, one prefers to hear family news before " +
+            "the papers print it. Rumburg is behind you, naturally. We cut our imports of Smolak's oil in half months ago at your " +
+            "asking, and I expect you are coming for the other half now. Ring me once you are done making speeches.\"", Next("Cable3"), condition: SupplyWar.LuaOilHalved));
         inj.AddNode(Line("Cable2NoEmbargo", Beatrice,
-            "\"Romus. I gather from the wireless that you have declared war. One does like to hear these things before the newspapers do. " +
-            "Rumburg stands with you, naturally. We are still buying Smolak's oil, which I suspect you'll want to discuss. " +
-            "Ring me when you've finished making speeches.\"", Next("Cable3"), condition: $"not ({SupplyWar.LuaOilCut}) and not ({SupplyWar.LuaOilHalved})"));
-        inj.AddNode(Line("Cable3", Esquibel,
-            "\"Her Majesty's humor survives even a war.\" Laurento folded the telegram. " +
-            "\"She's with us, and Valgsland will know it by morning.\"",
+            "\"Romus, my dear. The wireless informs me you have started a war. Really, one prefers to hear family news before " +
+            "the papers print it. Rumburg is behind you, naturally. We are still buying Smolak's oil, which I imagine you will " +
+            "be eager to discuss. Ring me once you are done making speeches.\"", Next("Cable3"), condition: $"not ({SupplyWar.LuaOilCut}) and not ({SupplyWar.LuaOilHalved})"));
+        inj.AddNode(Line("Cable3", Esquibel, "\"Even a war cannot dent Her Majesty's wit.\"", Next("Cable3_n")));
+        inj.AddNode(Line("Cable3_n", Narrator, "Laurento creased the telegram shut.", Next("Cable3_s")));
+        inj.AddNode(Line("Cable3_s", Esquibel, "\"Still, she is in our corner, and Valgsland will know it by sunrise.\"",
             Next("C1", "C2")));
-        inj.AddNode(Choice("C1", "\"Cable her back. Tell her Rizia will never forget this.\"", Next("Rain"),
+        inj.AddNode(Choice("C1", "\"Wire her back. Tell her Rizia will not forget who stood by us.\"", Next("Rain"),
             script: $"Variable[\"{VarRumburgCable}\"] = \"grateful\";"));
-        inj.AddNode(Choice("C2", "\"Tell her I'll ring her from Porte Drazon. We have a great deal to discuss.\"", Next("Rain"),
+        inj.AddNode(Choice("C2", "\"Send word I will call from Porte Drazon. She and I have plenty to settle.\"", Next("Rain"),
             script: $"Variable[\"{VarRumburgCable}\"] = \"careful\";"));
         inj.AddNode(new ConversationNode(
             name: P + "Rain",
-            text: "Outside, the rain had started again. By the time we reached the airfield, it was pouring.",
+            text: "Rain streaked the car glass again. By the time we reached the airfield, it was coming down in sheets.",
             speakerSelector: new CharacterNameSelector(Narrator),
             // Skip vanilla [755] but keep what it does: it enables the three AN news items of the day. In a war game their texts are
             // rewritten (WorldPress.OnStep), so the flags are set here on purpose. Then the protocol flag ([815]) and vanilla's End().
             // The vanilla protest reports ([805]-[812], "in the weeks since Smolak's AN announcement") are stale on the day war is
             // declared; EarlyT4 files wartime reports on the ATA and Su Omina in Zille instead.
-            luaScript: "PlayCustomMapMusic(\"Rizia_Map_Music_Tense\"); " +
+            luaScript: "PlayCustomMapMusic(\"Rizia_Map_Music_Tense\"); PlaySoundEffect(\"Rain\"); " +
                        "Variable[\"RiziaDLCSupport.News_Turn04_RH_ZilleAnnouncement\"] = true; " +
                        "Variable[\"RiziaDLCSupport.News_Turn04_G_AN_WehlenAnnouncement\"] = true; " +
                        "Variable[\"RiziaDLCSupport.News_Turn04_G_AN_Hegel\"] = true;",

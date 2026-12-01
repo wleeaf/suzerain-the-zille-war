@@ -267,7 +267,7 @@ internal static partial class WarDecrees
             new(InquiryKey, "Order", OrderPath, "Royal Commission of Inquiry into the Zille Campaign",
                 "-2 Authority",
                 "A royal commission of judges, retired officers and members of the House of Delegates is appointed to examine the " +
-                "conduct of the Zille campaign, from the declaration in Konstantium to the last day of fighting, and to report " +
+                "conduct of the Zille campaign, from the declaration of war to the last day of fighting, and to report " +
                 "publicly to the Crown.\n\n" +
                 "The King accepts his share of the blame before the commission has written a word, and the army is spared a witch " +
                 "hunt. The report will make painful reading, and the lessons it draws will serve the army in the wars still to come.",
@@ -357,16 +357,16 @@ internal static partial class WarDecrees
         NewsWire.Batch(() =>
         {
             News(RebuildHarborKey + "_Done", "RH", "The Harbor of Zille Reopens", NewsWire.P(
-                "The first merchant ship to dock in Zille since the war tied up at the rebuilt quays yesterday morning, to the cheers " +
-                "of the dockers and the bells of the harbor district. The cranes are new, the warehouses are full, and the old fish " +
-                "market has its roof again.",
-                "\"Zille has always lived from the sea,\" the harbor master told the Royal Herald. \"Now it can do so again, under " +
-                "the Rizian flag.\""));
+                "Harbor bells rang out over cheering dockers yesterday morning as the first merchant vessel since the war made " +
+                "fast along Zille's rebuilt quays. Brand-new cranes tower over stacked warehouses, and the old fish market has " +
+                "a sound roof overhead once more.",
+                "\"The sea has always kept Zille alive,\" the harbor master told the Royal Herald. \"At last we earn our bread " +
+                "from it again, under the Rizian flag.\""));
             News(RebuildHarborKey + "_Done", "G", "Zille Harbor Back in Business", NewsWire.P(
-                "ZILLE - The harbor of Zille, wrecked in the fighting between Rizia and Wehlen, has reopened to merchant shipping " +
-                "after a reconstruction paid for by the Rizian Crown.",
-                "Shipping agents in Monqiz expect part of the northern trade to move to Zille within a year. Wraclawitz has not " +
-                "commented."));
+                "ZILLE - Merchant ships are calling at Zille once more, after the Rizian Crown bankrolled the rebuilding of a " +
+                "port left in ruins by the war with Wehlen.",
+                "Shipping agents in Monqiz already reckon a share of the northern trade will shift to Zille inside a year. Wraclawitz " +
+                "has offered no comment."));
         });
     }
 
@@ -383,25 +383,26 @@ internal static partial class WarDecrees
         NewsWire.Batch(() =>
         {
             News(CivilAdminKey, "RH", "A Royal Commissioner for Zille", NewsWire.P(
-                "The army officers who have governed Zille city since the guns fell silent handed its town hall, courts and police to " +
-                "a royal commissioner yesterday, under a decree signed by His Majesty. The curfew has been lifted, and the city " +
-                "council will meet next week for the first time since the war.",
+                "By His Majesty's decree, the army officers who governed Zille city since the fighting stopped turned over its " +
+                "town hall, courts and police to a royal commissioner yesterday. With the curfew lifted, the city council convenes " +
+                "next week for its first sitting since the war.",
                 legion
-                    ? "The new city police will be recruited from the veterans of the Zillean Legion, who fought for these streets and " +
-                      "will now keep them. \"They are Zilleans, and they are the King's men,\" the commissioner said."
-                    : "\"Zille was won by soldiers,\" the commissioner told the crowd outside the town hall. \"It will be governed by " +
-                      "its citizens, under the Crown.\""));
+                    ? "Veterans of the Zillean Legion will fill the ranks of the new city police, keeping peace on the very streets " +
+                      "they fought to take. \"They are Zille's own, and they are the King's men,\" the commissioner declared."
+                    : "\"Soldiers fought to win this city,\" the commissioner told the crowd gathered outside the town hall. \"Now " +
+                      "Zille's own citizens will govern it under the Crown.\""));
             if (!FreePressRevoked)
             {
                 News(CivilAdminKey, "V", "The Curfew Lifts", NewsWire.P(
-                    "For the first time since the guns fell silent, the cafés of the harbor district stayed open after nine last night, and " +
-                    "nobody was asked for his papers on the way home.",
+                    "For the first time since the shooting stopped, harbor district cafes kept serving past nine last night, and " +
+                    "a citizen could walk home without producing papers.",
                     Front.Wehzek.Count == 0
                         // the treaty's Auremina term handed over the last Wehzek city
-                        ? "Zille is whole again, by arms and by treaty, and the families who fled the fighting are coming home to a city run " +
-                          "by clerks instead of colonels."
-                        : $"Zille remains cut in two by {(BorderSigned ? "the new border" : "the armistice line")}, and the families on the far side of it are as far away as ever. " +
-                          "But a city run by clerks instead of colonels is a better place to wait for them."));
+                        ? "Taken by arms and made whole by treaty, Zille is one again, and the families chased out by the fighting " +
+                          "are returning to a city run by clerks rather than colonels."
+                        : $"Zille is still sliced in two by {(BorderSigned ? "the new border" : "the armistice line")}, leaving " +
+                          $"families on the far side no closer than yesterday. Still, a city run by clerks instead of colonels " +
+                          $"is a fairer place to wait for them."));
             }
         });
     }
@@ -409,10 +410,10 @@ internal static partial class WarDecrees
     private static void PwRebuildHarbor() => NewsWire.Batch(() =>
     {
         News(RebuildHarborKey, "RH", "Work Begins on the Harbor of Zille", NewsWire.P(
-            "Engineers of the Royal Navy began clearing the wrecks from the harbor mouth of Zille yesterday, the first step in the " +
-            "reconstruction of its quays, cranes and warehouses decreed by His Majesty.",
-            "Her Majesty the Queen Mother, who grew up a few streets from the old fish market, has asked to see the plans for its " +
-            "restoration herself."));
+            "Royal Navy engineers went to work on Zille's harbor mouth yesterday, hauling out wartime wrecks to launch His Majesty's " +
+            "rebuilding of the port's quays, cranes and warehouses.",
+            "Her Majesty the Queen Mother, who spent her girlhood just streets from the old fish market, has asked to inspect " +
+            "its restoration plans personally."));
     });
 
     private static void PwLoyaltyOath()
@@ -424,16 +425,17 @@ internal static partial class WarDecrees
                 "Teachers, judges, clerks and policemen lined up at the town halls of Zille yesterday to swear allegiance to the " +
                 "Crown of Rizia. Under a royal decree, every official who served the Wehzek administration has until the end of the " +
                 "month to take the oath.",
-                "\"A man who wants to serve Zille must first be loyal to it,\" a palace spokesman said. In Brenas, flags were hung " +
-                "from the windows."));
+                "\"Anyone who hopes to serve Zille owes it his loyalty first,\" a palace spokesman declared. Across Brenas, citizens " +
+                "hung flags from their windows."));
             News(LoyaltyOathKey, "G", "Wehzek Officials Leave Zille Rather Than Swear", NewsWire.P(
                 lib
-                    ? "NANTA, RIZIA - Long queues formed at the Nanta ferry this week, as Wehzek officials and their families left " +
-                      "Zille rather than swear the loyalty oath demanded by the Rizian Crown."
-                    : $"ZILLE - Long queues formed at the crossings of {(BorderSigned ? "the new border" : "the armistice line")} this week, as Wehzek officials and their " +
-                      "families left Zille city rather than swear the loyalty oath demanded by the Rizian Crown.",
-                "Among them were schoolteachers, two judges of the city court and most of the harbor police. Wraclawitz radio called " +
-                "the oath \"an expulsion by other means.\""));
+                    ? "NANTA, RIZIA - Crowded queues backed up at the Nanta ferry this week as Wehzek officials and their families " +
+                      "packed up and left Zille rather than swear the Rizian Crown's loyalty oath."
+                    : $"ZILLE - Crowded queues backed up at the crossings along {(BorderSigned ? "the new border" : "the armistice line")} " +
+                      $"this week as Wehzek officials and their families packed up and left Zille city rather than swear the Rizian " +
+                      $"Crown's loyalty oath.",
+                "The exodus took schoolteachers, two city-court judges and most of the harbor police with it. Wraclawitz radio " +
+                "branded the oath \"an expulsion by other means.\""));
         });
     }
 
@@ -442,17 +444,17 @@ internal static partial class WarDecrees
         if (!FreePressRevoked)
         {
             News(WehzekSchoolsKey, "V", "Two Languages in Zille", NewsWire.P(
-                "Wehzek children in Zille went back to their schools this week, under a royal decree that guarantees lessons in their " +
-                "own language, bilingual courts and street signs in both tongues wherever Wehzeks live.",
-                "It is the kind of decree that wins no parades. It may win something better: neighbors who no longer have a reason " +
-                "to look north."));
+                "Wehzek children walked back into Zille's classrooms this week under a royal decree promising them lessons in " +
+                "their mother tongue, bilingual courts and dual-language street signs wherever Wehzeks live.",
+                "Nobody cheers a decree like this from a balcony. Still, it might buy something rarer: neighbors who stop glancing " +
+                "north."));
         }
 
         News(WehzekSchoolsKey, "G", "Rizia Guarantees Wehzek Schools in Zille", NewsWire.P(
-            "PORTE DRAZON, RIZIA - The Rizian Crown has guaranteed Wehzek-language schools and bilingual courts in Zille, in a " +
-            "decree welcomed by Alliance of Nations observers in the province.",
-            "Wehzek state radio dismissed the decree as \"crumbs from an occupier's table.\" Diplomats in Konstantium were more " +
-            "generous."));
+            "PORTE DRAZON, RIZIA - A royal decree guaranteeing Wehzek-language schools and bilingual courts in Zille has drawn " +
+            "prompt approval from Alliance of Nations observers in the province.",
+            "Wehzek state radio sneered at the measure as \"crumbs from an occupier's table.\" Envoys in Konstantium took a kinder " +
+            "view."));
     });
 
     private static void PwReleasePrisoners()
@@ -466,44 +468,47 @@ internal static partial class WarDecrees
         NewsWire.Batch(() =>
         {
             News(ReleasePrisonersKey, "G", "Wehzek Prisoners of War Go Home", NewsWire.P(
-                "ZILLE - Columns of Wehzek prisoners of war marched north under Alliance of Nations escort this week, released by the " +
-                "Rizian Crown without further conditions.",
-                "In Wraclawitz, families waited at the railway station with flowers. President Smolak's office thanked the Alliance, " +
-                "and did not mention Rizia."));
+                "ZILLE - Under Alliance of Nations escort, columns of Wehzek prisoners of war marched north this week, freed by " +
+                "the Rizian Crown with no conditions attached.",
+                "Families crowded Wraclawitz railway station holding flowers. President Smolak's office thanked the Alliance and " +
+                "pointedly left Rizia out."));
             News(ReleasePrisonersKey, "RH", "The Camps Are Closed", NewsWire.P(
-                "His Majesty has ordered the release of the Wehzek soldiers held in Rizian camps since the war, and the camps are " +
-                "being closed.",
-                "\"Rizia has nothing to fear from tired men who want to go home,\" a palace spokesman said."));
+                "By His Majesty's command, the Wehzek soldiers held in Rizian camps since the war are going home, and the compounds " +
+                "are shutting down for good.",
+                "\"Rizia need not fear worn-out men who only want their own beds,\" a palace spokesman remarked."));
         });
     }
 
     private static void PwRansomSoldiers() => NewsWire.Batch(() =>
     {
         News(RansomSoldiersKey, "RH", "Our Soldiers Come Home", NewsWire.P(
-            "The first trains carrying Rizian soldiers released from Wehzek camps arrived in Sallabes yesterday, after the Crown paid " +
-            "for their freedom through Alliance of Nations intermediaries.",
-            "Mothers from Brenas and Montaklar had waited on the platform since dawn. \"The King did not forget them,\" one of them " +
-            "told the Royal Herald. \"That is all I will say.\""));
+            "The first trains bringing Rizian troops back from Wehzek prison camps pulled into Sallabes yesterday, their release " +
+            "secured by Crown funds routed through Alliance of Nations intermediaries.",
+            "Mothers from Brenas and Montaklar had crowded the platform since daybreak. \"The King did not leave our boys behind,\" " +
+            "one told the Royal Herald. \"That is all I have to say.\""));
         News(RansomSoldiersKey, "G", "Rizia Pays for Its Prisoners", NewsWire.P(
-            "WRACLAWITZ, WEHLEN - Wehlen has released the Rizian soldiers captured in Zille, after the Rizian government paid an " +
-            "undisclosed sum through Alliance of Nations intermediaries.",
-            "\"Rizia has paid for its war twice,\" President Wiktor Smolak told a rally in Wraclawitz. \"Once in Zille, and once " +
-            "at the cashier's window.\""));
+            "WRACLAWITZ, WEHLEN - Rizian troops taken prisoner in Zille have been freed by Wehlen after Porte Drazon paid an undisclosed " +
+            "sum through Alliance of Nations intermediaries.",
+            "\"Rizia managed to pay for its war twice,\" President Wiktor Smolak jeered at a Wraclawitz rally. \"First in Zille, " +
+            "and now right here at the cashier's window.\""));
     });
 
     private static void PwCourtMartial() => NewsWire.Batch(() =>
     {
         News(CourtMartialKey, "RH", "Zille Commanders to Face Court-Martial", NewsWire.P(
-            "The generals who commanded the failed operations in Zille were relieved of their commands yesterday. They will stand " +
-            "trial before a court-martial in Porte Drazon, charged with negligence in the face of the enemy.",
-            "\"The Crown asked for victory and was given excuses,\" a palace spokesman said. \"Those responsible will answer for it.\""));
+            "Stripped of their posts yesterday, the generals who presided over the failed operations in Zille now face a court-martial " +
+            "in Porte Drazon on charges of negligence before the enemy.",
+            "\"The Crown demanded victory and received excuses instead,\" a palace spokesman snapped. \"The men to blame will " +
+            "answer in full.\""));
         if (!FreePressRevoked)
         {
             News(CourtMartialKey, "V", "Who Sent Them?", NewsWire.P(
-                "The court-martial ordered yesterday will put a handful of generals in the dock for the failure in Zille. Some of them " +
-                "may well deserve it.",
-                "But the war was declared in Konstantium, and no general signed that declaration. The Voice of Rizia notes that the " +
-                "dock in Porte Drazon has room for only so many."));
+                "Yesterday's court-martial order hauls a handful of generals into the dock over the Zille debacle. A few of them " +
+                "probably earned their seats.",
+                AnDeclaration.Route(
+                    "Yet no general stood in Konstantium and signed the declaration of war. The Voice of Rizia can only note that ",
+                    "Yet no general stood on the palace balcony and read out the declaration of war. The Voice of Rizia can only note that ") +
+                "the dock in Porte Drazon was built too narrow for everyone who belongs there."));
         }
     });
 
@@ -517,17 +522,18 @@ internal static partial class WarDecrees
         NewsWire.Batch(() =>
         {
             News(InquiryKey, "RH", "Royal Commission to Examine the Zille Campaign", NewsWire.P(
-                "His Majesty has appointed a royal commission of judges, retired officers and Delegates to examine the conduct of " +
-                "the campaign in Zille, from the declaration in Konstantium to the last day of the fighting.",
-                "\"The King accepts his share of the responsibility,\" a palace spokesman said. \"The commission will establish the " +
-                "rest.\""));
+                "His Majesty has seated a royal commission of judges, retired officers and Delegates to scrutinize the Zille campaign, " +
+                AnDeclaration.Route("from the declaration in Konstantium through the final day of fighting.",
+                    "from the declaration on the palace balcony through the final day of fighting."),
+                "\"His Majesty shoulders his own share of the blame,\" a palace spokesman stated. \"The commission will uncover " +
+                "the rest.\""));
             if (!FreePressRevoked)
             {
                 News(InquiryKey, "V", "The King Takes His Share", NewsWire.P(
-                    "It is not often that a crown admits a mistake. This week, ours did, and appointed a commission that will report " +
-                    "in public rather than to the General Staff.",
-                    "Its report will make painful reading. The Voice of Rizia hopes it will be read, by the soldiers who came back " +
-                    "from Zille and by whoever plans the next war."));
+                    "Crowns seldom own up to a blunder. This week ours actually did, seating an inquiry that must publish its " +
+                    "findings in the open instead of burying them with the General Staff.",
+                    "Its pages will sting. The Voice of Rizia hopes they are read all the same, both by the soldiers who came " +
+                    "home from Zille and by whoever draws up the next war."));
             }
         });
     }
@@ -539,14 +545,15 @@ internal static partial class WarDecrees
         NewsWire.Batch(() =>
         {
             News(SuspendReparationsKey, "RH", "Not Another Guilder for Wraclawitz", NewsWire.P(
-                "By royal decree, the Crown has suspended the installments it agreed to pay Wehlen under the Terms of Wraclawitz. " +
-                "\"A treaty dictated under the guns of an occupying army does not bind a free kingdom,\" a palace spokesman said.",
-                "In Brenas, crowds gathered outside the town halls to cheer the news."));
+                "By royal decree, the Crown has halted the installments promised to Wehlen under the Terms of Wraclawitz. \"A " +
+                "treaty extorted under the guns of an occupying army holds no claim over a free kingdom,\" a palace spokesman " +
+                "declared.",
+                "Across Brenas, cheering crowds thronged outside the town halls."));
             News(SuspendReparationsKey, "G", "Rizia Stops Paying Wehlen", NewsWire.P(
                 "WRACLAWITZ, WEHLEN - Rizia has stopped paying the reparations it agreed to under the Terms of Wraclawitz. Wehzek " +
                 "state radio called the decree \"the act of a debtor who signs his name and then denies it.\"",
-                "Diplomats in Konstantium said the decision would make it harder for Rizia to find friends at the Alliance. In " +
-                "Thornbourgh and Cavette, governments that hold Rizian debts of their own were said to be reading the decree closely."));
+                "Envoys in Konstantium warned the move will leave Rizia short of friends at the Alliance. In Thornbourgh and Cavette, " +
+                "governments holding Rizian debts of their own are said to be studying the decree line by line."));
         });
     }
 
@@ -557,14 +564,15 @@ internal static partial class WarDecrees
         NewsWire.Batch(() =>
         {
             News(RepayRumburgKey, "RH", "Rizia Pays Its Debts", NewsWire.P(
-                "The Royal Treasury has repaid in a single sum what remained of the war credits extended by Queen Beatrice's " +
-                "government during the Zille campaign, years ahead of schedule.",
-                "\"Rizia is grateful to its friends,\" a palace spokesman said. \"It does not intend to remain in their debt.\""));
+                "Years ahead of schedule, the Royal Treasury has cleared in one single payment everything left on the war credits " +
+                "Queen Beatrice's government extended during the Zille campaign.",
+                "\"Rizia remembers its friends with gratitude,\" a palace spokesman said. \"It simply prefers not to live on their " +
+                "ledger.\""));
             News(RepayRumburgKey, "G", "Rizia Clears Its Rumburgian Debt Early", NewsWire.P(
-                "THORNBOURGH, RUMBURG - Rizia has repaid its wartime credits from Rumburg in full, the Rumburgian treasury confirmed " +
-                "this week.",
-                "Observers in Thornbourgh noted that the early repayment leaves Porte Drazon with one obligation fewer to its " +
-                "powerful neighbor, and Queen Beatrice's court with one lever fewer."));
+                "THORNBOURGH, RUMBURG - Rumburg's treasury confirmed this week that Rizia has paid off its wartime credits in " +
+                "full.",
+                "Analysts in Thornbourgh noted that settling early leaves Porte Drazon bearing one fewer obligation to its powerful " +
+                "neighbor, and strips a useful lever from Queen Beatrice's court."));
         });
     }
 
@@ -580,16 +588,17 @@ internal static partial class WarDecrees
         NewsWire.Batch(() =>
         {
             News(SettleLespiaKey, "G", "Lespia Accepts Rizian Gas Settlement", NewsWire.P(
-                "PERLA, LESPIA - Prime Minister Patricio Alvarez has accepted a Rizian offer of discounted Aureus gas for LesPower " +
-                "over three years, closing a quarrel that began during the war in Zille.",
-                "\"Lespia remembers who keeps their word,\" Alvarez told reporters. \"It also remembers who makes amends.\""));
+                "PERLA, LESPIA - Prime Minister Patricio Alvarez has signed off on three years of cut-rate Aureus gas for LesPower, " +
+                "putting to rest a quarrel with Rizia dating back to the Zille war.",
+                "\"Lespia never forgets who honors their word,\" Alvarez told reporters. \"Nor do we forget who knows how to settle " +
+                "up.\""));
             if (WorldSystems.LespiaExposed && !FreePressRevoked)
             {
                 News(SettleLespiaKey, "V", "Paying Perla", NewsWire.P(
-                    "The Crown has agreed to sell Lespia gas below cost for three years, with the King's personal regrets for promises " +
-                    "that were not kept.",
-                    "The Friendship Day bombing in Zille was organized by an officer of the Lespian consulate. We would like to know " +
-                    "who will send regrets to the families of its victims."));
+                    "For the next three years the Crown will sell gas to Lespia at a loss, wrapped in the King's personal apologies " +
+                    "for broken promises.",
+                    "An officer out of the Lespian consulate orchestrated the Friendship Day bombing in Zille. Perhaps the Palace " +
+                    "can tell us who will mail regrets to the families of its victims."));
             }
         });
     }
@@ -597,13 +606,14 @@ internal static partial class WarDecrees
     private static void PwSouthernTrade() => NewsWire.Batch(() =>
     {
         News(SouthernTradeKey, "RH", "New Routes for Rizian Trade", NewsWire.P(
-            "Rizian trading houses have begun sending their cargoes south through Derdian and Morellan ports, under a royal decree " +
-            "that offers Crown guarantees and lower port fees to merchants hit by the Valgish embargo.",
-            "\"Valgsland may close its doors,\" a palace spokesman said. \"The world has other doors.\""));
+            "Backed by Crown guarantees and reduced port fees under a royal decree, Rizian trading houses have begun steering " +
+            "cargoes pinched by the Valgish embargo south through Derdian and Morellan ports.",
+            "\"Let Valgsland bolt its gates,\" a palace spokesman remarked. \"Plenty of other harbors stand open.\""));
         News(SouthernTradeKey, "G", "Rizian Trade Turns South", NewsWire.P(
-            "PORTE DRAZON, RIZIA - Derdian and Morellan ports report a sharp rise in Rizian cargoes this month, as Rizian merchants " +
-            "route around the embargo imposed by Valgsland and its partners.",
-            "Shipping agents say the southern route adds days and costs to every voyage. In Contana, officials said the embargo " +
-            "would stay in place for as long as Rizia refused to make peace with Wehlen."));
+            "PORTE DRAZON, RIZIA - Derdian and Morellan ports are reporting a brisk surge in Rizian freight this month as merchants " +
+            "work around the embargo laid down by Valgsland and its partners.",
+            "Shipping agents caution that the southern detour tacks extra days and expenses onto every run. Chancellor Hegel of " +
+            "Valgsland was unmoved. \"A thief always finds a back door,\" he said. \"The embargo holds until Rizia makes its peace " +
+            "with Wehlen, and not a day sooner.\""));
     });
 }

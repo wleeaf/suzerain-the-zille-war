@@ -23,6 +23,9 @@ internal static class ArmyCarry
     /// <summary>A Zille war fragment is being set up: its deployment may be filled again (fragment pointers can be reused).</summary>
     public static void Reset() => _restoredFor = IntPtr.Zero;
 
+    /// <summary>A phase was fought off the map (the General Staff): the positions recorded before it no longer stand.</summary>
+    public static void Forget() => Variables.Set(VarArmy, string.Empty);
+
     /// <summary>At the end of an operation, while the map still exists.</summary>
     public static void Record()
     {

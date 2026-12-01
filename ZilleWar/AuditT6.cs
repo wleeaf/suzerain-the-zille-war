@@ -100,32 +100,32 @@ internal static class AuditT6
 
         // [143] "Thank you, Mr. Esquibel, for helping us stay on the path of peace."
         t.Variant("PeaceOver", 143, new[] { 137 }, Over, Romus,
-            "\"Thank you, Mr. Esquibel. After Zille, a bargain struck at a table makes a welcome change.\"", new[] { "#848" });
+            "\"Thank you, Mr. Esquibel. After Zille, I'd nearly forgotten how good it feels to strike a bargain at a table.\"", new[] { "#848" });
 
         // [690] Vina: "And I also know it was you who singlehandedly decided to start a war, Father."
         t.Variant("SecondWarOver", 690, new[] { 689 }, Over, Vina,
-            "\"And I also know it was you who singlehandedly decided to start a second war, Father. Brenas has barely buried the dead " +
-            "of the first.\"", new[] { "#698" });
+            "\"And I know just as well that you chose a second war all on your own, Father. The earth over Brenas's graves from " +
+            "the first hasn't even settled.\"", new[] { "#698" });
 
         // [862] Lucita: "...a signal to our neighbors that Rizia is willing to pay any price to avoid conflict."
         t.Variant("AnyPrice", 862, new[] { 861 }, WarFlags.LDeclared, Lucita,
-            "\"If I may speak honestly, I was against this purchase from the start. We fought Wehlen for every hill in Zille, and now we " +
-            "pay Pales for gas that is half ours. Our neighbors will not know which Rizia to expect.\"", new[] { "#863" });
+            "\"I'll be blunt: I opposed this purchase from day one. We bled Wehlen for every ridge in Zille, only to pay Pales " +
+            "for gas that is already half ours. Our neighbors won't know whether to fear us or invoice us.\"", new[] { "#863" });
 
         // [747] "I will signal the general staff immediately." The army has only just come out of Zille.
         string[] after747 = { "#748", "#749", "#750" };
         t.Line("NorthLib", Lucita,
-            "\"The northern divisions can come south, Your Majesty. Zille's garrison will be thinner for it, but Smolak is in no state to " +
-            "test it this year.\"", after747, condition: Lib, hooks: From(747));
+            "\"I can pull the northern divisions south, Your Majesty. That leaves Zille's garrison lean, true, though Smolak won't " +
+            "be in any shape to poke at it this year.\"", after747, condition: Lib, hooks: From(747));
         t.Line("NorthPart", Lucita,
-            "\"Most of the northern army stays on the armistice line, Your Majesty. Smolak's divisions are still across it, and I will not " +
-            "leave Zille city to their good manners.\"", after747, condition: Part, hooks: From(747));
+            "\"The bulk of the northern army isn't moving off the armistice line, Your Majesty. Smolak's divisions are dug in " +
+            "right across from us, and I won't trust Zille city to Wehzek courtesy.\"", after747, condition: Part, hooks: From(747));
         t.Line("NorthLost", Lucita,
-            "\"Though our army has only just come back from the Zille front, Your Majesty. The northern divisions are still rebuilding. " +
-            "I will need time, or I will need money.\"", after747, condition: LostNone, hooks: From(747));
+            "\"Don't expect miracles overnight, Your Majesty. The northern divisions just limped home from Zille and are still " +
+            "patching their ranks. Give me time, or give me guilders.\"", after747, condition: LostNone, hooks: From(747));
         t.Line("NorthLostHeld", Lucita,
-            "\"Though most of the northern army is still on the armistice line in Zille, Your Majesty, and the divisions that came back " +
-            "are rebuilding. I will need time, or I will need money.\"", after747, condition: LostSome, hooks: From(747));
+            "\"Don't expect them south tomorrow, Your Majesty. Most of the northern army is still pinned to the Zille armistice " +
+            "line, and the divisions that made it back are still rebuilding. I'll need time, or I'll need guilders.\"", after747, condition: LostSome, hooks: From(747));
         t.Register();
     }
 
@@ -136,39 +136,42 @@ internal static class AuditT6
         var t = new Talk("Rizia/Turn 6/SnO_Incident", "ZilleWar.A6.Night.");
 
         // [19] -> [9]/[10]/[11]: a summons at night, weeks after an armistice.
-        t.Choice("TitusPart", "\"Titus? Is it the north? Has Wehlen broken the armistice?\"", new[] { "TitusA" },
+        t.Choice("TitusPart", "\"Titus? Tell me it isn't the north. Did Wehlen break the armistice?\"", new[] { "TitusA" },
             condition: NotLib, hooks: From(19));
-        t.Choice("TitusLib", "\"Titus? Is it Zille? Has Wehlen tried to take it back?\"", new[] { "TitusA" },
+        t.Choice("TitusLib", "\"Titus? Tell me it's not Zille. Has Wehlen come back for it?\"", new[] { "TitusA" },
             condition: Lib, hooks: From(19));
-        t.Line("TitusA", Titus, "\"I don't believe so, Your Majesty. They said the south. That's all they would tell me.\"", new[] { "#142" });
+        t.Line("TitusA", Titus, "\"I don't think so, Your Majesty. They only told me it's the south, and not a word more.\"", new[] { "#142" });
 
         // [23] Hugo: "I'm afraid we'll be facing our biggest crisis yet."
         t.Variant("Crisis", 23, new[] { 17, 22 }, WarFlags.LDeclared, Hugo,
-            "\"I'm afraid we have another crisis on our hands, and not a small one. I must stress -- this is the time everybody needs a " +
-            "calm and resilient leadership.\"", new[] { "#25" });
+            "\"Another crisis, I'm afraid, and no small one. Forgive me for saying so, Your Majesty, but right now the whole realm " +
+            "needs steady, level-headed leadership.\"", new[] { "#25" });
 
         // The suspects, after the war.
-        t.Choice("Wehlen", "\"What if it's Wehlen? A second front is exactly what Smolak would want.\"", new[] { "WehlenLib", "WehlenNotLib" },
+        t.Choice("Wehlen", "\"What if Wehlen staged this? A second front is the gift Smolak has been praying for.\"", new[] { "WehlenLib", "WehlenNotLib" },
             condition: $"{Over} and {NotSet(AskedWehlen)}", script: Set(AskedWehlen, "true"), hooks: From(175));
         t.Line("WehlenLib", Lucita,
-            "\"It would be like him. He has just lost Zille, and he would dearly like to see us bleed somewhere else.\"",
+            "\"I wouldn't put it past him. Smarting from losing Zille, he'd relish watching us bleed on a second front.\"",
             new[] { "Wehlen2" }, condition: Lib);
         t.Line("WehlenNotLib", Lucita,
-            "\"It would be like him. His divisions are still across the armistice line, and nothing would please him more than to see " +
-            "ours marching south.\"", new[] { "Wehlen2" }, condition: NotLib);
+            "\"Just his style. His divisions are still sitting right across the armistice line; watching ours march south would " +
+            "make his month.\"", new[] { "Wehlen2" }, condition: NotLib);
         t.Line("Wehlen2", Hugo,
-            "\"Wehzek soldiers at the River Alca? I doubt it. But Smolak will toast whoever did this, you may be sure of that.\"",
+            "\"Wehzek troops sneaking down to the River Alca? Hardly. Though you can wager Smolak is already pouring a drink to " +
+            "whoever set this off.\"",
             new[] { "Wehlen3" });
         t.Line("Wehlen3", Laurento,
-            "\"Or Pales is counting on us being too tired after Zille to answer. Either way, Your Majesty, we are being measured.\"",
+            "\"Or Pales is betting Zille left us too spent to hit back. Either way, Your Majesty, someone is taking our measure " +
+            "tonight.\"",
             new[] { "#175" });
 
         // [440]-[442] Laurento: "Is this not reckless?" -> [418]
         t.Line("RecklessLib", Laurento,
-            "\"We have barely finished one war, Your Majesty. The ink on the Zille proclamations is not yet dry.\"",
+            "\"Your Majesty, we've barely caught our breath from one war. The Zille proclamations are still wet on the parchment.\"",
             new[] { "#418" }, condition: Lib, hooks: From(442));
         t.Line("RecklessNotLib", Laurento,
-            "\"The guns in the north have barely fallen silent, Your Majesty. Wehzek guns still face ours across the line.\"",
+            "\"The northern front has barely gone quiet, Your Majesty. Wehzek artillery is still pointed straight at our men across " +
+            "that line.\"",
             new[] { "#418" }, condition: NotLib, hooks: From(442));
         t.Register();
     }
@@ -181,13 +184,15 @@ internal static class AuditT6
 
         // [36] "I always did suspect Duchess Azaro of being disingenuous in her pacifism." She sat on the Zille war councils.
         t.Variant("Pacifism", 36, new[] { 33 }, WarFlags.LDeclared, Romus,
-            "\"She planned one war for me already. Perhaps she wanted another.\"", new[] { "#40" });
+            "\"She already drew up one war for me. I suppose she developed a taste for it.\"", new[] { "#40" });
 
         // [152] Reinhart: "We defended ourselves against Rizia once. We are ready to do so again." -> [153]
-        t.Line("ReinhartLib", Axel, "\"You took Zille from Smolak, I know. We are not Smolak.\"", new[] { "#153" }, condition: Lib, hooks: From(152));
-        t.Line("ReinhartPart", Axel, "\"Your army took only part of Zille, Your Majesty, and it is still sitting on the line there. Do not ask me to believe it is ready for more.\"",
+        t.Line("ReinhartLib", Axel, "\"You beat Smolak in Zille, I'll grant you that. We are not Smolak.\"", new[] { "#153" }, condition: Lib, hooks: From(152));
+        t.Line("ReinhartPart", Axel, "\"Your army only managed part of Zille, Your Majesty, and it's still pinned down on that " +
+                                     "line. Don't expect me to buy that it's ready for another fight.\"",
             new[] { "#153" }, condition: Part, hooks: From(152));
-        t.Line("ReinhartLost", Axel, "\"You had the army for Zille, Your Majesty, and it was not enough. Do not ask me to believe the army is ready for more.\"",
+        t.Line("ReinhartLost", Axel, "\"You threw your army at Zille, Your Majesty, and came up short. Don't expect me to believe " +
+                                     "it suddenly has the stomach for more.\"",
             new[] { "#153" }, condition: Lost, hooks: From(152));
         t.Register();
     }
@@ -200,26 +205,26 @@ internal static class AuditT6
 
         // [116] "I can't believe we came so close to war. It would've been a terrible mistake."
         t.Variant("CloseOver", 116, new[] { 94 }, Over, Romus,
-            "\"I can't believe we came so close to another war. Zille was enough for one year.\"", new[] { "#117" });
+            "\"I still can't believe how close we came to a second war. Zille was more than enough for one year.\"", new[] { "#117" });
 
         // [279] "What's love without a little frisson?"
         t.Variant("FrissonOver", 279, new[] { 278 }, Over, Lucita,
-            "\"Says the man who has just fought a war over Zille. Still, what's love without a little frisson?\"", new[] { "#284" });
+            "\"Rich, coming from the man who just marched to war for Zille. Still, what's love without a little frisson?\"", new[] { "#284" });
 
         // [674] "Peace between Rizia and Pales, and not a single drop of blood shed. Who would have thought."
         // Six Rizian soldiers died at the fort in the border incident (c359), so "no blood" is said only without it.
         const string fort = "Variable[\"RiziaDLC.War_Incident_Border\"] == true";
         t.Variant("PeaceOver", 674, new[] { 541 }, $"{Over} and not ({fort})", Lucita,
-            "\"Peace with Pales, and no war in the south. After Zille, I'll take it.\"",
+            "\"Peace with Pales, and the south stays quiet. After Zille, even I'll take that.\"",
             new[] { "#690", "#696", "#693", "#682" });
         t.Variant("PeaceOverFort", 674, new[] { 541 }, $"{Over} and {fort}", Lucita,
-            "\"Peace with Pales, after six of our boys died at that fort. After Zille, I'll take it.\"",
+            "\"Peace with Pales, even after losing six of our boys at that fort. After Zille, I'll still take it.\"",
             new[] { "#690", "#696", "#693", "#682" });
 
         // [808] the toast menu.
-        t.Choice("Toast", "\"To the men who didn't come back from Zille.\"", new[] { "ToastA" }, condition: Over, hooks: From(808));
-        t.Line("ToastA", Narrator, "She looked me in the eye as our glasses clinked.", new[] { "ToastB" });
-        t.Line("ToastB", Lucita, "\"To them. And to the ones who did.\"", new[] { "#815" });
+        t.Choice("Toast", "\"To the men who never came home from Zille.\"", new[] { "ToastA" }, condition: Over, hooks: From(808));
+        t.Line("ToastA", Narrator, "She didn't look away as our glasses touched.", new[] { "ToastB" });
+        t.Line("ToastB", Lucita, "\"To them. And to the ones who made it back.\"", new[] { "#815" });
         t.Register();
     }
 
@@ -231,24 +236,24 @@ internal static class AuditT6
 
         // [270] "...we live in a volatile region... Let Rizia and Pales serve as an example to all those around us."
         t.Variant("Volatile", 270, new[] { 268 }, Over, Romus,
-            "\"I know how Rizia is spoken of in Konstantium since Zille. But let Rizia and Pales show the region that where a fair " +
-            "bargain can be struck, it need not be struck with guns.\"", new[] { "#273" });
+            "\"I've heard what they whisper about Rizia in Konstantium since Zille. Let Pales and Rizia prove to this region that " +
+            "where an honest deal can be struck, it doesn't take guns to seal it.\"", new[] { "#273" });
 
         // [271] "It is my intention that Rizia continue on the path of peaceful conflict resolution."
         t.Variant("Path", 271, new[] { 268 }, Lib, Romus,
-            "\"What had to be settled by arms in Zille has been settled. The rest, Rizia means to settle at the table. We will " +
-            "remain a reliable trading partner in Merkopa.\"", new[] { "#273" });
+            "\"Zille required steel, and that chapter is closed. Everything else, Rizia intends to work out across a table. Merkopa " +
+            "can still count on us as a steady trading partner.\"", new[] { "#273" });
         t.Variant("PathPart", 271, new[] { 268 }, Part, Romus,
-            "\"Zille's city is ours again, and the rest will be settled at the table. We will remain one of the most reliable trading " +
-            "partners in Merkopa.\"", new[] { "#273" });
+            "\"Zille city flies our colors again; the rest belongs at the negotiating table. Rizia will remain one of Merkopa's " +
+            "most dependable trading partners.\"", new[] { "#273" });
         t.Variant("PathLost", 271, new[] { 268 }, Lost, Romus,
-            "\"What arms could not settle in Zille, Rizia will settle at the table. We will remain one of the most reliable trading " +
-            "partners in Merkopa.\"", new[] { "#273" });
+            "\"Where force fell short in Zille, Rizia will turn to the negotiating table. We mean to stay one of Merkopa's most " +
+            "dependable trading partners.\"", new[] { "#273" });
 
         // [534] "My kingdom believes that our partnerships with our neighbors are our greatest asset."
         t.Variant("Partners", 534, new[] { 533 }, WarFlags.LDeclared, Romus,
-            "\"Whatever our quarrel with Wehlen, my kingdom believes its partnerships with its neighbors are its greatest " +
-            "asset. We shall foster them, even at the expense of our own wealth.\"", new[] { "#543" });
+            "\"Set aside our feud with Wehlen: my kingdom still holds its ties with its neighbors as its truest asset. We will " +
+            "invest in those bonds, even when it costs our own coffers.\"", new[] { "#543" });
         t.Register();
     }
 
@@ -260,20 +265,20 @@ internal static class AuditT6
 
         // [512] "The last time I had seen the room this full was at the start of the Reclamation War."
         t.Variant("RoomOver", 512, new[] { 510 }, Over, Narrator,
-            "The last time I had seen the room this full was at the war council for Zille, and before that, at the start of the " +
-            "Reclamation War. Every single top-ranking general and admiral in Rizia was in attendance.", new[] { "#102" });
+            "I had only seen the war room this packed twice before: at the Zille council, and years earlier when the Reclamation " +
+            "War began. Not a single senior general or admiral in Rizia was missing from the table.", new[] { "#102" });
 
         // [544] "General Azaro. It's been some time." -> [553] "Too long, Your Majesty." Carlos ran the Zille councils with the King.
-        t.Variant("Again", 544, new[] { 548, 549, 550 }, WarFlags.LDeclared, Romus, "\"General. We meet over a map again.\"", new[] { "AgainA" });
-        t.Line("AgainA", Carlos, "\"So we do, Your Majesty. Only the map has changed.\"", new[] { "#127" });
+        t.Variant("Again", 544, new[] { 548, 549, 550 }, WarFlags.LDeclared, Romus, "\"General. Back over a map so soon.\"", new[] { "AgainA" });
+        t.Line("AgainA", Carlos, "\"Indeed, Your Majesty. Same table, different border.\"", new[] { "#127" });
 
         // After Lucita's "our forces are already mobilized" ([131]): the northern army after a divided or lost war.
         t.Line("NorthPart", Carlos,
-            "\"One caveat, Your Majesty. The northern army group stays on the armistice line in Zille. Smolak's divisions are still across " +
-            "it, and I will not strip it bare for Pales.\"", new[] { "#261" }, condition: Part, hooks: From(131));
+            "\"One caution, Your Majesty: the northern army group doesn't leave the Zille armistice line. Smolak still has divisions " +
+            "staring across it, and I won't gut that front for Pales.\"", new[] { "#261" }, condition: Part, hooks: From(131));
         t.Line("NorthLost", Carlos,
-            "\"One caveat, Your Majesty. The northern divisions are still rebuilding after Zille, and they stay on the armistice line. " +
-            "Smolak would like nothing better than an empty border.\"", new[] { "#261" }, condition: Lost, hooks: From(131));
+            "\"One caution, Your Majesty. The northern divisions are still licking their wounds from Zille, and they stay put " +
+            "on that armistice line. An unguarded border is Smolak's favorite invitation.\"", new[] { "#261" }, condition: Lost, hooks: From(131));
         t.Register();
     }
 
@@ -284,50 +289,55 @@ internal static class AuditT6
         var t = new Talk("Rizia/Turn 6/P_Cemetary", "ZilleWar.A6.Estela.");
 
         // [255] and [623] Estela: "your attention should be on the rightful restoration of Zille, not Pales!"
-        t.Variant("Zille255Lib", 255, new[] { 622 }, Lib, Estela, "\"You have Zille back, Romus! Isn't one war enough for a lifetime?\"", new[] { "#259" });
+        t.Variant("Zille255Lib", 255, new[] { 622 }, Lib, Estela, "\"Zille is ours again, Romus! Really, isn't one war enough " +
+                                                                  "for a lifetime?\"", new[] { "#259" });
         ForDivided((id, cond, _, theirs, be) => t.Variant("Zille255Part" + id, 255, new[] { 622 }, cond, Estela,
-            $"\"{theirs} {be} still behind Smolak's line, and you want Pales now?\"", new[] { "#259" }));
-        t.Variant("Zille255Lost", 255, new[] { 622 }, Lost, Estela, "\"You could not take Zille, Romus, and now you want Pales?\"", new[] { "#259" });
+            $"\"{theirs} {be} still held behind Smolak's line, and now you want Pales too?\"", new[] { "#259" }));
+        t.Variant("Zille255Lost", 255, new[] { 622 }, Lost, Estela, "\"You couldn't even win back Zille, Romus, and you're reaching " +
+                                                                    "for Pales?\"", new[] { "#259" });
         t.Variant("Zille623Lib", 623, new[] { 98 }, Lib, Estela,
-            "\"Relying solely on divine intervention is misguided. And you have Zille back already. Is one war not enough for you?\"", new[] { "#259" });
+            "\"Leaning on divine intervention alone is sheer folly. And Zille is already back in our hands. Isn't one war enough " +
+            "for you?\"", new[] { "#259" });
         ForDivided((id, cond, _, theirs, be) => t.Variant("Zille623Part" + id, 623, new[] { 98 }, cond, Estela,
-            $"\"Relying solely on divine intervention is misguided. Speaking of which, {theirs} {be} still in Smolak's hands, and you are " +
-            "looking at Pales.\"", new[] { "#259" }));
+            $"\"Leaning on divine intervention alone is sheer folly. For that matter, {theirs} {be} still in Smolak's grip, and " +
+            $"here you are eyeing Pales.\"", new[] { "#259" }));
         t.Variant("Zille623Lost", 623, new[] { 98 }, Lost, Estela,
-            "\"Relying solely on divine intervention is misguided. Speaking of which, Zille is still Wehzek, and you are looking at Pales.\"",
+            "\"Leaning on divine intervention alone is sheer folly. Need I remind you that Zille is still flying Wehzek colors " +
+            "while you eye Pales?\"",
             new[] { "#259" });
 
         // The vows at Valero's tomb (EarlyT6 has the war being fought and the liberation).
         t.Variant("Part182", 182, new[] { 82 }, Part, Romus,
-            "\"Zille city is ours again. I will not rest until the rest of his mistake is undone.\"", new[] { "#502" });
+            "\"We took Zille city back. I won't rest until the rest of his blunder is undone.\"", new[] { "#502" });
         t.Variant("Lost182", 182, new[] { 82 }, Lost, Romus,
-            "\"I went to war to undo his mistake of giving Zille away so freely. I am not finished.\"", new[] { "#502" });
+            "\"I marched to war to undo the folly of him giving Zille away so lightly. I'm not done.\"", new[] { "#502" });
         t.Variant("Part261", 261, new[] { 266 }, Part, Romus,
             "\"Zille city flies our flag again. That is how I honor his memory, and it is not the end of it.\"", new[] { "#271" });
         t.Variant("Lost261", 261, new[] { 266 }, Lost, Romus,
-            "\"I fought for Zille and did not win it back. One day I will finish what he gave away.\"", new[] { "#271" });
+            "\"I fought for Zille and couldn't win it back. One day I will reclaim what he gave away.\"", new[] { "#271" });
         t.Variant("Part262", 262, new[] { 265 }, Part, Romus,
-            "\"Zille city flies our flag again, God be thanked. The rest will follow.\"", new[] { "#273" });
+            "\"By God's grace, our flag flies over Zille city again. The rest will follow.\"", new[] { "#273" });
         t.Variant("Lost262", 262, new[] { 265 }, Lost, Romus,
-            "\"I fought for Zille, and God did not grant it to us. Not yet.\"", new[] { "#273" });
+            "\"We fought for Zille, and God saw fit to withhold it from us. For now.\"", new[] { "#273" });
         t.Variant("Part263", 263, new[] { 269 }, Part, Romus,
-            "\"Surrendering Zille was one of Rizia's greatest tragedies. I went to war to take it back, and part of it is ours again.\"",
+            "\"Giving up Zille was a wound Rizia never forgot. I went to war to take it back, and at least part of it is ours " +
+            "again.\"",
             new[] { "#272" });
         t.Variant("Lost263", 263, new[] { 269 }, Lost, Romus,
             "\"Surrendering Zille was one of Rizia's greatest tragedies. I went to war to take it back, and I failed. That is not the end of it.\"",
             new[] { "#272" });
         t.Variant("Part270", 270, new[] { 268 }, Part, Romus,
-            "\"Surrendering Zille was one of Rizia's greatest tragedies. I took Zille city back by force, and I would do it again.\"",
+            "\"Surrendering Zille was a tragedy for Rizia. I took Zille city back by force of arms, and I'd give that order again.\"",
             new[] { "#274" });
         t.Variant("Lost270", 270, new[] { 268 }, Lost, Romus,
-            "\"Surrendering Zille was one of Rizia's greatest tragedies. I went to war to take it back. I will find another way.\"",
+            "\"Giving up Zille was one of Rizia's darkest tragedies. I went to war to reclaim it; now I'll find another road.\"",
             new[] { "#274" });
 
         // After a liberation the reclaiming is done: Estela's [321] and the King's [324]/[325] answers in the past tense.
-        t.Variant("Lib321", 321, new[] { 503 }, Lib, Estela, "\"However, I'm proud that you were the one who saw it returned.\"", new[] { "#405" });
+        t.Variant("Lib321", 321, new[] { 503 }, Lib, Estela, "\"Still, it makes me proud that it was my son who brought it home.\"", new[] { "#405" });
         t.Variant("Lib324", 324, new[] { 260 }, Lib, Romus,
             "\"We can dwell on the loss until the end of time. What mattered was having the resilience to take back what was ours.\"", new[] { "#328" });
-        t.Variant("Lib325", 325, new[] { 260 }, Lib, Romus, "\"Maybe. But it didn't make taking it back any easier.\"", new[] { "#327" });
+        t.Variant("Lib325", 325, new[] { 260 }, Lib, Romus, "\"Maybe. That didn't make taking it back come any cheaper.\"", new[] { "#327" });
         t.Register();
     }
 
@@ -339,25 +349,27 @@ internal static class AuditT6
 
         // [4] Hugo: "War is a crucible. If you can face it head-on and survive, you will be unbreakable."
         t.Variant("Crucible", 4, new[] { 1 }, Over, Hugo,
-            "\"War is a crucible, Romus. You have already passed through one in Zille. Come through this one as well, and no one will " +
-            "ever question House Toras again.\"", new[] { "#5", "#6", "#31", "#42", "#9" });
+            "\"War is a forge, Romus. You already walked through the fire in Zille; come out of this one standing, and not a soul " +
+            "will dare question House Toras again.\"", new[] { "#5", "#6", "#31", "#42", "#9" });
 
         // [9] "I hoped it would never come to this." The King declared the first war himself.
         t.Variant("Hoped", 9, new[] { 4 }, WarFlags.LDeclared, Romus,
-            "\"I hoped one war would be enough. But if we must weather the storm again, I shall do my best to steer Rizia through it.\"",
+            "\"I prayed one war would be the end of it. Still, if the storm is back at our door, I'll hold the helm for Rizia " +
+            "as best I can.\"",
             new[] { "#54" });
 
         // [21] Vina: "It was your choice to go to war, Father. You've got to bear the burden."
         t.Variant("Burden", 21, new[] { 23 }, Over, Vina,
-            "\"It was your choice to go to war again, Father. You've got to bear the burden.\"", new[] { "#74" });
+            "\"You chose a second war, Father. Now you have to carry what comes with it.\"", new[] { "#74" });
 
         // [103] Hugo: "Look at how prepared we are, Madam Queen Mother. Our armies will not falter."
         t.Variant("Prepared", 103, new[] { 107 }, Lost, Hugo,
-            "\"Look at how prepared we are, Madam Queen Mother. Our armies learned hard lessons in Zille. They will not falter twice.\"",
+            "\"Look at how ready we are, Madam Queen Mother. Zille was a harsh teacher for our armies; they won't stumble a second " +
+            "time.\"",
             new[] { "#110" });
 
         // [116] Vina: "I just hope that less blood will be spilled than during the Reclamation War."
-        t.Variant("Blood", 116, new[] { 111 }, Over, Vina, "\"I just hope that less blood will be spilled than in Zille.\"", new[] { "#119" });
+        t.Variant("Blood", 116, new[] { 111 }, Over, Vina, "\"I only pray we don't bury as many boys as we did in Zille.\"", new[] { "#119" });
         t.Register();
     }
 
@@ -371,20 +383,20 @@ internal static class AuditT6
         // Rizia chose this war itself (prepare or declare at the Turn 6 council): "imposed by our southern neighbor" would be false.
         const string chose = "(Variable[\"RiziaDLC.Diplomacy_Pales_PrepareForWar\"] == true or Variable[\"RiziaDLC.Diplomacy_Pales_DeclareWar\"] == true)";
         t.Variant("PeacefulChose", 88, new[] { 90, 91, 92, 93, 94 }, $"{Over} and {chose}", Romus,
-            "\"Our nation, which has fought one war this year for Zille, now goes to war again, over the Aureus field and a quarrel " +
-            "that has gone on too long.\"", new[] { "#148" });
+            "\"This year we already marched to war for Zille. Today Rizia takes up arms again, to settle the Aureus field and " +
+            "a dispute that has dragged on far too long.\"", new[] { "#148" });
         t.Variant("PeacefulLib", 88, new[] { 90, 91, 92, 93, 94 }, $"{Lib} and not {chose}", Romus,
-            "\"Our nation, which has only just brought Zille home, now faces war again, imposed by our southern neighbor.\"", new[] { "#148" });
+            "\"Scarcely have we brought Zille back to the fold, and already our southern neighbor forces us back to arms.\"", new[] { "#148" });
         t.Variant("PeacefulNotLib", 88, new[] { 90, 91, 92, 93, 94 }, $"{NotLib} and not {chose}", Romus,
-            "\"Our nation, still mourning the soldiers it lost in Zille, now faces war again, imposed by our southern neighbor.\"", new[] { "#148" });
+            "\"While Rizia still grieves the sons we lost in Zille, our southern neighbor dares drag us into another war.\"", new[] { "#148" });
 
         // [27] "They tried to attack me in Zille but failed. Now, a new threat rises from the south." (EarlyT6: war fought, liberated)
         t.Variant("ZilleLost", 27, new[] { 160 }, Lost, Romus,
-            "\"They tried to kill me in Zille and failed. Zille is still Wehzek, and I will not let that stand. Now a new threat rises " +
-            "from the south.\"", new[] { "#453" });
+            "\"They tried to murder me in Zille, and they failed. Zille still sits in Wehzek hands, a wrong I will never accept. " +
+            "Now a fresh threat rises from the south.\"", new[] { "#453" });
         t.Variant("ZillePart", 27, new[] { 160 }, Part, Romus,
-            "\"They tried to kill me in Zille and failed. Today Zille city flies our flag again. Now a new threat rises from the south, " +
-            "and we will meet it the same way.\"", new[] { "#453" });
+            "\"They tried to cut me down in Zille, and they failed. Today our banner flies over Zille city once more. Now another " +
+            "threat rises in the south, and we shall answer it the same way.\"", new[] { "#453" });
         t.Register();
     }
 
@@ -397,35 +409,39 @@ internal static class AuditT6
 
         // [1098] "A cause like a war? They can't protest if they're called to the front." -> [1099] "Yeah, but neither can they work."
         t.Variant("Front", 1098, new[] { 1087, 1088 }, Over, Romus,
-            "\"A cause like a war? We've only just finished one in Zille.\"", new[] { "FrontA" });
+            "\"Rally them with a war? Rusty, we only just finished fighting one in Zille.\"", new[] { "FrontA" });
         t.Line("FrontA", Rusty,
-            "\"And half my night shift in Argno came home from it wanting a raise. Funny how that works.\"", new[] { "#287" });
+            "\"Yeah, and half my Argno night shift came back from it asking for a raise. Funny what a rifle does to a man's nerve.\"", new[] { "#287" });
 
         // Rusty's offer for the Auremina mines, once the gold hills are Rizian (liberated, or divided with Auremina taken).
         string unasked = $"(Variable[\"{SweepEarlyT6Home.VarRustyZilleGold}\"] == nil or Variable[\"{SweepEarlyT6Home.VarRustyZilleGold}\"] == \"\")";
-        t.Line("Gold1", Rusty, "\"Speaking of deep pockets. Our boys are holding Auremina now, and I hear that war of yours didn't come cheap.\"",
+        t.Line("Gold1", Rusty, "\"Speaking of deep pockets, though. Our boys are sitting on Auremina now, and I hear that campaign " +
+                               "of yours wasn't exactly a bargain.\"",
             new[] { "Gold2" }, condition: $"{Over} and {AureminaHeld} and {unasked}", hooks: From(1100, 1120, 1124, 1073));
         t.Line("Gold2", Rusty,
-            "\"Those hills are what brought RRG north in the first place, before the Wehzeks took over the pits. So here's my offer. RRG " +
-            "puts six billion guilders into the Treasury today, toward the war's bill, and RRG gets first claim on the Auremina concession.\"",
+            "\"Those hills are what drew RRG north in the first place, before the Wehzeks got their hands on the pits. So here's " +
+            "the deal: RRG puts six billion guilders in the Treasury today to help pay off your war tab, and we get first claim " +
+            "on the Auremina concession.\"",
             new[] { "Pledge", "Refuse", "Later" });
-        t.Choice("Pledge", "\"Rizian Royal Gold will have first claim on Auremina. Send the money.\"", new[] { "PledgeA" }, cost: "+2 Budget",
+        t.Choice("Pledge", "\"Done. Rizian Royal Gold gets first claim on Auremina. Send the guilders.\"", new[] { "PledgeA" }, cost: "+2 Budget",
             script: Set(SweepEarlyT6Home.VarRustyZilleGold, "\"pledged\"") + Inc("RiziaDLC.Resources_Budget", 2));
         t.Line("PledgeA", Rusty,
-            "\"Pleasure doing business, Your Majesty. My accountants will be at the Treasury by Monday. Ms. Werner's going to love that.\"",
+            "\"Now you're talking, Your Majesty. My accountants will be knocking on the Treasury doors come Monday. Bet Ms. Werner's " +
+            "going to be thrilled.\"",
             new[] { "#651" });
-        t.Choice("Refuse", "\"Our soldiers did not die in those hills for your shareholders, Rusty.\"", new[] { "RefuseA" },
+        t.Choice("Refuse", "\"My men didn't die in those hills to line your shareholders' pockets, Rusty.\"", new[] { "RefuseA" },
             script: Set(SweepEarlyT6Home.VarRustyZilleGold, "\"refused\""));
         t.Line("RefuseA", Rusty,
-            "\"Course not. They died for Rizia. I just figured Rizia could use somebody to pay for the pumps.\"", new[] { "#651" });
-        t.Choice("Later", "\"Not today, Rusty. The Treasury will count what the war cost.\"", new[] { "LaterA" },
+            "\"Never said they did. They died for Rizia. I just figured Rizia might want somebody to foot the bill for the pumps.\"", new[] { "#651" });
+        t.Choice("Later", "\"Not today, Rusty. Let the Treasury finish counting what the war cost.\"", new[] { "LaterA" },
             script: Set(SweepEarlyT6Home.VarRustyZilleGold, "\"later\""));
-        t.Line("LaterA", Rusty, "\"Course it will. Ms. Werner always does. I'm a patient man. Not a very patient man, but a patient one.\"", new[] { "#651" });
+        t.Line("LaterA", Rusty, "\"Oh, it will. Ms. Werner never misses a coin. I'm a patient man, Your Majesty. Not a saint, " +
+                                "mind you, just patient.\"", new[] { "#651" });
 
         // [985] "But the results didn't count." The collection boxes by the gates.
         t.Line("Boxes", Narrator,
-            "On the way out, I passed the collection boxes by the gates. Beside the ones for polio research, someone had set out a second " +
-            "row with hand-lettered signs: For the families of our fallen in Zille. They were fuller.",
+            "Heading out through the gates, I slowed at the collection boxes. Next to the row for polio research, someone had " +
+            "lined up a second set under hand-lettered signs: For the families of our fallen in Zille. They were far fuller.",
             new[] { "#1077" }, condition: Over, hooks: From(985));
         t.Register();
 
@@ -433,12 +449,12 @@ internal static class AuditT6
         foreach (string name in new[] { "Turn06_RH_Football_Default", "Turn06_RH_Football_KingGoal", "Turn06_RH_Football_RustyKickoff" })
         {
             AppendNews(name, s => By(s,
-                "Before kickoff, the whole stadium stood for a minute's silence for the soldiers fighting in Zille, and collection boxes " +
-                "for their families were set out at every gate.",
-                "Before kickoff, the whole stadium stood for a minute's silence for the soldiers who fell bringing Zille home, and " +
-                "collection boxes for their families were set out at every gate.",
-                "Before kickoff, the whole stadium stood for a minute's silence for the soldiers who fell in Zille, and collection boxes " +
-                "for their families were set out at every gate."));
+                "Before the opening whistle, the entire stadium rose in a solemn minute's silence for our brave soldiers fighting " +
+                "in Zille, with collection boxes for their families stationed at every gate.",
+                "Before the opening whistle, the entire stadium rose in a solemn minute's silence for the heroes who gave their " +
+                "lives bringing Zille home, with collection boxes for their families stationed at every gate.",
+                "Before the opening whistle, the entire stadium rose in a solemn minute's silence for the brave men who fell in " +
+                "Zille, with collection boxes for their families stationed at every gate."));
         }
     }
 
@@ -449,18 +465,19 @@ internal static class AuditT6
         // The royal yacht: no Wehlen timber in a war, and no restoration at all once the yacht serves as a hospital ship.
         Vanilla.Gate("Turn06_Decision_RoyalYachtRestorationExtraCosts", $"{WarFlags.XPeace} || {WarFlags.X(YachtHospital, false)}");
         Decision("Turn06_Decision_RoyalYachtRestorationExtraCosts", _ =>
-            "The restoration of the monarchy's grand yacht, a symbol of national pride since 1901, encounters unforeseen expenses. The " +
-            "Wehzek mills that supplied her original timber have been closed to Rizian buyers since the war, so the wood must be bought " +
-            "elsewhere at a premium or found at home. This choice has budget implications and will influence the future of this " +
+            "Work on the royal yacht, a proud fixture of the Crown since 1901, has hit an unexpected snag. With the war shutting " +
+            "Rizian buyers out of the Wehzek mills that supplied her original timber, shipwrights must either pay a steep foreign " +
+            "premium or make do with domestic wood. How the Crown answers will weigh on both the treasury and the fate of this " +
             "historic vessel.");
 
         Decision("Turn06_Decision_VendonesamTroopRequest", o => !IsOverNow ? null : o.TrimEnd() + "\n\n" + (ZilleCampaign.Liberated
-            ? "The general staff has objected in writing. With part of the northern army still garrisoning Zille, it says, a division sent " +
-              "to Vendonesam is a division the kingdom can ill spare."
-            : "The general staff has objected in writing. With the northern army still holding the armistice line in Zille, it says, a " +
-              "division sent to Vendonesam is a division taken from the one border that is not yet quiet."));
+            ? "The general staff has filed a formal objection. With part of the northern army still tied up garrisoning Zille, " +
+              "their memo warns, sparing a whole division for Vendonesam leaves the realm dangerously thin."
+            : "The general staff has put its objection in writing. With the northern army still manning the Zille armistice line, " +
+              "their memo warns, any division shipped to Vendonesam is pulled from the one border that has yet to go quiet."));
 
         Decision("Turn06_Decision_SuperpowerTradeWar_Penalty", o => !IsOverNow ? null : BeforeTag(o,
-            "For a treasury still paying for the war in Zille, the windfall could hardly have come at a better time."));
+            "With the Treasury still settling the tab from the Zille war, this windfall could scarcely have arrived at a better " +
+            "hour."));
     }
 }

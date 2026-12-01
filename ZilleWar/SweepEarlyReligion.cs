@@ -65,28 +65,34 @@ internal static class SweepEarlyReligion
     {
         // [1421] (Pales war declared or being prepared): "...the impending war."
         t.Variant("Mind1421Active", 1421, new[] { 1419 }, Active, Narrator,
-            "It was going to be difficult to get my mind off of the war in Zille, let alone the one coming in Pales. But I had to try.",
+            "I rubbed my temples, trying to shut out the war in Zille and the one coming in Pales. Clearing my head for one night " +
+            "felt hopeless, but I meant to try.",
             new[] { "#804" });
         t.Variant("Mind1421Won", 1421, new[] { 1419 }, Liberated, Narrator,
-            "Zille was ours again, and already another war was coming. It was going to be difficult to get my mind off of it. But I had to try.",
+            "Zille was ours again, and another war was already waiting. I uncurled my fists in my lap. Setting it aside for one " +
+            "evening would take effort, yet I had to try.",
             new[] { "#804" });
         t.Variant("Mind1421Lost", 1421, new[] { 1419 }, LostOrStopped, Narrator,
-            "It was going to be difficult to get my mind off of Zille, and off of the war now coming in Pales. But I had to try.",
+            "Zille still sat heavy in my chest, and now war was coming in Pales too. Putting both down for the night felt impossible; " +
+            "still, I had to try.",
             new[] { "#804" });
 
         // [1425] (joint border investigation): "...the possibility of war with Pales."
         t.Variant("Mind1425Active", 1425, new[] { 1423 }, Active, Narrator,
-            "It was going to be difficult to get my mind off of the fighting in Zille, and the possibility of a second war with Pales. But I had to try.",
+            "The fighting in Zille kept pulling at me, alongside the threat of a second war with Pales. Shutting both out for " +
+            "one evening would not come easily, but I had to try.",
             new[] { "#804" });
 
         // No Pales crisis: vanilla says nothing ([1424] -> [804]).
-        t.Line("MindActive", Narrator, "It was going to be difficult to get my mind off of the fighting in Zille. But I had to try.",
+        t.Line("MindActive", Narrator, "The fighting in Zille would not leave my head. Still, for one evening, I had to try to " +
+                                       "set it aside.",
             new[] { "#804" }, condition: Active, hooks: From(1424));
         t.Line("MindWon", Narrator,
-            "Zille was ours again. For one evening, I meant to let myself believe the hardest part was over.",
+            "Zille was ours again. For this one evening, I let my shoulders drop and chose to believe the worst was behind us.",
             new[] { "#804" }, condition: Liberated, hooks: From(1424));
         t.Line("MindLost", Narrator,
-            "It was going to be difficult to get my mind off of Zille, and the men who had not come back from it. But I had to try.",
+            "Zille stayed with me, and so did the men who never came home from it. Setting that weight down for one night would " +
+            "be hard, yet I had to try.",
             new[] { "#804" }, condition: LostOrStopped, hooks: From(1424));
     }
 
@@ -96,29 +102,34 @@ internal static class SweepEarlyReligion
     {
         // [1227] "We might have to resort to violent actions in Zille. Could you advise me on the matter?"
         t.Variant("Ask1227Active", 1227, new[] { 740 }, Active, Romus,
-            "\"Men are dying in Zille on my orders as we speak. I would hear what our faith says of that.\"", new[] { "#461" });
+            "\"Men are dying in Zille right now because I gave the order. Tell me what our faith makes of that.\"", new[] { "#461" });
         t.Variant("Ask1227Won", 1227, new[] { 740 }, Liberated, Romus,
-            "\"I took Zille back by force of arms. Now that it is done, I would hear what our faith says of it.\"", new[] { "#461" });
+            "\"I took Zille back at the barrel of a gun. Now that it is done, tell me what our faith makes of it.\"", new[] { "#461" });
         t.Variant("Ask1227Lost", 1227, new[] { 740 }, AuditT6.Lost, Romus,
-            "\"I sent men to die for Zille, and Zille is still Wehzek. I would hear what our faith says of that.\"", new[] { "#461" });
+            "\"I sent our boys to die for Zille, and Wehlen still holds it. Tell me what our faith has to say about that.\"", new[] { "#461" });
         ForDivided((id, cond, _, theirs, be) => t.Variant("Ask1227Part" + id, 1227, new[] { 740 }, cond, Romus,
-            $"\"I sent men to die for Zille, and {theirs} {be} still Wehzek. I would hear what our faith says of that.\"", new[] { "#461" }));
+            $"\"I sent our boys to die for Zille, and {theirs} {be} still in Wehzek hands. Tell me what our faith makes of that.\"", new[] { "#461" }));
 
         // [741] "We may need to reclaim Zille through less peaceful means..." (EarlyT6 covers the war being fought).
         t.Variant("Ask741Won", 741, new[] { 740 }, Liberated, Romus,
-            "\"Zille was taken back by force of arms. Tell me the religious context and implications of what I have done.\"", new[] { "#461" });
+            "\"We took Zille back by force. Lay it out plainly for me: what does our doctrine make of what I did, and what follows " +
+            "from it?\"", new[] { "#461" });
         ForDivided((id, cond, ours, theirs, _) => t.Variant("Ask741Part" + id, 741, new[] { 740 }, cond, Romus,
-            $"\"I went to war for Zille and won back {ours}, but not {theirs}. Tell me the religious context and implications of what I have done.\"",
+            $"\"I fought for Zille and won back {ours}, while {theirs} stayed out of reach. Give it to me straight: what does our " +
+            $"faith say of what I did, and what comes of it?\"",
             new[] { "#461" }));
         t.Variant("Ask741Lost", 741, new[] { 740 }, AuditT6.Lost, Romus,
-            "\"I went to war for Zille and could not win it. Tell me the religious context and implications of what I have done.\"",
+            "\"I took us to war for Zille and failed to win it. Lay it out plainly: what does our faith say of what I did, and " +
+            "what follows from it?\"",
             new[] { "#461" });
 
         // [1228] (Pales war coming): "There is a war on the horizon. How will our faith handle this?"
         t.Variant("Ask1228Active", 1228, new[] { 739 }, Active, Romus,
-            "\"One war is already being fought in Zille, and another is on the horizon. How will our faith handle this?\"", new[] { "#461" });
+            "\"We are already fighting in Zille, and another war is gathering on the horizon. How will our faith weather two of " +
+            "them?\"", new[] { "#461" });
         t.Variant("Ask1228Over", 1228, new[] { 739 }, WarFlags.L(WarFlags.Over), Romus,
-            "\"We have only just come out of one war over Zille, and another is on the horizon. How will our faith handle this?\"",
+            "\"The dust has barely settled on Zille, and already another war is looming over us. How will our faith bear a second " +
+            "one?\"",
             new[] { "#461" });
     }
 
@@ -128,29 +139,33 @@ internal static class SweepEarlyReligion
     {
         // [702] "You did not give into Wehzek pressure to ban Derdians from our borders..."
         t.Variant("NoPressureNotLib", 702, new[] { 696 }, $"{Declared} and {BludishBanFree} and not ({AuditT6.Lib})", Sal,
-            "\"Wehlen did not press us on the Derdians this time, Your Majesty. I would not read too much into that. It has its own " +
-            "problems to solve on the line in Zille.\"", new[] { "#677", "#697", "#699" });
+            "\"Wehlen stayed quiet about the Derdians this time, Your Majesty. I would not mistake that for courtesy. They have " +
+            "troubles enough of their own along the line in Zille.\"", new[] { "#677", "#697", "#699" });
         t.Variant("NoPressure", 702, new[] { 696 }, $"{Declared} and {BludishBanFree} and {AuditT6.Lib}", Sal,
-            "\"Wehlen is in no position to press us into banning Derdians from our borders anymore. I believe the door is open for " +
-            "negotiations with their Supreme Wiseman.\"", new[] { "#677", "#697", "#699" });
+            "\"Wehlen no longer has the leverage to bully us into barring Derdians at our borders. As I see it, the door stands " +
+            "open now to treat with their Supreme Wiseman.\"", new[] { "#677", "#697", "#699" });
 
         // [699] "With the bonus that I stood up to Wiktor Smolak." -> [700] "...if events in Zille go from bad to worse." -> [723]
         t.Variant("Worse700Active", 700, new[] { 699 }, Active, Sal,
-            "\"You did rather more than stand up to him, Your Majesty. Pray that the war in Zille does not go from bad to worse.\"",
+            "\"Standing up to a man is one thing, Your Majesty; going to war with him is another. Pray Zille does not slide from " +
+            "bad to worse.\"",
             new[] { "#986" });
         t.Variant("Worse700Won", 700, new[] { 699 }, Liberated, Sal,
-            "\"You took Zille from him, Your Majesty. Supreme Wiseman Azmal respects strength. Let us hope he does not learn to fear it.\"",
+            "\"You pried Zille straight from his grasp, Your Majesty. Supreme Wiseman Azmal respects a strong hand. Let us hope " +
+            "it does not teach him to fear yours.\"",
             new[] { "#986" });
         ForDivided((id, cond, _, theirs, be) => t.Variant("Worse700Part" + id, 700, new[] { 699 }, cond, Sal,
-            $"\"And {theirs} {be} still in his hands, Your Majesty. Standing up to President Smolak has cost us dearly enough already.\"",
+            $"\"Yet {theirs} {be} still under his thumb, Your Majesty. Defying President Smolak has already exacted a steep enough " +
+            $"price.\"",
             new[] { "#986" }));
         t.Variant("Worse700Lost", 700, new[] { 699 }, AuditT6.Lost, Sal,
-            "\"And Zille is still in his hands, Your Majesty. Standing up to President Smolak has cost us dearly enough already.\"",
+            "\"Yet Zille still sits in his fist, Your Majesty. Defying President Smolak has already bled this kingdom dearly enough.\"",
             new[] { "#986" });
 
         // [1172] "The last thing we need is increased tension that could spill over into violence." ([1171] only knows the Pales war)
         t.Variant("Tension1172", 1172, new[] { 1170 }, Active, Sal,
-            "\"With our soldiers already fighting in Zille, the last thing we need is increased tension that could spill over into violence.\"",
+            "\"Our soldiers are already bleeding in Zille, Your Majesty. The last thing this kingdom can bear is fresh tension " +
+            "spilling into open violence.\"",
             new[] { "#1294" });
 
         // At the Derdia menu ([1586] -> [648] ... [659]): vanilla's "Rizia needs help from Derdia regarding Zille" ([978]) shows while
@@ -161,10 +176,11 @@ internal static class SweepEarlyReligion
                          $"Variable[\"{ZilleTreaty.VarKind}\"] == \"recognized\")";
         Vanilla.Require(Conv, 978, $"not ({AuditT6.Lib}) and not ({Declared} and {settled})");
         t.Variant("Help978Over", 978, new[] { 659 }, $"{AuditT6.NotLib} and not ({settled})", Romus,
-            "\"Anyway, the point is the line in Zille is not a border yet, and Rizia may need Derdian help to move it. We just need to " +
-            "ensure it benefits them as well.\"", new[] { "#657" });
+            "\"Point is, the line in Zille is not a settled border yet, and Rizia may need Derdia's help to move it. We just have " +
+            "to make sure they get something out of it too.\"", new[] { "#657" });
         // (the war is never fought at this briefing, T6 s6: this choice is kept for a war somehow still on)
-        t.Choice("Warriors", "\"Anyway, the point is Rizia needs Derdian warriors to finish the war in Zille. We just need to ensure it benefits them as well.\"",
+        t.Choice("Warriors", "\"Point is, Rizia needs Derdian warriors to finish the fight in Zille. All we have to do is make " +
+                             "sure they come out ahead too.\"",
             new[] { "#657" }, condition: Active, script: Set(VarDerdiaForZille, "true"), hooks: From(1586));
     }
 
@@ -180,29 +196,29 @@ internal static class SweepEarlyReligion
         string treatyBan = $"{Declared} and {ban} and {WarFlags.L(ZilleTreaty.Term("Ban"))}";
         string banByCeasefire = $"{Declared} and {ban} and {WarFlags.LNot(ZilleTreaty.Term("Ban"))}";
         t.Variant("Deal634Treaty", 634, new[] { 632 }, treatyBan, Sal,
-            "\"I can only hope the border ban President Smolak asked for at the treaty table will at least spare us such disruptions in " +
-            "the future. Though it is already being condemned as a 'Golcondist border ban.'\"",
+            "\"I can only pray the border ban President Smolak asked for at the treaty table spares us such disruptions ahead. " +
+            "Already, it is being condemned on all sides as a 'Golcondist border ban.'\"",
             new[] { "#472", "Price1354Treaty", "#1356", "#1358" });
         t.Variant("Plan1042Treaty", 1042, new[] { 1038 }, treatyBan, Sal,
-            "\"As was your agreement, at the peace table, to grant President Smolak his ban on Bludish Golcondists.\"",
+            "\"As was signing away that point at the peace table, handing President Smolak his ban on Bludish Golcondists.\"",
             new[] { "#1230" });
         t.Variant("Price1354Treaty", 1354, new[] { 634, 729 }, treatyBan, Romus,
-            "\"Not this again. Closing the border was one of the terms of the peace over Zille. I would sign it again.\"", new[] { "#1355" });
+            "\"Spare me the lecture. Closing that border bought us peace over Zille, and given the choice, I would sign it again.\"", new[] { "#1355" });
 
         t.Variant("Deal634", 634, new[] { 632 }, banByCeasefire, Sal,
-            "\"I can only hope the border ban President Smolak demanded for the ceasefire will at least spare us such disruptions in " +
-            "the future. Though it is already being condemned as a 'Golcondist border ban.'\"",
+            "\"I can only pray the border ban President Smolak demanded as his price for the ceasefire spares us such disruptions " +
+            "ahead. Already, it is being condemned as a 'Golcondist border ban.'\"",
             new[] { "#472", "Price1354", "#1356", "#1358" });
         t.Variant("Plan1042", 1042, new[] { 1038 }, banByCeasefire, Sal,
-            "\"As was your acceptance of President Smolak's demand, at the ceasefire, to ban Bludish Golcondists from our lands.\"",
+            "\"As was bowing to President Smolak's ceasefire demand and shutting our lands to Bludish Golcondists.\"",
             new[] { "#1230" });
         t.Variant("Price1354", 1354, new[] { 634, 729 }, banByCeasefire, Romus,
-            "\"Not this again. The ban was part of the price for ending the fighting in Zille. I would pay it again.\"", new[] { "#1355" });
+            "\"Enough of this. That ban was part of the price for stopping the fighting in Zille, and I would pay it again.\"", new[] { "#1355" });
 
         // [1357] "...But I am with Wehlen in recognizing the threat Golcondists pose."
         t.Variant("Agree1357", 1357, new[] { 1356 }, Declared, Sal,
-            "\"There may yet come a chance to undo it. Though I never thought I would find myself agreeing with Wiktor Smolak about " +
-            "anything, Your Majesty. Least of all now.\"", new[] { "#78" });
+            "\"We may yet get the chance to reverse it. Still, I never thought I would live to agree with Wiktor Smolak on anything, " +
+            "Your Majesty. Least of all now.\"", new[] { "#78" });
     }
 
     // ================================================================== Sevrio Castellanus's letter
@@ -211,16 +227,16 @@ internal static class SweepEarlyReligion
     {
         // [1539] "...He sent me a message to pass on to you." -> [1544] (the letter: living standards, then the faithful's mood)
         t.Line("LetterActive", Sal,
-            "\"Before anything else, he asks me to tell you that his sanctuaries bless every company that marches north to Zille, and " +
-            "bury their dead without charge. The rest of his letter is about the living.\"",
+            "\"First, he asks me to tell you that his sanctuaries bless every company marching north to Zille, and bury their " +
+            "dead without taking a guilder. As for the rest of his letter, it is about the living.\"",
             new[] { "#1544" }, condition: Active, hooks: From(1539));
         t.Line("LetterWon", Sal,
-            "\"Before anything else, he asks me to tell you that every bell in his parishes rang the day Zille was taken. The rest of his " +
-            "letter is about what the bells cannot do.\"",
+            "\"First, he wanted you to know that not a bell in his parishes stood silent the day Zille fell back to us. The rest " +
+            "of his letter is about everything bells cannot fix.\"",
             new[] { "#1544" }, condition: Liberated, hooks: From(1539));
         t.Line("LetterLost", Sal,
-            "\"Before anything else, he asks me to tell you that his sanctuaries are still burying the men who came back from Zille in " +
-            "coffins. The rest of his letter is about the living.\"",
+            "\"First, he asks me to tell you his sanctuaries have not finished burying the men who returned from Zille in coffins. " +
+            "The rest of his letter, Your Majesty, is about the living.\"",
             new[] { "#1544" }, condition: LostOrStopped, hooks: From(1539));
     }
 
@@ -232,49 +248,54 @@ internal static class SweepEarlyReligion
         string once = WarFlags.LNot(AskedDastnurists);
 
         t.Line("Dast1", Sal,
-            "\"One more thing about the Dastnurists, Your Majesty. Since Konstantium, the doors of their Wehzek sanctuaries in Iza have " +
-            "been daubed with paint, and 'Wehzek' is the kindest word written on them.\"",
+            "\"One more matter concerning the Dastnurists, Your Majesty. Since Konstantium, vandals have smeared paint across " +
+            "the doors of their Wehzek sanctuaries in Iza, and 'Wehzek' is the gentlest word left there.\"",
             new[] { "Dast2" }, condition: $"{Active} and {once}", script: Set(AskedDastnurists, "true"), hooks: From(beforeGolcondists));
         t.Line("Dast2", Sal,
-            "\"Their archpriests ask me, quite plainly, whether the Crown still counts their flocks as Rizians. And they remind me that " +
-            "Zille is a Dastnurist city. Half of them have cousins there, under Wehzek curfews and our shells alike.\"",
+            "\"Their archpriests asked me, without mincing words, whether the Crown still counts their flocks as Rizians. They " +
+            "reminded me too that Zille is a Dastnurist city. Half of them have cousins caught there, under Wehzek curfews and " +
+            "our own shells alike.\"",
             new[] { "DastMother", "DastMenu" });
         t.Line("DastMother", Narrator,
-            "I thought of my mother, raised in Zille, slipping out of the palace at night to pray at a Dastnurist service.",
+            "For a heartbeat I saw my mother, raised in Zille, stealing out of the palace after dark to kneel at a Dastnurist " +
+            "service.",
             new[] { "DastMenu" }, condition: KnowsMotherFaith);
         t.Logic("DastMenu", new[] { "Guard", "Words", "Suspect" });
 
-        t.Choice("Guard", "\"Post police outside their sanctuaries. Wehzek or not, they are my subjects.\"", new[] { "GuardA" },
+        t.Choice("Guard", "\"Put royal police outside their sanctuaries. Wehzek or not, they live under my crown.\"", new[] { "GuardA" },
             cost: "-1 Budget", script: Set(VarDastnurists, "\"guard\"") + Inc("RiziaDLC.Resources_Budget", -1));
-        t.Line("GuardA", Sal,
-            "\"Generous, Your Majesty.\" He smoothed his robes. \"Some will ask why the Crown " +
-            "guards Dastnurist altars while their sons fight Wehzeks in Zille. I shall find an answer.\"",
+        t.Line("GuardA", Sal, "\"A merciful order, Your Majesty.\"", new[] { "GuardA_n" });
+        t.Line("GuardA_n", Narrator, "Sal smoothed a crease from his robes.", new[] { "GuardA_s" });
+        t.Line("GuardA_s", Sal,
+            "\"Plenty will ask why the Crown shields Dastnurist altars while their sons fight Wehzeks in Zille. Leave me to " +
+            "answer them.\"",
             new[] { "#622" });
 
-        t.Choice("Words", "\"Tell them my war is with Wiktor Smolak, not with their faith.\"", new[] { "WordsA" },
+        t.Choice("Words", "\"Assure them my quarrel is with Wiktor Smolak, never with their faith.\"", new[] { "WordsA" },
             script: Set(VarDastnurists, "\"words\""));
         t.Line("WordsA", Sal,
-            "\"They will take the words, Your Majesty. In wartime, a minority takes whatever it is given.\"", new[] { "#622" });
+            "\"They will hold onto your words, Your Majesty. In wartime, a minority clings to whatever crumb it is offered.\"", new[] { "#622" });
 
-        t.Choice("Suspect", "\"The Wehzeks among them would do well to keep their heads down until the war is over.\"", new[] { "SuspectA" },
+        t.Choice("Suspect", "\"If the Wehzeks among them have any sense, they will stay quiet and out of sight until this war " +
+                            "is done.\"", new[] { "SuspectA" },
             script: Set(VarDastnurists, "\"suspect\""));
-        t.Line("SuspectA", Sal,
-            "\"I won't pretend that will sadden every Wruhecist in Porte Drazon.\" He paused. \"But a frightened flock strays, Your " +
-            "Majesty. And it rarely strays toward the shepherd.\"",
+        t.Line("SuspectA", Sal, "\"I will not pretend every Wruhecist in Porte Drazon will mourn that.\"", new[] { "SuspectA_n" });
+        t.Line("SuspectA_n", Narrator, "Sal let a beat pass.", new[] { "SuspectA_s" });
+        t.Line("SuspectA_s", Sal, "\"Yet a frightened flock scatters, Your Majesty, and rarely back toward the shepherd.\"",
             new[] { "#622" });
 
         // After the war: one line, no question.
         t.Line("DastWon", Sal,
-            "\"The Dastnurist archpriests have one request since Zille came home, Your Majesty. Its sanctuaries are theirs, and they ask " +
-            "that the Crown treat them as Rizian houses of God, not as spoils of war.\"",
+            "\"Since Zille returned to us, the Dastnurist archpriests have made one request, Your Majesty. Its sanctuaries are " +
+            "theirs, and they ask that the Crown honor them as Rizian houses of God, not spoils of war.\"",
             new[] { "#622" }, condition: $"{Liberated} and {once}", script: Set(AskedDastnurists, "true"), hooks: From(beforeGolcondists));
         t.Line("DastLost", Sal,
-            "\"The Dastnurist archpriests of Iza tell me their cousins in Zille are paying for our war. Wehlen has closed every sanctuary " +
-            "there suspected of sheltering our soldiers.\"",
+            "\"Word from Iza's Dastnurist archpriests is grim, Your Majesty: their cousins in Zille are paying the bill for our " +
+            "war. Wehlen has padlocked every sanctuary suspected of hiding Rizian troops.\"",
             new[] { "#622" }, condition: $"{AuditT6.Lost} and {once}", script: Set(AskedDastnurists, "true"), hooks: From(beforeGolcondists));
         t.Line("DastPart", Sal,
-            "\"The Dastnurist archpriests of Iza tell me their cousins beyond the armistice line are paying for our war. Wehlen has " +
-            "closed every sanctuary there it suspects of praying for a Rizian victory.\"",
+            "\"Iza's Dastnurist archpriests tell me their kin beyond the armistice line are paying the price for our war. Wehlen " +
+            "has padlocked every sanctuary it even suspects of praying for a Rizian victory.\"",
             new[] { "#622" }, condition: $"{AuditT6.Part} and {once}", script: Set(AskedDastnurists, "true"), hooks: From(beforeGolcondists));
     }
 
@@ -284,19 +305,23 @@ internal static class SweepEarlyReligion
     {
         // [1406] "Below, the city hushed..." -> [321] Sal: "My God... it's even more breathtaking..."
         t.Line("StarsActive", Narrator,
-            "Somewhere to the north, under the same six lights, our soldiers were dug in around Zille. I wondered whether any of them had looked up.",
+            "Far to the north, under those same six stars, our soldiers lay dug in around Zille. I wondered if any of them dared " +
+            "take their eyes off the dark to look up.",
             new[] { "#321" }, condition: Active, hooks: From(1406));
         t.Line("StarsWon", Narrator,
-            "The same six lights hung over Zille that night, over a city that was Rizian again. For once, I did not care whether it was an omen.",
+            "Those same six stars hung over Zille that night, over streets that were Rizian once more. For once, I did not care " +
+            "whether the sky meant it as an omen.",
             new[] { "#321" }, condition: Liberated, hooks: From(1406));
         t.Line("StarsLost", Narrator,
-            "The same six lights hung over Zille that night, over the fields where we had left our dead. I wondered what St. Wruhec would have made of that.",
+            "Those same six lights shone over Zille that night, cold above the fields where we had left our dead. I stared up " +
+            "and wondered what St. Wruhec made of it.",
             new[] { "#321" }, condition: $"{Defeated} and {WarFlags.LNot(WarFlags.ZilleCityHeld)}", hooks: From(1406));
         t.Line("StarsPart", Narrator,
-            "The same six lights hung over Zille that night, over a city that was ours again and a line that did not move.",
+            "Those same six stars lit Zille that night, back in our hands at last, and the stalled line beyond it that never moved.",
             new[] { "#321" }, condition: $"{Defeated} and {WarFlags.L(WarFlags.ZilleCityHeld)}", hooks: From(1406));
         t.Line("StarsCeasefire", Narrator,
-            "The same six lights hung over Zille that night, where Wehzek sentries now stood on the line we had agreed to. Peace, of a kind.",
+            "Over Zille, those same six stars shone down on Wehzek sentries walking the line we had agreed to. Peace, if you could " +
+            "call it that.",
             new[] { "#321" }, condition: CeasefireOnly, hooks: From(1406));
     }
 
@@ -318,27 +343,29 @@ internal static class SweepEarlyReligion
     private static string AlignmentText(string state)
     {
         string war = By(state,
-            "On the Zille front, army chaplains led open-air services for the soldiers of the northern army, and many of His " +
-            "Majesty's soldiers were seen gazing upward from their positions outside the city. \"If the heavens are aligned,\" one " +
-            "chaplain told our correspondent, \"it is because they are on the side of the King and of Zille.\"",
-            "In Zille, celebrating its first nights back under the Rizian flag, crowds gathered on the old harbor walls to watch " +
-            "the alignment together. Dastnurist and Wruhecist families alike lit candles for the soldiers who brought the city home.",
-            "In the villages of Brenas, many families of soldiers who did not return from Zille kept vigil beneath the alignment, " +
-            "lighting candles in sanctuary windows. Grand Wiseman Ignacius asked the faithful to remember them in their prayers.");
+            "Up on the Zille front, army chaplains gathered men of the northern army for open-air services, and across the lines " +
+            "outside the city, His Majesty's soldiers turned their eyes skyward between watches. \"When the heavens line up like " +
+            "this,\" one chaplain told our correspondent, \"it is because they stand with our King, and with Zille.\"",
+            "In newly liberated Zille, enjoying its first nights back under the Rizian banner, citizens packed the old harbor " +
+            "walls to watch the sky align. Dastnurist and Wruhecist families stood shoulder to shoulder, lighting candles for " +
+            "the brave soldiers who brought the city home.",
+            "Across the villages of Brenas, families of the men who did not come home from Zille kept quiet vigil beneath the " +
+            "aligned stars, setting lit candles in sanctuary windows. Grand Wiseman Ignacius urged the faithful across the realm " +
+            "to hold them in their prayers.");
 
         return P(
-            "In a celestial event that captured the hearts and imagination of Rizians across the kingdom, the Alignment of the Six " +
-            "Stars unfolded in a breathtaking display in the night sky. Citizens from all walks of life ventured outdoors to witness " +
-            "this rare occurrence, creating a collective sense of wonder and unity under the celestial canopy.",
-            "To mark this significant moment, various viewing events were organized throughout Rizia, providing the public with " +
-            "telescopes, guided explanations, and a chance to share in the communal experience. Families, friends, and even strangers " +
-            "gathered in open spaces, fostering a sense of togetherness beneath the vast expanse of the night sky.",
+            "Across the kingdom, the rare Alignment of the Six Stars drew Rizians out of their homes and into the streets. Citizens " +
+            "from every walk of life paused their evening routines to watch the six bright points fall into line overhead, sharing " +
+            "an unforgettable hush of awe under the night sky.",
+            "Across Rizia, local organizers set up public viewing spots equipped with telescopes and guided talks for anyone wishing " +
+            "to take a closer look. Families, neighbors, and complete strangers filled parks and open squares, waiting their turn " +
+            "at the eyepieces and sharing the sight together.",
             war,
-            "King Romus and Wiseman Sal Ignacius observed the event together at the Porte Drazon observatory tower, reinforcing the " +
-            "cultural and symbolic importance of the celestial alignment. Their shared enthusiasm for the astronomical wonder " +
-            "resonated with the gathered crowds, emphasizing the connection between the kingdom's leadership and its people.",
-            "As the Alignment of the Six Stars concluded, Rizians carried the memory of this extraordinary event back into their " +
-            "daily lives, a reminder, in difficult times, of the unity and shared experiences that bind the people of Rizia together.");
+            "At the Porte Drazon observatory tower, His Majesty King Romus watched the alignment at the side of Wiseman Sal Ignacius, " +
+            "lending the night all the weight of Crown and Sanctuary. Their open enthusiasm struck a chord with the crowds gathered " +
+            "nearby, a reassuring glimpse of a sovereign fully in step with his people.",
+            "When the Alignment of the Six Stars drew to a close, Rizians returned to their daily routines carrying more than " +
+            "a fond memory. Even in testing times, the kingdom still knows how to stand beneath one sky as one people.");
     }
 
     private static void DastnuristReport()
@@ -359,22 +386,24 @@ internal static class SweepEarlyReligion
         if (answer == "guard")
         {
             NewsWire.Report("SE_Rel_SanctuaryGuards", "Rizia_City_Iza", "Police Posted Outside Dastnurist Sanctuaries", NewsWire.P(
-                "Royal police officers now stand guard outside Dastnurist sanctuaries in Iza and Porte Drazon, by order of the Crown, " +
-                "after a string of incidents in which sanctuary doors were daubed with anti-Wehzek slogans since the declaration of war " +
-                "in Konstantium.",
-                "\"We were told our sons and grandsons were suspects,\" an elderly member of an Iza congregation said. \"Now there is a " +
-                "policeman at our door who says he is there for us. We will see.\"" +
+                "By order of the Crown, Royal police have been posted outside Dastnurist sanctuaries in Iza and Porte Drazon after " +
+                "a string of incidents in which sanctuary doors were painted with anti-Wehzek slogans since the declaration of " +
+                "war in Konstantium.",
+                "\"We were told our sons and grandsons were suspects,\" an elderly member of an Iza congregation said. \"Now there " +
+                "is a policeman at our door who says he is there for us. We will see.\"" +
                 (charity ? " The Crown's recent donation to the community's leading charity has also been noted with gratitude." : ""),
-                "Some Wruhecist parishes in Brenas have complained that the police would be better used guarding the homes of soldiers' families."));
+                "Some Wruhecist parishes in Brenas have complained that police would be better used guarding the homes of soldiers' " +
+                "families."));
         }
         else
         {
             NewsWire.Report("SE_Rel_WehzekHarassment", "Rizia_City_Iza", "Wehzek Families in Iza Report Harassment", NewsWire.P(
-                "Several Wehzek-speaking families in Iza have reported broken windows, threatening letters and the defacing of a " +
-                "Dastnurist sanctuary in the weeks since the war with Wehlen began. Local police described the incidents as \"regrettable\" " +
-                "but said they had \"more urgent matters\" in wartime.",
-                "Community leaders say a number of young Wehzek men have stopped attending services altogether, and that some have left " +
-                "the city. Wehzek state radio has seized on the reports as proof that \"Rizia persecutes the Wehzek nation wherever it finds it.\""));
+                "Several Wehzek-speaking families in Iza have reported broken windows, threatening letters, and a defaced Dastnurist " +
+                "sanctuary in the weeks since war with Wehlen began. Local police called the incidents \"regrettable\" but said " +
+                "they had \"more urgent matters\" in wartime.",
+                "Community leaders say a number of young Wehzek men have stopped attending services altogether, and that some " +
+                "have left the city. Wehzek state radio has seized on the reports as proof that \"Rizia persecutes the Wehzek " +
+                "nation wherever it finds it.\""));
         }
     }
 
@@ -389,18 +418,18 @@ internal static class SweepEarlyReligion
     private static readonly Rewrite CharitiesWar = new()
     {
         Description =
-            "In the Rizian Kingdom faith plays a vital role in the lives of many citizens, and the war in Zille has made it more vital " +
-            "still. Wruhecist charities are feeding the families of the soldiers sent north, while Dastnurist congregations, many of them " +
-            "Wehzek, have seen their donors melt away since Konstantium. The crown can back a Wruhecist, Golcondist, or Dastnurist charity, " +
-            "each with its own doctrines and influence within Rizian society. Alternatively, it could keep every coin for the war and fund " +
-            "no religious organization at all.",
+            "Faith runs deep in Rizia, and the war in Zille has made people lean on it harder than ever. Wruhecist charities are " +
+            "putting food on the tables of families whose men marched north, while Dastnurist congregations, many of them Wehzek, " +
+            "have watched their donors dry up since Konstantium. The Crown can back a Wruhecist, Golcondist, or Dastnurist charity, " +
+            "each with its own creed and sway in Rizian society, or keep every guilder for the war effort and fund no religious " +
+            "organization at all.",
         Options = new[]
         {
-            "Fund the Wruhecist charities feeding soldiers' families (-1 Budget)",
-            "Fund Golcondist charity (-1 Budget)",
-            "Fund the Dastnurist charities in Iza's Wehzek quarters (-1 Budget)",
-            "Fund all Nurity charities (-3 Budget)",
-            "Fund none, every coin goes to the war (-1 Authority)",
+            "Support Wruhecist charities keeping soldiers' families fed (-1 Budget)",
+            "Aid the Golcondist charity (-1 Budget)",
+            "Support Dastnurist charities serving Iza's Wehzek quarters (-1 Budget)",
+            "Support every Nurity charity (-3 Budget)",
+            "Fund none; keep every guilder for the war (-1 Authority)",
             "Fund none, every coin goes to the war",
         },
     };
@@ -408,17 +437,17 @@ internal static class SweepEarlyReligion
     private static readonly Rewrite CharitiesAfter = new()
     {
         Description =
-            "In the Rizian Kingdom faith plays a vital role in the lives of many citizens. Since the war over Zille, the Sanctuary's " +
-            "charities have been caring for the wounded and for the families of the fallen, while Dastnurist congregations, many of them " +
-            "Wehzek, are still shunned by their neighbors. The crown can back a Wruhecist, Golcondist, or Dastnurist charity, each with its " +
-            "own doctrines and influence within Rizian society. Alternatively, the government could opt to refrain from funding any " +
-            "religious organizations, maintaining a stance of more secular governance.",
+            "Faith runs deep through Rizian life, and the war over Zille has left the faithful with grim work to do. The Sanctuary's " +
+            "charities are tending the wounded and keeping the families of the fallen afloat, while Dastnurist congregations, " +
+            "many of them Wehzek, still meet cold shoulders from their neighbors. The Crown can back a Wruhecist, Golcondist, " +
+            "or Dastnurist charity, each with its own creed and pull across the realm, or withhold state money from all of them " +
+            "and hold a more secular line.",
         Options = new[]
         {
-            "Fund the Wruhecist charities caring for veterans' families (-1 Budget)",
-            "Fund Golcondist charity (-1 Budget)",
-            "Fund the Dastnurist charities in Iza's Wehzek quarters (-1 Budget)",
-            "Fund all Nurity charities (-3 Budget)",
+            "Support Wruhecist charities tending veterans' families (-1 Budget)",
+            "Aid the Golcondist charity (-1 Budget)",
+            "Support Dastnurist charities serving Iza's Wehzek quarters (-1 Budget)",
+            "Support every Nurity charity (-3 Budget)",
             "Fund none (-1 Authority)",
             "Fund none",
         },

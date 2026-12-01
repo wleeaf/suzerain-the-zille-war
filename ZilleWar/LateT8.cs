@@ -145,38 +145,68 @@ internal static class LateT8
     {
         var t = new Talk(AN, "ZilleWar.Late.AN.");
 
-        // the arrival
-        Swap(t, AN, "Foyer", 9, new[] { 7 }, Narr, new S(
-            Ongoing: "I looked around the foyer. The last time I stood in this building, I had declared war from its podium. The delegations remembered. Several of them found something fascinating to study on the ceiling as we passed.",
-            Lib: "I looked around the foyer. Of all the leaders gathered here, none had made a louder entrance into the news this year than I had. Half the room wanted to shake my hand. The other half wanted to be photographed refusing to.",
-            Part: "I looked around the foyer. The last time I stood in this building, I had declared war from its podium. Now the war had stopped where it stood, and nobody here seemed sure what to call what was left.",
-            Lost: "I looked around the foyer. The last time I stood in this building, I had declared war from its podium. The Wehzek delegation was laughing about something by the coat check. I did not ask what."),
-            new[] { "#56" });
+        // The consulate files were published during the war: Rusty's evidence confirms what the chamber already read ([152] "Gasps").
+        string filesOut = And(War, $"Variable[\"{SupplyWar.VarRamiro}\"] == \"publish\"");
+        Swap(t, AN, "Evidence152", 152, new[] { 147 }, Narr, S.All(
+            "One of my aides approached President Nines' podium with the evidence Rusty had given us. Few in the chamber looked " +
+            "surprised. Most of them had read the files from Zille months ago."), new[] { "#154" }, when: filesOut);
+        // the RRG nationalisation (c421 [8]): "Covering up Lespia's involvement in the Wehlen bombing was a huge favor"
+        Vanilla.Require("Rizia/Turn 8/RRG Nationalization", 8, $"not ({filesOut})");
+
+        // the arrival (declared from the podium; the balcony route follows)
+        Swap(t, AN, "Foyer", 9, new[] { 7 }, Narr, when: AnDeclaration.LuaAtTheAn, s: new S(
+            Ongoing: "I paused in the foyer, adjusting my cuffs. The last time I stood under this roof, I declared war from its " +
+                     "podium. Nobody had forgotten. Half the passing delegations suddenly found the ceiling moldings riveting.",
+            Lib: "I took in the foyer as camera bulbs popped near the doors. No leader here had filled more front pages this year " +
+                 "than I had. Half the room stepped forward to shake my hand; the other half angled to be caught refusing.",
+            Part: "I surveyed the foyer, catching stiff nods and quick glances away. The last time I stood in this hall, I declared " +
+                  "war from its podium. Now the guns had stopped mid-stride, and no one knew what name to put on the wreckage.",
+            Lost: "I stepped into the foyer and kept my eyes level. The last time I visited this building, I declared war from " +
+                  "its podium. Over by the coat check, the Wehzek delegation broke into a loud laugh. I walked past without looking."),
+            next: new[] { "#56" });
+        // the second route: the King left Konstantium without declaring and declared war the next morning from Palas Rezna
+        Swap(t, AN, "FoyerB", 9, new[] { 7 }, Narr, when: AnDeclaration.LuaFromBalcony, s: new S(
+            Ongoing: "I slowed in the foyer to button my coat as conversations died two paces ahead of me. The last time I walked " +
+                     "through these doors, I left without a declaration, then proclaimed war from my own balcony the next morning. " +
+                     "Nobody had forgotten. Passing envoys studied their folders and the high arches with sudden, pious devotion.",
+            Lib: "I took in the foyer as camera bulbs popped near the doors. No leader here had filled more front pages this year " +
+                 "than I had. Half the room stepped forward to shake my hand; the other half angled to be caught refusing.",
+            Part: "Cool nods followed me across the foyer, none lingering long enough to risk a handshake. The last time I stood " +
+                  "in this hall, I said nothing of war, then declared it from my own balcony the next morning. Now the guns had " +
+                  "stopped short of an answer, and not a soul in the room knew what to call the wreckage.",
+            Lost: "I crossed the foyer with my jaw set, keeping my gaze straight ahead. The last time I left this building, I " +
+                  "walked out without a declaration, only to make one at home the next morning. By the coat check, the Wehzek " +
+                  "delegation burst into a loud laugh pitched for my ears. I held my stride and did not turn my head."),
+            next: new[] { "#56" });
 
         // the Lespia evidence, before the session
         string published = "(Variable[\"RiziaDLC.Zille_Publicized_LespianInvolvement\"] == true or Variable[\"RiziaDLC.Zille_Publicized_LespianInvolvement_Rusty\"] == true)";
         Swap(t, AN, "Evidence98", 98, new[] { 100 }, Laurento, S.All(
-            "\"If this comes to light, the Alliance may yet call our war what it was. A reckoning that Lespia arranged.\""),
+            "\"If this gets out, the Alliance might finally see our war for what it was: a reckoning Lespia quietly arranged.\""),
             new[] { "#104", "#106", "Justify" }, when: "not " + published);
         Swap(t, AN, "Evidence98P", 98, new[] { 100 }, Laurento, S.All(
-            "\"Now that it has come to light, the Alliance may yet call our war what it was. A reckoning that Lespia arranged.\""),
+            "\"Now that the truth is in print, the Alliance might finally see our war for what it was: a reckoning Lespia quietly " +
+            "arranged.\""),
             new[] { "#104", "#106", "Justify" }, when: published);
-        t.Choice("Justify", "\"Then it justifies the war. Let them hear it.\"", new[] { "#108" }, condition: War);
+        t.Choice("Justify", "\"Then our war needs no apology. Let the hall hear it.\"", new[] { "#108" }, condition: War);
         Swap(t, AN, "Evidence102", 102, new[] { 101 }, Laurento, new S(Lib:
-            "\"Not that we need it to keep Zille. But it would make President Smolak's speech today a great deal harder to deliver.\""),
+            "\"We hardly need it to keep Zille. Still, putting this out now would make President Smolak's speech today remarkably " +
+            "awkward to deliver.\""),
             new[] { "#104", "#106" });
         Swap(t, AN, "Evidence120", 120, new[] { 122 }, R, S.All(
-            "\"We can use it to stop the sanctions and silence Smolak at the same time. Two victories for the price of one.\""), new[] { "#124" });
+            "\"One move kills the sanctions and gags Smolak before he even reaches the podium. Two wins for the price of one.\""), new[] { "#124" });
         Swap(t, AN, "Speech169", 169, new[] { 168 }, R, new S(Lib:
-            "\"Lespia lit the fuse in Zille. Wehlen used the smoke to keep what was never theirs. Rizia has finished what both of them started.\""),
+            "\"Lespia struck the match in Zille. Wehlen hid behind the smoke to steal what was never theirs. Rizia merely came " +
+            "in and put out the fire.\""),
             new[] { "#186" }, script: Set(VarLespiaAccused, "true"));
         Swap(t, AN, "Speech172", 172, new[] { 167 }, R, S.NotLib(
-            "\"Lespia's bomb made this war inevitable. Every grave in Zille, Rizian and Wehzek alike, belongs on Patricio Alvarez's ledger.\""),
+            "\"Lespia's bomb drove us straight into this war. Every grave in Zille, Rizian and Wehzek alike, belongs squarely " +
+            "on Patricio Alvarez's books.\""),
             new[] { "#186" }, script: Set(VarLespiaAccused, "true") + Add("RiziaDLC.Diplomacy_Lespia_NegotiatingPower", -1));
 
         // Rusty's evidence at the podium: vanilla dates the bombing 1951 here and 1950 everywhere else (the mod's Ramiro coverage too)
         Swap(t, AN, "Proof153", 153, new[] { 154 }, R, S.All(
-            "\"I submit to you all conclusive proof that Lespia organized the Friendship Day incident of 1950.\""), new[] { "#165" });
+            "\"Before this assembly, I place conclusive proof that Lespia orchestrated the 1950 Friendship Day bombing.\""), new[] { "#165" });
 
         // the agenda always includes Zille in a war game
         t.Logic("Agenda1", new[] { "#139" }, condition: War, hooks: Talk.From(136));
@@ -186,57 +216,85 @@ internal static class LateT8
         string conv = "AddConversant(\"Wiktor Smolak (R)\"); ";
         t.Logic("Item", new[] { "Open" }, condition: War, hooks: Talk.From(29),
             script: conv + Set(VarAsked, "false") + "PlayLoopedMusic(\"R_Impasse\",\"R_Impasse_Loop\");");
-        t.Line("Open", Nines, "\"We now turn to the last item on today's agenda. The situation in the Zille region. The Republic of Wehlen has the floor.\"",
+        t.Line("Open", Nines, "\"That brings us to the final item on today's docket: the situation in the Zille region. The floor " +
+                              "belongs to the Republic of Wehlen.\"",
             new[] { "On1", "Lib1", "Part1", "Part1B", "Lost1" });
 
         // Smolak's speech, one per outcome
-        t.Line("On1", Narr, "President Smolak was at the podium before Nines had finished. He had brought no notes.", new[] { "On2" }, condition: Ongoing);
-        t.Line("On2", Smolak, "\"Dear fellow leaders! Last year, in this very hall, the King of Rizia stood where I am standing and declared war. On a stage built for peace!\"", new[] { "On3" });
-        t.Line("On3", Smolak, "\"Since that day, Wehzek boys have been dying in Zille. A province Wehlen protected for twenty-five years, while Rizia could not even protect its own King at a parade.\"", new[] { "On4" });
-        t.Line("On4", Smolak, "\"Wehlen asks this Alliance for an immediate ceasefire on the line where our armies stand tonight, and for observers to keep it. I am a man who respects the rule of law. Let us see whether the King of Rizia is one too.\"", new[] { "Reply" });
+        t.Line("On1", Narr, "President Smolak reached the podium before Nines finished his sentence. He had not bothered with " +
+                            "notes.", new[] { "On2", "On2B" }, condition: Ongoing);
+        t.Line("On2", Smolak, "\"Dear fellow leaders! Only a year ago, right here behind this microphone, the King of Rizia declared " +
+                              "war on my country. In a temple built for peace!\"", new[] { "On3" }, condition: AnDeclaration.LuaAtTheAn);
+        t.Line("On2B", Smolak, "\"Dear fellow leaders! Just a year ago, the King of Rizia sat right here in this hall and heard " +
+                               "me out. The very next morning? He strolls onto his grand palace balcony and declares war on my " +
+                               "country. Not a single word more to this assembly!\"",
+            new[] { "On3" }, condition: AnDeclaration.LuaFromBalcony);
+        t.Line("On3", Smolak, "\"Ever since, good Wehzek boys have been bleeding in Zille. Twenty-five years Wehlen kept that " +
+                              "province safe, while Rizia couldn't even guard its own King at a parade!\"", new[] { "On4" });
+        t.Line("On4", Smolak, "\"Wehlen asks this Alliance for an immediate ceasefire along the line our armies hold tonight, " +
+                              "with observers to keep it honest. Everyone here knows I respect the rule of law. Let us see if " +
+                              "the King of Rizia does too.\"", new[] { "Reply" });
 
-        t.Line("Lib1", Narr, "President Smolak walked to the podium slowly, like a man attending a funeral he had paid for.", new[] { "Lib2" }, condition: Lib);
-        t.Line("Lib2", Smolak, "\"Dear fellow leaders. You know me. I am not a man who complains.\"", new[] { "Lib3", "Lib3T" });
-        t.Line("Lib3", Smolak, "\"But a province of Wehlen has been taken by tanks, its Wehzek families driven from their homes, and this Alliance has said nothing. Nothing! What is this building for, if not for this?\"", new[] { "Lib4" },
+        t.Line("Lib1", Narr, "President Smolak dragged his feet to the podium, wearing the heavy face of a man burying something " +
+                             "expensive.", new[] { "Lib2" }, condition: Lib);
+        t.Line("Lib2", Smolak, "\"Dear fellow leaders, you all know Wiktor Smolak. I am not a whiner.\"", new[] { "Lib3", "Lib3T" });
+        t.Line("Lib3", Smolak, "\"Yet Rizian tanks rolled over a Wehzek province, chased Wehzek families out of their own doors, " +
+                               "and this Alliance sat on its hands. Not a word! Tell me, what good is this grand hall if not for " +
+                               "this?\"", new[] { "Lib4" },
             condition: $"{V(ZilleTreaty.VarPeace)} ~= true");
-        t.Line("Lib3T", Smolak, "\"But a province that was Wehzek for twenty-five years was taken by tanks, and this Alliance said nothing. Nothing! Now it has a treaty to read instead.\"", new[] { "Lib4T", "Lib4G", "Lib4Gas" },
+        t.Line("Lib3T", Smolak, "\"Yet a province that lived under our flag for twenty-five years fell to Rizian tanks while this " +
+                                "Alliance sat mute. Not a peep! Now you get a treaty to read instead.\"", new[] { "Lib4T", "Lib4G", "Lib4Gas" },
             condition: $"{V(ZilleTreaty.VarPeace)} == true");
-        t.Line("Lib4", Smolak, "\"Wehlen asks the Alliance to condemn the Rizian occupation of Zille, and to restore the lawful administration until a fair settlement is found.\"", new[] { "Reply" },
+        t.Line("Lib4", Smolak, "\"Wehlen asks this Alliance to condemn Rizia's occupation of Zille and put the lawful administration " +
+                               "back in charge until a proper settlement is reached.\"", new[] { "Reply" },
             condition: $"{V(ZilleTreaty.VarPeace)} ~= true");
         // a treaty was signed on the Kreleck ferry before this session (ZilleTreaty): Wehlen keeps its word, and asks for a record
-        t.Line("Lib4T", Smolak, "\"Wehlen has signed a treaty, and Wehlen keeps its word. I ask the Alliance only to condemn the war that made that treaty necessary, so that no other small country learns from it.\"", new[] { "Reply" },
+        t.Line("Lib4T", Smolak, "\"Wehlen signed a treaty, and unlike some people in this room, Wehlen keeps its word. All I ask " +
+                                "is that you condemn the war that forced my pen, before the next small country gets the same lesson.\"", new[] { "Reply" },
             condition: $"{V(ZilleTreaty.VarPeace)} == true and {V(ZilleTreaty.VarThreat)} ~= \"gas\" and {V(ZilleTreaty.VarThreat)} ~= \"missiles\"");
-        t.Line("Lib4G", Smolak, "\"Wehlen has signed a treaty, and Wehlen keeps its word. But I will tell this Alliance how it was signed. Across a table, with the King of Rizia promising to drop " +
-            "Derdian missiles on Wraclawitz. I ask you to condemn that, if you condemn anything.\"", new[] { "Reply" },
+        t.Line("Lib4G", Smolak, "\"Wehlen signed a treaty, and we keep our word. Still, you deserve to hear how that ink got dry. " +
+                                "The King of Rizia looked me in the eye across the table and promised to rain Derdian missiles " +
+                                "on Wraclawitz. Condemn that, if your conscience works at all.\"", new[] { "Reply" },
             condition: $"{V(ZilleTreaty.VarPeace)} == true and {V(ZilleTreaty.VarThreat)} == \"missiles\"");
-        t.Line("Lib4Gas", Smolak, "\"Wehlen has signed a treaty, and Wehlen keeps its word. But I will tell this Alliance how it was signed. The King of Rizia sat across a table from me and promised " +
-            "to put Rumburgian nerve agent in Derdian missiles and drop them on Wraclawitz. Hundreds of thousands of people. Condemn that, if this building condemns anything.\"", new[] { "Reply" },
+        t.Line("Lib4Gas", Smolak, "\"Wehlen signed a treaty, and we keep our word. Still, this hall deserves to know what bought " +
+                                  "my signature. The King of Rizia sat right across from me and swore he would pack Rumburgian " +
+                                  "nerve agent into Derdian missiles and drop them on Wraclawitz. Hundreds of thousands of souls. " +
+                                  "If this building condemns anything on earth, condemn that.\"", new[] { "Reply" },
             condition: $"{V(ZilleTreaty.VarPeace)} == true and {V(ZilleTreaty.VarThreat)} == \"gas\"");
 
-        t.Line("Part1", Narr, "President Smolak took the podium with a map of Zille under his arm. Someone had drawn the ceasefire line on it in red pencil.", new[] { "Part2", "Part2B" },
+        t.Line("Part1", Narr, "President Smolak marched to the podium with a rolled map of Zille tucked under his arm, the ceasefire " +
+                              "line slashed across it in red pencil.", new[] { "Part2", "Part2B" },
             condition: And(Part, $"not ({BorderTreaty})"));
         // the Mave Nortus Treaty made the line a border before this session
-        t.Line("Part1B", Narr, "President Smolak took the podium with a map of Zille under his arm. Someone had drawn the new border on it in red pencil.", new[] { "Part2", "Part2B" },
+        t.Line("Part1B", Narr, "President Smolak marched to the podium with a rolled map of Zille tucked under his arm, the new " +
+                               "border slashed across it in red pencil.", new[] { "Part2", "Part2B" },
             condition: And(Part, BorderTreaty));
         // the King threatened Wraclawitz at the treaty table (ZilleTreaty): Smolak tells the Alliance before he asks for anything
         string missiles = $"{V(ZilleTreaty.VarThreat)} == \"missiles\"";
         string gas = $"{V(ZilleTreaty.VarThreat)} == \"gas\"";
         string noThreat = $"{V(ZilleTreaty.VarThreat)} ~= \"missiles\" and {V(ZilleTreaty.VarThreat)} ~= \"gas\"";
-        t.Line("PartThM", Smolak, "\"And this Alliance should know how the King of Rizia bargains. He sat across a table from me at Mave Nortus and promised to drop Derdian missiles on Wraclawitz.\"",
+        t.Line("PartThM", Smolak, "\"Oh, and you ought to know how His Majesty negotiates. Across a table at Mave Nortus, he looked " +
+                                  "me dead in the eye and promised to drop Derdian missiles on Wraclawitz.\"",
             new[] { "Part3", "Part3T" }, condition: missiles);
-        t.Line("PartThG", Smolak, "\"And this Alliance should know how the King of Rizia bargains. He sat across a table from me at Mave Nortus and promised to put Rumburgian nerve agent in Derdian missiles " +
-            "and drop them on Wraclawitz.\"", new[] { "Part3", "Part3T" }, condition: gas);
+        t.Line("PartThG", Smolak, "\"Oh, and you ought to know how His Majesty negotiates. Across a table at Mave Nortus, he promised " +
+                                  "to load Rumburgian nerve agent into Derdian missiles and rain them on Wraclawitz.\"", new[] { "Part3", "Part3T" }, condition: gas);
         t.Logic("PartDemand", new[] { "Part3", "Part3T" }, condition: noThreat);
-        t.Line("Part2", Smolak, "\"The King of Rizia sits in Zille city behind a line of trenches and calls it a homecoming. Everything on the other side of that line is Wehzek, and it will stay Wehzek.\"", new[] { "PartThM", "PartThG", "PartDemand" },
+        t.Line("Part2", Smolak, "\"His Majesty squats in Zille city behind a ditch full of rifles and calls it a glorious homecoming. " +
+                                "Well, everything beyond those trenches is Wehzek, and Wehzek it stays.\"", new[] { "PartThM", "PartThG", "PartDemand" },
             condition: $"not ({BorderTreaty})");
-        t.Line("Part2B", Smolak, "\"The King of Rizia sits in Zille city behind a border drawn with his tanks, and calls it a homecoming. Everything on the other side of it is Wehzek, and it will stay Wehzek.\"", new[] { "PartThM", "PartThG", "PartDemand" },
+        t.Line("Part2B", Smolak, "\"His Majesty squats in Zille city behind a border carved out by his tanks and calls it a glorious " +
+                                 "homecoming. Well, everything on the far side is Wehzek, and Wehzek it stays.\"", new[] { "PartThM", "PartThG", "PartDemand" },
             condition: BorderTreaty);
-        t.Line("Part3", Smolak, "\"Wehlen asks this Alliance to place observers on the line, and to declare that no border in South Merkopa has been changed by force. Not one.\"", new[] { "Reply" },
+        t.Line("Part3", Smolak, "\"Wehlen asks this Alliance to put observers on that line and state plainly that not a single " +
+                                "border in South Merkopa has been moved by force. Not one!\"", new[] { "Reply" },
             condition: $"{V(ZilleTreaty.VarPeace)} ~= true");
-        t.Line("Part3T", Smolak, "\"We have signed a treaty, he and I, and drawn a border through Zille. Wehlen asks this Alliance only to place observers on it, so that nobody moves it again by force. Including him.\"", new[] { "Reply" },
+        t.Line("Part3T", Smolak, "\"He and I signed a treaty and drew a border right across Zille. All Wehlen asks is for Alliance " +
+                                 "observers to sit on it, so nobody tries shoving it again at gunpoint. Especially him.\"", new[] { "Reply" },
             condition: $"{V(ZilleTreaty.VarPeace)} == true");
 
-        t.Line("Lost1", Narr, "President Smolak climbed to the podium to applause from the Wehzek benches. He let it run for a while before he raised his hand.", new[] { "Lost2", "Lost2C", "Lost2S" }, condition: Lost);
+        t.Line("Lost1", Narr, "The Wehzek benches erupted as President Smolak strolled to the podium. He basked in every clap " +
+                              "before finally raising a hand for quiet.", new[] { "Lost2", "Lost2C", "Lost2S" }, condition: Lost,
+            script: "PlaySoundEffect(\"AssemblyApplauseShouting\");");
         string paid = $"{V(VarTerms)} == \"paid\"";
         string unpaid = $"{V(VarTerms)} ~= \"paid\"";
         t.Line("Lost2", Smolak, "\"Dear fellow leaders! I once said I would have to drag King Romus to the bargaining table. In the end I had to drag him to the battlefield. But it was all worth it.\"", new[] { "LostThM", "LostThG", "LostDemand" },
@@ -249,34 +307,43 @@ internal static class LateT8
             condition: And(Ceasefire, $"not ({smolakCease})"));
         t.Line("Lost2S", Smolak, "\"Dear fellow leaders! I once said I would have to drag King Romus to the bargaining table. In the end I offered him peace, and he paid my price for it. Zille is Wehzek, and I think we can all agree it was worth it.\"", new[] { "LostThM", "LostThG", "LostDemand" },
             condition: And(Ceasefire, smolakCease));
-        t.Line("LostThM", Smolak, "\"And this Alliance should know how the King of Rizia bargains. He sat across a table from me in Wraclawitz and promised to drop Derdian missiles on my capital.\"",
+        t.Line("LostThM", Smolak, "\"Oh, and let this Alliance hear how His Majesty bargains. Sitting in my own Wraclawitz, across " +
+                                  "my table, he promised to drop Derdian missiles on my capital.\"",
             new[] { "Lost3", "Lost3Paid", "Lost3Rec" }, condition: missiles);
-        t.Line("LostThG", Smolak, "\"And this Alliance should know how the King of Rizia bargains. He sat across a table from me in Wraclawitz and promised to put Rumburgian nerve agent in Derdian missiles " +
-            "and drop them on my capital.\"", new[] { "Lost3", "Lost3Paid", "Lost3Rec" }, condition: gas);
+        t.Line("LostThG", Smolak, "\"Oh, and let this Alliance hear how His Majesty bargains. Sitting across my table in Wraclawitz, " +
+                                  "he promised to pack Rumburgian nerve agent into Derdian missiles and drop them on my capital.\"", new[] { "Lost3", "Lost3Paid", "Lost3Rec" }, condition: gas);
         t.Logic("LostDemand", new[] { "Lost3", "Lost3Paid", "Lost3Rec" }, condition: noThreat);
-        t.Line("Lost3", Smolak, "\"Wehlen asks this Alliance to confirm what our soldiers already have. Zille is Wehzek. And it asks that Rizia pay for the war it started.\"", new[] { "Reply" },
+        t.Line("Lost3", Smolak, "\"Wehlen asks this Alliance to stamp what our soldiers already proved: Zille is Wehzek. And Rizia " +
+                                "ought to pay the bill for the war it started.\"", new[] { "Reply" },
             condition: $"{unpaid} and {V(ZilleTreaty.VarKind)} ~= \"recognized\"");
         // the King paid Smolak's bill in Wraclawitz (the Turn 8 meeting, before this session)
-        t.Line("Lost3Rec", Smolak, "\"Wehlen asks this Alliance only to register what the King of Rizia has already signed in Wraclawitz. Zille is Wehzek, and Rizia says so in writing. I have the pen he used. I am thinking of having it framed.\"",
+        t.Line("Lost3Rec", Smolak, "\"Wehlen asks only that you file what King Romus already signed in Wraclawitz. Zille is Wehzek, " +
+                                   "with his royal flourish right at the bottom. I kept the pen he used. Might hang it over my " +
+                                   "desk.\"",
             new[] { "Reply" }, condition: $"{V(ZilleTreaty.VarKind)} == \"recognized\"");
-        t.Line("Lost3Paid", Smolak, "\"Wehlen asks this Alliance only to confirm what our soldiers already have. Zille is Wehzek. As for the bill, His Majesty has agreed to settle it, and I thank him for his promptness.\"",
+        t.Line("Lost3Paid", Smolak, "\"Wehlen asks only that you confirm what our soldiers already settled: Zille is Wehzek. As " +
+                                    "for the damages, His Majesty kindly agreed to pay up, and I do love a prompt customer.\"",
             new[] { "Reply" }, condition: $"{paid} and {V(ZilleTreaty.VarKind)} ~= \"recognized\"");
 
         // the King's reply
         t.Logic("Reply", new[] { "Rep1", "Rep2", "Rep3", "Rep4", "Rep5", "Rep5C", "Rep7", "Rep6" });
-        t.Choice("Rep1", "\"The lease expired. Wehlen kept Zille anyway. Rizia only came to collect what was ours.\"", new[] { "AfterReply" }, condition: And(NotLib, $"{V(ZilleTreaty.VarKind)} ~= \"recognized\""));
-        t.Choice("Rep2", "\"Every grave in Zille was dug by Wehlen's refusal to leave.\"", new[] { "AfterReply" }, condition: And(NotLib, $"not ({Lost})"));
-        t.Choice("Rep3", "\"Zille is Rizian, not Wehzek. The lease ran out, and Wehlen chose not to leave.\"", new[] { "AfterReply" }, condition: Lib);
-        t.Choice("Rep4", "\"Holding a territory for a time does not make it yours. Wehlen held Zille long enough to forget that.\"", new[] { "AfterReply" }, condition: Lib);
-        t.Choice("Rep5", "\"Rizia lost a battle. The lease is still expired, and it will be expired tomorrow.\"", new[] { "AfterReply" }, condition: And(Lost, $"not ({Ceasefire})", $"{V(ZilleTreaty.VarKind)} ~= \"recognized\""));
-        t.Choice("Rep5C", "\"Rizia stopped fighting because it chose to. The lease is still expired, and it will be expired tomorrow.\"", new[] { "AfterReply" }, condition: And(Lost, Ceasefire, $"{V(ZilleTreaty.VarKind)} ~= \"recognized\""));
-        t.Choice("Rep7", "\"I signed what Wraclawitz required. The lease is still expired, and it will be expired tomorrow.\"", new[] { "AfterReply" },
+        t.Choice("Rep1", "\"Your lease ran out and you stayed anyway. Rizia didn't invade; we came to collect our property.\"", new[] { "AfterReply" }, condition: And(NotLib, $"{V(ZilleTreaty.VarKind)} ~= \"recognized\""));
+        t.Choice("Rep2", "\"Every grave in Zille is on your head, Smolak. You chose not to leave.\"", new[] { "AfterReply" }, condition: And(NotLib, $"not ({Lost})"));
+        t.Choice("Rep3", "\"Zille was never yours to lose. The lease ran out, Wehlen stalled, and Rizia took back its own.\"", new[] { "AfterReply" }, condition: Lib);
+        t.Choice("Rep4", "\"Renting a house does not put your name on the deed. Wehlen squatted in Zille so long it forgot who " +
+                         "owned the land.\"", new[] { "AfterReply" }, condition: Lib);
+        t.Choice("Rep5", "\"We lost a fight, not our title. The lease is dead today, and it will still be dead tomorrow.\"", new[] { "AfterReply" }, condition: And(Lost, $"not ({Ceasefire})", $"{V(ZilleTreaty.VarKind)} ~= \"recognized\""));
+        t.Choice("Rep5C", "\"Rizia laid down its arms by its own choice, not on its knees. The lease is expired today, and it " +
+                          "stays expired tomorrow.\"", new[] { "AfterReply" }, condition: And(Lost, Ceasefire, $"{V(ZilleTreaty.VarKind)} ~= \"recognized\""));
+        t.Choice("Rep7", "\"I signed what Wraclawitz demanded. Even so, the lease is expired today, and it will stay expired tomorrow.\"", new[] { "AfterReply" },
             condition: And(Lost, $"{V(ZilleTreaty.VarKind)} == \"recognized\""));
-        t.Choice("Rep6", "\"Ask Lespia who planted the bomb in Smolak Square. This war was arranged long before I declared it.\"", new[] { "Rep6a" },
+        t.Choice("Rep6", "\"Ask Lespia who wired the bomb in Smolak Square. Someone bought this war long before I ever stepped " +
+                         "to that podium.\"", new[] { "Rep6a" },
             condition: "Variable[\"RiziaDLC.Zille_Discovered_LespianInvolvement\"] == true or Variable[\"RiziaDLC.Zille_Discovered_LespianInvolvement_Rusty\"] == true",
             script: Set(VarLespiaAccused, "true") + Add("RiziaDLC.Diplomacy_Lespia_NegotiatingPower", -2));
-        t.Line("Rep6a", Narr, "Across the hall, Prime Minister Alvarez examined his fingernails. The Lespian delegation did not applaud anything for the rest of the afternoon.", new[] { "AfterReply" });
-        t.Line("AfterReply", Laurento, "\"Whatever happens now, Your Majesty, they will vote on the war, not on the speech.\"", new[] { "Tally" });
+        t.Line("Rep6a", Narr, "Across the aisle, Prime Minister Alvarez suddenly found his fingernails fascinating. Not one Lespian " +
+                              "delegate clapped for anything the rest of the afternoon.", new[] { "AfterReply" });
+        t.Line("AfterReply", Laurento, "\"Good speech, Your Majesty. Just remember they vote on the war, not the rhetoric.\"", new[] { "Tally" });
 
         // the roll call
         // Hegel keeps Valgsland's name off the motion only if the King delivered what he promised him: Lespia out of the Meftiem.
@@ -307,8 +374,9 @@ internal static class LateT8
                         "AddConversant(\"Alma Saltana\"); AddConversant(\"Beatrice Livingston (R)\"); AddConversant(\"Emmerich Hegel (R)\"); " +
                         "AddConversant(\"Leon Malenyev (R)\"); ";
         t.Logic("Tally", new[] { "VoteIntro" }, script: hegel + lespia + rumburg + derdia + morella + pales + sordland + agnolia + sum + addAll);
-        t.Line("VoteIntro", Narr, "President Nines opened the floor. One by one, the delegations announced their votes on Wehlen's resolution.", new[] { "V_Smolak" });
-        t.Line("V_Smolak", Smolak, "\"Wehlen votes aye, obviously.\"", Roll("Hegel"));
+        t.Line("VoteIntro", Narr, "President Nines tapped his gavel and opened the floor. Down the rows, each delegation stood " +
+                                  "to call its vote on Wehlen's motion.", new[] { "V_Smolak" }, script: "PlaySoundEffect(\"GavelBang\");");
+        t.Line("V_Smolak", Smolak, "\"Aye from Wehlen. Shocking, I know.\"", Roll("Hegel"));
         Delegate(t, "Hegel", Hegel, new[] { "V_Malenyev_Aye" });
         Delegate(t, "Malenyev", "Leon Malenyev (R)", Roll("Azmal"), alwaysAye: true);
         Delegate(t, "Azmal", "Jorga Azmal", Roll("Alvarez"));
@@ -323,51 +391,65 @@ internal static class LateT8
 
         string removeAll = addAll.Replace("AddConversant", "RemoveConversant") + "RemoveConversant(\"Wiktor Smolak (R)\"); ";
         string passed = $"{V(VarVote)} > 0";
-        t.Line("Count", Narr, "The tally board above the stage clicked over, row by row. The hall went quiet before the last number turned.", new[] { "Pass", "Fail" });
-        t.Line("Pass", Nines, "\"The resolution is adopted.\"", new[] { "PassOn", "PassLib", "PassLibT", "PassPart", "PassPartB", "PassLost", "PassLostPaid" }, condition: passed, script: Set(VarANResult, "\"passed\""));
-        t.Line("Fail", Nines, "\"The resolution is not adopted.\"", new[] { "FailOn", "FailLib", "FailPart", "FailLost", "FailLostPaid" }, condition: $"not ({passed})", script: Set(VarANResult, "\"failed\""));
+        t.Line("Count", Narr, "Above the stage, the tally board clacked down the columns. Before the last number flipped, the " +
+                              "whole hall went dead quiet.", new[] { "Pass", "Fail" });
+        t.Line("Pass", Nines, "\"The resolution carries.\"", new[] { "PassOn", "PassLib", "PassLibT", "PassPart", "PassPartB", "PassLost", "PassLostPaid" }, condition: passed, script: Set(VarANResult, "\"passed\"") + "PlaySoundEffect(\"VoteRoar\");");
+        t.Line("Fail", Nines, "\"The resolution fails to carry.\"", new[] { "FailOn", "FailLib", "FailPart", "FailLost", "FailLostPaid" }, condition: $"not ({passed})", script: Set(VarANResult, "\"failed\"") + "PlaySoundEffect(\"VoteRoarNeutral\");");
 
         string weakSanctions = "Variable[\"RiziaDLC.Situation_Diplomacy_ANSanctions_Weak\"] = Variable[\"RiziaDLC.Situation_Diplomacy_ANSanctions_Weak\"] == true or Variable[\"RiziaDLC.Situation_Diplomacy_ANSanctions_Heavy\"] ~= true; ";
 
         // ongoing: a ceasefire call
-        t.Line("PassOn", Nines, "\"The Alliance of Nations calls on Rizia and Wehlen to cease fire at once, on the present line of contact, under the supervision of Alliance observers.\"",
+        t.Line("PassOn", Nines, "\"The Alliance of Nations calls upon Rizia and Wehlen to cease fire at once along the current " +
+                                "line of contact, overseen by Alliance observers.\"",
             new[] { "PassOnHub" }, condition: Ongoing);
         t.Logic("PassOnHub", new[] { "AcceptCease", "Defy" });
-        t.Choice("AcceptCease", "\"Rizia will honor the Alliance's call. Tell the generals to hold their fire.\"", new[] { "AcceptCease2" },
+        t.Choice("AcceptCease", "\"We will respect the Alliance's ruling. Wire the front and tell the generals to hold fire.\"", new[] { "AcceptCease2" },
             script: Set(WarFlow.VarCeasefire, "true"));
-        t.Line("AcceptCease2", Laurento, "\"A wise choice, Your Majesty. And for once, the newspapers will agree with me.\"", new[] { "Close" });
-        t.Choice("Defy", "\"Rizia will finish what it started.\"", new[] { "Defy2" }, cost: "-1 Budget Per Turn",
+        t.Line("AcceptCease2", Laurento, "\"Prudent, Your Majesty. And marvel of marvels, tomorrow's papers might even agree with " +
+                                         "me.\"", new[] { "Close" });
+        t.Choice("Defy", "\"Let them vote. We finish what we started.\"", new[] { "Defy2" }, cost: "-1 Budget Per Turn",
             script: weakSanctions + Add("RiziaDLC.Budget_Modifier_ANSanctions", -1) + Add(VarANZille, -1) + Add("RiziaDLC.Diplomacy_Valgsland_NegotiatingPower", -1));
-        t.Line("Defy2", Laurento, "\"Then the Alliance will make us pay for every week of it. The finance ministers in this room have already started counting.\"", new[] { "Close" });
-        t.Line("FailOn", Smolak, "\"Then Wehlen will defend itself, as it always has. Without anyone's help.\"", new[] { "Close" }, condition: Ongoing);
+        t.Line("Defy2", Laurento, "\"Then they will bill us for every single week of it, Your Majesty. Half the finance ministers " +
+                                  "in this hall are already doing the sums.\"", new[] { "Close" });
+        t.Line("FailOn", Smolak, "\"Fine! Wehlen will defend itself the way it always has: with nobody's help at all.\"", new[] { "Close" }, condition: Ongoing);
 
         // liberated: condemnation or silence
-        t.Line("PassLib", Nines, "\"The Alliance condemns the use of force in Zille and calls on Rizia to restore the previous administration pending a settlement.\"",
+        t.Line("PassLib", Nines, "\"This Alliance formally condemns Rizia's use of force in Zille and calls for the prior administration " +
+                                 "to be restored pending a settlement.\"",
             new[] { "PassLib2" }, condition: And(Lib, $"{V(ZilleTreaty.VarPeace)} ~= true"), script: weakSanctions + Add("RiziaDLC.Budget_Modifier_ANSanctions", -1) + Add(VarANZille, -1));
-        t.Line("PassLibT", Nines, "\"The Alliance condemns the use of force in Zille, and takes note of the treaty signed on the Kreleck ferry.\"",
+        t.Line("PassLibT", Nines, "\"This Alliance formally condemns the use of force in Zille, while taking note of the treaty " +
+                                  "signed aboard the Kreleck ferry.\"",
             new[] { "PassLib2" }, condition: And(Lib, $"{V(ZilleTreaty.VarPeace)} == true"), script: weakSanctions + Add("RiziaDLC.Budget_Modifier_ANSanctions", -1) + Add(VarANZille, -1));
-        t.Line("PassLib2", Laurento, "\"A resolution with no army behind it, Your Majesty. Nobody will come for Zille. But it will follow us into every room for years, and it will cost us in trade.\"", new[] { "Close" });
-        t.Line("FailLib", Nines, "\"The Alliance of Nations takes note of the situation in the Zille region.\"", new[] { "FailLib2" }, condition: Lib,
+        t.Line("PassLib2", Laurento, "\"Paper without bayonets, Your Majesty. No one is marching into Zille over this. Still, " +
+                                     "it will trail us into every foreign office for years, and our merchants will feel it.\"", new[] { "Close" });
+        t.Line("FailLib", Nines, "\"The Alliance of Nations formally takes note of events in the Zille region.\"", new[] { "FailLib2" }, condition: Lib,
             script: Set("RiziaDLC.Situation_Diplomacy_AN_ThreatMitigationProtocol", "false"));
-        t.Line("FailLib2", Laurento, "\"Takes note. In this building, Your Majesty, that is what recognition sounds like.\"", new[] { "Close" });
+        t.Line("FailLib2", Laurento, "\"'Takes note.' In this building, Your Majesty, that is diplomatic code for 'keep it.'\"", new[] { "Close" });
 
         // divided: observers on the line
-        t.Line("PassPart", Nines, "\"Alliance observers will be deployed along the ceasefire line in the Zille region. No change of borders by force will be recognized by this Alliance.\"",
+        t.Line("PassPart", Nines, "\"Alliance observers shall deploy along the Zille ceasefire line. For the record, this body " +
+                                  "recognizes no border altered by force.\"",
             new[] { "PassPart2" }, condition: And(Part, $"{V(ZilleTreaty.VarKind)} ~= \"border\""));
-        t.Line("PassPartB", Nines, "\"Alliance observers will be deployed along the border in the Zille region. No change of borders by force will be recognized by this Alliance.\"",
+        t.Line("PassPartB", Nines, "\"Alliance observers shall deploy along the Zille border. For the record, this body recognizes " +
+                                   "no border altered by force.\"",
             new[] { "PassPart2" }, condition: And(Part, $"{V(ZilleTreaty.VarKind)} == \"border\""));
-        t.Line("PassPart2", Laurento, "\"Observers on the line, and Zille city on our side of it. We can live with that, Your Majesty. Smolak will have to.\"", new[] { "Close" });
+        t.Line("PassPart2", Laurento, "\"Observers on the line, and Zille city firmly on our side of it. We can live with that, " +
+                                      "Your Majesty. Smolak will simply have to stomach it.\"", new[] { "Close" });
         t.Line("FailPart", Laurento, "\"No observers, then. The line is ours to guard, and his to probe. I would not cut the garrison in Zille city just yet.\"", new[] { "Close" }, condition: Part);
 
         // lost: reparations
-        t.Line("PassLost", Nines, "\"The Alliance affirms Wehlen's administration of Zille and directs financial measures against Rizia until compensation is agreed.\"",
+        t.Line("PassLost", Nines, "\"This Alliance affirms Wehlen's administration of Zille and imposes financial penalties on " +
+                                  "Rizia until compensation is settled.\"",
             new[] { "PassLost2" }, condition: And(Lost, unpaid), script: weakSanctions + Add("RiziaDLC.Budget_Modifier_ANSanctions", -2) + Add(VarANZille, -2));
-        t.Line("PassLost2", Smolak, "\"Thank you, thank you. Wehlen is a forgiving nation. It will accept payment in installments.\"", new[] { "Close" });
-        t.Line("FailLost", Smolak, "\"No? Then Wehlen will collect on its own. It has had practice.\"", new[] { "Close" }, condition: And(Lost, unpaid));
-        t.Line("PassLostPaid", Nines, "\"The Alliance of Nations affirms the administration of the Zille region by the Republic of Wehlen.\"", new[] { "PassLostPaid2" },
+        t.Line("PassLost2", Smolak, "\"Thank you, friends, thank you! Wehlen has a big heart. We will even let His Majesty pay " +
+                                    "in installments.\"", new[] { "Close" });
+        t.Line("FailLost", Smolak, "\"No? Suit yourselves. Wehlen knows how to collect its own debts.\"", new[] { "Close" }, condition: And(Lost, unpaid));
+        t.Line("PassLostPaid", Nines, "\"The Alliance of Nations hereby affirms the Republic of Wehlen's administration of the " +
+                                      "Zille region.\"", new[] { "PassLostPaid2" },
             condition: And(Lost, paid));
-        t.Line("PassLostPaid2", Laurento, "\"We paid Smolak in Wraclawitz, Your Majesty, and he has spent it on this. At least the Alliance did not send a bill of its own.\"", new[] { "Close" });
-        t.Line("FailLostPaid", Smolak, "\"No? No matter. Wehlen has already been paid.\"", new[] { "Close" }, condition: And(Lost, paid));
+        t.Line("PassLostPaid2", Laurento, "\"We paid Smolak off in Wraclawitz, Your Majesty, and he turned it into a victory lap. " +
+                                          "Small mercy, at least the Alliance didn't send a bill of its own.\"", new[] { "Close" });
+        t.Line("FailLostPaid", Smolak, "\"No? Ah, who cares. Wehlen's check already cleared.\"", new[] { "Close" }, condition: And(Lost, paid));
 
         t.Logic("Close", new[] { "#6" }, script: removeAll);
         t.Register();
@@ -409,25 +491,34 @@ internal static class LateT8
         Vanilla.AppendScript(Sanctions, 241, zilleShare);
 
         var t = new Talk(Sanctions, "ZilleWar.Late.Sanctions.");
-        t.Line("Smolak1", Narr, "Before the Chancellor could reach the podium, President Smolak rose from the Wehzek bench and asked to be heard first. Hegel yielded the floor with a small, satisfied nod.",
+        t.Line("Smolak1", Narr, "Before Hegel could even reach the steps, President Smolak popped up from the Wehzek bench to " +
+                                "claim first word. The Chancellor gave a thin, pleased nod and stepped aside.",
             new[] { "Smolak2On", "Smolak2Lib", "Smolak2Part", "Smolak2Lost" }, condition: War, script: "AddConversant(\"Wiktor Smolak (R)\");", hooks: Talk.From(269));
-        t.Line("Smolak2On", Smolak, "\"Guilty of invading a peaceful province. Guilty of shelling a city full of people who never asked to be liberated. I second every word the Chancellor is about to say.\"",
+        t.Line("Smolak2On", Smolak, "\"Guilty of invading a quiet province. Guilty of shelling a city full of folks who never " +
+                                    "begged to be 'liberated.' Whatever the Chancellor says next, I second every word.\"",
             new[] { "Smolak3", "Smolak3Skip" }, condition: Ongoing);
-        t.Line("Smolak2Lib", Smolak, "\"Guilty of occupation. Guilty of driving Wehzek families out of homes they lived in for twenty-five years. I second every word the Chancellor is about to say.\"",
+        t.Line("Smolak2Lib", Smolak, "\"Guilty of raw occupation. Guilty of kicking Wehzek families out of homes they lived in " +
+                                     "for twenty-five years. Whatever the Chancellor says next, I second every word.\"",
             new[] { "Smolak3", "Smolak3Skip" }, condition: Lib);
-        t.Line("Smolak2Part", Smolak, "\"Guilty of starting a war it could not finish, and of sitting in Zille city as if it had. I second every word the Chancellor is about to say.\"",
+        t.Line("Smolak2Part", Smolak, "\"Guilty of picking a fight it couldn't finish, then strutting around Zille city as if " +
+                                      "it had. Whatever the Chancellor says next, I second every word.\"",
             new[] { "Smolak3", "Smolak3Skip" }, condition: Part);
-        t.Line("Smolak2Lost", Smolak, "\"Guilty of starting a war and losing it, which in my country is the worse crime. I second every word the Chancellor is about to say.\"",
+        t.Line("Smolak2Lost", Smolak, "\"Guilty of picking a war and getting beaten, which back home is the far bigger sin. Whatever " +
+                                      "the Chancellor says next, I second every word.\"",
             new[] { "Smolak3", "Smolak3Skip" }, condition: Lost);
-        t.Line("Smolak3", Smolak, "\"And if Rizian money paid Bludish terrorists to burn my ports, let the record show that too.\"", new[] { "Smolak4" },
+        t.Line("Smolak3", Smolak, "\"Oh, and if Rizian coin paid Bludish terrorists to torch my ports, make sure the clerk writes " +
+                                  "that down too.\"", new[] { "Smolak4" },
             condition: "(Variable[\"ZilleWar.Lever_BffRaids\"] or 0) > 0 or Variable[\"RiziaDLC.Resources_Military_RumburgianBFFMercenaries\"] == true");
         t.Logic("Smolak4", new[] { "#111" }, script: "RemoveConversant(\"Wiktor Smolak (R)\");");
         // the Smolak3 line is optional; when it does not apply, go straight on
         t.Logic("Smolak3Skip", new[] { "Smolak4" }, condition: "not ((Variable[\"ZilleWar.Lever_BffRaids\"] or 0) > 0 or Variable[\"RiziaDLC.Resources_Military_RumburgianBFFMercenaries\"] == true)");
 
-        t.Line("HegelWar", Hegel, "\"Rizia did not wait for a vote, or a treaty, or this Alliance. It sent its army into Zille, in the name of a lease that expired on paper while the people who live there were never asked.\"",
+        t.Line("HegelWar", Hegel, "\"Rizia waited for no ballot, no treaty, and certainly not for this Alliance. It marched an " +
+                                  "army into Zille waving a piece of expired paper, never once asking the people who actually " +
+                                  "live there. That was no liberation. It was a robbery with a brass band.\"",
             new[] { "#12", "#13" }, condition: War, hooks: Talk.From(11));
-        t.Line("HegelFleet", Hegel, "\"The Democratic Republic of Valgsland will not watch a monarchy redraw borders by force. Our fleet in the Antacean has been placed on alert.\"",
+        t.Line("HegelFleet", Hegel, "\"The Democratic Republic of Valgsland will not sit back while a crown carves up borders " +
+                                    "at gunpoint. Our fleet in the Antacean is now on alert.\"",
             new[] { "#26" }, condition: And(War, $"not ({Lost})", $"not ({SupplyWar.LuaHegelServed})", $"not ({yielded}) or {V(ZilleTreaty.VarThreat)} == \"gas\""),
             hooks: Talk.From(132, 13));   // after the Su Omina accusation, or straight on when there is none
         t.Register();
@@ -439,9 +530,9 @@ internal static class LateT8
     {
         var t = new Talk(Heljiland, "ZilleWar.Late.Heljiland.");
         // after Van Hoorten's "Would you not defend it?" ([26]); Laurento's line replaces vanilla [31] "He has a point."
-        t.Line("Mirror", Narr, "He did not need to say the name of Zille. Half the hall turned to look at me anyway.", new[] { "Laurento" },
+        t.Line("Mirror", Narr, "He never once spoke Zille's name. Half the hall still swiveled toward my bench.", new[] { "Laurento" },
             condition: War, hooks: Talk.From(26));
-        t.Line("Laurento", Laurento, "\"He has a point. And so do we. That is exactly why nobody here will say it aloud.\"", new[] { "#33", "#32", "#34", "#83" });
+        t.Line("Laurento", Laurento, "\"He isn't wrong, and neither are we. Which is precisely why nobody here dares admit it.\"", new[] { "#33", "#32", "#34", "#83" });
         Vanilla.Require(Heljiland, 31, Peace);
         Vanilla.AppendScript(Heljiland, 56, $"if {War} then {V(VarAgnolia)} = true end");
         t.Register();
@@ -456,11 +547,12 @@ internal static class LateT8
         // investigation half: lines that expect the investigation to win Zille back by treaty (the rest of the first half,
         // including the intelligence-sharing path, is AuditT8's)
         Swap(t, Brief, "Intel1101", 1101, new[] { 1085 }, "Lucita Azaro", S.All(
-            "\"If we publish it, the world learns who really lit the fuse, and President Smolak loses his martyrdom.\""), new[] { "#1102" });
+            "\"Put it in the papers, Your Majesty. Once the world sees who really lit the fuse, Smolak's martyr act collapses " +
+            "overnight.\""), new[] { "#1102" });
         foreach ((string name, int entry, int parent) in new[] { ("Intel1112", 1112, 1095), ("Intel1113", 1113, 1098) })
         {
             Swap(t, Brief, name, entry, new[] { parent }, "Titus Gordion", S.All(
-                "\"Proving Rizia's innocence will take the sting out of every speech Smolak gives in Konstantium.\""), new[] { "#1114" });
+                "\"Clearing Rizia's name pulls the teeth right out of every speech Smolak plans to give in Konstantium.\""), new[] { "#1114" });
         }
 
         // the Zille half: the peacetime contingency plan becomes a war brief, then the vanilla farewells
@@ -469,88 +561,117 @@ internal static class LateT8
         string[] afterFront = { "Bastards", "Buried", "Evidence", "Consulate", "State" };
         FrontReport(t, afterFront);
 
-        t.Line("Bastards", "Lucita Azaro", "\"A year ago you sat in that chair and told me to bomb the bastards. I thought you were joking, Your Majesty.\"",
+        t.Line("Bastards", "Lucita Azaro", "\"A year ago you leaned back in that chair and told me to bomb the bastards. I honestly " +
+                                           "thought you were joking, Your Majesty.\"",
             new[] { "BastardsR1", "BastardsR2" }, condition: And(CouncilLucita, Ongoing));
-        t.Choice("BastardsR1", "\"I never joke about artillery.\"", new[] { "BastardsR3" });
-        t.Choice("BastardsR2", "\"So did I, for a while.\"", new[] { "BastardsR3" });
+        t.Choice("BastardsR1", "\"Artillery is never a joke, Lucita.\"", new[] { "BastardsR3" });
+        t.Choice("BastardsR2", "\"Honestly, so did I at first.\"", new[] { "BastardsR3" });
         t.Logic("BastardsR3", new[] { "Buried", "Evidence", "Consulate", "State" });
 
         // the Lespia evidence, if found and not yet published
         string found = "Variable[\"RiziaDLC.Zille_Discovered_LespianInvolvement\"] == true and Variable[\"RiziaDLC.Zille_Publicized_LespianInvolvement\"] ~= true";
         // the consulate files the King had burned during the war (SupplyVoices "Bury"): the truth comes back by another road
         t.Logic("Buried", new[] { "Bur_L", "Bur_Ta", "Bur_Ti" }, condition: And(found, "Variable[\"ZilleWar.Ramiro_Choice\"] == \"bury\""));
-        Councilor(t, "Bur", "\"Your Majesty had the consulate files burned in Zille. The name did not burn with them. Our own investigation has reached Héctor Ramiro by another road, and this time the evidence is ours, not Smolak's.\"",
+        Councilor(t, "Bur", "\"You ordered the consulate files burned in Zille, Your Majesty, yet the name never burned with them. " +
+                            "Our own investigators traced Héctor Ramiro by another trail, and this time the proof is ours, not " +
+                            "Smolak's.\"",
             new[] { "Evidence" });
         t.Logic("Evidence", new[] { "Ev_L", "Ev_Ta", "Ev_Ti" }, condition: found);
         // the case for publishing has been made already (the investigation half, or the consulate files): this asks for the decision
-        Councilor(t, "Ev", "\"That leaves the Lespian evidence, Your Majesty. Whatever we decide, it should be decided today. Do we publish it, or keep it in the safe?\"",
+        Councilor(t, "Ev", "\"Which brings us to the Lespian file, Your Majesty. We cannot sit on it past today. Do we hand it " +
+                           "to the press, or lock it in the safe?\"",
             new[] { "EvPublish", "EvKeep", "EvLater" },
-            taddeus: "\"That leaves the Lespian evidence, Lieutenant. Whatever we decide, it should be decided today. Do we publish it, or keep it in the safe?\"",
-            titus: "\"That leaves the Lespian evidence, sir. Whatever we decide, it should be decided today. Do we publish it, or keep it in the safe?\"");
-        t.Choice("EvPublish", "\"Publish it. The world should know who lit the fuse in Smolak Square.\"", new[] { "EvPublish2" },
+            taddeus: "\"One last thing, Lieutenant: the Lespian evidence. No more stalling on it today. Do we put it in the newspapers, " +
+                     "or keep it locked in the safe?\"",
+            titus: "\"That still leaves the Lespian evidence, sir. We need a clear order before the day is out. Do we release " +
+                   "it, or keep it under lock and key?\"");
+        t.Choice("EvPublish", "\"Release it to the press. Let everyone see who planted that bomb in Smolak Square.\"", new[] { "EvPublish2" },
             script: Set("RiziaDLC.Zille_Publicized_LespianInvolvement", "true") + Add("RiziaDLC.Diplomacy_Lespia_NegotiatingPower", -2) +
                     $"if {Ongoing} and (Variable[\"ZilleWar.Lever_Lespia\"] or 0) > 0 and (Variable[\"{ZilleCampaign.VarStrength}\"] or 8) < 10 then " +
                     $"Variable[\"{ZilleCampaign.VarStrength}\"] = (Variable[\"{ZilleCampaign.VarStrength}\"] or 8) + 1 end; ");
-        t.Line("EvPublish2", Narr, "It would be in every newspaper in Merkopa by the morning. Somewhere in Perla, I imagined, a telephone was already ringing.", new[] { "Consulate", "State" });
-        t.Choice("EvKeep", "\"Keep it in the safe. Alvarez kept his side of the strait. I can keep a secret, for a price.\"", new[] { "Consulate", "State" },
+        t.Line("EvPublish2", Narr, "Every morning paper across Merkopa would carry it by dawn. Somewhere in Perla, I pictured " +
+                                   "a telephone already ringing off its hook.", new[] { "Consulate", "State" });
+        t.Choice("EvKeep", "\"Lock it away. Alvarez held up his end in the strait, and I know what a good secret is worth.\"", new[] { "Consulate", "State" },
             condition: "(Variable[\"ZilleWar.Lever_Lespia\"] or 0) > 0 and Variable[\"ZilleWar.Lespia_Withdrawn\"] ~= true and " +
                        "Variable[\"ZilleWar.Lespia_StraitThin\"] ~= true and " +
                        $"Variable[\"{SupplyWar.VarLespiaGrievance}\"] ~= true and Variable[\"RiziaDLC.MITZ_ScrewedOverLespia\"] ~= true");
-        t.Choice("EvLater", "\"Not yet. We keep it until we need it.\"", new[] { "Consulate", "State" });
+        t.Choice("EvLater", "\"Not yet. Save that card for when it counts.\"", new[] { "Consulate", "State" });
 
         // Héctor Ramiro, in a consulate inside a city we hold
         // (the supply-war module may already have searched the consulate during the war: ZilleWar.Ramiro_Found)
         string ramiro = And("Variable[\"RiziaDLC.Zille_Discovered_LespianInvolvement\"] == true or Variable[\"RiziaDLC.Zille_Discovered_LespianInvolvement_Rusty\"] == true",
             WarFlags.L(WarFlags.ZilleCityHeld), "Variable[\"ZilleWar.Ramiro_Found\"] ~= true");
         t.Logic("Consulate", new[] { "Cons_L", "Cons_Ta", "Cons_Ti" }, condition: ramiro);
-        Councilor(t, "Cons", "\"One more thing. The Lespian consulate on the harbor front in Zille city. Lespia kept it open after the city fell, and Héctor Ramiro never left. Our men have watched the door ever since. Now that we know his name, he has started burning paper in the fireplace, by the smell of it.\"",
+        Councilor(t, "Cons", "\"One last thing. The Lespian consulate down on Zille city's harbor front: they never shut the doors " +
+                             "after the city fell, and Héctor Ramiro never left the building. Our men have watched the steps since. " +
+                             "Oddly enough, the day we put a name to him, his fireplace started smoking. Paper, by the smell of " +
+                             "it.\"",
             new[] { "ConsStorm", "ConsFree", "ConsSeal" },
-            titus: "\"One more thing, sir. The Lespian consulate on the harbor front in Zille city. Lespia kept it open after the city fell, and Héctor Ramiro never left. The Golden Guard has watched the door ever since. Now he has started burning paper in the fireplace, by the smell of it.\"");
-        t.Choice("ConsStorm", "\"Storm it. Immunity ends where the bombs began.\"", new[] { "ConsStorm2" },
+            titus: "\"One more matter, sir. Lespia's consulate on Zille city's harbor front stayed open after the city fell, and " +
+                   "Héctor Ramiro never walked out. The Golden Guard has kept eyes on the door ever since. Now his fireplace is " +
+                   "going nonstop, and the men on watch say it smells of burning paper.\"");
+        t.Choice("ConsStorm", "\"Break the door down. Bombers get no diplomatic shield.\"", new[] { "ConsStorm2" },
             script: Set(VarRamiro, "\"seized\"") + Add("RiziaDLC.Diplomacy_Lespia_NegotiatingPower", -3) + Add("RiziaDLC.LeaningValue_Democratic", -1));
-        t.Line("ConsStorm2", Narr, "By nightfall, Ramiro was in a cell in Porte Drazon and his safe was on my desk, its door blown off its hinges. Lespia recalled its ambassador before breakfast.", new[] { "State" });
-        t.Choice("ConsFree", "\"Let him sail home. Alvarez will know exactly who let him go.\"", new[] { "ConsFree2" },
+        t.Line("ConsStorm2", Narr, "By sundown, Ramiro was in a Porte Drazon cell and his safe sat on my desk, its steel door " +
+                                   "blown off the hinges. Lespia recalled its ambassador before my breakfast went cold.", new[] { "State" });
+        t.Choice("ConsFree", "\"Let him sail home. Alvarez will know whose mercy put him aboard.\"", new[] { "ConsFree2" },
             script: Set(VarRamiro, "\"released\"") + Add("RiziaDLC.Diplomacy_Lespia_NegotiatingPower", 2));
-        t.Line("ConsFree2", Narr, "Ramiro left Zille on a Lespian freighter two days later, waving from the rail to the soldiers on the quay. Prime Minister Alvarez sent a case of wine. There was no card.", new[] { "State" });
-        t.Choice("ConsSeal", "\"Seal the building and let him sit there.\"", new[] { "State" }, script: Set(VarRamiro, "\"sealed\""));
+        t.Line("ConsFree2", Narr, "Two days later, Ramiro stood at the rail of a Lespian freighter pulling out of Zille, giving " +
+                                  "our soldiers on the quay a cheerful little wave. Prime Minister Alvarez sent over a case of " +
+                                  "wine. No card.", new[] { "State" });
+        t.Choice("ConsSeal", "\"Cordon the place off. Let him sweat inside.\"", new[] { "State" }, script: Set(VarRamiro, "\"sealed\""));
 
         // the state of the war: one decision each
         t.Logic("State", new[] { "OnPartisans_L", "OnPartisans_Ta", "OnPartisans_Ti", "LibOcc_L", "LibOcc_Ta", "LibOcc_Ti", "PartLine_L", "PartLine_Ta", "PartLine_Ti", "PartLineB_L", "PartLineB_Ta", "PartLineB_Ti", "LostRef_L", "LostRef_Ta", "LostRef_Ti", "LostRefH_L", "LostRefH_Ta", "LostRefH_Ti", "LostRefN_L", "LostRefN_Ta", "LostRefN_Ti", "LostRefHN_L", "LostRefHN_Ta", "LostRefHN_Ti" });
 
-        Councilor(t, "OnPartisans", "\"Su Omina's cells behind the Wehzek lines are asking for rifles and money. They know every goat track in those hills. Their methods are extreme, and Wehlen will call every one of them a war crime at the Alliance.\"",
+        Councilor(t, "OnPartisans", "\"Su Omina's cells behind Wehzek lines want rifles and funds. Give them this much: they know " +
+                                    "every goat track in those hills. Still, they fight ugly, and Wehlen will cry war crime at " +
+                                    "the Alliance over every ambush they run.\"",
             new[] { "OnArm", "OnNoArm" }, condition: Ongoing);
-        t.Choice("OnArm", "\"Arm them. They know the ground better than our generals do.\"", new[] { "Gold" }, cost: "-1 Budget",
+        t.Choice("OnArm", "\"Send the rifles. They know those hills better than our generals do.\"", new[] { "Gold" }, cost: "-1 Budget",
             script: Add("RiziaDLC.Resources_Budget", -1) + Talk.Weaken(1));
-        t.Choice("OnNoArm", "\"No. This war is fought by soldiers.\"", new[] { "Gold" });
+        t.Choice("OnNoArm", "\"No. We fight this war in uniform.\"", new[] { "Gold" });
 
-        Councilor(t, "LibOcc", "\"The army has governed Zille since the war under emergency decrees. The generals want to keep martial law until the last Wehzek rifle is handed in. Laurento wants an amnesty, so the Wehzek families who stayed can stop sleeping in their clothes.\"",
+        Councilor(t, "LibOcc", "\"The army has been running Zille on emergency decrees since the guns stopped. The generals want " +
+                               "martial law kept tight until the last Wehzek rifle is turned in. Laurento wants an amnesty, so " +
+                               "the Wehzek families who stayed can stop sleeping in their clothes.\"",
             new[] { "LibMartial", "LibAmnesty", "LibGenerals" }, condition: Lib);
-        t.Choice("LibMartial", "\"Martial law stays, until the last Wehzek rifle is handed in.\"", new[] { "Gold" },
+        t.Choice("LibMartial", "\"Keep martial law on them until every last Wehzek rifle is turned in.\"", new[] { "Gold" },
             script: Set(VarOccupation, "\"martial\"") + Add("RiziaDLC.LeaningValue_Democratic", -1), cost: "-1 Global Perception for 3 Turns");
-        t.Choice("LibAmnesty", "\"An amnesty for every conscript who lays down his arms. We are not here to punish Zille.\"", new[] { "Gold" },
+        t.Choice("LibAmnesty", "\"Give amnesty to any conscript who drops his rifle. We came to reclaim Zille, not break it.\"", new[] { "Gold" },
             script: Set(VarOccupation, "\"amnesty\"") + Add("RiziaDLC.LeaningValue_Democratic", 1), cost: "+1 Global Perception for 3 Turns");
-        t.Choice("LibGenerals", "\"Leave it to the generals for now.\"", new[] { "Gold" }, script: Set(VarOccupation, "\"generals\""));
+        t.Choice("LibGenerals", "\"I won't second-guess the generals yet.\"", new[] { "Gold" }, script: Set(VarOccupation, "\"generals\""));
 
-        Councilor(t, "PartLine", "\"The line holds. The Wehzeks still probe it most nights. With money for concrete and wire, the engineers can make Zille city very expensive to take back.\"",
+        Councilor(t, "PartLine", "\"The line is holding, though Wehzek patrols still feel it out most nights. Give the engineers " +
+                                 "money for concrete and wire, and anyone trying to retake Zille city will pay for it in blood.\"",
             new[] { "PartFortify", "PartObservers" }, condition: And(Part, $"not ({BorderTreaty})"));
         // the Mave Nortus Treaty made the line a border
-        Councilor(t, "PartLineB", "\"The new border holds. The Wehzeks keep to their side of it, mostly. With money for concrete and wire, the engineers can make sure it stays that way.\"",
+        Councilor(t, "PartLineB", "\"The new border is holding, and the Wehzeks stay on their side, most nights anyway. Fund concrete " +
+                                  "and wire, and our engineers will see that they keep their manners.\"",
             new[] { "PartFortify", "PartObservers" }, condition: And(Part, BorderTreaty));
         t.Choice("PartFortify", "\"Fortify the line.\"", new[] { "Gold" }, cost: "-1 Budget", script: Add("RiziaDLC.Resources_Budget", -1));
-        t.Choice("PartObservers", "\"Let the Alliance's observers do the watching. We have spent enough.\"", new[] { "Gold" });
+        t.Choice("PartObservers", "\"Let the Alliance observers earn their keep. We have spent enough there.\"", new[] { "Gold" });
 
-        Councilor(t, "LostRef", "\"Refugees from Zille are still crossing at Mave Nortus, a few dozen every night. Families who cheered our army when it came, and who will not wait for Smolak's police to remember their faces.\"",
+        Councilor(t, "LostRef", "\"A few dozen refugees from Zille still turn up at Mave Nortus every night. Families who cheered " +
+                                "when our troops marched in, and aren't staying put to see how long Smolak's police remember a " +
+                                "face.\"",
             new[] { "LostCamps", "LostClose" }, condition: And(Lost, MaveOurs, EverTaken));
-        Councilor(t, "LostRefH", "\"Refugees from Zille are still slipping across the armistice line, a few dozen every night, through Wehzek-held Mave Nortus. Families who cheered our army when it came, and who will not wait for Smolak's police to remember their faces.\"",
+        Councilor(t, "LostRefH", "\"A few dozen refugees from Zille still slip across the armistice line every night, sneaking " +
+                                 "through Wehzek-held Mave Nortus. Families who cheered our army when it arrived, and won't wait " +
+                                 "around for Smolak's police to remember a face.\"",
             new[] { "LostCamps", "LostClose" }, condition: And(Lost, MaveHeld, EverTaken));
         // no Zille city was ever taken: the families fled for the flag they showed, not for an army they cheered
-        Councilor(t, "LostRefN", "\"Refugees from Zille are still crossing at Mave Nortus, a few dozen every night. Families who hung out our flag when the war began, and who will not wait for Smolak's police to remember their faces.\"",
+        Councilor(t, "LostRefN", "\"A few dozen refugees from Zille still straggle across at Mave Nortus every night. Families " +
+                                 "who put out our flag when the war began, and aren't staying to see how long Smolak's police " +
+                                 "remember a face.\"",
             new[] { "LostCamps", "LostClose" }, condition: And(Lost, MaveOurs, $"not ({EverTaken})"));
-        Councilor(t, "LostRefHN", "\"Refugees from Zille are still slipping across the armistice line, a few dozen every night, through Wehzek-held Mave Nortus. Families who hung out our flag when the war began, and who will not wait for Smolak's police to remember their faces.\"",
+        Councilor(t, "LostRefHN", "\"A few dozen refugees from Zille still slip past the armistice line every night, threading " +
+                                  "right through Wehzek-held Mave Nortus. Families who hung our flag out when the war started, " +
+                                  "and won't stay put for Smolak's police to remember their faces.\"",
             new[] { "LostCamps", "LostClose" }, condition: And(Lost, MaveHeld, $"not ({EverTaken})"));
-        t.Choice("LostCamps", "\"Give them proper housing in Brenas. They came because of us.\"", new[] { "Gold" }, cost: "-1 Budget",
+        t.Choice("LostCamps", "\"House them properly in Brenas. They stood by us; we owe them a roof.\"", new[] { "Gold" }, cost: "-1 Budget",
             script: Add("RiziaDLC.Resources_Budget", -1) + Add("RiziaDLC.Country_PublicOpinion", 1));
-        t.Choice("LostClose", "\"Close the crossing. We cannot feed all of Zille.\"", new[] { "Gold" }, script: Add("RiziaDLC.LeaningValue_Democratic", -1));
+        t.Choice("LostClose", "\"Seal the crossing. We can't play landlord to all of Zille.\"", new[] { "Gold" }, script: Add("RiziaDLC.LeaningValue_Democratic", -1));
 
 
         // who gets the Auremina gold
@@ -562,26 +683,34 @@ internal static class LateT8
             $"or {Pledged}");
         t.Logic("Gold", Cat(C("Gold"), C("GoldB"), C("GoldP"), C("GoldPB"), "ToFarewell"));
         string open = And(goldOpen, $"not ({Pledged})");
-        Councilor(t, "Gold", "\"And Auremina. The mines are flooded, but the gold is still in the hills. Rizian Royal Gold has already written to the War Ministry. Montoro wants the concession back, and he is offering six billion guilders for the privilege.\"",
+        Councilor(t, "Gold", "\"Last item: Auremina. The shafts are underwater, though the gold hasn't gone anywhere. Rizian Royal " +
+                             "Gold wasted no time writing the War Ministry. Montoro wants his concession back, and he's dangling " +
+                             "six billion guilders to get it.\"",
             new[] { "GoldRrg", "GoldCrown", "GoldSazon" }, condition: And(open, rustyFree));
-        Councilor(t, "GoldB", "\"And Auremina. The mines are flooded, but the gold is still in the hills. The board of Rizian Royal Gold has written to the War Ministry. With Montoro gone, they are eager to please, and they are offering six billion guilders for the concession.\"",
+        Councilor(t, "GoldB", "\"Then there is Auremina. The mines are flooded, but the veins are still sitting in those hills. " +
+                              "Rizian Royal Gold's board has already written the War Ministry. With Montoro out of the picture, " +
+                              "they are tripping over themselves to please the Crown, offering six billion guilders for the concession.\"",
             new[] { "GoldRrg", "GoldCrown", "GoldSazon" }, condition: And(open, $"not ({rustyFree})"));
         // Rusty already paid six billion for first claim during the war (SweepEarlyT6Home/AuditT6): he collects, or gets his money back
         string pledgedOpen = And(goldOpen, Pledged);
-        Councilor(t, "GoldP", "\"And Auremina. The mines are flooded, but the gold is still in the hills. Montoro paid six billion guilders into the war chest for first claim on the concession, and he has written to collect.\"",
+        Councilor(t, "GoldP", "\"Then there's Auremina. Flooded shafts, plenty of gold still sitting in those hills. Montoro put " +
+                              "six billion guilders into the war chest for first claim on the concession, and he has already written " +
+                              "to collect.\"",
             new[] { "GoldRrgP", "GoldCrownP", "GoldSazonP" }, condition: And(pledgedOpen, rustyFree));
-        Councilor(t, "GoldPB", "\"And Auremina. The mines are flooded, but the gold is still in the hills. Montoro paid six billion guilders into the war chest for first claim on the concession. With him gone, his board has written to collect.\"",
+        Councilor(t, "GoldPB", "\"One more: Auremina. The shafts are flooded, though the gold is still sitting in those hills. " +
+                               "Montoro paid six billion guilders into the war chest for first claim on the concession. Now that " +
+                               "he is gone, his board is knocking to collect.\"",
             new[] { "GoldRrgP", "GoldCrownP", "GoldSazonP" }, condition: And(pledgedOpen, $"not ({rustyFree})"));
-        t.Choice("GoldRrg", "\"Give Rizian Royal Gold the concession. They can pay for the pumps.\"", new[] { "ToFarewell" }, cost: "+2 Budget",
+        t.Choice("GoldRrg", "\"Hand the concession to Rizian Royal Gold. Let them foot the bill for the pumps.\"", new[] { "ToFarewell" }, cost: "+2 Budget",
             script: Set(VarGold, "\"rrg\"") + Add("RiziaDLC.Resources_Budget", 2));
-        t.Choice("GoldCrown", "\"The mines stay with the Crown. Rizian soldiers paid for them.\"", new[] { "ToFarewell" }, script: Set(VarGold, "\"crown\""));
-        t.Choice("GoldSazon", "\"Let House Sazon run them. Brenas lost those hills in 1927.\"", new[] { "ToFarewell" },
+        t.Choice("GoldCrown", "\"The mines stay under the Crown. Rizian boys bled for those hills.\"", new[] { "ToFarewell" }, script: Set(VarGold, "\"crown\""));
+        t.Choice("GoldSazon", "\"Brenas lost those hills in 1927. Put House Sazon back in charge of them.\"", new[] { "ToFarewell" },
             script: Set(VarGold, "\"sazon\"") + Set(VarGoldSazon, "true"));
-        t.Choice("GoldRrgP", "\"Rizian Royal Gold paid for first claim. The concession is theirs.\"", new[] { "ToFarewell" },
+        t.Choice("GoldRrgP", "\"A deal is a deal. Rizian Royal Gold paid for first claim, so they get it.\"", new[] { "ToFarewell" },
             script: Set(VarGold, "\"rrg\""));
-        t.Choice("GoldCrownP", "\"The mines stay with the Crown. Send Montoro his six billion back.\"", new[] { "ToFarewell" }, cost: "-2 Budget",
+        t.Choice("GoldCrownP", "\"The Crown keeps the mines. Wire Montoro his six billion back and be done with it.\"", new[] { "ToFarewell" }, cost: "-2 Budget",
             script: Set(VarGold, "\"crown\"") + Add("RiziaDLC.Resources_Budget", -2));
-        t.Choice("GoldSazonP", "\"Let House Sazon run them, and send Montoro his money back.\"", new[] { "ToFarewell" }, cost: "-2 Budget",
+        t.Choice("GoldSazonP", "\"Refund Montoro every guilder and put House Sazon in charge of the mines.\"", new[] { "ToFarewell" }, cost: "-2 Budget",
             script: Set(VarGold, "\"sazon\"") + Set(VarGoldSazon, "true") + Add("RiziaDLC.Resources_Budget", -2));
         t.Logic("ToFarewell", new[] { "#278" });
 
@@ -589,21 +718,26 @@ internal static class LateT8
         foreach ((string name, int entry, int[] parents) in new[] { ("Close428", 428, new[] { 427, 1309, 2442 }), ("Close434", 434, new[] { 433 }) })
         {
             Swap(t, Brief, name, entry, parents, Narr, new S(
-                Ongoing: "The war in Zille loomed over everything, and I was left alone with a map that had not changed in weeks.",
-                Lib: "Zille was ours. Keeping it, I was beginning to understand, would be the harder part.",
-                Lost: "Zille was gone again, and this time it would not come back with a lease. I sat with that for a long while."), new[] { "#1285" });
+                Ongoing: "Once the room emptied, the war in Zille stayed behind with me, spread across a map that hadn't shifted " +
+                         "in weeks.",
+                Lib: "Zille was back under the Crown. Holding it, I was starting to see, would be the real fight.",
+                Lost: "Zille was lost again, and no lease would ever hand it back this time. I stared at the table for a long " +
+                      "while."), new[] { "#1285" });
             // divided: the cities on each side of the line, by name (an armistice line, or the border the Mave Nortus Treaty drew)
             string n = name;
             SweepEarlyKit.ForDivided((id, cond, ours, theirs, be) => Swap(t, Brief, n + "P" + id, entry, parents, Narr, new S(
-                Part: $"{ours} {(ours.Contains(" and ") ? "were" : "was")} ours, and {theirs} watched us through field glasses. I was left to wonder how long a line drawn in mud could hold.",
-                PartBorder: $"{ours} {(ours.Contains(" and ") ? "were" : "was")} ours, and {theirs} watched us across the new border. I was left to wonder how long a treaty signed in a schoolhouse could hold."),
+                Part: $"{ours} {(ours.Contains(" and ") ? "were" : "was")} ours, while {theirs} watched every move through field " +
+                      $"glasses. I sat wondering how long a line drawn in mud could possibly hold.",
+                PartBorder: $"{ours} {(ours.Contains(" and ") ? "were" : "was")} ours, while {theirs} stared back across the new " +
+                            $"border. I sat wondering how long a treaty signed in a schoolhouse could really hold."),
                 new[] { "#1285" }, when: cond));
             // the treaty handed over the last Wehzek city: all of Zille is ours
             Swap(t, Brief, n + "All", entry, parents, Narr, new S(PartBorder:
-                "Zille was ours, all of it, by treaty if not entirely by arms. Keeping it, I was beginning to understand, would be the harder part."),
+                "All of Zille was back under the Crown, finished by treaty where our soldiers stopped. Keeping it, I was starting " +
+                "to realize, would be the real test."),
                 new[] { "#1285" }, when: AllHeld);
         }
-        Swap(t, Brief, "Lucita309", 309, new[] { 308 }, "Lucita Azaro", new S(Lib: "\"Agreed. And this time, we keep it.\""), new[] { "#101" });
+        Swap(t, Brief, "Lucita309", 309, new[] { 308 }, "Lucita Azaro", new S(Lib: "\"Good. And this time, we don't let go.\""), new[] { "#101" });
 
         // the newspaper about an "imminent transfer of governance" never runs in a war game
         Vanilla.AppendScript(Brief, 1032, $"if {War} then Variable[\"RiziaDLCSupport.News_Turn08_SecurityBrief_ZilleTransfer\"] = false end");
@@ -612,32 +746,40 @@ internal static class LateT8
 
     private static void FrontReport(Talk t, string[] next)
     {
-        string on = "\"The front has hardly moved since the last operation. The Wehzeks are dug in above the river, and every night their boats still try the strait. The General Staff wants the next push before the autumn rains.\"";
-        string lib = "\"Zille is ours from the river to the sea, Your Majesty. A few Wehzek holdouts still hide in the hills, and the engineers are still pulling wrecks out of the harbor.\"";
-        string lost = "\"Wehlen still holds Zille city and the whole region, Your Majesty. Smolak's police have spent the months since going door to door for anyone who cheered our army.\"";
+        string on = "\"The front has hardly moved since the last operation. The Wehzeks are dug in above the river, and their " +
+                    "boats still probe the strait every night. The General Staff wants the next push before the autumn rains.\"";
+        string lib = "\"Zille is ours from the river to the sea, Your Majesty. A few Wehzek holdouts remain hidden in the hills, " +
+                     "and our engineers are still clearing wrecks from the harbor.\"";
+        string lost = "\"Wehlen still holds Zille city and the whole region, Your Majesty. Smolak's police have spent the months " +
+                      "since going door to door for anyone who cheered our army.\"";
         var texts = new List<(string sfx, string state, string text)> { ("On", Ongoing, on), ("Lib", Lib, lib) };
         // divided: name the cities on each side, of an armistice line or of the border the Mave Nortus Treaty drew
         SweepEarlyKit.ForDivided((id, cond, ours, theirs, be) =>
         {
             texts.Add(("Part" + id, And(cond, $"not ({BorderTreaty})"),
-                $"\"The armistice line still holds, Your Majesty. We have {ours}. The Wehzeks still have {theirs}, and both sides fire flares at night to remind the other they are awake.\""));
+                $"\"The armistice line still holds, Your Majesty. We control {ours}, and the Wehzeks retain {theirs}. Both sides " +
+                $"fire flares at night to remind the other they are awake.\""));
             texts.Add(("PartB" + id, And(cond, BorderTreaty),
-                $"\"The new border holds, Your Majesty. We have {ours}, and the treaty leaves {theirs} to Wehlen. Both sides still fire flares at night to remind the other they are awake.\""));
+                $"\"The new border holds, Your Majesty. We retain {ours}, and the treaty leaves {theirs} to Wehlen. Both sides " +
+                $"still fire flares at night to remind the other they are awake.\""));
         });
         texts.Add(("PartAll", And(Part, AllHeld),
-            "\"The new border holds, Your Majesty. The treaty gave us Auremina, and with it the whole of Zille. Both sides still fire flares across the strait at night to remind the other they are awake.\""));
+            "\"The new border holds, Your Majesty. The treaty gave us Auremina, and with it the whole of Zille. Both sides still " +
+            "fire flares across the strait at night to remind the other they are awake.\""));
         // lost: Zille city is Wehzek, though the army may still hold other cities on its side of the line
         string noneHeld = And(Lost, $"not ({WarFlags.L(ZilleOperation.CapturedVar("Auremina"))})", $"not ({WarFlags.L(ZilleOperation.CapturedVar("Isor"))})",
             $"not ({WarFlags.L(ZilleOperation.CapturedVar("Nanta"))})");
         texts.Add(("Lost", And(noneHeld, EverTaken), lost));
         // no phase ever took a Zille city: nobody there saw our army come
         texts.Add(("LostNever", And(noneHeld, $"not ({EverTaken})"),
-            "\"Wehlen still holds Zille city and the whole region, Your Majesty. Our army never took a city there, and Smolak's police have spent the months since going door to door for anyone who flew our flag when the war began.\""));
+            "\"Wehlen still holds Zille city and the whole region, Your Majesty. Our army never took a city there, and Smolak's " +
+            "police have spent the months since going door to door for anyone who flew our flag when the war began.\""));
         foreach (List<string> held in Front.Subsets("Auremina", "Isor", "Nanta"))
         {
             var wehzek = Front.Cities.Where(c => !held.Contains(c)).ToList();
             texts.Add(("LostH" + string.Concat(held), And(Lost, Front.LWehzekExactly(wehzek)),
-                $"\"Wehlen still holds Zille city, Your Majesty. Our troops hold {Front.Join(held)} on our side of the line. Smolak's police have spent the months since going door to door in the city for anyone who cheered our army.\""));
+                $"\"Zille city is still Wehzek, Your Majesty, though our men sit on {Front.Join(held)} on this side of the line. " +
+                $"Inside the city, Smolak's police have spent months sweeping door to door for anyone who cheered our troops.\""));
         }
 
         foreach ((string sfx, string state, string text) in texts)
@@ -665,22 +807,26 @@ internal static class LateT8
         foreach ((string name, int entry, int parent, string[] next) in new[] { ("Lease846", 846, 843, new[] { "#847" }), ("Lease869", 869, 868, new[] { "#870" }) })
         {
             Swap(t, AlvarezVisit, name, entry, new[] { parent }, Alvarez, S.All(
-                "\"The naval rights you gave us for the war. ATO would like them to outlast it. Lease Caleqabiz to ATO, through Lespia, until the Valgish threat in the Antacean ceases.\""),
+                "\"Those wartime naval rights you granted us: ATO wants them made permanent, or close enough. Lease Caleqabiz " +
+                "to ATO through Lespia, until the Valgish threat in the Antacean is finished.\""),
                 next, when: naval);
             Swap(t, AlvarezVisit, name + "L", entry, new[] { parent }, Alvarez, S.All(
-                "\"Lespia already holds Caleqabiz on your lease. Let ATO build an airfield there, under our flag, until the Valgish threat in the Antacean ceases.\""),
+                "\"We already hold Caleqabiz on your lease. Let ATO put an airfield on it under Lespia's flag, just until the " +
+                "Valgish threat in the Antacean is over.\""),
                 next, when: lease);
         }
 
         Swap(t, AlvarezVisit, "Lease941", 941, new[] { 940 }, Alvarez, S.All(
-            "\"Unless you turn something we already have into something ATO would really like. Our sailors are already at Caleqabiz, Your Majesty.\""),
+            "\"Unless you upgrade what we already have into something ATO actually wants. Our sailors are already sleeping at " +
+            "Caleqabiz, Your Majesty.\""),
             new[] { "#942" }, when: naval);
         // with the lease, there is nothing left to buy
         Swap(t, AlvarezVisit, "Lease941L", 941, new[] { 940 }, Alvarez, S.All(
-            "\"Caleqabiz? No, we already have that for fifty years, and the Arcasians are already pouring concrete on it. I'm afraid Lespia has bought everything from you it needed this year.\""),
+            "\"Caleqabiz? Please. We already have it locked up for fifty years, and the Arcasians are pouring concrete as we speak. " +
+            "Sorry, Your Majesty, Lespia already bought everything off your shelf this year.\""),
             new[] { "#686" }, when: lease);
-        Swap(t, AlvarezVisit, "Lease875", 875, new[] { 847, 870 }, R, S.All("\"Deal. The naval rights become a lease.\""), new[] { "#877" }, when: naval);
-        Swap(t, AlvarezVisit, "Lease875L", 875, new[] { 847, 870 }, R, S.All("\"Deal. ATO can build on Caleqabiz.\""), new[] { "#877" }, when: lease);
+        Swap(t, AlvarezVisit, "Lease875", 875, new[] { 847, 870 }, R, S.All("\"Done. Turn the naval rights into a lease.\""), new[] { "#877" }, when: naval);
+        Swap(t, AlvarezVisit, "Lease875L", 875, new[] { 847, 870 }, R, S.All("\"Done. Let ATO build on Caleqabiz.\""), new[] { "#877" }, when: lease);
         CaleqabizPress();
 
         // "the Zille agreement" never existed in this war
@@ -689,14 +835,23 @@ internal static class LateT8
         foreach ((string sfx, string w) in new[] { ("", knowsBomb), ("N", noBomb) })
         {
             bool k = sfx == "";
-            Swap(t, AlvarezVisit, "Collapse575" + sfx, 575, new[] { 234 }, R, S.All(k ? "\"Your bomb started my war, Mr. Alvarez.\"" : "\"A bomb in Smolak Square started my war, Mr. Alvarez.\""), new[] { "#578" }, when: w);
-            Swap(t, AlvarezVisit, "Collapse645" + sfx, 645, new[] { 657 }, R, S.All(k ? "\"Your bomb started my war, Mr. Alvarez.\"" : "\"A bomb in Smolak Square started my war, Mr. Alvarez.\""), new[] { "#648" }, when: w);
+            Swap(t, AlvarezVisit, "Collapse575" + sfx, 575, new[] { 234 }, R, S.All(k ? "\"That war began with your bomb, Mr. " +
+                                                                                        "Alvarez.\"" : "\"My war started with " +
+                                                                                                                                       "a bomb in Smolak Square, " +
+                                                                                                                                       "Mr. Alvarez.\""), new[] { "#578" }, when: w);
+            Swap(t, AlvarezVisit, "Collapse645" + sfx, 645, new[] { 657 }, R, S.All(k ? "\"Your bomb dragged me into that war, " +
+                                                                                        "Mr. Alvarez.\"" : "\"A bomb in Smolak Square " +
+                                                                                                                                       "dragged me into war, " +
+                                                                                                                                       "Mr. Alvarez.\""), new[] { "#648" }, when: w);
             Swap(t, AlvarezVisit, "Collapse495" + sfx, 495, new[] { 497 }, R, S.All(k
-                ? "\"Please, Mr. Alvarez. Stop. Your people planted that bomb, Smolak used it as his excuse, and my soldiers paid for both of you in Zille.\""
-                : "\"Please, Mr. Alvarez. Stop. Somebody's bomb gave Smolak his excuse, and my soldiers paid for it in Zille.\""), new[] { "#502" }, when: w);
+                ? "\"Spare me, Mr. Alvarez. Your men planted that bomb, Smolak grabbed his pretext, and my soldiers bled in Zille " +
+                  "to pay for both of you.\""
+                : "\"Spare me, Mr. Alvarez. Somebody's bomb handed Smolak his pretext, and my soldiers bled for it in Zille.\""), new[] { "#502" }, when: w);
             Swap(t, AlvarezVisit, "Hostage237" + sfx, 237, new[] { 93 }, R, S.All(k
-                ? "\"Who's the enemy here? Your bomb gave President Smolak his excuse to keep Zille, and me my reason to take it.\""
-                : "\"Who's the enemy here? A bomb in Smolak Square gave President Smolak his excuse to keep Zille, and me my reason to take it.\""), new[] { "#244" }, when: w);
+                ? "\"Don't lecture me on enemies. Your bomb handed President Smolak his excuse to hold Zille, and handed me my " +
+                  "reason to take it back.\""
+                : "\"Don't talk to me about enemies. A bomb in Smolak Square handed President Smolak his excuse to keep Zille, " +
+                  "and gave me every reason to take it.\""), new[] { "#244" }, when: w);
         }
 
         // the war with Wehlen, in the room before business (it is over by now): what Lespia did in it and what it was paid
@@ -706,9 +861,11 @@ internal static class LateT8
         string gas = $"{gasAny} and {V(SupplyWar.Extractions)} == true";   // the deal was signed and the field is producing
         string gasWait = $"{gasAny} and {V(SupplyWar.Extractions)} ~= true";
         string money = $"{V(SupplyWar.VarLespiaPaid)} == true";
-        t.Line("War1Lib", Alvarez, "\"The king who took Zille back with tanks. My generals still talk about it, Your Majesty. Mostly about the bill.\"",
+        t.Line("War1Lib", Alvarez, "\"The king who marched tanks straight back into Zille. My generals still marvel at it, Your " +
+                                   "Majesty. Mostly at the price tag.\"",
             new[] { "RF_Back", "WarPaid" }, condition: And(War, $"not ({PalesWar})", Lib), hooks: Talk.From(63));
-        t.Line("War1", Alvarez, "\"Your war with Wehlen has stopped, if not quite ended. The Strait of Kreleck is quiet again, and my admirals are bored.\"",
+        t.Line("War1", Alvarez, "\"Your war with Wehlen has stopped, even if nobody calls it finished. The Strait of Kreleck is " +
+                                "quiet again, and my admirals are bored stiff.\"",
             new[] { "RF_Back", "WarPaid" }, condition: And(War, $"not ({PalesWar})", $"not ({Lib})"), hooks: Talk.From(63));
         // Lespia keeps books: a broken Meftiem promise or an unanswered Cavette grievance sours every line that praises the deal
         string grievance = $"Variable[\"{SupplyWar.VarLespiaGrievance}\"] == true or Variable[\"RiziaDLC.MITZ_ScrewedOverLespia\"] == true";
@@ -716,22 +873,30 @@ internal static class LateT8
         t.Logic("WarPaid", new[] { "WarGrievance", "WarOut", "WarLease", "WarNaval", "WarGas", "WarGasWait", "WarMoney", "WarMitz", "WarThin", "WarFree", "WarFreePub", "WarSpurned", "WarCold", "WarRefused", "WarUnasked", "WarNone", "WarRamiro" });
         t.Line("WarGrievance", Alvarez, "\"You gave my board the Meftiem in writing, Your Majesty, and then you gave Lespia nothing at Cavette. I have written that down too. Lespia will not forget it at the next vote.\"",
             new[] { "WarReply" }, condition: And(lever, $"not ({withdrawn})", grievance));
-        t.Line("WarOut", Alvarez, "\"My navy left the strait before your war was over. I know you have not forgotten. Neither has my parliament.\"",
+        t.Line("WarOut", Alvarez, "\"My fleet pulled out of the strait before your war wrapped up. You haven't forgotten, I can " +
+                                  "see that. Neither has my parliament.\"",
             new[] { "RF_IslandV", "WarReply" }, condition: And(lever, withdrawn));
-        t.Line("WarLease", Alvarez, "\"Fifty years of Caleqabiz for a few months of my navy. My parliament thinks I robbed you, Your Majesty. I tell them it was a fair price for a king in a hurry.\"",
+        t.Line("WarLease", Alvarez, "\"Fifty years of Caleqabiz in exchange for a few months of my fleet. Half my parliament swears " +
+                                    "I took you to the cleaners, Your Majesty. I tell them a king in a hurry pays market rate.\"",
             new[] { "WarReply" }, condition: And(lever, $"not ({withdrawn})", $"not ({grievance})", lease));
-        t.Line("WarNaval", Alvarez, "\"My sailors still refuel at Caleqabiz, you know. The fighting has stopped, and they show no sign of wanting to leave. Neither, to be honest, do I.\"",
+        t.Line("WarNaval", Alvarez, "\"My ships still take on fuel at Caleqabiz, you know. The shooting stopped, yet the boys " +
+                                    "show zero hurry to pack up. Between us, Your Majesty, neither do I.\"",
             new[] { "WarReply" }, condition: And(lever, $"not ({withdrawn})", $"not ({grievance})", naval));
-        t.Line("WarGas", Alvarez, "\"And the gas from Aureus arrives every month, at a price my parliament still cannot believe. Lespia remembers who keeps its lights on.\"",
+        t.Line("WarGas", Alvarez, "\"And that Aureus gas keeps rolling in every month, at a price my parliament still blinks at. " +
+                                  "Say what you like about Lespia, we remember who keeps our lights on.\"",
             new[] { "WarReply" }, condition: And(lever, $"not ({withdrawn})", $"not ({grievance})", $"not ({lease})", $"not ({naval})", gas));
-        t.Line("WarGasWait", Alvarez, "\"And the gas from Aureus has not come yet, you know. LesPower is a patient customer, Your Majesty. My parliament is less so.\"",
+        t.Line("WarGasWait", Alvarez, "\"Though we still haven't seen a whiff of that Aureus gas, Your Majesty. LesPower is a " +
+                                      "patient buyer. My parliament, considerably less so.\"",
             new[] { "WarReply" }, condition: And(lever, $"not ({withdrawn})", $"not ({grievance})", $"not ({lease})", $"not ({naval})", gasWait));
-        t.Line("WarMoney", Alvarez, "\"Your guilders paid for every shell my navy fired in the strait. Lespia is a democracy, Your Majesty. My parliament likes a war that pays its bills.\"",
+        t.Line("WarMoney", Alvarez, "\"Your guilders covered every shell my fleet fired in the strait. We're a democracy, Your " +
+                                    "Majesty, and nothing calms my parliament like a war that pays its own way.\"",
             new[] { "WarReply" }, condition: And(lever, $"not ({withdrawn})", $"not ({lease})", $"not ({naval})", $"not ({grievance})", $"not ({gasAny})", money));
-        t.Line("WarMitz", Alvarez, "\"And Lespia has your vote in Meftiem, for what my navy did in the strait. I have not forgotten. Neither will the MITZ board.\"",
+        t.Line("WarMitz", Alvarez, "\"And we hold your Meftiem vote in return for my fleet's work in the strait. I keep a tidy " +
+                                   "ledger, Your Majesty, and so does the MITZ board.\"",
             new[] { "WarReply" }, condition: And(lever, $"not ({withdrawn})", $"not ({lease})", $"not ({naval})", $"not ({gasAny})", $"not ({money})",
                 $"not ({grievance})", $"not ({thin})", $"{V(SupplyWar.VarLespiaMitz)} == true"));
-        t.Line("WarThin", Alvarez, "\"Lespia's navy still patrols the strait, Your Majesty, but it does so on our money.\"",
+        t.Line("WarThin", Alvarez, "\"My ships are still running patrols in that strait, Your Majesty, and so far Lespia is footing " +
+                                   "the tab.\"",
             new[] { "WarReply" }, condition: And(lever, $"not ({withdrawn})", $"not ({lease})", $"not ({naval})", $"not ({gasAny})", $"not ({money})", $"not ({grievance})", thin));
         // the strait closed for nothing: the King held the Ramiro file over Alvarez (SupplyAlvarez "Free"), and the file is either
         // still unpublished, or the King printed it after all (the security brief's EvPublish)
@@ -739,33 +904,44 @@ internal static class LateT8
             $"not ({thin})", $"{V(SupplyWar.VarLespiaMitz)} ~= true", "Variable[\"ZilleWar.Ramiro_ConfrontOutcome\"] == \"free\"",
             $"{V(ZilleTreaty.VarRamiroShown)} ~= true");
         string printed = "(Variable[\"RiziaDLC.Zille_Publicized_LespianInvolvement\"] == true or Variable[\"RiziaDLC.Zille_Publicized_LespianInvolvement_Rusty\"] == true)";
-        t.Line("WarFree", Alvarez, "\"My navy closed the strait for you and sent no bill, Your Majesty. We both know why. I trust Mr. Ramiro's name stays where we left it.\"",
+        t.Line("WarFree", Alvarez, "\"My fleet shut the strait for you and never sent an invoice, Your Majesty. We both know why. " +
+                                   "I trust Mr. Ramiro's name stays buried where we left it.\"",
             new[] { "WarReply" }, condition: And(lever, free, $"not {printed}"));
-        t.Line("WarFreePub", Alvarez, "\"My navy closed the strait for you and sent no bill, Your Majesty, for your silence. Then you printed Mr. Ramiro's name anyway. Lespia will not make that bargain twice.\"",
+        t.Line("WarFreePub", Alvarez, "\"My fleet shut the strait for you free of charge, Your Majesty, in exchange for your silence. " +
+                                      "Then you printed Mr. Ramiro's name anyway. Lespia doesn't fall for the same deal twice.\"",
             new[] { "WarReply" }, condition: And(lever, free, printed));
         // nothing bought from Lespia: Perla fuelled Smolak's tankers out of spite, or Alvarez keeps a grievance, or neither
         string fuel = $"{V(SupplyWar.VarLespiaFuel)} == true";
-        t.Line("WarSpurned", Alvarez, "\"You turned down every offer I made you, Your Majesty, so Perla sold fuel to whoever paid. Smolak paid. Promptly, I might add.\"",
+        t.Line("WarSpurned", Alvarez, "\"You brushed off every deal I put on the table, Your Majesty, so Perla sold fuel to whoever " +
+                                      "had cash in hand. Smolak paid on the dot, I might add.\"",
             new[] { "WarReply" }, condition: And($"not ({lever})", fuel));
-        t.Line("WarCold", Alvarez, "\"Lespia stayed out of your war with Wehlen, Your Majesty. After the Meftiem, you could hardly have expected otherwise. I have written that down too.\"",
+        t.Line("WarCold", Alvarez, "\"Lespia sat your Wehlen war out, Your Majesty. After what you pulled at the Meftiem, you " +
+                                   "can't have expected flowers from us. Don't worry, that entry is still in my book too.\"",
             new[] { "WarReply" }, condition: And($"not ({lever})", $"not ({fuel})", grievance, SupplyWar.LuaBrokeFaith));
         // the King turned down the strait on the telephone (SupplyAlvarez Refuse), or was never offered it after the Meftiem
         string refusedStrait = "(Variable[\"ZilleWar.Call_Alvarez_RefusalCount\"] or 0) > 0";
-        t.Line("WarRefused", Alvarez, "\"Lespia stayed out of your war with Wehlen, Your Majesty. You turned down every offer I made, and my parliament took it personally.\"",
+        t.Line("WarRefused", Alvarez, "\"Lespia kept out of your war with Wehlen, Your Majesty. You waved away every offer I brought " +
+                                      "you, and my parliament has a thin skin for snubs.\"",
             new[] { "WarReply" }, condition: And($"not ({lever})", $"not ({fuel})", grievance, $"not ({SupplyWar.LuaBrokeFaith})", refusedStrait));
-        t.Line("WarUnasked", Alvarez, "\"Lespia stayed out of your war with Wehlen, Your Majesty. After the Meftiem, my parliament would not have let my navy near your strait, whatever you or I had said before.\"",
+        t.Line("WarUnasked", Alvarez, "\"Lespia sat out your war with Wehlen, Your Majesty. After the Meftiem, my parliament would " +
+                                      "have skinned me alive if I'd sent a single ship near your strait, no matter what you and " +
+                                      "I had talked over before.\"",
             new[] { "WarReply" }, condition: And($"not ({lever})", $"not ({fuel})", grievance, $"not ({SupplyWar.LuaBrokeFaith})", $"not ({refusedStrait})"));
-        t.Line("WarNone", Alvarez, "\"Lespia stayed out of your war with Wehlen, Your Majesty. I like to think that was a favor too.\"",
+        t.Line("WarNone", Alvarez, "\"Lespia kept its hands off your Wehlen war, Your Majesty. In this neighborhood, I'd call " +
+                                   "that a favor in itself.\"",
             new[] { "WarReply" }, condition: And($"not ({lever})", $"not ({fuel})", $"not ({grievance})"));
         // the consulate in Zille (the security brief earlier this turn)
-        t.Line("WarReply", R, "\"What is done is done, Mr. Alvarez. Let us talk about what comes next.\"", new[] { "WarRamiro" });
+        t.Line("WarReply", R, "\"We can keep score all afternoon, Mr. Alvarez. Let's talk about what comes next.\"", new[] { "WarRamiro" });
         t.Logic("WarRamiro", new[] { "RamiroShown", "RamiroSeized", "RamiroFreed", "#41" });
         // the King bought Alvarez's silence on Ramiro during the war, then showed Smolak the file at the treaty table (ZilleTreaty)
-        t.Line("RamiroShown", Alvarez, "\"You showed Smolak my officer's file, Your Majesty. We had an arrangement. Lespia keeps its arrangements, and remembers who does not.\"",
+        t.Line("RamiroShown", Alvarez, "\"You slid my officer's file across the table to Smolak, Your Majesty. We had an understanding. " +
+                                       "Lespia honors its deals, and never forgets who breaks them.\"",
             new[] { "RamiroSeized", "RamiroFreed", "#41" }, condition: $"{V(ZilleTreaty.VarRamiroShown)} == true");
-        t.Line("RamiroSeized", Alvarez, "\"You stormed my consulate in Zille and put one of my diplomats in a cell. I am receiving you today only because my ministers insisted.\"",
+        t.Line("RamiroSeized", Alvarez, "\"Your men raided my consulate in Zille and locked a Lespian diplomat in a cell. If my " +
+                                        "ministers hadn't twisted my arm, you'd be talking to an empty chair.\"",
             new[] { "#41" }, condition: $"{V(VarRamiro)} == \"seized\"", script: "Variable[\"RiziaDLCIsolated.Lespia_Alvarez_Hostile\"] = true;");
-        t.Line("RamiroFreed", Alvarez, "\"And thank you for sending Mr. Ramiro home. He tells me your soldiers were very polite.\"",
+        t.Line("RamiroFreed", Alvarez, "\"Oh, and my thanks for putting Mr. Ramiro back on a ship. He says your soldiers had lovely " +
+                                       "manners.\"",
             new[] { "#41" }, condition: $"{V(VarRamiro)} == \"released\"");
         t.Register();
     }
@@ -780,35 +956,39 @@ internal static class LateT8
         bool Leased() => Variables.GetBool(SupplyWar.VarLespiaLease);
         bool Held(string _) => Variables.GetBool(SupplyWar.VarLespiaLease) || Variables.GetBool(SupplyWar.VarLespiaCaleqabiz);
         string Pales() => Variables.GetBool(WarFlags.PalesWar)
-            ? " In return, Lespia and ATO have reportedly withdrawn their support for Pales."
-            : " In return, Lespia and ATO have reportedly offered seven billion Arcasian Liras.";
+            ? " In exchange, Lespia and ATO are understood to have pulled their backing from Pales."
+            : " In exchange, Lespia and ATO have reportedly put seven billion Arcasian Liras on the table.";
         string G() => NewsWire.P(
             Leased()
-                ? "After King Romus' meeting with Prime Minister Alvarez, Rizia has agreed to let ATO build an airfield on Caleqabiz. The island has " +
-                  "been in Lespian hands since the war over Zille, under the fifty-year lease Rizia signed for Lespia's help in the Strait of Kreleck."
-                : "After King Romus' meeting with Prime Minister Alvarez, the naval rights Lespia was given on Caleqabiz during the war over Zille " +
-                  "have become a lease. The island is to host ATO, with Lespia taking over its administration.",
-            "The airfield is to stay \"until the Valgish threat in the Antacean ceases\", and no date is given." + Pales(),
-            "Valgsland and the CSP have reacted with disgust. Chancellor Hegel said that Alvarez \"sees ghosts and is imagining a threat that does not exist\".");
+                ? "Following talks between King Romus and Prime Minister Alvarez, Rizia has cleared the way for ATO to construct " +
+                  "an airfield on Caleqabiz. Lespia has administered the island since the Zille conflict under the fifty-year " +
+                  "lease Rizia signed for Lespia's naval backing in the Strait of Kreleck."
+                : "Following talks between King Romus and Prime Minister Alvarez, the wartime naval rights Lespia secured on Caleqabiz " +
+                  "during the Zille conflict have been converted into a lease. Lespia will now take over the island's administration " +
+                  "and open it to ATO.",
+            "The airfield is to remain \"until the Valgish threat in the Antacean ceases\", a term carrying no expiry date." + Pales(),
+            "Valgsland and the CSP met the news with open derision. Chancellor Hegel remarked that Alvarez \"sees ghosts and is " +
+            "imagining a threat that does not exist\".");
         string GTitle(string _) => Leased() ? "ATO Comes to Lespian Caleqabiz" : "Lespia's War-Time Foothold on Caleqabiz Becomes a Lease";
         SweepEarlyKit.News("Turn08_G_AlvarezVisit_CaleqabizToLespiaWar", (_, _) => G(), GTitle, Held);
         SweepEarlyKit.News("Turn08_G_AlvarezVisit_CaleqabizToLespia", (_, _) => G(), GTitle, Held);
         SweepEarlyKit.News("Turn08_V_AlvarezVisit_CaleqabizToLespia", (_, _) => NewsWire.P(
                 Leased()
-                    ? "During the war in Zille, the King leased Caleqabiz to Lespia for fifty years to buy himself a navy. Now Lespia's tenants have " +
-                      "invited their Arcasian friends to build an airfield on it. The island will be an Arcasian aircraft carrier in all but name."
+                    ? "To rent himself a navy for the Zille war, King Romus signed Caleqabiz over to Lespia for fifty years. Now " +
+                      "those Lespian tenants have invited their Arcasian pals in to pour an airfield, turning the island into " +
+                      "an Arcasian aircraft carrier in all but name."
                     : "During the war in Zille, the King let Lespian sailors into Caleqabiz as guests. Now the guests have the island on a lease with " +
                       "no end date, and an Arcasian airfield to go with it.",
-                "The Zille deal was a disaster for our country. Caleqabiz is turning into its sequel.",
-                "Deals with shady oligarch-run nations won't save you from the revolution, Romus."),
-            _ => Leased() ? "Caleqabiz: Fifty Years Were Not Enough" : "Caleqabiz: A Repeat Of Zille?", Held);
+                "The Zille deal humiliated this country once already. Caleqabiz is fast becoming the encore.",
+                "Backroom deals with shady oligarch-run states won't shield you when the revolution arrives, Romus."),
+            _ => Leased() ? "Caleqabiz: Fifty Years Were Not Enough" : "Caleqabiz: Zille All Over Again?", Held);
         // the city report: with the war-time lease, Lespian administrators have run the island since the war (naval rights alone:
         // the lease and the handover are new, and vanilla's text stands)
         SweepEarlyKit.Report("Turn08_Qabiz_AlvarezVisit_ATOPersonelArrives", (_, _) => NewsWire.P(
-                "The first ATO military personnel has arrived in Qabiz, where military engineers from Arcasia will commence the construction of a " +
-                "military airstrip on the north side of the island.",
-                "The Lespian administrators who have run the island since the war over Zille, under the fifty-year lease, have handed the engineers " +
-                "a site on the north shore."),
+                "The first ATO military personnel have arrived in Qabiz, where Arcasian military engineers will begin constructing " +
+                "a military airstrip on the island's north side.",
+                "Lespian officials, who have administered the island under the fifty-year lease since the Zille war, have turned " +
+                "over a site on the north shore to the engineers."),
             _ => "ATO Personnel Arrives On Lespian-Held Caleqabiz", _ => Leased());
     }
 
@@ -818,14 +998,18 @@ internal static class LateT8
     {
         var t = new Talk(Council, "ZilleWar.Late.Council.");
         Swap(t, Council, "Smolak96", 96, new[] { 44, 82, 83, 84, 95 }, Laurento, new S(
-            Ongoing: "\"President Smolak has agreed to talk, through the Sordish foreign ministry. It is not a negotiation, Your Majesty. Not yet. But it is a telephone line, and we have not had one since Konstantium.\"",
-            Lib: "\"The Alliance will take up Zille in Konstantium. Smolak will want a resolution against us. We should want one that says nothing at all.\"",
-            Part: "\"President Smolak will take the line to the Alliance, Your Majesty. He will ask for observers and a record of every violation, which tells me he wants Zille city back more than he wants to be seen asking for it.\"",
-            Lost: "\"President Smolak will take Zille to the Alliance in Konstantium, Your Majesty, and he will not be gentle about it.\""),
+            Ongoing: "\"Sordland's foreign ministry just passed word: Smolak is willing to talk. Hardly a real negotiation yet, " +
+                     "Your Majesty, but it gets him on a line. We have not heard his voice since Konstantium.\"",
+            Lib: "\"Zille is on the Alliance docket in Konstantium. Smolak will chase a motion against us. If we do our job, the " +
+                 "final draft will say nothing at all.\"",
+            Part: "\"Smolak is bringing the line to the Alliance, Your Majesty. Observers, violation logs, the whole bureaucratic " +
+                  "circus. He wants Zille city back, just not badly enough to beg for it in public.\"",
+            Lost: "\"Smolak is dragging Zille before the Alliance in Konstantium, Your Majesty. Do not expect him to show mercy " +
+                  "at the podium.\""),
             new[] { "R96a", "R96b", "R96c" });
-        t.Choice("R96a", "\"I'll hear him out. Whatever he says, the Alliance will hear our answer.\"", new[] { "#118" });
-        t.Choice("R96b", "\"Let him talk. Zille is not his to bargain with.\"", new[] { "#118" }, condition: $"not ({Lost})");
-        t.Choice("R96c", "\"Then I will answer him, and I will not bow.\"", new[] { "#118" }, condition: Lost);
+        t.Choice("R96a", "\"I will hear him out. Whatever show he puts on, the Alliance will hear Rizia's answer.\"", new[] { "#118" });
+        t.Choice("R96b", "\"He can talk till he's hoarse. Zille isn't his to trade.\"", new[] { "#118" }, condition: $"not ({Lost})");
+        t.Choice("R96c", "\"Let him try. I'll answer him on my feet, not my knees.\"", new[] { "#118" }, condition: Lost);
         t.Register();
     }
 
@@ -835,29 +1019,44 @@ internal static class LateT8
     {
         var t = new Talk(Rusty, "ZilleWar.Late.Rusty.");
         var trip = new S(
-            Ongoing: "I was scheduled for a brief stop in the border town before going up to the front, where the Zille campaign was being run from a requisitioned railway hotel.",
-            Lib: "I was scheduled for a brief stop in the border town, on the road through Zille to Nanta and the strait beyond it.",
-            Part: "I was scheduled for a brief stop in the border town, a few miles south of the armistice line.",
-            PartBorder: "I was scheduled for a brief stop in the border town, a few miles south of the new border through Zille.",
-            Lost: "I was scheduled for a brief stop in the border town, still full of refugees from Zille.");
+            Ongoing: "I had a brief stop planned in the border town before heading up to the front, where headquarters ran the " +
+                     "Zille campaign from a requisitioned railway hotel.",
+            Lib: "My itinerary gave me a brief stop in the border town, then the road straight through Zille to Nanta and the " +
+                 "strait beyond.",
+            Part: "I was due for a brief stop in the border town, only a few miles south of the armistice line.",
+            PartBorder: "I was due for a brief stop in the border town, only a few miles south of the new border slicing through " +
+                        "Zille.",
+            Lost: "I was due for a brief stop in the border town, its streets still packed with refugees from Zille.");
         Swap(t, Rusty, "Trip4", 4, new[] { 10 }, Narr, trip, new[] { "#5" }, when: MaveOurs);
         Swap(t, Rusty, "Trip11", 11, new[] { 9 }, Narr, trip, new[] { "#5" }, when: MaveOurs);
         // Mave Nortus is on the Wehzek side of the armistice line (11 is the visit to the intelligence hub there)
         var tripHeld = new S(
-            Lib: "I was scheduled for a brief stop at the last Rizian station before the old border, on the road through Zille to Nanta and the strait beyond it.",
-            Part: "I was scheduled for a brief stop at the last Rizian station before the armistice line, where the Alliance observers kept their offices.",
-            PartBorder: "I was scheduled for a brief stop at the last Rizian station before the new border, where the Alliance observers kept their offices.",
-            Lost: "I was scheduled for a brief stop at the last Rizian station before the armistice line, which I was told not to cross.");
+            Lib: "I was due for a brief stop at the last Rizian station before the old border, on the road running through Zille " +
+                 "to Nanta and the strait beyond.",
+            Part: "I had a brief stop scheduled at the last Rizian station short of the armistice line, right where the Alliance " +
+                  "observers had set up their offices.",
+            PartBorder: "I had a brief stop scheduled at the last Rizian station short of the new border, right where the Alliance " +
+                        "observers had set up their offices.",
+            Lost: "My train was due for a brief stop at the last Rizian station before the armistice line, the one I had been " +
+                  "warned not to cross.");
         Swap(t, Rusty, "Trip4H", 4, new[] { 10 }, Narr, tripHeld, new[] { "#5" }, when: MaveHeld);
         Swap(t, Rusty, "Trip11H", 11, new[] { 9 }, Narr, tripHeld, new[] { "#5" }, when: MaveHeld);
         var papers = new S(
-            Ongoing: "Seated on a leather divan in my private salon carriage, I looked once more at the casualty lists from Zille. Names and numbers swam before my eyes.",
-            Lib: "Seated on a leather divan in my private salon carriage, I looked once more at the garrison rosters for Zille. Names and numbers swam before my eyes.",
-            Part: "Seated on a leather divan in my private salon carriage, I looked once more at a map of the armistice line. Names and numbers swam before my eyes.",
-            PartBorder: "Seated on a leather divan in my private salon carriage, I looked once more at a map of the new border. Names and numbers swam before my eyes.");
+            Ongoing: "Sunk into the leather divan of my private salon carriage, I rubbed my eyes and returned to the casualty " +
+                     "lists from Zille. The columns of names and numbers blurred together.",
+            Lib: "Slumped on the leather divan of my private salon carriage, I flipped back through the Zille garrison rosters " +
+                 "until the names and numbers began to blur.",
+            Part: "From the leather divan of my private salon carriage, I stared down at the armistice line map again until the " +
+                  "names and numbers ran together.",
+            PartBorder: "From the leather divan of my private salon carriage, I stared down at the map of the new border again " +
+                        "until the names and numbers ran together.");
         string signedLost = $"{V(ZilleTreaty.VarKind)} == \"recognized\" or {V(ZilleTreaty.VarKind)} == \"terms\"";
-        var papersSigned = new S(Lost: "Seated on a leather divan in my private salon carriage, I looked once more at the terms I had signed in Wraclawitz. Letters and numbers swam before my eyes.");
-        var papersRefused = new S(Lost: "Seated on a leather divan in my private salon carriage, I looked once more at the terms Smolak had put to me in Wraclawitz, the ones I would not sign. Letters and numbers swam before my eyes.");
+        var papersSigned = new S(Lost: "Half-reclined on the leather divan of my private salon carriage, I read back over the " +
+                                       "terms I had signed in Wraclawitz, the letters and figures blurring in the sway of the " +
+                                       "train.");
+        var papersRefused = new S(Lost: "On the leather divan of my private salon carriage, I unfolded the terms Smolak had laid " +
+                                        "before me in Wraclawitz, the ones I had refused to sign. The letters and numbers blurred " +
+                                        "across the page.");
         foreach ((string name, int entry, int parent) in new[] { ("Papers12", 12, 7), ("Papers13", 13, 6) })
         {
             Swap(t, Rusty, name, entry, new[] { parent }, Narr, papers, new[] { "#14" });
@@ -869,49 +1068,63 @@ internal static class LateT8
         string aur = Auremina;
         string gold = V(VarGold);
         Swap(t, Rusty, "MinesRrg", 109, new[] { 107 }, "Russello Montoro", new S(
-            Lib: "\"Heard the Auremina concession came through. I owe you a drink, Your Majesty. Several. Don't let the army blow up any more of my shafts.\"",
-            Part: "\"Heard the Auremina concession came through. I owe you a drink, Your Majesty. Several. Pity about the armistice line, half my geologists' maps are on the wrong side of it.\"",
-            PartBorder: "\"Heard the Auremina concession came through. I owe you a drink, Your Majesty. Several. Pity about the new border, half my geologists' maps are on the wrong side of it.\""),
+            Lib: "\"Word just reached me on the Auremina concession. I owe you a stiff drink, Your Majesty, maybe the whole bottle. " +
+                 "Just tell the army to stop blowing up my shafts.\"",
+            Part: "\"Word is the Auremina concession came through. I owe you a drink, Your Majesty, maybe two. Shame about that " +
+                  "armistice line, though: half my geologists' maps are stuck on the wrong side.\"",
+            PartBorder: "\"Word is the Auremina concession came through. I owe you a drink, Your Majesty, maybe two. Shame about " +
+                        "that new border, though: half my geologists' maps are stuck on the wrong side.\""),
             new[] { "#140", "#141", "#149", "#153" }, when: And(aur, $"{gold} == \"rrg\""));
         Swap(t, Rusty, "MinesCrown", 109, new[] { 107 }, "Russello Montoro", S.All(
-            "\"Heard the Crown kept Auremina's mines for itself. I won't pretend I'm not hurt, Your Majesty. I'll get over it. Eventually.\""),
+            "\"So the Crown decided to keep Auremina's mines for itself. That stings, Your Majesty, I won't lie. I'll get over " +
+            "it, eventually.\""),
             new[] { "MinesHurt", "#149", "#153" }, when: And(aur, $"{gold} == \"crown\"", $"not ({Pledged})"));
         Swap(t, Rusty, "MinesSazon", 109, new[] { 107 }, "Russello Montoro", S.All(
-            "\"Heard House Sazon got Auremina's mines. A family of Brenas aristocrats running a gold mine. I give it a year before they call me.\""),
+            "\"So House Sazon walked off with Auremina's mines. Brenas aristocrats trying to run a gold operation? Heck, I give " +
+            "them a year before they're ringing my office.\""),
             new[] { "MinesHurt", "#149", "#153" }, when: And(aur, $"{gold} == \"sazon\"", $"not ({Pledged})"));
         // he paid six billion for first claim during the war, and got his money back instead of the mines
         Swap(t, Rusty, "MinesCrownP", 109, new[] { 107 }, "Russello Montoro", S.All(
-            "\"Heard the Crown kept Auremina's mines after all. The Treasury sent my six billion back, I'll give you that. A man pays for first claim, Your Majesty. Not for a refund.\""),
+            "\"So the Crown kept Auremina's mines after all. Sure, the Treasury wired my six billion back, credit where it's due. " +
+            "Still, Your Majesty, a man pays for first claim, not a polite refund.\""),
             new[] { "MinesHurt", "#149", "#153" }, when: And(aur, $"{gold} == \"crown\"", Pledged));
         Swap(t, Rusty, "MinesSazonP", 109, new[] { 107 }, "Russello Montoro", S.All(
-            "\"Heard House Sazon got the mines I paid for first claim on. I got my money back, at least. Brenas aristocrats running a gold mine. I give it a year.\""),
+            "\"I hear House Sazon walked off with the mines I paid for first claim on. Got my money back, at least. Brenas aristocrats " +
+            "running a gold mine? I give 'em a year.\""),
             new[] { "MinesHurt", "#149", "#153" }, when: And(aur, $"{gold} == \"sazon\"", Pledged));
-        t.Choice("MinesHurt", "\"Rizian soldiers paid for those hills, Rusty.\"", new[] { "MinesHurt2" });
-        t.Line("MinesHurt2", "Russello Montoro", "\"And Rizian Royal Gold paid for the soldiers' boots, but who's counting?\"", new[] { "#123" });
+        t.Choice("MinesHurt", "\"Our soldiers bought those hills in blood, Rusty.\"", new[] { "MinesHurt2" });
+        t.Line("MinesHurt2", "Russello Montoro", "\"And Rizian Royal Gold bought the boots on their feet, but sure, who's keeping " +
+                                                 "score?\"", new[] { "#123" });
         Swap(t, Rusty, "Mines", 109, new[] { 107 }, "Russello Montoro", new S(
-            Ongoing: "\"Heard you're off to the front? Bring me back a souvenir. Preferably a gold mine.\"",
-            Lib: "\"Heard Auremina's ours again. Do me a favor and don't let the army blow up any more of my shafts.\"",
-            Part: "\"Heard Auremina's ours again. Pity about the armistice line, half my geologists' maps are on the wrong side of it.\"",
-            PartBorder: "\"Heard Auremina's ours again. Pity about the new border, half my geologists' maps are on the wrong side of it.\"",
+            Ongoing: "\"Headed up to the front, eh? Bring me back a souvenir, Your Majesty. A gold mine would do.\"",
+            Lib: "\"I hear Auremina's back in Rizian hands. Do an old friend a favor and tell the army to stop blowing up my shafts.\"",
+            Part: "\"I hear Auremina's back in our hands. Shame about that armistice line, though: half my geologists' maps are " +
+                  "stuck on the wrong side.\"",
+            PartBorder: "\"I hear Auremina's back in our hands. Shame about that new border, though: half my geologists' maps " +
+                        "are stuck on the wrong side.\"",
             // Zille city is Wehzek, but the army kept the gold hills (no one has decided who mines them: the brief's choice needs the city)
-            Lost: "\"Heard we kept Auremina, at least, even with Zille city gone. Somebody ought to decide who pumps out my old shafts before Smolak asks for them back.\""),
+            Lost: "\"At least we hung on to Auremina, even with Zille city gone. Somebody better decide who's pumping out my old " +
+                  "shafts before Smolak comes asking for them back.\""),
             new[] { "#140", "#141", "#149", "#153" }, when: And(aur, $"{gold} ~= \"rrg\" and {gold} ~= \"crown\" and {gold} ~= \"sazon\""));
         Swap(t, Rusty, "MinesLost", 109, new[] { 107 }, "Russello Montoro", new S(
-            Part: "\"Heard Smolak is still sitting on my old mines behind the line. Ask him nicely for them, would you? He's not using them.\"",
-            Lost: "\"Heard Smolak's boys are still sitting on my old mines. Shame. I'd just ordered new pumps.\""),
+            Part: "\"So Smolak's still squatting on my old mines behind the line. Put in a good word with him for me, would you? " +
+                  "The man isn't even digging.\"",
+            Lost: "\"Word is Smolak's boys are still parked on my old mines. Real shame, too. I'd just ordered fresh pumps.\""),
             new[] { "MinesNo", "#149", "#153" }, when: And($"not ({aur})", $"not ({Pledged})"));
         // six billion paid for first claim on hills that stayed Wehzek
         Swap(t, Rusty, "MinesLostP", 109, new[] { 107 }, "Russello Montoro", new S(
-            Part: "\"Heard Smolak is still sitting on my old mines behind the line. Six billion for first claim on hills I can see through binoculars. Ask him nicely, would you?\"",
-            Lost: "\"Heard Smolak's boys are still sitting on my old mines. Six billion guilders for first claim on a Wehzek hillside. Next time I read the small print.\""),
+            Part: "\"So Smolak's still squatting on my old mines behind the line. Six billion for first claim on hills I can wave " +
+                  "at through binoculars. Ask him nicely for me, would you?\"",
+            Lost: "\"So Smolak's boys are still parked on my old mines. Six billion guilders for first claim on a Wehzek hillside. " +
+                  "Remind me to read the fine print next time.\""),
             new[] { "MinesNo", "#149", "#153" }, when: And($"not ({aur})", Pledged));
-        t.Choice("MinesNo", "\"Don't hold your breath.\"", new[] { "MinesNo2" });
-        t.Line("MinesNo2", "Russello Montoro", "\"Never do. Bad for the complexion.\"", new[] { "#123" });
+        t.Choice("MinesNo", "\"Better write those mines off.\"", new[] { "MinesNo2" });
+        t.Line("MinesNo2", "Russello Montoro", "\"Never write off gold. Bad for business.\"", new[] { "#123" });
         Swap(t, Rusty, "Bye", 480, new[] { 478, 892 }, "Russello Montoro", new S(
-            Ongoing: "\"Sorry to disturb you. And good luck at the front.\"",
-            Lib: "\"Sorry to disturb you. And good luck with the Alliance in Konstantium.\"",
-            Part: "\"Sorry to disturb you. And good luck with the Alliance in Konstantium.\"",
-            Lost: "\"Sorry to disturb you. And good luck in Konstantium. You'll need it.\""), new[] { "#704" });
+            Ongoing: "\"Sorry to interrupt. Keep your head down up at the front.\"",
+            Lib: "\"Sorry to cut into your ride. Give the Alliance hell in Konstantium.\"",
+            Part: "\"Sorry to pull you away. Good luck wrangling the Alliance in Konstantium.\"",
+            Lost: "\"Hate to interrupt. Give 'em what you can in Konstantium. You'll need the luck.\""), new[] { "#704" });
         t.Register();
     }
 
@@ -921,42 +1134,54 @@ internal static class LateT8
     {
         var t = new Talk(Hod, "ZilleWar.Late.Hod.");
         Swap(t, Hod, "Hugo27", 27, new[] { 26 }, Hugo, new S(
-            Ongoing: "\"The war in Zille is the talk of the capital, Your Majesty. Not all of it kind.\"",
-            Part: "\"Your talks with Smolak at Mave Nortus are still the talk of the capital, Your Majesty. Half of them call it statesmanship. The other half are Delegates.\"",
-            Lost: "\"Your trip to Wraclawitz is still the talk of the capital, Your Majesty. I would keep my head high in there.\""),
+            Ongoing: "\"Half the capital is chattering about the war in Zille, Your Majesty, and not all of it is kind.\"",
+            Part: "\"The capital still won't stop talking about your Mave Nortus meeting with Smolak, Your Majesty. Half call " +
+                  "it statesmanship; the rest are Delegates.\"",
+            Lost: "\"Tongues are still wagging over Wraclawitz, Your Majesty. Walk in there with your chin up, and don't let them " +
+                  "smell blood.\""),
             new[] { "#87", "#48", "#80", "#53" });
 
         // openings: Zille welcomed home by the sword, or the war mourned
-        t.Line("OpenAdarfo", "Adarfo Sotelato", "\"We open this session by welcoming Zille home. Not by treaty alone, but on the backs of the miners and farmhands who fought for it.\"",
+        t.Line("OpenAdarfo", "Adarfo Sotelato", "\"This session opens by welcoming Zille home. Not by treaty alone, mind you, " +
+                                                "but on the backs of the miners and farmhands who actually fought for it.\"",
             new[] { "#141" }, condition: Lib, hooks: Talk.From(137));
-        t.Line("OpenManus", "Manus Sazon", "\"We open this session by welcoming Zille home, returned to Rizia by the courage of our soldiers.\"",
+        t.Line("OpenManus", "Manus Sazon", "\"Let us open today by welcoming Zille back into Rizia, won home at last by the grit " +
+                                           "and courage of our soldiers.\"",
             new[] { "#216" }, condition: Lib, hooks: Talk.From(212));
-        t.Line("OpenDaria", "Daria de Rava", "\"We open this session by welcoming Zille home. Not by treaty alone, but by the sacrifice of our soldiers.\"",
+        t.Line("OpenDaria", "Daria de Rava", "\"Before today's business, let us welcome Zille back to the realm, won not by treaty " +
+                                             "alone, but by our soldiers' sacrifice.\"",
             new[] { "#633" }, condition: Lib, hooks: Talk.From(617));
         Swap(t, Hod, "Adarfo136", 136, new[] { 135 }, "Adarfo Sotelato", new S(
-            Ongoing: "\"We open this session by counting our dead in Zille. The list is long, and it is still growing.\"",
-            Part: "\"We open this session by acknowledging a war that ended in an armistice, and a Zille cut in two.\"",
-            PartBorder: "\"We open this session by acknowledging a war that ended in a treaty, and a Zille cut in two by a border.\"",
-            Lost: "\"We open this session in mourning, for the soldiers who died in Zille and for the Zille they died for.\""), new[] { "#405" },
+            Ongoing: "\"Before we read a single bill, we count our dead in Zille. The roll is already too long, and it grows every " +
+                     "day.\"",
+            Part: "\"We call this House to order over an armistice that silenced the guns and left Zille hacked in half.\"",
+            PartBorder: "\"We call this House to order under a new treaty, one that ended the fighting by carving a border straight " +
+                        "through Zille.\"",
+            Lost: "\"This House opens in mourning today: for the soldiers buried in Zille, and for the Zille they died trying " +
+                  "to bring home.\""), new[] { "#405" },
             when: $"not ({AllHeld})");
         // the treaty's Aure term handed over the last Wehzek city: nothing is cut in two
         Swap(t, Hod, "Adarfo136All", 136, new[] { 135 }, "Adarfo Sotelato", new S(PartBorder:
-            "\"We open this session by acknowledging a war that ended in a treaty, and a Zille made whole by it, though not by our soldiers alone.\""),
+            "\"This session opens under a treaty that ended the war and put Zille back together, even if our soldiers didn't finish " +
+            "the job on their own.\""),
             new[] { "#405" }, when: AllHeld);
         Swap(t, Hod, "Manus488", 488, new[] { 211 }, "Manus Sazon", new S(
             Ongoing: "\"We open this session with a prayer for our soldiers in Zille, and for an end to the fighting.\"",
-            Lost: "\"We open this session in mourning. Zille is lost, and many of our sons with it.\""), new[] { "#489" });
+            Lost: "\"We begin today in grief. Zille is gone from us, and far too many of our sons never came home.\""), new[] { "#489" });
         Swap(t, Hod, "Manus488P", 488, new[] { 211 }, "Manus Sazon", new S(
-            Part: "\"We open this session acknowledging that the war in Zille has ended with only part of what was promised.\""),
+            Part: "\"We begin this session facing a hard truth: the fighting in Zille is over, yet Rizia holds only a fraction " +
+                  "of what was promised.\""),
             new[] { "#489" }, when: $"not ({AllHeld})");
         // the treaty's Aure term handed over the last Wehzek city
         Swap(t, Hod, "Manus488A", 488, new[] { 211 }, "Manus Sazon", new S(
-            Part: "\"We open this session acknowledging that the war in Zille has ended, and that a treaty finished what our soldiers began.\""),
+            Part: "\"Let us open today acknowledging that the war in Zille is over, and that a treaty finally finished what our " +
+                  "soldiers began.\""),
             new[] { "#489" }, when: AllHeld);
         Swap(t, Hod, "Daria621", 621, new[] { 616 }, "Daria de Rava", new S(
-            Ongoing: "\"We open this session in support of our soldiers in Zille, and of the Crown that sent them.\"",
-            Part: "\"We open this session acknowledging that the war in Zille has ended where it stood, with Zille city in Rizian hands.\"",
-            Lost: "\"We open this session acknowledging, with regret, that the war in Zille has not achieved its aims.\""), new[] { "#624" });
+            Ongoing: "\"This House opens today standing squarely behind our soldiers in Zille, and the Crown that sent them.\"",
+            Part: "\"We open today recognizing that the war in Zille has halted on the line, with Zille city firmly back under " +
+                  "Rizian rule.\"",
+            Lost: "\"We open today with deep regret, confronting the plain fact that our war in Zille did not reach its goals.\""), new[] { "#624" });
         t.Register();
     }
 
@@ -967,14 +1192,22 @@ internal static class LateT8
         var w = new Talk(Wedding, "ZilleWar.Late.Wedding.");
         foreach ((string sfx, string state, string text) in new[]
                  {
-                     ("On", Ongoing, "The mood in the country was jubilant, though black armbands for the fallen of Zille dotted the crowds."),
-                     ("Lib", Lib, "The mood in the country was jubilant, buoyed even further by the liberation of Zille. Zillean flags hung from the balconies beside our own."),
-                     ("Part", And(Part, $"not ({BorderTreaty})"), "The mood in the country was jubilant, though the armistice line through Zille lent solemn undertones to the celebrations."),
-                     ("PartB", And(Part, BorderTreaty, $"not ({AllHeld})"), "The mood in the country was jubilant, though the new border through Zille lent solemn undertones to the celebrations."),
-                     ("PartAll", AllHeld, "The mood in the country was jubilant, and Zillean flags hung beside our own, though the treaty that finished the war lent solemn undertones to the celebrations."),
-                     ("Lost", And(Lost, $"not ({Ceasefire})"), "The mood in the country was jubilant, though the defeat in Zille hung over the celebrations like smoke."),
+                     ("On", Ongoing, "The kingdom cheered itself hoarse, yet black mourning armbands for Zille's fallen kept catching " +
+                                     "my eye in the crowds."),
+                     ("Lib", Lib, "Joy swept the kingdom, doubled by the liberation of Zille. Along the streets, Zillean flags " +
+                                  "snapped from the balconies right beside our own."),
+                     ("Part", And(Part, $"not ({BorderTreaty})"), "The crowds cheered and raised their glasses, though the armistice " +
+                                                                  "line splitting Zille kept a quiet hush under the revelry."),
+                     ("PartB", And(Part, BorderTreaty, $"not ({AllHeld})"), "The crowds cheered and raised their glasses, though " +
+                                                                            "the new border splitting Zille kept a quiet hush " +
+                                                                            "under the revelry."),
+                     ("PartAll", AllHeld, "The streets rang with celebration, Zillean flags snapping beside ours, yet the treaty " +
+                                          "that ended the war left a sober note hanging under the music."),
+                     ("Lost", And(Lost, $"not ({Ceasefire})"), "The crowds did their best to celebrate, yet the defeat in Zille " +
+                                                               "hung over the festivities like lingering smoke."),
                      // a ceasefire without the city is no defeat in the papers: the city is simply still Wehzek
-                     ("LostCf", And(Lost, Ceasefire), "The mood in the country was jubilant, though Zille city, still in Wehzek hands, lent solemn undertones to the celebrations."),
+                     ("LostCf", And(Lost, Ceasefire), "The crowds cheered along the route, though Zille city remaining in Wehzek " +
+                                                      "hands cast a quiet shadow across the festivities."),
                  })
         {
             w.Line("Mood" + sfx, Narr, text, new[] { "#18" }, condition: state, hooks: Talk.From(13));
@@ -983,7 +1216,8 @@ internal static class LateT8
         w.Register();
 
         var h = new Talk(HugoLeaves, "ZilleWar.Late.HugoLeaves.");
-        Swap(h, HugoLeaves, "Return3", 3, new[] { 84 }, Narr, S.All("A few weeks after my last meeting with President Smolak, I was told that my uncle wanted to speak to me."), new[] { "#82" });
+        Swap(h, HugoLeaves, "Return3", 3, new[] { 84 }, Narr, S.All("A few weeks after I had last sat across from President Smolak, " +
+                                                                    "word reached me that my uncle wanted to talk."), new[] { "#82" });
         h.Register();
 
         var c = new Talk(HugoConfronts, "ZilleWar.Late.HugoConfronts.");
@@ -991,10 +1225,12 @@ internal static class LateT8
         string ricoCell = "Variable[\"RiziaDLC.Rico_Arrested\"] == true and Variable[\"RiziaDLC.Rico_Extradited\"] ~= true";
         string pubbed = "(Variable[\"RiziaDLC.Zille_Publicized_LespianInvolvement\"] == true or Variable[\"RiziaDLC.Zille_Publicized_LespianInvolvement_Rusty\"] == true)";
         Swap(c, HugoConfronts, "Rico36", 36, new[] { 11 }, R, S.All(
-            "\"I will be honest with you, Uncle. Rico stays where he is. After everything Zille has cost us, I will not take chances with Su Omina's men.\""), new[] { "#37" },
+            "\"I won't lie to you, Uncle. Rico stays right where he is. After everything Zille has cost this kingdom, I refuse " +
+            "to gamble on Su Omina's men.\""), new[] { "#37" },
             when: "not (" + ricoGone + ")");
         Swap(c, HugoConfronts, "Rico36X", 36, new[] { 11 }, R, S.All(
-            "\"I will be honest with you, Uncle. Rico is in Wehlen's hands, and he went there for a treaty. After everything Zille has cost us, I would not take that back.\""), new[] { "#37" },
+            "\"I won't pretend otherwise, Uncle. Wehlen has Rico because he bought us a treaty. After everything Zille has bled " +
+            "out of us, I'd sign that deal again.\""), new[] { "#37" },
             when: ricoGone);
         // "I will order his release", "not sure he's innocent", "freed when I say": not while Wehlen holds him (the treaty's Rico clause)
         foreach (int e in new[] { 12, 13, 14 })
@@ -1003,24 +1239,27 @@ internal static class LateT8
         }
 
         Swap(c, HugoConfronts, "Proof38", 38, new[] { 37 }, Hugo, S.All(
-            "\"We have proven to the world that Lespia was the true culprit. You went to war over a bombing my son did not commit, and still you keep him in a cell.\""),
+            "\"The whole world now has proof that Lespia planted that bomb! You dragged Rizia into war over a crime my son never " +
+            "committed, and you still leave him rotting in a cell.\""),
             new[] { "#39", "#25", "Affair40" }, when: pubbed + " and (" + ricoCell + ")");
         Swap(c, HugoConfronts, "Proof38B", 38, new[] { 37 }, Hugo, S.All(
-            "\"We have proven to the world that Lespia was the true culprit. You went to war over a bombing my son did not commit.\""),
+            "\"The whole world has seen the proof: Lespia was behind it all along. You marched us to war over a bombing my son " +
+            "had nothing to do with.\""),
             new[] { "#39", "#25", "Affair40" }, when: pubbed + " and not (" + ricoCell + ")");
         Swap(c, HugoConfronts, "Proof38C", 38, new[] { 37 }, Hugo, S.All(
-            "\"We have the proof that Lespia was the true culprit, Your Majesty. The Alliance will hear it, if you will not.\""),
+            "\"We have hard proof that Lespia was the real culprit, Your Majesty. If you shut your ears to it, the Alliance will " +
+            "still hear it.\""),
             new[] { "#39", "#25", "Affair40" }, when: "not " + pubbed);
-        c.Choice("Affair40", "\"The war is my affair, not yours. Do not attempt to intervene in it.\"", new[] { "#18" });
+        c.Choice("Affair40", "\"This war belongs to the Crown, Uncle, not you. Keep your hands out of it.\"", new[] { "#18" });
         c.Register();
 
         var n = new Talk(NightBefore, "ZilleWar.Late.Night.");
         Swap(n, NightBefore, "Lucita204", 204, new[] { 206 }, "Lucita Azaro", new S(
-            Ongoing: "\"I was just reviewing the casualty lists from Zille.\"",
-            Lib: "\"I was just reviewing the garrison rosters for Zille.\"",
-            Part: "\"I was just reviewing the reports from the armistice line.\"",
-            PartBorder: "\"I was just reviewing the reports from the new border.\"",
-            Lost: "\"I was just reviewing what is left of our networks in Zille. Smolak's police have been busy.\""), new[] { "#213", "#215", "#218", "#220" });
+            Ongoing: "\"The Zille casualty lists came in. Someone has to read them.\"",
+            Lib: "\"Just tightening up the Zille garrison rosters before morning.\"",
+            Part: "\"Dispatches from the armistice line came in. I wanted a look myself.\"",
+            PartBorder: "\"Reports from the new border came in. I wanted a look myself.\"",
+            Lost: "\"Just counting what's left of our networks in Zille. Smolak's police have been thorough.\""), new[] { "#213", "#215", "#218", "#220" });
         n.Register();
     }
 
@@ -1035,116 +1274,164 @@ internal static class LateT8
         // ongoing: a back channel in a railway car
         t.Line("On1", Narr, "The meeting took place in a dining car on a siding outside Mave Nortus, its windows taped against blast. The Sordish foreign ministry had arranged it, and a Sordish attaché sat at the far end of the table pretending to read a newspaper.",
             new[] { "On2" }, condition: Ongoing);
-        t.Line("On2", Narr, "President Smolak arrived twenty minutes late, in a greatcoat too heavy for the season, and sat down across from me without offering his hand.",
+        t.Line("On2", Narr, "Smolak showed up twenty minutes late in a greatcoat far too heavy for the season, dropping into the " +
+                            "seat opposite me without once offering his hand.",
             new[] { "On3" }, script: "AddConversant(\"Wiktor Smolak (R)\");");
-        t.Line("On3", Smolak, "\"No airship today, Your Majesty. Your artillery has opinions about airships.\"", new[] { "On4" });
-        t.Line("On4", Smolak, "\"I'll be brief, because every hour we sit here, your boys and mine are lying in the same mud.\"", new[] { "On5" });
-        t.Line("On5", Narr, "He slid a paper napkin across the table. On it, in his looping hand, were three words: line, observers, prisoners.", new[] { "On6" });
-        t.Line("On6", Smolak, "\"A ceasefire on the line where our armies stand tonight. Alliance observers on both sides. Prisoners home by winter. Nobody wins, nobody loses, and we both go home and tell our people how brave we were.\"",
+        t.Line("On3", Smolak, "\"No airship this time, Your Majesty. Your artillery seems to take them rather personally.\"", new[] { "On4" });
+        t.Line("On4", Smolak, "\"I won't drag this out. Every hour we waste here, your boys and mine lie side by side in the same " +
+                              "mud.\"", new[] { "On5" });
+        t.Line("On5", Narr, "He flicked a paper napkin across the table. Scrawled on it in his looping hand were three words: " +
+                            "line, observers, prisoners.", new[] { "On6" });
+        t.Line("On6", Smolak, "\"Guns quiet tonight, right where our armies stand. Alliance observers watching both sides. Prisoners " +
+                              "back home before winter. Nobody wins, nobody loses, and we both ride home boasting to our people " +
+                              "about our courage.\"",
             new[] { "OnAgain", "OnTwo", "OnHub" });
         // the same offer he made on the telephone during the war (SupplyVoices), refused then
-        t.Line("OnAgain", Smolak, "\"You will recognize it. It is the offer I made you on the telephone, the night you told me Zille was not for sale. The mud has not improved since. Neither has the offer, but neither has your army.\"",
+        t.Line("OnAgain", Smolak, "\"Sound familiar? Same deal I gave you over the phone, the night you puffed up and swore Zille " +
+                                  "wasn't for sale. The mud hasn't gotten any drier since. My terms haven't sweetened either, " +
+                                  "Your Majesty, and neither has your army.\"",
             new[] { "OnTwo", "OnHub" }, condition: $"{V(SupplyWar.VarSmolakAnswer)} == \"refused\"");
-        t.Line("OnTwo", Smolak, "\"And forgive me, but two wars at once? Even I only fight one war at a time, and I have eight wives.\"", new[] { "OnHub" }, condition: PalesWar);
+        t.Line("OnTwo", Smolak, "\"Besides, forgive an old friend, but two wars at once? Even I stick to one war at a time, and " +
+                                "I'm juggling eight wives.\"", new[] { "OnHub" }, condition: PalesWar);
         t.Logic("OnHub", new[] { "OnCease", "OnRefuse", "OnPrisoners" });
-        t.Choice("OnCease", "\"Freeze the line. Let the Alliance count the shells instead of us.\"", new[] { "OnCease2" }, script: Set(WarFlow.VarCeasefire, "true"));
+        t.Choice("OnCease", "\"Fine. Freeze the line, and let the Alliance count the shells for a change.\"", new[] { "OnCease2" }, script: Set(WarFlow.VarCeasefire, "true"));
         t.Line("OnCease2", Smolak, "\"Wonderful! I knew you were a man of reason. My people will call your people, and then we will both have something to sign.\"", new[] { "OnBye" });
-        t.Choice("OnRefuse", "\"No ceasefire while a single Wehzek soldier stands on Rizian soil.\"", new[] { "OnRefuse2" },
+        t.Choice("OnRefuse", "\"Not a chance. No ceasefire while a single Wehzek boot stands on Rizian soil.\"", new[] { "OnRefuse2" },
             script: Add("RiziaDLC.Diplomacy_Wehlen_NegotiatingPower", -1));
         t.Line("OnRefuse2", Smolak, "\"Rizian soil. You keep saying it, as if saying it makes it so. Very well. More mud, then.\"", new[] { "OnBye" });
-        t.Choice("OnPrisoners", "\"Withdraw from Zille, and you'll have every one of your prisoners back by the weekend.\"", new[] { "OnPrisoners2" },
+        t.Choice("OnPrisoners", "\"Pull your army out of Zille, and you can have every last prisoner back by the weekend.\"", new[] { "OnPrisoners2" },
             condition: $"{V(VarAsked)} ~= true and (Variable[\"{ZilleCampaign.VarOpsDone}\"] or 0) >= 1", script: Set(VarAsked, "true"));
-        t.Line("OnPrisoners2", Smolak, "\"My prisoners? Your Majesty, half of them have already asked for Rizian citizenship. They say the food in your camps is better than in my army. I am not sure I want them back.\"", new[] { "OnHub" });
-        t.Line("OnBye", Narr, "He put his hat back on and left the way he had come. The Sordish attaché folded his newspaper, stood, and followed him out without a word.", new[] { "End" });
+        t.Line("OnPrisoners2", Smolak, "\"Those boys? Half of them have already asked for Rizian citizenship, Your Majesty. They " +
+                                       "claim your camp food beats my army's rations. Frankly, I'm not sure I even want them back.\"", new[] { "OnHub" });
+        t.Line("OnBye", Narr, "Smolak pulled his hat back on and walked out the way he came. The Sordish attache folded his newspaper, " +
+                              "rose, and trailed out behind him without a word.", new[] { "End" });
 
         // liberated: the Kreleck ferry
-        t.Line("Lib1", Narr, "The Wehzek ferry rode at anchor in the middle of the Strait of Kreleck, exactly halfway between Nanta and the Wehzek shore. Measuring the halfway point had taken three days of negotiation.",
+        t.Line("Lib1", Narr, "The Wehzek ferry pitched at anchor dead center in the Strait of Kreleck, halfway between Nanta and " +
+                             "the Wehzek coast. It had taken three days of bickering just to agree on where the middle was.",
             new[] { "Lib2" }, condition: Lib);
-        t.Line("Lib2", Narr, "President Smolak was waiting in the passenger lounge, beneath a portrait of himself that someone had forgotten to take down. He did not get up.",
+        t.Line("Lib2", Narr, "I found President Smolak waiting in the passenger lounge, seated squarely beneath a portrait of " +
+                             "himself nobody had bothered to take down. He did not rise.",
             new[] { "Lib3" }, script: "AddConversant(\"Wiktor Smolak (R)\");");
-        t.Line("Lib3", Smolak, "\"Your Majesty. You took my villa in Zille. I would like my khisha pipes back. They were a present from my son.\"", new[] { "Lib4" });
-        t.Line("Lib4", Smolak, "\"I am not here to beg. Wehlen does not beg. I am here for my soldiers. You have thousands of them in your camps, eating your bread and learning your songs.\"", new[] { "Lib5" });
-        t.Line("Lib5", Smolak, "\"I want them home. All of them, the officers too. In return, Wehlen will consider the matter of Zille closed. For this year.\"", new[] { "LibHub" });
+        t.Line("Lib3", Smolak, "\"Your Majesty. While you're making yourself at home in my Zille villa, kindly send back my khisha " +
+                               "pipes. My son gave me those.\"", new[] { "Lib4" });
+        t.Line("Lib4", Smolak, "\"Don't mistake this for begging. Wehlen never begs. I came for my soldiers. You've got thousands " +
+                               "of them sitting in your camps, eating Rizian bread and picking up your songs.\"", new[] { "Lib5" });
+        t.Line("Lib5", Smolak, "\"Send them home. Every last man, officers included. Do that, and Wehlen calls the Zille business " +
+                               "settled. At least for this year.\"", new[] { "LibHub" });
         t.Logic("LibHub", new[] { "LibFree", "LibRansom", "LibHold" });
-        t.Choice("LibFree", "\"They can go home, all of them. Let it be the first thing about this war that ends well.\"", new[] { "LibFree2" },
+        t.Choice("LibFree", "\"They can all go home. Let this be the one part of the war that ends with some grace.\"", new[] { "LibFree2" },
             script: Set(VarPrisoners, "\"released\""));
-        t.Line("LibFree2", Smolak, "\"How very regal of you. I will tell their mothers it was my idea.\"", new[] { "Lib6" });
-        t.Choice("LibRansom", "\"Your officers stay until Wehlen pays for what its garrison did to Zille.\"", new[] { "LibRansom2" }, cost: "+2 Budget",
+        t.Line("LibFree2", Smolak, "\"How awfully regal. Rest easy, I'll tell their mothers it was my doing.\"", new[] { "Lib6" });
+        t.Choice("LibRansom", "\"Your officers stay put until Wehlen pays for the damage its garrison left in Zille.\"", new[] { "LibRansom2" }, cost: "+2 Budget",
             script: Set(VarPrisoners, "\"ransomed\"") + Add("RiziaDLC.Resources_Budget", 2) + Add("RiziaDLC.Diplomacy_Valgsland_NegotiatingPower", -1));
-        t.Line("LibRansom2", Smolak, "\"Ransom! From a king! Fine. Six billion guilders for my officers, and not one more. Think of it as the rent your father was too polite to charge.\"", new[] { "Lib6" });
-        t.Choice("LibHold", "\"Your prisoners go home when Wehlen recognizes the border at the strait.\"", new[] { "LibHold2" }, script: Set(VarPrisoners, "\"held\""));
-        t.Line("LibHold2", Smolak, "\"Then they will grow old in Rizia. I hope your cooks are patient.\"", new[] { "Lib6" });
-        t.Line("Lib6", Smolak, "\"One more thing. In Konstantium, I will ask the Alliance to condemn you. It is nothing personal. A man must be seen to try.\"", new[] { "Lib7" });
-        t.Line("Lib7", Smolak, "\"And tell your mother I kept the garden. Mostly.\"", new[] { "Lib8" });
-        t.Line("Lib8", Narr, "The ferry's horn sounded twice. By the time I reached the deck, his launch was already halfway to the Wehzek shore.", new[] { "End" });
+        t.Line("LibRansom2", Smolak, "\"A king demanding ransom! Marvelous. Six billion guilders for my officers, and not a coin " +
+                                     "over. Call it the back rent your father was too polite to collect.\"", new[] { "Lib6" });
+        t.Choice("LibHold", "\"They board a ferry the day Wehlen formally recognizes our border on the strait.\"", new[] { "LibHold2" }, script: Set(VarPrisoners, "\"held\""));
+        t.Line("LibHold2", Smolak, "\"Let them turn gray in Rizia, then. Better tell your cooks to buy bigger pots.\"", new[] { "Lib6" });
+        t.Line("Lib6", Smolak, "\"Oh, before I forget. In Konstantium, I will ask the Alliance to condemn you. Don't take it to " +
+                               "heart, Your Majesty. A man has to look like he tried.\"", new[] { "Lib7" });
+        t.Line("Lib7", Smolak, "\"Do tell your mother I minded her garden. Well, most of it.\"", new[] { "Lib8" });
+        t.Line("Lib8", Narr, "Two blasts of the ferry's horn rattled the glass. By the time I stepped onto the deck, his launch " +
+                             "was already halfway to the Wehzek shore.", new[] { "End" }, script: "PlaySoundEffect(\"BoatWhistle\");");
 
         // divided: the armistice commission
-        t.Line("Part1", Narr, "The armistice commission met in a village schoolhouse north of Mave Nortus, under an Alliance of Nations flag that had been ironed for the occasion. An observer from President Nines' office sat between the two delegations with a stopwatch.",
+        t.Line("Part1", Narr, "We met for the armistice commission in a village schoolhouse north of Mave Nortus, beneath an Alliance " +
+                              "of Nations flag someone had actually ironed for the occasion. Between the two delegations sat an " +
+                              "observer from President Nines' office, a stopwatch waiting in his palm.",
             new[] { "Part2" }, condition: And(Part, MaveOurs));
-        t.Line("Part1H", Narr, "The armistice commission met in a village schoolhouse on the armistice line, within sight of Wehzek-held Mave Nortus. An Alliance of Nations flag, ironed for the occasion, hung over the door. An observer from President Nines' office sat between the two delegations with a stopwatch.",
+        t.Line("Part1H", Narr, "We convened the armistice commission in a village schoolhouse on the armistice line, within sight " +
+                               "of Wehzek-held Mave Nortus. Over the door hung an Alliance of Nations flag someone had actually " +
+                               "ironed for the occasion. Between our two delegations sat an observer from President Nines' office, " +
+                               "a stopwatch waiting in his palm.",
             new[] { "Part2" }, condition: And(Part, MaveHeld));
-        t.Line("Part2", Narr, "President Smolak had come in person. So had I. Neither of us had planned to, and neither of us would admit it.",
+        t.Line("Part2", Narr, "Neither of us had planned to come in person, yet here we were, President Smolak and I, both far " +
+                              "too proud to admit it.",
             new[] { "Part3" }, script: "AddConversant(\"Wiktor Smolak (R)\");");
-        t.Line("Part3", Smolak, "\"Your Majesty. Look at us. Two grown men and a schoolroom.\"", new[] { "Part4", "Part4A" });
-        t.Line("Part4", Smolak, "\"Here is the problem. You sit in Zille city. I sit in the hills above it. My men can watch your men shaving in the morning. This cannot go on forever.\"",
+        t.Line("Part3", Smolak, "\"Your Majesty! Two grown men, crammed into a schoolroom. What a sight.\"", new[] { "Part4", "Part4A" });
+        t.Line("Part4", Smolak, "\"Now, here is our little headache. You are squatting in Zille city, I hold the hills above you, " +
+                                "and my boys watch yours shave every morning. Neither of us can live like this forever.\"",
             new[] { "Part4b", "Part5", "Part5A" }, condition: $"not ({Auremina})");
-        t.Line("Part4A", Smolak, "\"Here is the problem. You sit in Zille city and in my gold hills. I sit in Isor and Nanta, and my gunboats watch your men shave on the beach. This cannot go on forever.\"",
+        t.Line("Part4A", Smolak, "\"Here is our little headache. You are squatting in Zille city and on my gold hills. I hold " +
+                                 "Isor and Nanta, and my gunboats watch your boys shave on the beach. We cannot live like this " +
+                                 "forever.\"",
             new[] { "Part4b", "Part5", "Part5A" }, condition: Auremina);
         // the King himself floated a vote in the House of Delegates (EarlyT7)
-        t.Line("Part4b", Smolak, "\"And I read in your own newspapers that the King of Rizia told his House of Delegates a vote might be the only way this ends. You see? We agree already. Only you said it first.\"",
+        t.Line("Part4b", Smolak, "\"Better yet, I read it right in your own newspapers: the King of Rizia told his House of Delegates " +
+                                 "a vote might be the only way this ends. Look at that! We agree already. You even said it before " +
+                                 "I did.\"",
             new[] { "Part5", "Part5A" }, condition: WarFlags.L(EarlyT7.VarReferendumFloated));
-        t.Line("Part5", Smolak, "\"So, my offer. You hand Zille city to the Alliance's observers, I keep the hills and the ports, and in five years the Zilleans vote. Very democratic. Very modern.\"",
+        t.Line("Part5", Smolak, "\"So here is my generous offer. You turn Zille city over to the Alliance's observers, I keep " +
+                                "the hills and the ports, and in five years the Zilleans vote. Oh, so democratic. So terribly " +
+                                "modern.\"",
             new[] { "RicoAsk", "PartHub" }, condition: $"not ({Auremina})");
-        t.Line("Part5A", Smolak, "\"So, my offer. You hand Zille city and Auremina to the Alliance's observers, I keep Isor and Nanta, and in five years the Zilleans vote. Very democratic. Very modern.\"",
+        t.Line("Part5A", Smolak, "\"So here is my generous offer. You turn Zille city and Auremina over to the Alliance's observers, " +
+                                 "I keep Isor and Nanta, and in five years the Zilleans vote. Oh, so democratic. So terribly modern.\"",
             new[] { "RicoAsk", "PartHub" }, condition: Auremina);
         t.Logic("PartHub", new[] { "PartLine", "PartRebuild", "PartSwap" });
-        t.Choice("PartLine", "\"What Rizia holds stays Rizian. Draw the line where it stands.\"", new[] { "PartLine2" }, script: Set(VarTerms, "\"line\""));
-        t.Line("PartLine2", Smolak, "\"Then it is a border with no name, and you will spend a fortune guarding it. So will I. How wonderful for the concrete industry.\"", new[] { "PartBye" });
-        t.Choice("PartRebuild", "\"Rizia will rebuild the city it took. Wehlen can keep what it holds, for now.\"", new[] { "PartRebuild2" }, cost: "-2 Budget",
+        t.Choice("PartLine", "\"Every inch Rizia holds stays Rizian. Draw the line right where it stands.\"", new[] { "PartLine2" }, script: Set(VarTerms, "\"line\""));
+        t.Line("PartLine2", Smolak, "\"Fine, a border with no name. You will bleed a fortune guarding that strip of dirt, and " +
+                                    "so will I. At least the concrete dealers will be smiling.\"", new[] { "PartBye" });
+        t.Choice("PartRebuild", "\"Rizia's money goes to rebuilding the city we took. Wehlen can sit on what it holds, for now.\"", new[] { "PartRebuild2" }, cost: "-2 Budget",
             script: Set(VarTerms, "\"rebuild\"") + Add("RiziaDLC.Resources_Budget", -2) + Add("RiziaDLC.Country_PublicOpinion", 1));
-        t.Line("PartRebuild2", Smolak, "\"For now! He says for now. Write that down, observer.\"", new[] { "PartBye" });
-        t.Choice("PartSwap", "\"Exchange the prisoners first. The rest can wait.\"", new[] { "PartSwap2" }, script: Set(VarPrisoners, "\"exchanged\""));
-        t.Line("PartSwap2", Smolak, "\"Agreed. The rest can always wait. It is the one thing Zille has always been good at.\"", new[] { "PartBye" });
-        t.Line("PartBye", Narr, "The observer stopped his watch and wrote down the time. Outside, a child was selling apples to the soldiers of both armies.", new[] { "End" });
+        t.Line("PartRebuild2", Smolak, "\"Ha! 'For now,' he says! Get that in your notes, observer.\"", new[] { "PartBye" });
+        t.Choice("PartSwap", "\"Trade the prisoners first, Wiktor. Everything else can wait.\"", new[] { "PartSwap2" }, script: Set(VarPrisoners, "\"exchanged\""));
+        t.Line("PartSwap2", Smolak, "\"Done. Everything else can wait. If Zille has ever been good at one thing, Your Majesty, " +
+                                    "it is waiting.\"", new[] { "PartBye" });
+        t.Line("PartBye", Narr, "The observer clicked his stopwatch shut and jotted down the minute. Through the window, I watched " +
+                                "a child hawking apples to soldiers from both armies.", new[] { "End" });
 
         // the King accepted Smolak's full ceasefire terms on the telephone during the war (SupplyVoices): Ricardus was part of them
         string arrested = "Variable[\"RiziaDLC.Rico_Arrested\"] == true";
-        t.Line("RicoAsk", Smolak, "\"And one small matter. On the telephone, the night our guns went quiet, you promised me your cousin Ricardus, to answer for Smolak Square. My police have been waiting at the station ever since. They are getting cold.\"",
+        t.Line("RicoAsk", Smolak, "\"Oh, one little loose end. On the telephone, the night the guns finally went quiet, you promised " +
+                                  "me your cousin Ricardus to answer for Smolak Square. My police have been waiting at the station " +
+                                  "ever since, Your Majesty. The poor men are freezing.\"",
             new[] { "RicoGive", "RicoKeep", "RicoFree" }, condition: $"{V(SupplyWar.VarCeasefireTerms)} == \"full\" and Variable[\"RiziaDLC.Rico_Extradited\"] ~= true");
-        t.Choice("RicoGive", "\"A promise is a promise. Ricardus goes to Wraclawitz.\"", new[] { "RicoGive2" }, condition: arrested,
+        t.Choice("RicoGive", "\"I gave you my word, and I keep it. Ricardus goes to Wraclawitz.\"", new[] { "RicoGive2" }, condition: arrested,
             script: Set("RiziaDLC.Rico_Extradited", "true") + Add("RiziaDLC.Diplomacy_Wehlen_NegotiatingPower", 1) +
                     "EnableCodexEntry(\"Characters_Family_RicoToras_Extradited\"); ");
-        t.Line("RicoGive2", Smolak, "\"You see? A man of his word. My police will be so relieved. Now, where were we?\"", new[] { "RicoBack" });
-        t.Choice("RicoKeep", "\"Ricardus stays in Rizia. That promise died with the armistice.\"", new[] { "RicoKeep2" }, condition: arrested,
+        t.Line("RicoGive2", Smolak, "\"There! A man who keeps his word. My boys at the station will be thrilled. Now, where were " +
+                                    "we?\"", new[] { "RicoBack" });
+        t.Choice("RicoKeep", "\"Let them freeze. Ricardus stays in Rizia. That promise died with the armistice.\"", new[] { "RicoKeep2" }, condition: arrested,
             script: Add("RiziaDLC.Diplomacy_Wehlen_NegotiatingPower", -1));
-        t.Choice("RicoFree", "\"Ricardus is a free man in Rizia, and he will stay one.\"", new[] { "RicoKeep2" }, condition: $"not ({arrested})",
+        t.Choice("RicoFree", "\"Call your police off. Ricardus walks free in Rizia, and he stays free.\"", new[] { "RicoKeep2" }, condition: $"not ({arrested})",
             script: Add("RiziaDLC.Diplomacy_Wehlen_NegotiatingPower", -1));
-        t.Line("RicoKeep2", Smolak, "\"Then the armistice has one more grievance in it. I collect grievances, Your Majesty. Ask anyone in Wraclawitz.\"", new[] { "RicoBack" });
+        t.Line("RicoKeep2", Smolak, "\"Very well. One more grievance for this armistice. I keep a neat collection of them, Your " +
+                                    "Majesty. Just ask anyone in Wraclawitz.\"", new[] { "RicoBack" });
         t.Logic("RicoBack", new[] { "RicoBackPart", "RicoBackLost" });
         t.Logic("RicoBackPart", new[] { "PartHub" }, condition: Part);
         t.Logic("RicoBackLost", new[] { "LostHub" }, condition: Lost);
 
         // lost: terms in Wraclawitz
-        t.Line("Lost1", Narr, "The message from Wraclawitz had been phrased as an invitation. Laurento advised me to treat it as one, and to go anyway.", new[] { "Lost2" }, condition: Lost);
-        t.Line("Lost2", Narr, "Smolak received me in the presidential palace, in a room hung with photographs of his army in Zille. He had chosen the chairs himself. Mine was lower.",
+        t.Line("Lost1", Narr, "Wraclawitz had dressed its summons up as an invitation. Laurento advised me to play along, treat " +
+                              "it like one, and go anyway.", new[] { "Lost2" }, condition: Lost);
+        t.Line("Lost2", Narr, "Smolak received me at the presidential palace, in a room plastered with photographs of his army " +
+                              "in Zille. He had picked the chairs himself; the moment I sat down, I realized mine was lower.",
             new[] { "Lost3" }, script: "AddConversant(\"Wiktor Smolak (R)\");");
-        t.Line("Lost3", Smolak, "\"Your Majesty! Welcome to Wehlen. I wanted you to see it for yourself. You were once so eager to visit.\"", new[] { "Lost4", "Lost4H" });
-        t.Line("Lost4", Smolak, "\"I won't keep you. The war you started cost Wehlen dearly, and Wehlen expects to be paid. Nine billion guilders, in Rizian money, since you are so fond of it. Then, a border at Mave Nortus without a single Rizian gun within twenty kilometers of it.\"", new[] { "Lost5" }, condition: MaveOurs);
+        t.Line("Lost3", Smolak, "\"Your Majesty! Welcome to Wehlen at last. You were once so keen to pay us a visit, I thought " +
+                                "you ought to see the place for yourself.\"", new[] { "Lost4", "Lost4H" });
+        t.Line("Lost4", Smolak, "\"I will keep this short. The war you started cost Wehlen dearly, and somebody has to settle " +
+                                "the tab. Nine billion guilders, in Rizian money, since you prize it so highly. After that, a " +
+                                "border at Mave Nortus with not one Rizian gun within twenty kilometers of it.\"", new[] { "Lost5" }, condition: MaveOurs);
         t.Line("Lost4H", Smolak, "\"I won't keep you. The war you started cost Wehlen dearly, and Wehlen expects to be paid. Nine billion guilders, in Rizian money, since you are so fond of it. Until then, Mave Nortus stays where it is. My soldiers have grown fond of the place.\"",
             new[] { "Lost5" }, condition: MaveHeld);
-        t.Line("Lost5", Smolak, "\"And a souvenir. Your mother's old house in the harbor district of Zille. My son has taken a liking to it.\"", new[] { "RicoAsk", "LostHub" });
+        t.Line("Lost5", Smolak, "\"Oh, and one small keepsake. Your mother's old house in Zille's harbor district. My son has " +
+                                "taken quite a shine to the place.\"", new[] { "RicoAsk", "LostHub" });
         t.Logic("LostHub", new[] { "LostPay", "LostRefuse" });
-        t.Choice("LostPay", "\"Rizia will pay. Not because Wehlen won, but so that my soldiers' families don't see this war dragged through the courts for years.\"", new[] { "LostPay2" },
+        t.Choice("LostPay", "\"Take your money. Rizia pays not because Wehlen won, but to spare my soldiers' families years of " +
+                            "watching this war dragged through the courts.\"", new[] { "LostPay2" },
             cost: "-3 Budget", script: Set(VarTerms, "\"paid\"") + Add("RiziaDLC.Resources_Budget", -3));
-        t.Line("LostPay2", Smolak, "\"Spoken like a man who has learned something. Wehlen accepts.\"", new[] { "Lost6" });
-        t.Choice("LostRefuse", "\"Not one guilder. Take it to the Alliance, if you like.\"", new[] { "LostRefuse2" }, script: Set(VarTerms, "\"refused\""));
-        t.Line("LostRefuse2", Smolak, "\"Oh, I will. Konstantium is lovely this time of year.\"", new[] { "Lost6" });
+        t.Line("LostPay2", Smolak, "\"Now there is a king who learns his lessons. Wehlen is pleased to accept.\"", new[] { "Lost6" });
+        t.Choice("LostRefuse", "\"You won't get a single guilder out of me. Take it to the Alliance.\"", new[] { "LostRefuse2" }, script: Set(VarTerms, "\"refused\""));
+        t.Line("LostRefuse2", Smolak, "\"Oh, count on it. Konstantium is a treat this time of year.\"", new[] { "Lost6" });
         t.Line("Lost6", Smolak, "\"And the house?\"", new[] { "LostHouse", "LostNoHouse" });
-        t.Choice("LostHouse", "\"Take the house. And leave my mother out of your speeches.\"", new[] { "LostHouse2" }, script: Set(VarEstelaHome, "true"));
-        t.Line("LostHouse2", Smolak, "\"A deal! You see? We can still do business, you and I.\"", new[] { "LostBye" });
-        t.Choice("LostNoHouse", "\"You'll have to take it the way you took the rest.\"", new[] { "LostNoHouse2" });
-        t.Line("LostNoHouse2", Smolak, "\"I already did, Your Majesty. I am only asking for the deed.\"", new[] { "LostBye" });
-        t.Line("LostBye", Narr, "On the drive to the airfield, Wraclawitz was hung with Wehzek flags. On the wall of the railway station, someone had chalked the names of the men who did not come home from Zille.", new[] { "End" });
+        t.Choice("LostHouse", "\"Have the house, then. Just keep my mother's name out of your speeches.\"", new[] { "LostHouse2" }, script: Set(VarEstelaHome, "true"));
+        t.Line("LostHouse2", Smolak, "\"Done! There, you see? Even now, you and I know how to make a deal.\"", new[] { "LostBye" });
+        t.Choice("LostNoHouse", "\"Steal it the same way you stole the rest of Zille.\"", new[] { "LostNoHouse2" });
+        t.Line("LostNoHouse2", Smolak, "\"Already done, Your Majesty. I was only being polite about the deed.\"", new[] { "LostBye" });
+        t.Line("LostBye", Narr, "Wehzek flags lined Wraclawitz all along my drive to the airfield. As we passed the railway station, " +
+                                "I caught sight of the wall where someone had chalked the names of the men who never came home " +
+                                "from Zille.", new[] { "End" });
 
         t.End();
         t.Register();

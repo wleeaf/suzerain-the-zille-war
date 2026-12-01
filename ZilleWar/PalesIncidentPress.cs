@@ -38,77 +38,112 @@ internal static class PalesIncidentPress
 
         // ---- the land incident at Fort Ales
         AppendNews("Turn06_RH_LandIncident", s => By(s,
-            "Reinhart has chosen his moment with a coward's care, striking in the south while our army is still engaged in Zille. He will find that Rizia can fight with both hands.",
-            "Perhaps the Duke believed an army that has just liberated Zille would be too tired to answer him. Perhaps he should ask Wraclawitz how that worked out.",
-            "Perhaps the Duke believed an army still standing guard on the Zille line would have no strength to spare. The men who took back Zille city would be glad to show him otherwise.",
-            "The Duke has mistaken a hard season in Zille for weakness. Rizia has buried its sons this year; it has not forgotten how to defend its borders."));
+            "Duke Reinhart waited until our regiments were busy in Zille before striking the south. A craven gamble, and one that " +
+            "will soon teach him how hard Rizia hits on two fronts.",
+            "If the Duke hoped the men who just freed Zille would be too spent to answer him, he ought to wire Wraclawitz. They " +
+            "know what happens when someone bets on Rizian exhaustion.",
+            "The Duke seems to think guarding the Zille line leaves our army with nothing to spare. The veterans who took back " +
+            "Zille city would be only too pleased to correct him.",
+            "The Duke mistakes a cruel season in Zille for a broken crown. Rizia has buried brave sons this year, yet every border " +
+            "still has steel behind it."));
         AppendNews("Turn06_V_LandIncident", s => By(s,
             "And all of this while our army is still fighting in Zille. A country cannot keep a war at each end of its map without someone deciding it looks like a target.",
-            "We are told the victory in Zille has made Rizia feared. It seems it has also made Rizia a country that everyone now expects to fight, and that every neighbor now watches for the next war.",
-            "The guns on the Zille line have barely fallen silent. Brenas is still counting its dead. If this incident becomes a second war, the same families will pay for it twice.",
-            "Rizia has just lost a war in Zille. If the Palace now looks for a victory in the south to make up for it, the families of Brenas will pay for that, too."));
+            "The Palace keeps boasting that our victory in Zille made Rizia feared. All it seems to have done is convince every " +
+            "neighbor that war is our first answer, and leave them watching for the next.",
+            "The guns along the Zille line have barely cooled, and Brenas is still counting its dead. Turn this clash into a second " +
+            "war, and the Palace will send the bill to the exact same families twice.",
+            "We just lost one war in Zille. If the Palace now hunts for a quick triumph in the south to wash off the shame, Brenas " +
+            "families will pay for that vanity too."));
         AppendNews("Turn06_G_LandIncident", s => By(s,
-            "The incident comes while Rizia is still at war with Wehlen over Zille. Diplomats in Konstantium are asking whether Remaz hoped to catch the Rizian army looking north.",
-            "The incident comes only weeks after Rizia retook Zille from Wehlen by force. \"After Zille, nobody in Konstantium will believe this ends with a protest note,\" one diplomat said.",
-            "The incident comes only weeks after the armistice that divided Zille between Rizia and Wehlen. Diplomats note that the Rizian army has rarely been so large, or so close to anyone's border.",
-            "The incident comes only weeks after Rizia's war with Wehlen over Zille ended in failure. \"A wounded king is a dangerous neighbor,\" one diplomat in Konstantium said."));
+            "With Rizia still at war with Wehlen over Zille, timing is the question drawing scrutiny in Konstantium: did Remaz " +
+            "bet on catching the Rizian army looking north?",
+            "Barely weeks after Rizia retook Zille from Wehlen by force of arms, few expect restraint. \"After Zille, nobody in " +
+            "Konstantium buys the idea of a polite protest note,\" one diplomat remarked.",
+            "Only weeks have passed since an armistice split Zille between Rizia and Wehlen. Foreign envoys point out that Rizia's " +
+            "army has seldom stood so large, or lingered so near another state's frontier.",
+            "The clash lands weeks after Rizia's failed war against Wehlen over Zille. \"Few neighbors are more volatile than " +
+            "a bruised king,\" one Konstantium envoy remarked."));
 
         // ---- the clash at Aureus
         AppendNews("Turn06_RH_PalesNavalAgression", s => By(s,
-            "Remaz has struck at Aureus while our fleet is also covering the Zille coast. It will not catch the Royal Navy divided for long.",
-            "The same navy that kept Wehzek convoys from reaching Zille now guards Aureus. Pales would do well to remember how Wehlen's convoys fared.",
-            "The navy that stood guard off Zille all through the war now guards Aureus as well. It has had a great deal of practice this year.",
-            "Whatever was lost in Zille, the Royal Navy has lost none of its nerve, and Pales has just discovered it."));
+            "Remaz struck at Aureus banking on a fleet stretched up to the Zille coast. They will not catch the Royal Navy divided " +
+            "for long.",
+            "The same warships that shut Wehzek convoys out of Zille now hold the waters off Aureus. Pales might care to recall " +
+            "how poorly Wehlen's shipping fared.",
+            "The fleet that kept tireless watch off Zille throughout the war now patrols Aureus too. After a year like this one, " +
+            "our sailors need no warm-up.",
+            "Zille may have cost Rizia dearly, yet the Royal Navy's iron nerve remains unbroken, as Pales just learned the hard " +
+            "way."));
         AppendNews("Turn06_V_SailorsLeftToDie", s => By(s,
-            "A kingdom already at war in Zille now lets foreign sailors drown off Aureus. How many wars does the Palace think it can fight before someone stops counting the dead?",
-            "Victory in Zille has done nothing for the Palace's conscience. Drowning sailors are drowning sailors, whatever flag they serve.",
-            "The men who died in Zille this year died for part of a province. The Palesian sailors left in the water off Aureus died for nothing at all.",
-            "We lost Zille this year. Must we lose our decency in the Antacean as well?"));
+            "Still bleeding in Zille, our kingdom now leaves foreign sailors to drown off Aureus. How many wars will the Palace " +
+            "juggle before nobody bothers counting the dead anymore?",
+            "Winning Zille did nothing to wake the Palace's conscience. A drowning sailor is a man fighting for breath, whatever " +
+            "flag he wears.",
+            "The men buried in Zille this year gave their lives for a slice of a province. The Palesian sailors left in the swell " +
+            "off Aureus died for nothing at all.",
+            "We lost Zille this year. Must we sink our last shred of decency in the Antacean too?"));
         AppendNews("Turn06_G_NavalIncident", s => By(s,
-            "The Rizian navy is already stretched between Zille and the Antacean; analysts doubt it can hold both the strait and the blockade for long.",
-            "Rizia's navy, fresh from its Zille campaign at sea, has shown it is ready to use force again.",
-            "Rizia's navy, which spent the Zille war shadowing Wehzek convoys, now has a second front at sea to guard.",
-            "Rizia's navy, which could not change the outcome in Zille, seems determined not to lose at sea as well."));
+            "With Rizian hulls already split between Zille and the Antacean, naval analysts openly doubt the fleet can sustain " +
+            "both the blockade and the strait for long.",
+            "Barely clear of its Zille sea campaign, the Rizian fleet has left little doubt of its appetite for force.",
+            "Having spent the Zille conflict tailing Wehzek convoys, Rizian naval commanders now face the burden of policing a " +
+            "second sea front.",
+            "Having failed to change the verdict in Zille, the Rizian fleet looks determined not to suffer defeat on the water " +
+            "as well."));
 
         // ---- the King goes to Remaz, and the talks that follow
         AppendNews("Turn06_RH_KingToTravelToPales", s => By(s,
-            "His Majesty leaves the war in Zille in the hands of his generals for the length of a journey. The kingdom is in good hands on both fronts.",
-            "The King who brought Zille home now goes to Remaz in person. He goes as a victor, and the Duke will know it.",
-            "The King who brought Zille city home now goes to Remaz in person, to show that Rizia wants peace on this border, and can enforce it.",
-            "After a hard year in the north, the King goes to Remaz in person to keep the south at peace. Rizia needs no second war, and His Majesty knows it."));
+            "For the span of this journey, His Majesty entrusts the Zille campaign to his generals. On both fronts, the Crown " +
+            "leaves the kingdom in steady hands.",
+            "Fresh from bringing Zille home, His Majesty travels to Remaz himself. He arrives as a victor, and the Duke will feel " +
+            "the weight of it.",
+            "Having restored Zille city to the realm, His Majesty travels to Remaz in person: clear proof that Rizia desires peace " +
+            "on this border, and can enforce it.",
+            "After a punishing year in the north, His Majesty travels to Remaz himself to keep the south quiet. Rizia has no need " +
+            "of a second war, and our King has the wisdom to spare it one."));
         foreach (string n in new[] { "Turn06_RH_PostIncidentNoDeal", "Turn06_RH_PostIncidentTalkBreakdown" })
         {
             AppendNews(n, s => By(s,
-                "Reinhart seems to have counted on an army busy in Zille. He has counted wrong.",
-                "The Duke has refused to see reason. After Zille, the Herald trusts he will not mistake His Majesty's patience for weakness.",
-                "The Duke has refused to see reason. The army that held Zille city stands ready to hold the south as well.",
-                "The Duke seems to think Zille has weakened us. He would do well not to test that belief."));
+                "Reinhart bet on Zille keeping our regiments occupied. He will soon regret that arithmetic.",
+                "The Duke has spurned reason. With Zille fresh in memory, the Herald trusts he is not fool enough to read His " +
+                "Majesty's patience as weakness.",
+                "The Duke has shut his ears to reason. So be it: the troops who held Zille city stand ready to hold the south " +
+                "too.",
+                "The Duke clearly imagines Zille left Rizia feeble. He would be wise not to put that hunch to the test."));
         }
 
         foreach (string n in new[] { "Turn06_RH_PostIncidentDealFieldCeded", "Turn06_RH_PostIncidentDealFieldCededPartial" })
         {
             AppendNews(n, s => By(s,
-                "With one war still to finish in the north, His Majesty has wisely refused to begin another in the south.",
-                "A king who has just won a war has nothing to prove. His Majesty chose peace in Remaz as a victor chooses it: freely.",
-                "With soldiers still guarding the Zille line, His Majesty has wisely kept the south at peace.",
-                "After a hard year in Zille, His Majesty has given the kingdom what it needs most: a border without a war on it."));
+                "With one war still unfinished in the north, His Majesty showed sound statesmanship by refusing to open another " +
+                "in the south.",
+                "A sovereign fresh off triumph needs no second trophy. In Remaz, His Majesty chose peace the only way a victor " +
+                "can: freely.",
+                "While Rizian boots still man the Zille line, His Majesty has had the foresight to keep our southern border calm.",
+                "After Zille's heavy toll this year, His Majesty has secured what Rizia needed most: a frontier free of war."));
         }
 
         foreach (string n in new[] { "Turn06_G_PostIncidentNoDeal", "Turn06_G_PostIncidentTalkBreakdown", "Turn06_G_PostIncidentDealFieldCeded",
                      "Turn06_G_PostIncidentDealFieldCededPartial" })
         {
             AppendNews(n, s => By(s,
-                "Observers note that the Rizian delegation negotiated with half its army still committed in Zille.",
-                "Observers note that Rizia negotiated from the strength of its victory over Wehlen in Zille, and that Remaz negotiated with that victory very much in mind.",
-                "Observers note that Rizia negotiated with a fresh armistice line through Zille behind it and a great many soldiers still under arms.",
-                "Observers note that Rizia negotiated weeks after losing its war with Wehlen over Zille, and that Remaz knew it."));
+                "Foreign analysts point out that Rizia's envoys sat at the table with half their army still tied down in Zille.",
+                "With its victory over Wehlen in Zille newly won, Rizia bargained from clear leverage, a fact observers say Remaz " +
+                "never forgot.",
+                "Analysts note that Rizia bargained with a fresh armistice line cutting through Zille at its back and large forces " +
+                "still under arms.",
+                "Diplomatic watchers point out that Rizia came to the table weeks after losing its Zille war to Wehlen, a weakness " +
+                "Remaz knew well."));
         }
 
         // ---- the build-up on the border, read after the war
         AppendNews("Turn06_G_RiziaMilitaryBuildup", s => By(s, "",
-            "The army massing on the border is the same one that took Zille from Wehlen this year, and Konstantium is watching it with the same anxiety.",
-            "The army massing on the border is the same one that fought Wehlen to an armistice in Zille this year, and few in Konstantium believe it has had enough.",
-            "The army massing on the border is the one that lost in Zille this year. \"A defeat in the north is no guarantee of peace in the south,\" one diplomat said."),
+            "Konstantium watches this border buildup with familiar unease: it is the very same army that seized Zille from Wehlen " +
+            "earlier this year.",
+            "The forces assembling along the border already fought Wehlen to an armistice in Zille this year, and few in Konstantium " +
+            "suspect they have had their fill.",
+            "These are the same troops who suffered defeat in Zille this year. \"Losing in the north buys the south no promise " +
+            "of peace,\" one diplomat warned."),
             s => s != StActive);
     }
 }

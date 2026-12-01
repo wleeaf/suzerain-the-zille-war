@@ -76,53 +76,51 @@ internal static class SweepEarly
     private static void TurnFourPaper()
     {
         News("Turn04_RH_Arbitration", (_, _) => P(
-            "In a landmark move demonstrating its respect for international law, the Kingdom of Rizia has officially entered into " +
-            "AN arbitration over the contested Aureus gas field, which it shares a claim over with the Grand Duchy of Pales.",
-            "The arbitration process, set to unfold over the coming months, will witness both nations presenting their respective " +
-            "arguments. Rizia, armed with strong historical, geographical, and legal evidence, is optimistic about its position. " +
-            "Analysts speculate that an outcome favoring Rizia could usher in a period of economic prosperity and energy stability " +
-            "for the kingdom.",
-            "Those abroad who now accuse His Majesty of preferring the sword to the courtroom would do well to note the difference. " +
-            "Where a fair hearing was offered, over Aureus, the Crown sent its lawyers to Konstantium. Where a lease ran out and " +
-            "Wehlen refused, before the whole Alliance, to hand Zille back, the Crown was left no such choice. We hope for wisdom, " +
-            "fairness, and justice to prevail in both."));
+            "Rizia has shown the world what respect for international law looks like. The Kingdom has officially entered AN arbitration " +
+            "over the contested Aureus gas field, where the Crown shares a claim with the Grand Duchy of Pales.",
+            "Both nations will lay out their cases over the coming months, and the Crown looks ahead with firm confidence. Strong " +
+            "historical, geographical, and legal evidence stands squarely behind Rizia's position. Analysts already note that " +
+            "a ruling in our favor could bring fresh economic prosperity and reliable energy stability across the Kingdom.",
+            "Foreign critics eager to accuse His Majesty of choosing the sword over the courtroom ought to study the record. When " +
+            "Aureus offered a fair hearing, the Crown sent its lawyers to Konstantium. When the Zille lease ran out and Wehlen " +
+            "stood before the whole Alliance and refused to return it, the Crown had no courtroom left. May wisdom, fairness, " +
+            "and justice carry the day in both."));
 
         News("Turn04_RH_PalesDeal", (_, _) => P(
-            "The royal government of Rizia announced today that, following private talks between His Majesty King Romus and Duke " +
-            "Axel Reinhart, an agreement has been reached with the Grand Duchy of Pales over the disputed Aureus gas field, marking " +
-            "a decisive victory for diplomacy and regional stability.",
-            "The exact nature of the agreement is not yet known. What is certain is that what could have turned into a nasty dispute " +
-            "between our two nations has been resolved with typical Toras grace, and that the Kingdom's southern border is quiet at " +
-            "the very moment our soldiers are needed in the north."));
+            "Statesmanship has won the day. Following private talks between His Majesty King Romus and Duke Axel Reinhart, the " +
+            "royal government announced today that Rizia and the Grand Duchy of Pales have struck an agreement over the disputed " +
+            "Aureus gas field, a decisive triumph for diplomacy and regional stability.",
+            "The exact terms remain under wraps for now. What matters is plain enough: a quarrel between our two nations that " +
+            "might have turned ugly has been settled with unmistakable Toras grace. Better still, the Kingdom's southern border " +
+            "now lies quiet at the exact hour our soldiers are needed in the north."));
 
         News("Turn04_G_RiziaPales_GasDeal", (_, _) => P(
-            "A gas dispute between the nations of Rizia and Pales has been narrowly avoided, sources tell Geopolitico.",
-            "Political experts feared a clash when Rizia challenged the Grand Duchy's claim on the newly discovered undersea gas " +
-            "field known as Aureus. However, during a private meeting between Rizian monarch King Romus Toras and Palesian leader " +
-            "Duke Axel Reinhart, the leaders were apparently able to reach a deal without the need for third-party arbitration.",
-            "There has obviously been no love lost between the Kingdom of Rizia and the Grand Duchy of Pales since the former's " +
-            "failed campaign to retake the latter by military force 30 years ago. The deal was first greeted as a sign of a more " +
-            "peaceful direction for the two neighbors. In Konstantium it is now read differently: days after it was struck, King " +
-            "Romus declared war on Wehlen, and a quiet southern border was exactly what he needed."));
+            "Rizia and Pales have narrowly sidestepped a gas dispute that looked ready to boil over, sources tell Geopolitico.",
+            "Political analysts braced for a clash once Rizia contested the Grand Duchy's claim to Aureus, a newly discovered " +
+            "undersea gas field. Yet behind closed doors, King Romus Toras and Palesian leader Duke Axel Reinhart appear to have " +
+            "hammered out an agreement on their own, bypassing third-party arbitration altogether.",
+            "Bad blood has lingered between the Kingdom of Rizia and the Grand Duchy of Pales since Rizia's failed military campaign " +
+            "to retake its neighbor 30 years ago. At first, the accord looked like a welcome turn toward peace. In Konstantium, " +
+            "the timing now reads far more coldly: days after sealing the deal, King Romus declared war on Wehlen, and a quiet " +
+            "southern border was precisely what he needed."));
 
         News("Turn04_G_RiziaPales_NavalBlockade", (_, _) => P(
-            "A potentially violent gas dispute is brewing between the nations of Rizia and Pales.",
-            "After the Grand Duchy staked a claim on Aureus, a large undersea natural gas field located roughly between the two " +
-            "countries, the Rizian government opted for a military response, sending naval reinforcements to block the field before " +
+            "A gas standoff between Rizia and Pales is threatening to spill into open violence.",
+            "Once the Grand Duchy staked a claim to Aureus, a major undersea natural gas field sitting roughly between the two " +
+            "countries, the Rizian government answered with warships. Naval reinforcements moved to seal off the field before " +
             "the Palesians could begin exploratory drilling.",
-            "There has obviously been no love lost between the Kingdom of Rizia and the Grand Duchy of Pales since the former's " +
-            "failed campaign to retake the latter by military force 30 years ago. We fear it will not take much to rekindle old " +
-            "tensions, all the more so since the same Rizian navy is now at war with Wehlen in the north. Naval observers in " +
-            "Konstantium doubt that King Romus can keep ships at Aureus and off the Zille coast for long. Expect further updates as " +
-            "the situation develops."));
+            "Scant goodwill has survived between the Kingdom of Rizia and the Grand Duchy of Pales since Rizia's failed military " +
+            "bid to retake its neighbor 30 years ago. One spark could easily reignite those old hostilities, especially now that " +
+            "the same Rizian navy is fighting Wehlen in the north. Naval observers in Konstantium doubt King Romus can keep ships " +
+            "pinned at Aureus and off the Zille coast for long. Expect further updates as the crisis unfolds."));
 
         News("Turn04_V_Decision_WelfareProtest_PromisesMade", (_, _) => P(
-            "In response to the tens of thousands that made their voice heard at the Monqiz Palace gates, King Romus has now " +
-            "promised to increase healthcare and education spending, promising rapid improvements to our welfare system.",
-            "Days later, the same King declared war on Wehlen. Wars have a way of eating hospital budgets first, and protest " +
-            "leaders who left the palace gates hopeful are already asking whether the promise survived Konstantium.",
-            "We at the Voice of Rizia will hold the King accountable, and will dutifully report whether the money goes to clinics " +
-            "and classrooms, or to shells for the guns in Zille."));
+            "Faced with tens of thousands shouting outside the Monqiz Palace gates, King Romus finally bent. He pledged higher " +
+            "spending on healthcare and education, promising swift improvements to our welfare system.",
+            "Barely days later, that same King declared war on Wehlen. Wars always raid hospital budgets first, and the protest " +
+            "leaders who left the palace gates hopeful are already asking whether his promise made it back from Konstantium.",
+            "The Voice of Rizia intends to hold His Majesty to his word. We will watch every guilder and report plainly whether " +
+            "it buys clinics and classrooms or shells for the guns in Zille."));
     }
 
     // ------------------------------------------------------------------ the Turn 5 election in wartime
@@ -131,82 +129,90 @@ internal static class SweepEarly
     {
         News("Turn05_RH_ElectionEndorsement", (s, _) => P(
             "Dear Royal Herald readers,",
-            "We live in tumultuous times. " +
-            By(s, "Our sons are fighting in Zille as these lines go to print.",
-                "Our sons have brought Zille home, and paid for it dearly.",
-                "Our sons went to Zille, and not all of them came back.") +
-            " It is only by the grace of the blessed Rizian monarchy that we are able to muddle through. And so this year, it is " +
-            "more important than ever that the Rizian National Coalition take the helm in your provincial councils and the House of " +
-            "Delegates.",
-            "Only the RNC can be counted on to protect the values and traditions we hold dear, to stand behind our soldiers without " +
-            "hesitation, and to safeguard the interests of hardworking landowners and the commoners who depend on them. The party's " +
-            "vision aligns seamlessly with the enduring legacy of the Rubaz dynasty, ensuring that the bedrock of our society remains " +
-            "firm amidst the storms of change.",
-            By(s, "A House divided in wartime is a gift to Wraclawitz.",
-                "Zille has come home. Now it must be governed by steady hands.",
-                "In hard days, a House divided is a gift to Wraclawitz.") +
-            " It is, therefore, with utmost conviction that The Royal Herald endorses the Rizian National Coalition for this year's " +
-            "provincial elections and the House of Delegates. Stand with them, stand with our soldiers, stand with Rizia."));
+            "Rizia faces a testing hour. " +
+            By(s, "As this edition goes to press, our sons are fighting in Zille.",
+                "Our sons have brought Zille home, and paid a steep price for it.",
+                "Our sons marched into Zille, and not all of them returned.") +
+            " Only the grace of our blessed Rizian monarchy keeps this realm upright in times like these. That is why this year, " +
+            "more than any before it, the Rizian National Coalition must take the helm in your provincial councils and the House " +
+            "of Delegates.",
+            "No other party can be trusted to defend the customs and values that built this kingdom, to back our soldiers without " +
+            "flinching, and to protect both hardworking landowners and the commoners whose livelihoods rest with them. The RNC " +
+            "stands squarely in the tradition of the Rubaz dynasty, keeping the pillars of Rizian life unbroken when reckless " +
+            "voices clamor for upheaval.",
+            By(s, "A House that bickers in wartime hands Wraclawitz a gift.",
+                "Zille is ours again. Now it takes steady hands to govern it.",
+                "A House that bickers in hard days hands Wraclawitz a gift.") +
+            " With full conviction, The Royal Herald endorses the Rizian National Coalition for this year's provincial elections " +
+            "and the House of Delegates. Cast your ballot for them, for our soldiers, and for the Kingdom."));
 
         News("Turn05_V_ElectionEndorsement", (s, _) => P(
-            "For the first time in forever, the Voice of Rizia has the opportunity to endorse a political party in the Rizian " +
-            "provincial council elections. And this shouldn't come as a surprise, but we urge you to vote for the Rizian People's Party.",
-            "Yes, King Romus has made some progressive decisions over the past several years -- including the decision to allow this " +
-            "very paper to exist. But that's only because the RPP was there in Porte Drazon to remind him of the interests of the " +
-            "common Rizian. And with this year's elections, we have the opportunity to make sure that those interests are broadcast " +
-            "louder and clearer than ever before.",
+            "At long last, the Voice of Rizia gets to put its name behind a party in the Rizian provincial council elections. " +
+            "Nobody reading these pages will fall out of their chair at our pick: cast your vote for the Rizian People's Party.",
+            "Credit where it is due: King Romus has passed a few progressive measures in recent years, including letting this " +
+            "very paper go to print. Do not mistake that for palace charity. It happened because the RPP stood in Porte Drazon " +
+            "and forced the Crown to hear the ordinary Rizian. This election is our chance to turn that murmur into a roar no " +
+            "palace wall can drown out.",
             By(s,
-                "And yes, the country is at war. That is not a reason to stay home. It is the reason to vote. The House of Delegates " +
-                "may be the only place left where someone will stand up and ask how long the war in Zille will last, how many more " +
-                "trains will go north, and who will pay for them. The RNC will not ask. The RPP will.",
-                "The guns in Zille have fallen silent, and the Palace will want the victory counted as a vote for the King. It is not. " +
-                "Someone must still ask what it cost, and who will pay the bill. The RNC will not ask. The RPP will.",
-                "The war in Zille is over, and it was not won. Someone must ask how a war declared from a podium in Konstantium ended " +
-                "like this, and who will pay for it. The RNC will not ask. The RPP will.",
-                "The guns in Zille have stopped on a line across the region. The Palace will call the city of Zille a " +
-                "victory; the families on the wrong side of the wire will call it something else. Someone must ask what part of a province " +
-                "cost, and who will pay for it. The RNC will not ask. The RPP will."),
-            "If everyone who's reading this votes, we may even win a majority in the House of Delegates for the first time in history.",
-            "So please: Vote RPP in '55!"));
+                "Yes, we are at war. That is no excuse to stay home; it is the sharpest reason to vote. The House of Delegates " +
+                "may be the last room in Rizia where anyone dares ask how long the war in Zille will drag on, how many more trains " +
+                "roll north, and whose pockets pay for them. The RNC will stay quiet. The RPP will ask.",
+                "The guns in Zille are quiet, and the Palace wants to treat that victory as a blank ballot for the King. It is " +
+                "nothing of the kind. Someone must still ask what it cost and who pays the bill. The RNC will not ask. The RPP " +
+                "will.",
+                "The war in Zille is finished, and we did not win it. Someone has to ask how a war declared " +
+                AnDeclaration.Route("from a podium in Konstantium", "from a palace balcony") +
+                " came to this, and who gets stuck paying for it. The RNC will keep quiet. The RPP will ask.",
+                "The guns in Zille fell quiet along a line drawn across the region. The Palace will parade the city of Zille as " +
+                "a triumph; the families left on the wrong side of the wire have another name for it. Someone has to ask what " +
+                "a piece of a province cost, and who pays the tab. The RNC will stay silent. The RPP will ask."),
+            "If every reader holding this paper walks into a polling booth, we could even win a House of Delegates majority for " +
+            "the first time in history.",
+            "Make it count: vote RPP in '55!"));
 
         News("Turn05_RH_ElectionCampaignEnd", (s, _) => P(
-            "Both the RNC and the RPP held their final events of the electoral campaign, as millions of Rizians prepare to head to " +
-            "the polls to fulfill their democratic duty. While both parties held mass closing rallies, the traditional RNC " +
-            "pre-election rally on Monqiz was by far the best attended, drawing hundreds of thousands of supporters to the city.",
+            "The campaign trail has reached its final curtain as millions of Rizians prepare to do their democratic duty at the " +
+            "polls. Both the RNC and the RPP staged mass closing rallies, yet nothing rivaled the RNC's traditional pre-election " +
+            "gathering in Monqiz, where hundreds of thousands of supporters packed the city.",
             By(s,
-                "Many came with the names of sons and brothers serving in Zille pinned to their coats, and the whole square fell " +
-                "silent for a minute in honor of the fallen before RNC leader Daria de Rava took the stage.",
-                "The rally became a victory celebration for Zille, with wounded veterans of the campaign given the front rows and " +
-                "a standing ovation that lasted longer than any speech.",
-                "The whole square fell silent for a minute for the soldiers who did not come home from Zille before RNC leader Daria " +
-                "de Rava took the stage."),
-            "We at the Royal Herald continue to root for the King's party and are convinced that the people of Rizia will make the " +
-            "right choice at the ballot box."));
+                "Many in the crowd arrived with the names of sons and brothers fighting in Zille pinned to their coats. Before " +
+                "RNC leader Daria de Rava took the stage, the entire square stood hushed for a full minute in honor of the fallen.",
+                "The gathering swiftly turned into a victory celebration for Zille. Wounded veterans of the campaign sat in the " +
+                "front rows, drawing a roaring standing ovation that outlasted every speech.",
+                "Before RNC leader Daria de Rava climbed to the stage, a solemn silence held the entire square for a full minute " +
+                "in memory of the soldiers who never came home from Zille."),
+            "The Royal Herald stands firmly behind the King's party, and we have every confidence that the people of Rizia will " +
+            "choose wisely at the ballot box."));
 
         News("Turn05_V_ElectionCampaignEnd", (s, _) => P(
-            "Both the RNC and RPP have ended their electoral campaigns for upcoming elections, as the nation prepares to head for the polls.",
+            "The banners are coming down and the speeches are over. Both the RNC and the RPP have closed their campaigns as Rizia " +
+            "heads to the polls.",
             By(s,
-                "It was a campaign fought in the shadow of the war in Zille. RNC candidates wrapped themselves in the flag, while RPP " +
-                "candidates who asked what the war is costing were heckled as defeatists at their own rallies.",
-                "It was a campaign held in the glow of victory in Zille, and the RNC made the most of it, as if the soldiers had " +
-                "marched north for the party and not for the country.",
-                "It was a campaign held in the shadow of what happened in Zille, and the RNC did its very best to talk about anything else."),
+                "The whole race played out beneath the shadow of the war in Zille. RNC speakers draped themselves in the flag, " +
+                "while RPP candidates who dared ask what this war is costing were shouted down as defeatists at their own rallies.",
+                "Victory in Zille bathed the campaign in triumph, and the RNC milked every drop of it, strutting as though our " +
+                "soldiers had marched north for a party badge rather than for Rizia.",
+                "The shadow of what happened in Zille hung over every stump speech, and RNC candidates bent over backwards to " +
+                "change the subject."),
             "We at the Voice of Rizia would like to congratulate the RPP on a successful campaign that brought inspiration and hope " +
             "for change to millions across the country, whatever the end result may be. We also hope the election will be held " +
             "fairly, that the Crown will respect the democratic result, and that nobody will be called a traitor for the way they voted."));
 
         // Election day, Turn 6: the papers go to print with the soldiers' ballots in mind.
         AppendNews("Turn06_RH_ElectionDay", s => By(s,
-            "Special polling stations have been opened behind the lines in Zille, where soldiers of the northern army cast their " +
-            "ballots between shifts at the front. Their votes, the Herald is told, will be flown to Porte Drazon in sealed sacks.",
-            "Among the first in line in Porte Drazon were veterans of the Zille campaign, many still in uniform, cheered by the queue " +
-            "as they walked to the front of it.",
-            "Families of the soldiers who fell in Zille were given places of honor at polling stations across Brenas."));
+            "Even near the gunfire in Zille, duty calls at the ballot box. Special polling stations behind the lines let soldiers " +
+            "of the northern army vote between front-line shifts, with their ballots due to be flown to Porte Drazon in sealed " +
+            "sacks, the Herald is told.",
+            "In Porte Drazon, veterans of the Zille campaign, many still wearing their uniforms, stood among the very first in " +
+            "line, greeted by cheers along the queue as they stepped to the front.",
+            "Across Brenas, polling stations reserved places of honor for the grieving families of soldiers who gave their lives " +
+            "in Zille."));
         AppendNews("Turn06_V_ElectionDay", s => By(s,
-            "Remember too the men who cannot vote today because they are in a trench outside Zille. Vote for them as well.",
-            "The Palace will tell you that a vote for the King's party is a vote for the men who took Zille. It is not. They fought for " +
-            "Rizia, not for the RNC.",
-            "Remember too the men who did not come home from Zille. Ask yourself who sent them, and vote accordingly."));
+            "Do not forget the men stuck in a trench outside Zille who cannot stand in a polling queue today. Cast your ballot " +
+            "for them too.",
+            "Ignore the Palace line that backing the King's party honors the men who took Zille. Do not buy it. Those soldiers " +
+            "fought for Rizia, never for the RNC.",
+            "Think too of the men who never came back from Zille. Ask who sent them there, and mark your ballot accordingly."));
     }
 
     /// <summary>A Porte Drazon report once the campaign reaches its last week (vanilla's HouseElection_Turn05_Step05).</summary>
@@ -222,27 +228,30 @@ internal static class SweepEarly
         string title = By(s, "The War Comes to the Campaign", "Zille Dominates the Campaign", "Zille Haunts the Campaign", "A Divided Zille Divides the Campaign");
         NewsWire.Report("SE_WarCampaign", SuzerainTokenName.RiziaCityPorteDrazon, title, P(
             By(s,
-                "With the army fighting in Zille, the election campaign has become a contest over the war. RNC candidates now close " +
-                "their rallies with the royal anthem and a minute of silence for the fallen, and in Valenqir one candidate took the " +
-                "stage in his reserve officer's uniform.",
-                "Victory in Zille has turned the last weeks of the campaign into a procession for the RNC. Candidates share the stage " +
-                "with returning soldiers, and in Valenqir one of them took the stage in his reserve officer's uniform.",
-                "The outcome in Zille hangs over the last weeks of the campaign. RNC candidates speak of honor and sacrifice and very " +
-                "little of the war itself, while widows' black is a common sight in the front rows of every rally.",
-                "The armistice in Zille hangs over the last weeks of the campaign. RNC candidates promise that " +
-                $"{Front.HeldWords} will never be given back and say little about {Front.WehzekWords}, while widows' black is a common " +
-                "sight in the front rows of every rally."),
+                "With the army still fighting in Zille, the election campaign has become a contest over the war. RNC candidates " +
+                "now close their rallies with the royal anthem and a minute of silence for the fallen; in Valenqir, one candidate " +
+                "took the stage in his reserve officer's uniform.",
+                "Victory in Zille has turned the final weeks of the campaign into a procession for the RNC. Candidates now share " +
+                "their platforms with returning soldiers, and in Valenqir one candidate took the stage in his reserve officer's " +
+                "uniform.",
+                "The outcome in Zille overshadows the final weeks of the campaign. RNC candidates speak of honor and sacrifice " +
+                "while saying very little of the war itself, and widows' black is a common sight in the front rows of every rally.",
+                $"The armistice in Zille overshadows the final weeks of the campaign. RNC candidates promise that {Front.HeldWords} " +
+                $"will never be given back while saying little about {Front.WehzekWords}, and widows' black is a common sight in " +
+                $"the front rows of every rally."),
             By(s,
-                "The RPP has been more careful. Manus Sazon told a crowd in Iza that his party \"stands with every soldier in Zille, " +
-                "and with every mother who wants him home,\" but RPP canvassers in Porte Drazon report doors being shut in their faces.",
-                "The RPP has tried to turn the conversation to the bill. Manus Sazon told a crowd in Iza that \"victory has a price, and " +
-                "the Palace means to send it to your door,\" to applause that was polite rather than warm.",
-                "The RPP smells an opening. Manus Sazon told a crowd in Iza that \"a war declared without a single vote was lost without a " +
-                "single vote,\" and RPP canvassers report a hearing in neighborhoods that would not open their doors a month ago.",
-                "The RPP has found its line. Manus Sazon told a crowd in Iza that \"the King went to war for all of Zille and came back " +
-                "with half of it, and nobody voted for either,\" and RPP canvassers report a hearing in neighborhoods that would not " +
-                "open their doors a month ago."),
-            "Officials of the electoral commission have asked both parties to keep the war out of the polling stations, with little " +
-            "hope of success."));
+                "The RPP has taken a more cautious approach. Manus Sazon told a crowd in Iza that his party \"stands with every " +
+                "soldier in Zille, and with every mother who wants him home,\" though RPP canvassers in Porte Drazon report having " +
+                "doors shut in their faces.",
+                "The RPP has sought to turn the discussion to the cost of the war. Manus Sazon told a crowd in Iza that \"victory " +
+                "has a price, and the Palace means to send it to your door,\" drawing applause that was polite rather than warm.",
+                "The RPP sees an opening. Manus Sazon told a crowd in Iza that \"a war declared without a single vote was lost " +
+                "without a single vote,\" and RPP canvassers report receiving a hearing in neighborhoods that would not open their " +
+                "doors a month ago.",
+                "The RPP has settled on its campaign line. Manus Sazon told a crowd in Iza that \"the King went to war for all " +
+                "of Zille and came back with half of it, and nobody voted for either,\" and RPP canvassers report receiving a " +
+                "hearing in neighborhoods that would not open their doors a month ago."),
+            "Electoral commission officials have urged both parties to keep the war out of the polling stations, though few expect " +
+            "either side to comply."));
     }
 }

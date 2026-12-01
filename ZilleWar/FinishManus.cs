@@ -118,10 +118,12 @@ internal static class FinishManus
         const string conv = "Rizia/Turn 9/TalkWithAdarfo";
         var t = new Talk(conv, "ZilleWar.Fin.Adarfo9.");
         t.Variant("Guard", 279, new[] { 276 }, And(Alive, $"not ({Lost})"), "Adarfo Sotelato",
-            "\"You sent him to Zille to stand guard over what your war left behind, as far from Porte Drazon as you could put him. Because he advocated for people's rights.\"",
+            "\"You packed him off to Zille to stand watch over the mess your war left behind, as far from Porte Drazon as a map " +
+            "allows. All because he fought for people's rights.\"",
             new[] { "#281" });
         t.Variant("GuardLost", 279, new[] { 276 }, And(Alive, Lost), "Adarfo Sotelato",
-            "\"You sent him to stand guard on the border for your war, as far from Porte Drazon as you could put him. Because he advocated for people's rights.\"",
+            "\"You packed him off to stand watch on the border for your war, as far from Porte Drazon as a map allows. All because " +
+            "he fought for people's rights.\"",
             new[] { "#281" });
         t.Register();
     }
@@ -133,31 +135,33 @@ internal static class FinishManus
         var t = new Talk(HugoManus, "ZilleWar.Fin.Manus7.");
 
         // Hugo's ways to deal with Manus: vanilla only thinks of Pales.
-        t.Choice("HugoAsk", "\"Such as ordering him to fight in Zille?\"", new[] { "HugoZ" }, condition: Front, hooks: Talk.From(535));
-        t.Choice("HugoShip", "\"I could always ship him off to the front in Zille.\"", new[] { "HugoZ" }, condition: Front, hooks: Talk.From(1502));
+        t.Choice("HugoAsk", "\"Like putting him in the fight for Zille?\"", new[] { "HugoZ" }, condition: Front, hooks: Talk.From(535));
+        t.Choice("HugoShip", "\"There's always the front in Zille. Ship him north.\"", new[] { "HugoZ" }, condition: Front, hooks: Talk.From(1502));
         t.Line("HugoZ", Hugo,
-            "\"A most elegant solution. Zille was taken from his family, after all. Let the Sazon heir go and win it back. I doubt he's much " +
-            "of a fighter, but his charisma will work wonders on the Brenas troops.\"", new[] { "#540", "#541", "#986" });
+            "\"Exquisite, Your Majesty. Zille was torn from his family, after all; let the Sazon heir go win it back. I doubt " +
+            "he has a soldier's bone in him, yet his charm will work wonders on the Brenas troops.\"", new[] { "#540", "#541", "#986" });
 
         // The call.
-        t.Choice("Send", "\"The time has come for you to do your patriotic duty. I am sending you to lead your province's battalion in Zille.\"",
+        t.Choice("Send", "\"The hour has come for your patriotic duty, Mr. Sazon. You are going to Zille to lead your province's " +
+                         "battalion.\"",
             new[] { "#553" },
             condition: And(Front, "Variable[\"RiziaDLC.SuOmina_OrderedToKillManus\"] ~= true", "Variable[\"RiziaDLC.Manus_Arrested\"] ~= true"),
             script: Set(VarCall, "true"), hooks: Talk.From(550));
         t.Variant("M555", 555, new[] { 554 }, Call, Manus,
-            "\"Zille. My family hasn't set foot there since my father's... since 1927. Every Sazon in Brenas will tell you it was stolen from us.\"",
+            "\"Zille. No Sazon has set foot on that soil since my father... since 1927. Ask anyone of my name in Brenas, and they'll " +
+            "tell you it was stolen from us.\"",
             new[] { "M555b" });
-        t.Line("M555b", Manus, "\"I am honored, of course. But I have no military training.\"", new[] { "#556", "#562", "#561", "#558" });
+        t.Line("M555b", Manus, "\"You honor me, Your Majesty. Only, I've never trained as a soldier.\"", new[] { "#556", "#562", "#561", "#558" });
 
         // Pales named in the rest of the call; Vina's rescue is not his mission in Zille.
         Vanilla.Require(HugoManus, 557, $"not ({Call})");
-        t.Variant("R576", 576, new[] { 574 }, Call, R, "\"All right. If you would rather leave Zille to the Wehzeks, you don't have to go.\"", new[] { "#587" });
-        t.Variant("R571", 571, new[] { 600, 605 }, Call, R, "\"You are going to Zille, Mr. Sazon. That's a royal order.\"", new[] { "#581" });
-        t.Variant("M589", 589, new[] { 588 }, Call, Manus, "\"I would not dare to disobey my king. I will go to Zille.\"", new[] { "#583" });
-        t.Variant("M586", 586, new[] { 584 }, Call, Manus, "\"And I will do everything I can to bring Zille home.\"", new[] { "#592" });
+        t.Variant("R576", 576, new[] { 574 }, Call, R, "\"Fine, then. If you're content leaving Zille in Wehzek hands, stay home.\"", new[] { "#587" });
+        t.Variant("R571", 571, new[] { 600, 605 }, Call, R, "\"You will go to Zille, Mr. Sazon. Consider it a royal order.\"", new[] { "#581" });
+        t.Variant("M589", 589, new[] { 588 }, Call, Manus, "\"I would never defy my king, Your Majesty. I'll go to Zille.\"", new[] { "#583" });
+        t.Variant("M586", 586, new[] { 584 }, Call, Manus, "\"And whatever it takes, I intend to bring Zille home.\"", new[] { "#592" });
         t.Variant("R609", 609, new[] { 608 }, Call, R,
-            "\"One battle at a time, Mr. Sazon. When you return victorious from Zille, we will turn back to our reforms.\"", new[] { "#612" });
-        t.Variant("R655", 655, new[] { 653 }, Call, R, "\"Say farewell to Vina tonight. I want you in Zille as soon as possible.\"", new[] { "#661" });
+            "\"One fight at a time, Mr. Sazon. Come home victorious from Zille, and we'll take up our reforms again.\"", new[] { "#612" });
+        t.Variant("R655", 655, new[] { 653 }, Call, R, "\"Tell Vina goodbye tonight. I expect you in Zille without delay.\"", new[] { "#661" });
         t.Register();
 
         // He accepted (vanilla 1174 sets Manus_SendToWar): he goes north, and the Brenas levies with him.
@@ -175,7 +179,8 @@ internal static class FinishManus
     {
         var t = new Talk(Dinner, "ZilleWar.Fin.Dinner.");
         t.Line("Vina", Vina,
-            "\"You sent him to Zille to keep him away from me. He's no soldier, Father. He could die at any time, and you would call it his family's duty.\"",
+            "\"You shipped him off to Zille just to get him away from me. He isn't a soldier, Father. Any day now he could be " +
+            "killed, and you'd dress it up as his family's duty.\"",
             new[] { "#257", "#234", "#239", "#238" }, condition: ZM, hooks: Talk.From(230));
         Vanilla.Require(Dinner, 233, $"not ({ZM})");
         Vanilla.Require(Dinner, 58, $"not ({ZM})");
@@ -188,104 +193,128 @@ internal static class FinishManus
     {
         // The Sazons at the birthday gathering.
         var s = new Talk(SazonT10, "ZilleWar.Fin.Sazon10.");
-        s.Variant("Front", 171, new[] { 169 }, And(ZM, Serving, NotDead, $"not ({Lost})"), Leona, "\"He writes from Zille now and again.\"", new[] { "#172" });
+        s.Variant("Front", 171, new[] { 169 }, And(ZM, Serving, NotDead, $"not ({Lost})"), Leona, "\"He sends a letter from Zille " +
+                                                                                                  "when he can.\"", new[] { "#172" });
         // Zille city is Wehzek after a lost war: he writes from the border, not from Zille.
-        s.Variant("FrontLost", 171, new[] { 169 }, And(ZM, Serving, NotDead, Lost), Leona, "\"He writes from the border now and again.\"", new[] { "#172" });
+        s.Variant("FrontLost", 171, new[] { 169 }, And(ZM, Serving, NotDead, Lost), Leona, "\"He sends a letter from the border " +
+                                                                                           "when he can.\"", new[] { "#172" });
         s.Variant("Medal", 171, new[] { 169 }, And(Alive, Fate("decorated"), $"not ({Lost})"), Leona,
-            "\"He writes from Zille now and again. They pinned a medal on him after the last offensive, and he hasn't mentioned it once.\"",
+            "\"He sends a letter from Zille when he can. They pinned a medal on him after the last push, and not a word about " +
+            "it in his own hand.\"",
             new[] { "#172" });
         s.Variant("MedalLost", 171, new[] { 169 }, And(Alive, Fate("decorated"), Lost), Leona,
-            "\"He writes from the border now and again. They pinned a medal on him after the last offensive, and he hasn't mentioned it once.\"",
+            "\"He sends a letter from the border when he can. They pinned a medal on him after the last push, and not a word about " +
+            "it in his own hand.\"",
             new[] { "#172" });
         s.Variant("Hand", 171, new[] { 169 }, And(Wounded, $"not ({Lost})"), Leona,
-            "\"He writes from Zille now and again. His left hand still shakes from the shrapnel, though you'd never know it from his letters.\"",
+            "\"He sends a letter from Zille when he can. Shrapnel still makes his left hand tremble, though he never breathes " +
+            "a word of it on paper.\"",
             new[] { "#172" });
         s.Variant("HandLost", 171, new[] { 169 }, And(Wounded, Lost), Leona,
-            "\"He writes from the border now and again. His left hand still shakes from the shrapnel, though you'd never know it from his letters.\"",
+            "\"He sends a letter from the border when he can. Shrapnel still makes his left hand tremble, though he never breathes " +
+            "a word of it on paper.\"",
             new[] { "#172" });
         s.Variant("Line", 171, new[] { 169 }, And(Alive, Fate("line"), $"not ({Lost})"), Leona,
-            "\"He writes from the line in Zille now and again. Mud, sentries and Wehzek loudspeakers, mostly.\"", new[] { "#172" });
+            "\"He sends a letter from the Zille line when he can. Mostly mud, sentry shifts, and Wehzek loudspeakers.\"", new[] { "#172" });
         s.Variant("LineLost", 171, new[] { 169 }, And(Alive, Fate("line"), Lost), Leona,
-            "\"He writes from the border now and again. Mud, sentries and Wehzek loudspeakers, mostly.\"", new[] { "#172" });
+            "\"He sends a letter from the border when he can. Mostly mud, sentry shifts, and Wehzek loudspeakers.\"", new[] { "#172" });
         s.Variant("NoWord", 171, new[] { 169 }, Missing, Leona,
-            "\"We haven't had a letter since the fighting stopped. The army lists him as missing, and the Wehzeks say they have no record of him.\"",
+            "\"Not a single letter since the guns fell quiet. The army stamps him missing, and the Wehzeks claim they have no " +
+            "record of him.\"",
             new[] { "#93" });
 
         string[] after879 = { "Hero_On", "Hero_Over", "#891", "#892", "#893" };
         s.Variant("Lineage", 879, new[] { 881 }, Alive, Angelica,
-            "\"Zille was taken from this family before Manus was born, Your Majesty. If this war has a silver lining, it's that my son has learned the true meaning of responsibility to his kingdom.\"",
+            "\"This family lost Zille before Manus ever drew breath, Your Majesty. If anything good has come of this war, it is " +
+            "watching my son finally learn what a Sazon owes his kingdom.\"",
             after879);
         s.Variant("LostA", 879, new[] { 881 }, Missing, Angelica,
-            "\"The army says my son is missing, Your Majesty. Missing. As if he were an umbrella someone left on a train.\"", new[] { "#929" });
+            "\"The army sends word that my son is missing, Your Majesty. Missing, as if he were a parcel left behind on a train.\"", new[] { "#929" });
         s.Variant("LostL", 883, new[] { 882 }, Missing, Leona,
-            "\"We still have no word of Manus, Your Majesty. Every morning I tell myself that no news is good news.\"", new[] { "#929" });
+            "\"Still no word of Manus, Your Majesty. Every morning I force myself to believe that no news means he is still alive.\"", new[] { "#929" });
         Vanilla.Require(SazonT10, 888, $"not ({Alive})");
-        s.Choice("Hero_On", "\"Manus and the Sazon troops have fought admirably. When Zille is ours, he will get a hero's welcome.\"", new[] { "#921" },
+        s.Choice("Hero_On", "\"Manus and the Sazon men have done themselves proud. The day Zille is ours, we will welcome him " +
+                            "home as a hero.\"", new[] { "#921" },
             condition: And(Alive, Ongoing), hooks: Talk.From(879, 883));
-        s.Choice("Hero_Over", "\"Manus and the Sazon troops fought admirably in Zille. When he comes home, he will get a hero's welcome.\"", new[] { "#921" },
+        s.Choice("Hero_Over", "\"Manus and the Sazon men did themselves proud in Zille. Once he is back, he will have a hero's " +
+                              "welcome.\"", new[] { "#921" },
             condition: And(Alive, $"not ({Ongoing})"), hooks: Talk.From(879, 883));
         Swap(s, SazonT10, "Proud", 925, new[] { 927 }, Angelica, new S(
-            Ongoing: "\"The war will go on for as long as it has to, Leona. Our family lost Zille once. I'm proud that we are doing our part to win it back.\"",
-            Lib: "\"And now it's over, Leona. Our family lost Zille in 1927, and a Sazon helped win it back. I am proud of that.\"",
-            Lost: "\"We have lost Zille twice now, Leona. But no one will ever say a Sazon didn't fight for it.\""),
+            Ongoing: "\"The war takes as long as it takes, Leona. House Sazon lost Zille once; it does my heart good to see us " +
+                     "fighting to take it back.\"",
+            Lib: "\"And now it is done, Leona. We lost Zille in 1927, and a Sazon helped win it back. I carry that with pride.\"",
+            Lost: "\"Zille has slipped from us twice now, Leona. Yet nobody will ever say a Sazon stood by and let it go.\""),
             new[] { "#929" }, when: Alive);
         // divided: the cities won back, by name; on an armistice line or on the border the Mave Nortus Treaty drew
         SweepEarlyKit.ForDivided((id, cond, ours, _, _) => Swap(s, SazonT10, "Proud" + id, 925, new[] { 927 }, Angelica, new S(
-            Part: $"\"{ours} {(ours.Contains(" and ") ? "are" : "is")} ours again, Leona, and a Sazon stands guard on the line. I am proud of that.\"",
-            PartBorder: $"\"{ours} {(ours.Contains(" and ") ? "are" : "is")} ours again, Leona, and a Sazon stands guard on the new border. I am proud of that.\""),
+            Part: $"\"{ours} {(ours.Contains(" and ") ? "are" : "is")} ours once more, Leona, with a Sazon holding the line. I " +
+                  $"take pride in that.\"",
+            PartBorder: $"\"{ours} {(ours.Contains(" and ") ? "are" : "is")} ours once more, Leona, with a Sazon watching the new " +
+                        $"border. I take pride in that.\""),
             new[] { "#929" }, when: And(Alive, cond)));
         Swap(s, SazonT10, "ProudAll", 925, new[] { 927 }, Angelica, new S(PartBorder:
-            "\"All of Zille is ours again, Leona, by arms and by treaty, and a Sazon helped win it back. I am proud of that.\""),
+            "\"Every inch of Zille is ours again, Leona, by steel and by treaty, and a Sazon helped win it back. I take pride " +
+            "in that.\""),
             new[] { "#929" }, when: And(Alive, ZilleWar.Front.LWehzekExactly(Array.Empty<string>())));
         // Manus fell in Zille and the war is over: no "when the war is over".
         string fellAfter = And(ZM, "Variable[\"RiziaDLC.Manus_DiesInWar\"] == true", $"not ({Ongoing})", "Variable[\"RiziaDLC.Pales_War\"] ~= true");
         s.Variant("Minds", 1394, new[] { 1392 }, fellAfter, R,
-            "\"It's good that he's out of harm's way. Rizia's going to need bright young minds now that the war is over.\"", new[] { "#1402" });
+            "\"I'm relieved he's safe from the fighting. With the war behind us, Rizia will need every sharp young mind she can " +
+            "find.\"", new[] { "#1402" });
         Vanilla.Require(SazonT10, 1399, $"not ({fellAfter})");
         s.Register();
 
         // Leona at the strike: "our heir is fighting to reclaim Pales for you".
         var k = new Talk(Strike, "ZilleWar.Fin.Strike10.");
-        k.Variant("Heir_On", 328, new[] { 331 }, And(Alive, Ongoing), Leona, "\"As we speak, our heir is fighting to reclaim Zille for you.\"", new[] { "#43" });
+        k.Variant("Heir_On", 328, new[] { 331 }, And(Alive, Ongoing), Leona, "\"Even now, our heir is out there fighting to win " +
+                                                                             "Zille back for you.\"", new[] { "#43" });
         k.Variant("Heir_Over", 328, new[] { 331 }, And(Alive, $"not ({Ongoing})", $"not ({Lost})"), Leona,
-            "\"As we speak, our heir is standing guard in Zille, on your orders.\"", new[] { "#43" });
+            "\"Right now, our heir is still standing watch in Zille because you ordered it.\"", new[] { "#43" });
         k.Variant("Heir_Lost", 328, new[] { 331 }, And(Alive, Lost), Leona,
-            "\"As we speak, our heir is home from Zille, on your orders, and not saying much about it.\"", new[] { "#43" });
+            "\"Our heir is back from Zille, where you sent him on your orders, and he will barely speak of it.\"", new[] { "#43" });
         k.Variant("Heir_Missing", 328, new[] { 331 }, Missing, Leona,
-            "\"Our heir has been missing since the fighting in Zille. You sent him there, Your Majesty.\"", new[] { "#43" });
+            "\"Not a trace of our heir since the fighting in Zille. And it was you who put him there, Your Majesty.\"", new[] { "#43" });
         k.Register();
 
         // The Pales victory parade: Manus is not among the Brenas troops.
         var p = new Talk(Parade, "ZilleWar.Fin.Parade10.");
         // He is not there: skip the medals, the achievement and his return home (vanilla [372] -> [161] -> [363]...), to the tanks ([39]).
         p.Variant("Absent", 160, new[] { 158 }, And(Alive, $"not ({Lost})"), Narr,
-            "The Brenas levies marched without their commander. Manus Sazon had stayed behind with his battalion in Zille.", new[] { "#39" });
+            "The Brenas levies marched past with an empty space at their head. Manus Sazon was still north in Zille with his battalion.", new[] { "#39" });
         p.Variant("AbsentLost", 160, new[] { 158 }, And(Alive, Lost), Narr,
-            "The Brenas levies marched without their commander. Manus Sazon had stayed behind with his battalion on the border.", new[] { "#39" });
+            "The Brenas levies marched past with an empty space at their head. Manus Sazon was still out on the border with his " +
+            "battalion.", new[] { "#39" });
         p.Variant("Saddle", 160, new[] { 158 }, Missing, Narr,
-            "The Brenas levies marched behind a riderless horse. Their commander, Manus Sazon, had been missing since Zille.", new[] { "#39" });
+            "A riderless horse paced ahead of the Brenas levies, its saddle empty. Their commander, Manus Sazon, had been missing " +
+            "since Zille.", new[] { "#39" });
         p.Register();
 
         // Vina freed from Pales asks after Manus.
         var r = new Talk(Rescue, "ZilleWar.Fin.Rescue10.");
-        r.Variant("Still", 127, new[] { 125 }, And(Alive, $"not ({Lost})"), R, "\"Manus is still in Zille, sweetheart. We'll have this conversation when he returns.\"", new[] { "#142" });
-        r.Variant("StillLost", 127, new[] { 125 }, And(Alive, Lost), R, "\"Manus is on his way home from Zille, sweetheart. We'll have this conversation when he gets here.\"", new[] { "#142" });
-        r.Variant("Missing", 127, new[] { 125 }, Missing, R, "\"Manus is missing, sweetheart. We'll have this conversation if he comes back to us.\"", new[] { "#142" });
+        r.Variant("Still", 127, new[] { 125 }, And(Alive, $"not ({Lost})"), R, "\"Manus is still up in Zille, sweetheart. Let's " +
+                                                                               "save this talk for the day he gets back.\"", new[] { "#142" });
+        r.Variant("StillLost", 127, new[] { 125 }, And(Alive, Lost), R, "\"Manus is already on his way back from Zille, sweetheart. " +
+                                                                        "We can talk all of this over once he's here.\"", new[] { "#142" });
+        r.Variant("Missing", 127, new[] { 125 }, Missing, R, "\"Manus is still missing, sweetheart. If he makes it back to us, " +
+                                                             "we'll have this talk then.\"", new[] { "#142" });
         r.Register();
 
         // Continued Reign: his medals.
         var c = new Talk(Continued, "ZilleWar.Fin.Continued.");
         string[] reign = { "#280", "#281", "#633" };
         c.Variant("Medals", 278, new[] { 276 }, And(AliveWhole, Fate("decorated")), Narr,
-            "You spotted Manus Sazon at the edge of the crowd. His medals from the Zille campaign gleamed on his chest.\n\nYou...", reign);
+            "You caught sight of Manus Sazon near the edge of the crowd, Zille campaign medals catching the light across his chest.\n\nYou...", reign);
         // sent after the fighting (T7 s7): he held the line, and no campaign medal is his
         c.Variant("MedalsLine", 278, new[] { 276 }, And(AliveWhole, $"not ({Fate("decorated")})"), Narr,
-            "You spotted Manus Sazon at the edge of the crowd, still in the uniform he had worn on the line in Zille.\n\nYou...", reign);
+            "You caught sight of Manus Sazon near the edge of the crowd, still dressed in the uniform he had worn on the Zille " +
+            "line.\n\nYou...", reign);
         c.Variant("MedalsArm", 278, new[] { 276 }, Wounded, Narr,
-            "You spotted Manus Sazon at the edge of the crowd. His medals from the Zille campaign gleamed on his chest, and he still favored his left arm.\n\nYou...",
+            "You caught sight of Manus Sazon near the edge of the crowd, Zille campaign medals bright on his coat, his left arm " +
+            "still held stiff at his side.\n\nYou...",
             reign);
         c.Variant("MedalsMissing", 278, new[] { 276 }, Missing, Narr,
-            "You looked for Manus Sazon at the edge of the crowd. The army still listed him as missing from Zille, and nobody in the hall had an answer for his family.\n\nYou...", reign);
+            "Your eyes searched the edge of the crowd for Manus Sazon. Still listed as missing from Zille, and not a soul in the " +
+            "hall could give his family an answer.\n\nYou...", reign);
         c.Register();
     }
 
@@ -296,49 +325,53 @@ internal static class FinishManus
         ConversationRegistry.RegisterConversation(VinaConv);
         var t = new Talk(VinaConv, "ZilleWar.Fin.VinaManus.");
         t.Logic("Start", new[] { "Open" }, hooks: Talk.AtStart(VinaConv), script: "PlaySceneMusic(Suspense);");
-        t.Line("Open", Narr, "I was still reading the dispatch from Zille when the door of my study opened without a knock.",
+        t.Line("Open", Narr, "I still had the dispatch from Zille open in my hands when my study door swung wide without a knock.",
             new[] { "Dec1", "Wou1", "Kil1", "Mis1" }, script: $"AddConversant(\"{Vina}\");");
 
         // decorated
-        t.Line("Dec1", Vina, "\"They gave him a medal. Did you know? His aunt read it in the Herald before anyone thought to tell me.\"",
+        t.Line("Dec1", Vina, "\"They pinned a medal on him. Did you even know? His aunt had to read it in the Herald before anyone " +
+                             "bothered telling me.\"",
             new[] { "Dec2" }, condition: Fate("decorated"));
-        t.Line("Dec2", Vina, "\"He led a charge, apparently. Manus. Who used to apologize to waiters.\"", new[] { "DecA", "DecB" });
-        t.Choice("DecA", "\"He earned it. I will pin the next one on him myself.\"", new[] { "DecAr" },
+        t.Line("Dec2", Vina, "\"They say he led a charge. Manus, of all people, who used to apologize to waiters.\"", new[] { "DecA", "DecB" });
+        t.Choice("DecA", "\"He earned every bit of it. I'll pin the next one on myself.\"", new[] { "DecAr" },
             script: Set(VarVinaAnswer, "\"proud\"") + Set(VarVinaSazon, "true"));
-        t.Line("DecAr", Vina, "\"Then bring him home to get it. That's all I'm asking.\"", new[] { "Close" });
-        t.Choice("DecB", "\"He did his duty. So did thousands of others.\"", new[] { "DecBr" }, script: Set(VarVinaAnswer, "\"duty\""));
-        t.Line("DecBr", Vina, "\"Thousands of others aren't the man I love. But I suppose that's never mattered much in this house.\"", new[] { "Close" });
+        t.Line("DecAr", Vina, "\"Then bring him home so he can wear it. That's all I want.\"", new[] { "Close" });
+        t.Choice("DecB", "\"He answered his duty. Thousands of men did the same.\"", new[] { "DecBr" }, script: Set(VarVinaAnswer, "\"duty\""));
+        t.Line("DecBr", Vina, "\"I don't love thousands of others, Father. Though I forget how little love counts for under this " +
+                              "roof.\"", new[] { "Close" });
 
         // wounded
-        t.Line("Wou1", Vina, "\"He's in the field hospital at Dapalle. Shrapnel, they said. They said it the way you'd talk about the weather.\"",
+        t.Line("Wou1", Vina, "\"He's lying in the field hospital at Dapalle. Shrapnel, they said, as casually as if they were " +
+                             "talking about rain.\"",
             new[] { "Wou2" }, condition: Fate("wounded"));
-        t.Line("Wou2", Vina, "\"I want to go to him. I'm not asking for permission, Father. I'm asking for a car.\"", new[] { "WouA", "WouB" });
-        t.Choice("WouA", "\"Take the royal train. And take him whatever he needs.\"", new[] { "WouAr" },
+        t.Line("Wou2", Vina, "\"I'm going to him. Don't tell me whether I'm allowed, Father. Just get me a car.\"", new[] { "WouA", "WouB" });
+        t.Choice("WouA", "\"Use the royal train. Pack whatever you think he'll need.\"", new[] { "WouAr" },
             script: Set(VarVinaAnswer, "\"visit\"") + Set(VarVinaSazon, "true"));
-        t.Line("WouAr", Narr, "For a moment she looked as if she might hug me. Then she was gone, and I heard her calling for her coat halfway down the corridor.",
+        t.Line("WouAr", Narr, "She paused a beat, looking like she might throw her arms around me. Then she turned and ran, calling " +
+                              "for her coat down the hall.",
             new[] { "End" });
-        t.Choice("WouB", "\"A princess has no place in a field hospital. The surgeons will look after him.\"", new[] { "WouBr" },
+        t.Choice("WouB", "\"A field hospital is no place for a princess. Leave him to the surgeons.\"", new[] { "WouBr" },
             script: Set(VarVinaAnswer, "\"stay\""));
-        t.Line("WouBr", Vina, "\"No. Of course not. A princess's place is wherever she looks best in the photographs.\"", new[] { "Close" });
+        t.Line("WouBr", Vina, "\"Right. Silly of me. A princess belongs wherever she makes the nicest photograph.\"", new[] { "Close" });
 
         // killed
-        t.Line("Kil1", Narr, "Her eyes were red. She did not sit down.", new[] { "Kil2" }, condition: Fate("killed"));
-        t.Line("Kil2", Vina, "\"You sent him there. You sent him to the one place his family could never refuse.\"", new[] { "KilA", "KilB" });
-        t.Choice("KilA", "\"I'm sorry, sweetheart. I am so sorry.\"", new[] { "KilAr" }, script: Set(VarVinaAnswer, "\"sorry\""));
-        t.Line("KilAr", Vina, "\"Don't. Not today. Tomorrow you can be sorry in front of the cameras.\"", new[] { "Close" });
-        t.Choice("KilB", "\"He died a hero. Brenas will never forget him.\"", new[] { "KilBr" }, script: Set(VarVinaAnswer, "\"hero\""));
-        t.Line("KilBr", Vina, "\"Brenas can keep its heroes. I wanted him.\"", new[] { "Close" });
+        t.Line("Kil1", Narr, "Her eyes were raw from crying. She wouldn't sit.", new[] { "Kil2" }, condition: Fate("killed"));
+        t.Line("Kil2", Vina, "\"You put him there. You picked the one battlefield no Sazon could ever turn down.\"", new[] { "KilA", "KilB" });
+        t.Choice("KilA", "\"Oh, sweetheart. I'm sorry. I'm so sorry.\"", new[] { "KilAr" }, script: Set(VarVinaAnswer, "\"sorry\""));
+        t.Line("KilAr", Vina, "\"Save it. Not today. Tomorrow you can look sorry for the cameras.\"", new[] { "Close" });
+        t.Choice("KilB", "\"He fell a hero. Brenas will not forget his name.\"", new[] { "KilBr" }, script: Set(VarVinaAnswer, "\"hero\""));
+        t.Line("KilBr", Vina, "\"Let Brenas have its heroes. I wanted Manus.\"", new[] { "Close" });
 
         // missing
-        t.Line("Mis1", Vina, "\"Missing. Do you know what that word means in a report? It means nobody went back to look.\"",
+        t.Line("Mis1", Vina, "\"Missing. You know what the army means when they write that? It means nobody went back for him.\"",
             new[] { "MisA", "MisB" }, condition: Fate("missing"));
-        t.Choice("MisA", "\"I will ask Kyrute to press Wraclawitz for its list of prisoners. If he is alive, we will find him.\"", new[] { "MisAr" },
+        t.Choice("MisA", "\"I will ask Kyrute to lean on Wraclawitz for their prisoner rolls. If Manus is alive, we'll find him.\"", new[] { "MisAr" },
             script: Set(VarVinaAnswer, "\"kyrute\""));
-        t.Line("MisAr", Vina, "\"Then ask today. Not after the next council meeting. Today.\"", new[] { "Close" });
-        t.Choice("MisB", "\"Our soldiers are searching. That is all I can promise.\"", new[] { "MisBr" }, script: Set(VarVinaAnswer, "\"search\""));
-        t.Line("MisBr", Vina, "\"Our soldiers are the ones who left him there.\"", new[] { "Close" });
+        t.Line("MisAr", Vina, "\"Make the call today, then. Not after the next council. Today.\"", new[] { "Close" });
+        t.Choice("MisB", "\"Our men are still looking. I can't promise you more than that.\"", new[] { "MisBr" }, script: Set(VarVinaAnswer, "\"search\""));
+        t.Line("MisBr", Vina, "\"Your soldiers are the ones who left him behind.\"", new[] { "Close" });
 
-        t.Line("Close", Narr, "She left without another word. The dispatch was still in my hand.", new[] { "End" });
+        t.Line("Close", Narr, "She walked out without looking back. I was still gripping the dispatch.", new[] { "End" });
         t.End();
         t.Register();
     }
@@ -359,10 +392,10 @@ internal static class FinishManus
         {
             Variables.Set(VarSentNews, true);
             NewsWire.Report("Fin_ManusSent", WorldSystems.ZilleToken, "Sazon Heir Joins the Brenas Levies",
-                "Manus Sazon, heir to House Sazon and until this week leader of the Rizian People's Party, has left Porte Drazon to command the " +
-                "Brenas provincial battalion on the Zille front. Officers report that several hundred volunteers from Iza and Sallabes followed " +
-                "him north within days, many of them the grandsons of men who lost their land in Zille in 1927. The General Staff has attached " +
-                "the battalion to the forces facing the Wehzek garrison.");
+                "Manus Sazon, heir to House Sazon and until this week leader of the Rizian People's Party, has departed Porte " +
+                "Drazon to assume command of the Brenas provincial battalion on the Zille front. Officers report that several " +
+                "hundred volunteers from Iza and Sallabes followed him north within days, many of them grandsons of men who lost " +
+                "their land in Zille in 1927. The General Staff has attached the battalion to the forces facing the Wehzek garrison.");
         }
 
         ResolveFate(turn);
@@ -442,44 +475,50 @@ internal static class FinishManus
             {
                 case "decorated":
                     NewsWire.Report("Fin_ManusDecorated", token, "Sazon Heir Decorated",
-                        $"Manus Sazon has been awarded the Cross of Valor for his conduct during {op}. According to his battalion's officers, he led " +
-                        "the Brenas levies forward on foot when their company commander fell, and held the position until relieved. Mr. Sazon, who " +
-                        "had no military training before the war, is said to have asked that the citation name his men rather than himself.");
+                        $"Manus Sazon has been awarded the Cross of Valor for his conduct during {op}. Battalion officers report " +
+                        $"that he led the Brenas levies forward on foot when their company commander fell and held the position " +
+                        $"until relieved. With no military training before the war, Mr. Sazon reportedly asked that the citation " +
+                        $"name his men rather than himself.");
                     NewsWire.Publish("Fin_ManusDecorated", "RH", "Manus Sazon Decorated for Bravery",
-                        $"The heir to House Sazon has returned the Crown's faith in him with interest. During {op}, Manus Sazon led the Brenas " +
-                        "levies through the Wehzek line after their commander was struck down, and has been awarded the Cross of Valor for it.\n\n" +
-                        "\"I only went where my men were already going,\" Mr. Sazon told a reporter from the front. In Iza, crowds gathered outside " +
-                        "Palas Sazon to cheer a name that, for a quarter of a century, the city spoke only in whispers.");
+                        $"The heir to House Sazon has repaid His Majesty's trust in full measure. When the Brenas company commander " +
+                        $"fell during {op}, Manus Sazon stepped into the breach and drove his levies straight through the Wehzek " +
+                        $"line, earning the Cross of Valor.\n\n\"I merely followed where my men were already headed,\" Mr. Sazon " +
+                        $"told a correspondent at the front. Back in Iza, jubilant crowds thronged outside Palas Sazon, cheering " +
+                        $"a family name that for a quarter of a century the city dared utter only in whispers.");
                     break;
                 case "wounded":
                     NewsWire.Report("Fin_ManusWounded", token, "Sazon Heir Wounded",
-                        $"Manus Sazon was wounded by shell fragments during {op} while leading the Brenas battalion forward. He was evacuated to the " +
-                        "field hospital at Dapalle, where surgeons describe his injuries to the arm and shoulder as serious but not life-threatening. " +
-                        "He has been recommended for the Cross of Valor and has asked to return to his battalion as soon as he can hold a rifle.");
+                        $"Manus Sazon was wounded by shell fragments during {op} while leading the Brenas battalion forward. He " +
+                        $"was evacuated to the field hospital at Dapalle, where surgeons describe his arm and shoulder injuries " +
+                        $"as serious but not life-threatening. He has been recommended for the Cross of Valor and has asked to " +
+                        $"return to his battalion as soon as he can hold a rifle.");
                     break;
                 case "missing":
                     NewsWire.Report("Fin_ManusMissing", token, "Manus Sazon Missing",
-                        $"Manus Sazon has not been accounted for since the collapse of our line during {op}. Survivors of the Brenas battalion last " +
-                        "saw him organizing the withdrawal of the wounded. Wraclawitz has neither confirmed nor denied holding him prisoner.");
-                    NewsWire.Publish("Fin_ManusMissing", "V", "Where Is Manus Sazon?",
-                        "The King sent the leader of the opposition to the front, and now nobody can tell us where he is. Manus Sazon has been missing " +
-                        $"since {op}, and the army that ordered him north answers every question with the same three words: inquiries are ongoing.\n\n" +
-                        "His supporters in Iza have started holding vigils outside the provincial barracks. We ask what they ask: who will answer " +
-                        "for him?");
+                        $"Manus Sazon remains unaccounted for following the collapse of our line during {op}. Survivors of the " +
+                        $"Brenas battalion last saw him organizing the withdrawal of the wounded. Wraclawitz has neither confirmed " +
+                        $"nor denied holding him prisoner.");
+                    NewsWire.Publish("Fin_ManusMissing", "V", "Where Is Manus Sazon Now?",
+                        $"His Majesty packed the leader of the opposition off to the front, and now not a soul in government can " +
+                        $"tell us where he is. Manus Sazon has been gone since {op}, while the brass who sent him north brush off " +
+                        $"every question with the same stale line: inquiries are ongoing.\n\nIn Iza, his supporters are already " +
+                        $"keeping vigil outside the provincial barracks. We echo their question: who is going to answer for him?");
                     break;
                 case "killed":
                     NewsWire.Report("Fin_ManusKilled", token, "Manus Sazon Killed in Action",
-                        $"Manus Sazon, heir to House Sazon and former leader of the Rizian People's Party, was killed in action during {op}. He fell " +
-                        "with much of the Brenas battalion he commanded. His body has been recovered and will be returned to Sallabes.");
+                        $"Manus Sazon, heir to House Sazon and former leader of the Rizian People's Party, was killed in action " +
+                        $"during {op}. He fell with much of the Brenas battalion under his command. His remains have been recovered " +
+                        $"and will be returned to Sallabes.");
                     break;
                 case "line":
                     NewsWire.Report("Fin_ManusLine", token, "Sazon Battalion Holds the Line", Variables.GetBool(WarFlags.ZilleCityHeld)
-                        ? "With the guns in Zille silent, the Brenas battalion under Manus Sazon has been posted to the armistice line north of Zille " +
-                          "city. Its officers report nightly Wehzek patrols and loudspeaker broadcasts urging Rizian soldiers to go home. Mr. Sazon is " +
-                          "said to have answered the broadcasts by ordering his men to sing louder."
-                        : "When the offensive broke down, the Brenas battalion under Manus Sazon covered the retreat to the old border " +
-                          "and came back in good order, one of the few units that did. Mr. Sazon is unhurt. His officers say he walked the last miles " +
-                          "beside the stretchers and refused a car.");
+                        ? "With fighting in Zille halted, the Brenas battalion under Manus Sazon has been posted to the armistice " +
+                          "line north of Zille city. Its officers report nightly Wehzek patrols and loudspeaker broadcasts urging " +
+                          "Rizian soldiers to go home. Mr. Sazon has reportedly responded to the broadcasts by ordering his men " +
+                          "to sing louder."
+                        : "When the offensive broke down, Manus Sazon's Brenas battalion covered the retreat to the old border " +
+                          "and returned in good order, one of the few units to do so. Mr. Sazon is unhurt. His officers report " +
+                          "that he refused a car and walked the last miles beside the stretchers.");
                     break;
             }
         }
@@ -499,9 +538,9 @@ internal static class FinishManus
 
         Variables.Set(VarPresumedReported, true);
         NewsWire.Report("Fin_ManusPresumedDead", WorldSystems.ZilleToken, "Manus Sazon Presumed Dead",
-            "The General Staff has declared Manus Sazon, heir to House Sazon and former leader of the Rizian People's Party, missing in action " +
-            "and presumed dead. No trace of him has been found since the fighting in Zille, and Wraclawitz still lists no Rizian officer by that " +
-            "name among its prisoners.");
+            "The General Staff has formally declared Manus Sazon, heir to House Sazon and former leader of the Rizian People's " +
+            "Party, missing in action and presumed dead. No trace of him has been found since the fighting in Zille, and Wraclawitz " +
+            "still lists no Rizian officer by that name among its prisoners.");
     }
 
     private static void OfferVina(int turn)
@@ -566,30 +605,32 @@ internal static class FinishManus
             }
 
             WorldText.News("Turn07_RH_ManusSentToWar", "Manus Sazon Sent to Zille Front", NewsWire.P(
-                "It was announced yesterday that Manus Sazon, heir to House Sazon, would be departing immediately for Zille to lead his province's " +
-                "battalion in the war. In a statement, he said that no Sazon could stay home while Rizian soldiers fight for land his family lost " +
-                "in 1927, and that he would serve the troops in any capacity he can.",
-                "Despite his lack of battlefield experience, Mr. Sazon's departure has been met with a mixture of surprise, skepticism and cautious " +
-                "optimism. In Brenas, where the loss of Zille has never been forgotten, supporters of House Sazon hope that his presence will " +
-                "bring a renewed vigor to the levies at the front.",
-                "No immediate replacement has been announced for his position in the House of Delegates."));
+                "Word came yesterday that Manus Sazon, heir to House Sazon, is departing at once for Zille to command his province's " +
+                "battalion in the war. In a public statement, Mr. Sazon declared that no Sazon could sit idly at home while Rizian " +
+                "soldiers fight for the ground his family lost in 1927, pledging to serve the troops in any way he can.",
+                "Though Mr. Sazon has never smelled gunpowder, news of his posting has stirred surprise, raised eyebrows, and " +
+                "a measure of quiet hope across the realm. Throughout Brenas, where the wound of Zille has never healed, loyalists " +
+                "of House Sazon trust that their young lord's presence will put fresh heart into the levies at the front.",
+                "For now, no successor has been named to fill his seat in the House of Delegates."));
             WorldText.News("Turn07_V_ManusToWar", "Manus Sazon Sent to the Zille Meatgrinder", NewsWire.P(
-                "Is Manus Sazon's sudden mobilization a way for the King to dispose of him? Many were surprised to hear that Manus is taking a " +
-                "break from politics to serve in Zille, in a war that was declared without a single vote in the House he led.",
-                "The Palace knows exactly which string it pulled. No Sazon could refuse to fight for Zille, and no opposition leader can lead " +
-                "from a trench. It sounds convenient for the Crown: the possible death of its loudest critic, in a place where no one will ask " +
-                "questions. No one should ever die in a war fought to settle a king's family business!"));
+                "Is Manus Sazon's sudden call-up just the Crown's neatest way to get rid of him? Eyebrows shot up across the kingdom " +
+                "at word that Manus is stepping back from politics for Zille, shipped off to a war declared without a single vote " +
+                "in the House he led.",
+                "The Palace knew precisely which nerve to press. No Sazon could turn his back on Zille, and no opposition leader " +
+                "can hold the floor from a trench. How tidy for the Crown: the convenient chance of losing its loudest critic " +
+                "somewhere nobody will ask questions. Nobody ought to die in a war waged to settle a king's family business!"));
             WorldText.News("Floating_RH_ManusFuneral", "House Sazon Holds Funeral for War Hero Heir", NewsWire.P(
-                "In a solemn ceremony befitting the dignity of Rizia's third noble family, House Sazon today laid to rest its valiant young heir, " +
-                "Manus Sazon, who fell in the war for Zille. The streets of Sallabes were lined with citizens and dignitaries alike, paying their " +
-                "respects to a hero whose life was cut short in the service of his country, on the soil his family lost a quarter of a century ago.",
-                "His Majesty Romus Toras, visibly moved, offered his deepest condolences to the Sazon family, pledging that Manus's ultimate " +
-                "sacrifice would not be in vain."));
+                "With all the solemnity due to Rizia's third noble house, House Sazon today laid its gallant young heir, Manus " +
+                "Sazon, to rest after his fall in the war for Zille. Citizens and dignitaries stood shoulder to shoulder along " +
+                "the avenues of Sallabes, honoring a hero struck down in his prime for Crown and country upon the very soil his " +
+                "family lost a quarter of a century ago.",
+                "Even His Majesty Romus Toras made no effort to hide his grief, offering the Sazon family the Crown's condolences " +
+                "and vowing that Manus had not fallen for nothing."));
             ReplaceCodex("Characters_PartyLeaders_ManusSazon_Commander",
                 ("the Second Reclamation War against Pales", "the war to liberate Zille, the land his family lost in 1927"));
             ReplaceCodex("Characters_PartyLeaders_ManusSazon_DiedInWar",
                 ("during the Invasion of Pales", "in the war for Zille"));
-            Journal("Turn07_Manus_SendToWar", "I sent Manus Sazon to the front lines in Zille.");
+            Journal("Turn07_Manus_SendToWar", "I ordered Manus Sazon north to the Zille front.");
             DecisionDescription("Turn07_Decision_Manus_Gone_SentToWar", d => d
                 .Replace("to the front lines in the war against the Grand Duchy of Pales", "to the front lines in the war for Zille")
                 .Replace("in the war against the Grand Duchy of Pales", "in the war for Zille"));

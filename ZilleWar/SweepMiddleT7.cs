@@ -39,21 +39,27 @@ internal static class SweepMiddleT7
 
         // "I won't sleep until we have Zille back." Not once it is back.
         // Sleeping like a baby goes to Pabel's "I'm glad to hear it", not to his remedy for a sleepless king.
-        Swap(t, conv, "Sleep365", 365, new[] { 363 }, R, new S(Lib: "\"Like a baby. Zille is ours again.\""), new[] { "#368" });
+        Swap(t, conv, "Sleep365", 365, new[] { 363 }, R, new S(Lib: "\"Best sleep in years. Zille is home.\""), new[] { "#368" });
         // divided: the cities still Wehzek, by name
         SweepEarlyKit.ForDivided((id, cond, _, theirs, be) =>
-            Swap(t, conv, "Sleep365b" + id, 365, new[] { 363 }, R, new S(Part: $"\"I won't sleep until {theirs} {be} ours.\""), new[] { "#584" }, when: cond));
+            Swap(t, conv, "Sleep365b" + id, 365, new[] { 363 }, R, new S(Part: $"\"I'll sleep when {theirs} {be} back in our hands.\""), new[] { "#584" }, when: cond));
         // the Mave Nortus Treaty handed over the last Wehzek city: Zille is whole
-        Swap(t, conv, "Sleep365All", 365, new[] { 363 }, R, new S(PartBorder: "\"Like a baby. Zille is ours again.\""), new[] { "#368" }, when: AllHeld);
+        Swap(t, conv, "Sleep365All", 365, new[] { 363 }, R, new S(PartBorder: "\"Soundly. Every inch of Zille is ours.\""), new[] { "#368" }, when: AllHeld);
 
         // The morning paper: what the household reads first.
         foreach ((string sfx, string state, string text) in new[]
                  {
-                     ("On", Ongoing, "\"The front page is Zille again, I'm afraid. Cook reads the casualty lists before anything else now. Her nephew is with the infantry up there.\""),
-                     ("Lib", Lib, "\"The front page is still Zille, Your Majesty. Cook cried into the porridge this morning. Her nephew came through the whole campaign without a scratch.\""),
-                     ("Part", And(Part, $"not ({BorderTreaty})"), "\"The front page is the armistice line again. Cook's nephew writes that the two sides wave at each other across it now. She doesn't know whether to laugh.\""),
-                     ("PartB", And(Part, BorderTreaty), "\"The front page is the new border again. Cook's nephew writes that the two sides wave at each other across it now. She doesn't know whether to laugh.\""),
-                     ("Lost", Lost, "\"I would read it after breakfast, if I were you, Your Majesty. It's Zille again.\""),
+                     ("On", Ongoing, "\"Zille fills the front page again, I'm afraid. Cook goes straight to the casualty lists " +
+                                     "before she even ties her apron. Her nephew's with the infantry up there.\""),
+                     ("Lib", Lib, "\"Still Zille on the front page, Your Majesty. Forgive the porridge if it's salty: Cook wept " +
+                                  "right into it this morning. Her nephew made it through the whole campaign without a scratch.\""),
+                     ("Part", And(Part, $"not ({BorderTreaty})"), "\"The armistice line holds the front page again. Cook's nephew " +
+                                                                  "writes that both sides have taken to waving across it now. " +
+                                                                  "Poor woman doesn't know whether to laugh.\""),
+                     ("PartB", And(Part, BorderTreaty), "\"The new border takes the front page again. Cook's nephew writes that " +
+                                                        "both sides have taken to waving across it now. Poor woman doesn't know " +
+                                                        "whether to laugh.\""),
+                     ("Lost", Lost, "\"Eat first, Your Majesty, then read it. You don't want Zille spoiling your breakfast.\""),
                  })
         {
             // With the Pales war on, the front page is Pales: vanilla's line stands.
@@ -62,9 +68,9 @@ internal static class SweepMiddleT7
 
         // Derdian mercenaries "for use in Zille", once Zille is already ours.
         Swap(t, conv, "Mercs591", 591, new[] { 396 }, R,
-            new S(Lib: "\"They are going well, thank you. I'm hoping to contract their mercenaries to help us hold Zille.\""), new[] { "#403" });
+            new S(Lib: "\"Surprisingly well, thank you. I'm hoping to hire their mercenaries to help us keep a tight grip on Zille.\""), new[] { "#403" });
         Swap(t, conv, "Mercs644", 644, new[] { 637 }, R,
-            new S(Lib: "\"As well as can be expected. I'm hoping to contract their mercenaries to help us hold Zille.\""), new[] { "#642" });
+            new S(Lib: "\"No disasters yet. With any luck, I'll have their mercenaries under contract to help us hold Zille.\""), new[] { "#642" });
         t.Register();
     }
 
@@ -87,18 +93,21 @@ internal static class SweepMiddleT7
         });
         // the treaty handed over the last Wehzek city
         t.Line("WinePartAll", Estela,
-            "\"Paid in full, darling, though it took a treaty as well as a war. Pabel, put a bottle aside for me. I mean to drink it in Zille.\"",
+            "\"Cleared in full, darling, though it took both a war and a treaty to manage it. Pabel, tuck a bottle aside for me. " +
+            "I intend to drink it in Zille.\"",
             new[] { "#94" }, condition: AllHeld);
-        t.Choice("Wine1926", "\"1926. The year Wehlen saved us from ourselves, and Zille paid the bill.\"",
+        t.Choice("Wine1926", "\"1926. A bitter vintage. Wehlen rescued us from our own ruin, and Zille paid the tab.\"",
             Cat("WineOn", "WineLib", parts.ToArray(), "WinePartAll", "WineLost"), condition: War, hooks: Talk.From(64));
         t.Line("WineOn", Estela,
-            "\"And the bill keeps coming, doesn't it? Drink it slowly, dears. When this war is over, I want there to be something left to toast with.\"",
+            "\"And the tab's still running, isn't it? Sip it slowly, dears. When this war is finally over, I want something left " +
+            "in the bottle to toast with.\"",
             new[] { "#94" }, condition: Ongoing);
         t.Line("WineLib", Estela,
-            "\"Paid in full now, darling. Years late, but in full. Pabel, put a bottle aside for me. I mean to drink it in Zille.\"",
+            "\"Settled in full at last, darling. Years overdue, but settled. Pabel, tuck a bottle aside for me. I intend to drink " +
+            "it in Zille.\"",
             new[] { "#94" }, condition: Lib);
         t.Line("WineLost", Estela,
-            "\"And now we've paid it twice. Pour me a large one, Pabel. I would rather not think about my homeland tonight.\"",
+            "\"And now we've paid twice over. Make mine a heavy pour, Pabel. I have no heart to think about my homeland tonight.\"",
             new[] { "#94" }, condition: Lost);
         t.Register();
     }
@@ -111,7 +120,7 @@ internal static class SweepMiddleT7
         var t = new Talk(conv, "ZilleWar.SM.T7.HugoManus.");
 
         // EarlyT7Home widens Hugo's "once Rizia wins the war" dinner invitation to the Zille war; the King's answer named Pales.
-        t.Variant("Dinner705", 705, new[] { 700 }, ZilleOnly, R, "\"Dinner will be on me. In Zille.\"", new[] { "#503" });
+        t.Variant("Dinner705", 705, new[] { 700 }, ZilleOnly, R, "\"Then I'm buying dinner. In Zille.\"", new[] { "#503" });
 
         // "What does the favor of House Toras matter when we're at war?"
         EarlyT7.Widen(t, "Favor328", 322, 325, ZilleOnly);
@@ -125,7 +134,8 @@ internal static class SweepMiddleT7
         const string conv = "Rizia/Turn 7/P_HugoConfronts";
         var t = new Talk(conv, "ZilleWar.SM.T7.HugoPlea.");
         t.Variant("Stain108", 108, new[] { 105 }, War, Hugo,
-            "\"The actions of my son... I cannot fathom what led Rico to such darkness. The bombing, and now a war over Zille... It's a stain upon our House.\"",
+            "\"My own son. I still cannot understand what drove Rico to such malice. First the bombing, and now a war over Zille. " +
+            "It is a stain on our House that shames us all.\"",
             new[] { "#173" });
         t.Variant("Mercy127", 127, new[] { 126 }, War, R,
             "\"He showed no mercy when he planted that bomb. It cost lives, it cost us Zille's peaceful return, and in the end it cost us a war. I'm sorry.\"",
@@ -148,11 +158,12 @@ internal static class SweepMiddleT7
         EarlyT7.Widen(t, "Structures1120", 1117, 1120, ZilleOnly);
 
         // The Pales-only lines that name Pales, in their Zille form.
-        t.Line("Rico376", Rico, "\"If we are to win the war in Zille, we cannot allow the minds of our youths to become clouded by dissent and division.\"",
+        t.Line("Rico376", Rico, "\"We are fighting a war in Zille! We cannot afford to let dissent and division poison the minds " +
+                                "of our youth.\"",
             new[] { "#406" }, condition: ZilleOnly, hooks: Talk.From(373));
-        t.Choice("Rally818", "\"As your King, I am relying on your support to bring Zille home.\"", new[] { "#821", "#825", "#828", "#830" },
+        t.Choice("Rally818", "\"Your King needs your support, every one of you, to bring Zille home.\"", new[] { "#821", "#825", "#828", "#830" },
             condition: ZilleOnly, hooks: Talk.From(814));
-        t.Choice("Iza1032", "\"Once Zille is ours again, I will turn my attention to the restructuring of Iza's government.\"", new[] { "#1052" },
+        t.Choice("Iza1032", "\"First, we win back Zille. The moment it is ours, I will turn to restructuring Iza's government.\"", new[] { "#1052" },
             condition: ZilleOnly, hooks: Talk.From(1033));
         t.Register();
     }

@@ -36,11 +36,23 @@ internal static partial class SupplyWar
         $"((Variable[\"{MitzPromise}\"] == true and Variable[\"{VoteNationalization}\"] == true) or Variable[\"{EarlyT5.VarLespiaBetrayed}\"] == true " +
         $"or Variable[\"{MitzScrewed}\"] == true)";
 
-    /// <summary>Lua: Valgsland got what it wanted from the King: Lespia excluded, as he promised Hegel.</summary>
-    internal static readonly string LuaHegelServed = $"(Variable[\"{MitzTakeover}\"] == true and Variable[\"{MitzScrewed}\"] == true)";
+    /// <summary>What Hegel offered at Turn 5 (c322) for Lespia's exclusion: "ease" (the embargo, WorldEmbargo) | "alliance" (no
+    /// sanctions motion at the Alliance, when there was no embargo to ease).</summary>
+    public const string VarHegelOffer = "ZilleWar.Hegel_Offer";
+
+    /// <summary>Lua: Valgsland got what it wanted from the King (Lespia excluded, as he promised Hegel), and what Hegel offered
+    /// for it was his silence at the Alliance. (Saves from before the embargo offer have no offer recorded: the Alliance.)</summary>
+    internal static readonly string LuaHegelServed =
+        $"(Variable[\"{MitzTakeover}\"] == true and Variable[\"{MitzScrewed}\"] == true and Variable[\"{VarHegelOffer}\"] ~= \"ease\")";
+
+    /// <summary>Hegel offered to ease the embargo, the King delivered at Cavette, and has not since given Lespia the final vote.</summary>
+    internal static bool HegelEases =>
+        Variables.GetString(VarHegelOffer) == "ease" && Variables.GetBool(MitzTakeover) && Variables.GetBool(MitzScrewed) &&
+        !Variables.GetBool(MitzPromiseLate);
 
     private static void RegisterGrudges()
     {
+        Variables.Register(VarHegelOffer);     // a string: not exposed as a bool
         foreach (string v in new[] { VarLespiaGrievance, VarAlvGrievanceSaid, VarAlvWarned, VarLespiaFuel, VarLespiaGrievanceCounted, VarValgslandHostileSet })
         {
             Variables.Register(v);

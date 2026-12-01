@@ -14,8 +14,11 @@ namespace ZilleWar;
 /// offered it believed it had been offered). Every conversation fragment we add is recorded in a save variable with its turn and
 /// step; it is struck off the moment its conversation opens. After a load, any recorded scene of the current step that has not
 /// been played, is not on the map and is not waiting in the Scheduler's queue is added again. Records of earlier steps are
-/// dropped (a step can't end with one of our scenes still pending), except a scene still waiting in the Scheduler's queue,
-/// which carries over to the step it will be added in.
+/// dropped (in play a step can't end with one of our scenes still pending), except a scene still waiting in the Scheduler's
+/// queue, which carries over to the step it will be added in, and a scene the load itself skipped: the game ends the loaded
+/// step before the mod has put its scenes back, so a save whose last open scene was ours came back a step later without it
+/// (the Treaty of Kreleck, saved at turn 7 step 9, loaded at step 10). The first evaluation after a load carries unplayed
+/// scenes of earlier steps of the same turn over to the step the game is now on.
 /// </summary>
 internal static class FragmentKeeper
 {
@@ -23,6 +26,10 @@ internal static class FragmentKeeper
     private const string RecordSep = "~~";
     private const char FieldSep = '|';
     private static bool _restoring;
+    private static bool _justLoaded;
+
+    /// <summary>A save is being loaded (PersistenceManager prefix, with WarState's).</summary>
+    public static void OnLoad() => _justLoaded = true;
 
     public static void Register()
     {
@@ -59,6 +66,9 @@ internal static class FragmentKeeper
 
         return raw.Split(RecordSep, StringSplitOptions.RemoveEmptyEntries).Select(Rec.Parse).Where(r => r != null).ToList();
     }
+
+    /// <summary>The scene is on the keeper's books (offered, not yet played): the keeper puts it back if a load loses it.</summary>
+    public static bool Keeps(string name) => Load().Any(r => r.Name == name);
 
     private static void Save(List<Rec> recs) => Variables.Set(Var, string.Join(RecordSep, recs));
 
@@ -112,9 +122,17 @@ internal static class FragmentKeeper
         try
         {
             List<Rec> recs = Load();
+            bool loaded = _justLoaded;
+            _justLoaded = false;
             // A scene still waiting in the Scheduler's queue when its step ended carries over: keep it on this step's books.
-            List<Rec> current = recs.Where(r => (r.Turn == Turn && r.Step == Step) || Scheduler.HasQueued(r.Name))
+            // So does one the load skipped past (an earlier step of this turn, never played).
+            List<Rec> current = recs.Where(r => (r.Turn == Turn && r.Step == Step) || Scheduler.HasQueued(r.Name) ||
+                                                (loaded && r.Turn == Turn && r.Step < Step))
                 .Select(r => r with { Turn = Turn, Step = Step }).ToList();
+            foreach (Rec r in recs.Where(r => loaded && r.Turn == Turn && r.Step < Step))
+            {
+                Core.Log.Msg($"Scene '{r.Name}' was waiting at step {r.Step} when the game was saved; the load moved on to step {Step}, so it comes along.");
+            }
             if (!current.SequenceEqual(recs))
             {
                 Save(current);

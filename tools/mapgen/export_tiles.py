@@ -20,9 +20,9 @@ spec = json.load(open(f"{src}/tiles.json"))
 K = spec["scale"]
 FW, FH = spec["frame_size"]
 H, W = labels.shape
-MASK = 512
+MASK = int(os.environ.get("TILE_MASK", "512"))   # 256 for the Pales-sized v2 tiles (about 250 of them)
 QUAD_MARGIN = 1.55            # quad half-size / farthest tile pixel from the centre (room for the outline glow)
-DILATE, ERODE, SIGMA = 30, 24, 10   # fitted against vanilla PalesTile_* masks (mask px)
+DILATE, ERODE, SIGMA = [round(v * MASK / 512) for v in (30, 24, 10)]   # fitted against vanilla PalesTile_* masks (512 mask px)
 
 def to_sheet_uv(u, v, size=False):
     """Map uv inside the map content to uv on the whole 12288x8192 sheet (Pales layout)."""

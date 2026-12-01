@@ -1,5 +1,5 @@
 SUZERAIN: THE ZILLE WAR (WLEEAF EDITION)
-A story mod for Suzerain: Kingdom of Rizia. Version 1.0.0.
+A story mod for Suzerain: Kingdom of Rizia. Version 1.5.0.
 
 At the Turn 4 Alliance of Nations session, King Romus can answer Smolak by
 declaring war on Wehlen. What follows is a three-operation campaign on the
@@ -47,6 +47,23 @@ CHECKING THAT IT WORKS
 The main menu shows THE ZILLE WAR under the Suzerain logo. The console window
 (or MelonLoader/Latest.log in the game folder) shows "Suzerain Modding Kit"
 and "The Zille War (Wleeaf Edition) initialized."
+Turns 1 to 3 play like the normal game, and the mod only runs in Kingdom of
+Rizia games (not in the Sordland story). No console window and no title on
+the main menu means MelonLoader did not start: check that version.dll sits
+next to Suzerain.exe (not in a subfolder), that your antivirus did not
+quarantine it, and that the PC was online for the first launch, which
+downloads the tools MelonLoader needs.
+
+DECLARING THE WAR
+At the Turn 4 Alliance session, Smolak delays the return of Zille. Answer him
+by condemning Wehlen ("I hope you all see Wehlen's failure to return Zille..."
+or "The AN Threat Mitigation Protocol can only be invoked under extreme
+circumstances..."), then "Any intelligent person can see through..." or "The
+bombing was a tragedy...", then accuse Wehlen ("...chilling implications...",
+"...United Contana." or "The people of Zille yearn for their home..."). The
+next set of choices includes "Declare war on Wehlen." Replies that show Smolak
+understanding, ask him for a private dialogue or give him the benefit of the
+doubt keep the session vanilla.
 
 SAVES
 Start a new Kingdom of Rizia game to play the mod. Saves made without it are

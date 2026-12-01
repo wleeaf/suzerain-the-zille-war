@@ -44,7 +44,8 @@ internal static partial class SupplyWar
         var d = new Dlg(WarRoomConv, "ZilleWar.WarRoom.");
         d.Start(WarRoomConv, null, "Chart");
         d.Scene("Chart",
-            "The chart of the Strait of Kreleck was still pinned to the table. The orders had gone out from the Council Chambers.", "PlaySceneMusic(Security);", null, "End");
+            "I found the Strait of Kreleck chart still pinned flat to the table. The orders had already gone out from the Council " +
+            "Chambers.", "PlaySceneMusic(Security);", null, "End");
         d.Finish();
     }
 
@@ -73,102 +74,111 @@ internal static partial class SupplyWar
                        $"{N(ZilleCampaign.VarOpsDone)} >= 1 and ({V(VarBludsIncident)} == nil or {V(VarBludsIncident)} == \"\")";
         string dropMercs = $"if {N(Mercs)} >= 2 then {V(Mercs)} = {N(Mercs)} - 2 else {V(Mercs)} = 0 end; ";
         Say("WRBluds", bluds,
-            "\"Before the briefing, Your Majesty. The Bludish companies. A Wehzek sniper killed two of them near a village above Zille, and " +
-            "that night they went back to find him.\"",
-            "\"Before the briefing, Your Majesty. The Bludish companies. A Wehzek sniper killed two of their men near a village above " +
-            "Zille, and that night they went back for him.\"", "WRBluds2");
+            "\"Hold the briefing a moment, Your Majesty. The Bludish companies have given us a mess. A Wehzek sniper killed two " +
+            "of them near a village above Zille, and after dark they went back hunting for him.\"",
+            "\"Before we start the briefing, Your Majesty, there is an incident involving the Bludish companies. A Wehzek sniper " +
+            "killed two of their men near a village above Zille, and that night they went back after him.\"", "WRBluds2");
         Say("WRBluds2", null,
-            "\"They found the village instead. Eleven dead, and not one of them a soldier. A Geopolitico stringer was in the next valley, " +
-            "and he has photographs.\"",
-            "\"They found the village instead. Eleven dead, none of them soldiers. A foreign reporter was close enough to take photographs.\"",
+            "\"They never found the sniper, only the village. Eleven bodies, not a uniform among them. Worse, a Geopolitico stringer " +
+            "was working the next valley, and he got photographs.\"",
+            "\"They came up empty on the sniper and hit the village instead. Eleven dead, none in uniform. A foreign reporter " +
+            "was close enough to get photographs.\"",
             "WRBludsTrial", "WRBludsHome", "WRBludsKeep");
-        t.Choice("WRBludsTrial", "\"Court-martial the men who did it. In Palas Rezna, in public, with that reporter in the front row.\"", new[] { "WRBludsTrial2" },
+        t.Choice("WRBludsTrial", "\"Put the men who did it on court-martial in Palas Rezna. Open the doors, and seat that reporter " +
+                                 "in the front row.\"", new[] { "WRBludsTrial2" },
             cost: "Loses the Bludish Companies",
             script: dropMercs + S(VarBludsIncident, "trial") + Inc(NpRumburg, -1) + Inc(VarRumburgPatience, -1));
         Say("WRBludsTrial2", null,
-            "\"The rest of them will desert before the verdict. Good riddance. Queen Beatrice will take it personally, of course. They were " +
-            "her Bluds before they were ours.\"",
-            "\"The rest of them will be gone before the verdict, Your Majesty. And the Queen of Rumburg will take it personally.\"", exit);
-        t.Choice("WRBludsHome", "\"Put them on a train to the border tonight. Quietly.\"", new[] { "WRBludsHome2" },
+            "\"The rest of their companies will desert before the gavel falls. Good riddance, if you ask me, though Queen Beatrice " +
+            "will take it as a slight. They were her Bluds before they were ours.\"",
+            "\"The rest will melt away before any verdict comes down, Your Majesty. And the Queen of Rumburg will take it as a " +
+            "personal insult.\"", exit);
+        t.Choice("WRBludsHome", "\"Load them onto a border train tonight. Not a word to anyone.\"", new[] { "WRBludsHome2" },
             cost: "Loses the Bludish Companies", script: dropMercs + S(VarBludsIncident, "home"));
-        Say("WRBludsHome2", null, "\"Quietly. The photographs won't be quiet, Your Majesty, but the trains will be.\"",
-            "\"The trains will be quiet, Your Majesty. I can't promise the same of the photographs.\"", exit);
-        t.Choice("WRBludsKeep", "\"They stay at the front. Wehlen has shot more Bluds than that in a single winter.\"", new[] { "WRBludsKeep2" },
+        Say("WRBludsHome2", null, "\"Quiet trains, Your Majesty. I can arrange that. Keeping those photographs quiet is another " +
+                                  "matter.\"",
+            "\"The trains will move unseen, Your Majesty. As for those photographs, I cannot promise silence.\"", exit);
+        t.Choice("WRBludsKeep", "\"Leave them at the front. Wehlen has gunned down more Bluds than that in one winter alone.\"", new[] { "WRBludsKeep2" },
             cost: "+1 Authority", script: S(VarBludsIncident, "kept") + Inc(Authority, 1) + Inc(NpValgsland, -2) + Inc(NpSordland, -1));
-        Say("WRBludsKeep2", null, "\"As you wish. I'll keep them where the reporters aren't. That is the best I can do.\"",
-            "\"As you wish, Your Majesty. I'll keep them away from the villages. That is the best I can promise.\"", exit);
+        Say("WRBludsKeep2", null, "\"Your call. I'll bury them on a sector no reporter can reach. Beyond that, don't expect miracles.\"",
+            "\"Understood, Your Majesty. I will keep their companies well clear of any villages. More than that, I cannot guarantee.\"", exit);
 
         // The photographs of our harbors pay off one council after the Lespian cameras were reported.
         string photoOpen = $"{strait} and {meetings} >= 3 and ({V(VarPhotoPayoff)} == nil or {V(VarPhotoPayoff)} == \"\")";
         Say("WRRaid", $"{photoOpen} and {Eq(VarPhotoBoats, "ignore")}",
-            "\"Wehzek aircraft came over Fort Ales at first light. Six of them, straight for the fuel depot and the shell stores. They never " +
-            "once circled to look.\"",
-            "\"Wehzek aircraft hit Fort Ales at first light, Your Majesty. The fuel depot and the shell stores, and nothing else.\"", "WRRaid2");
+            "\"Wehzek planes hit Fort Ales at first light. Six of them, diving straight onto the fuel depot and the shell stores. " +
+            "Not a single pass to search the harbor.\"",
+            "\"Wehzek planes raided Fort Ales at dawn, Your Majesty. Straight for the fuel depot and shell stores, touching nothing " +
+            "else.\"", "WRRaid2");
         Say("WRRaid2", null,
-            "\"Somebody gave them a map, Your Majesty. And only one navy has photographed every berth in that harbor.\"",
-            "\"They knew exactly where to go. Someone gave them the pictures, and only the Lespians have been taking them.\"", "WRRaidMenu");
+            "\"Someone handed them a chart, Your Majesty. And only one navy has been photographing every berth in that harbor.\"",
+            "\"That was no lucky run. Someone fed them the photographs, and only the Lespians have been snapping our harbors.\"", "WRRaidMenu");
         t.Logic("WRRaidMenu", new[] { "WRRaidExpel", "WRRaidSilent" },
             script: S(VarPhotoPayoff, "raid") + $"if {N("RiziaDLC.Resources_Military_Equipment")} >= 1 then " +
                     Inc("RiziaDLC.Resources_Military_Equipment", -1) + "end; ");
-        t.Choice("WRRaidExpel", "\"Expel the Lespian naval attaché. Today.\"", new[] { "WRRaidExpel2" }, cost: "+1 Authority",
+        t.Choice("WRRaidExpel", "\"Throw out the Lespian naval attache. Today.\"", new[] { "WRRaidExpel2" }, cost: "+1 Authority",
             script: S(VarPhotoPayoff, "expelled") + Inc(Authority, 1) + Inc(NpLespia, -2) + T(VarStraitThin));
         Say("WRRaidExpel2", null,
-            "\"With pleasure. Alvarez will thin out his patrols to show us he's offended. Let him. The next photographs will be taken from " +
-            "farther away.\"",
-            "\"I'll see to it, Your Majesty. Expect fewer Lespian ships in the strait for a while. Alvarez will want us to notice.\"", exit);
-        t.Choice("WRRaidSilent", "\"Say nothing. Let Alvarez think we haven't noticed.\"", new[] { "WRRaidSilent2" },
+            "\"Gladly. Alvarez will thin his patrols to act offended. Let him sulk. Next time his boats want photographs, they " +
+            "can take them from farther out.\"",
+            "\"At once, Your Majesty. Count on fewer Lespian hulls in the strait after this. Alvarez will make sure we feel his " +
+            "displeasure.\"", exit);
+        t.Choice("WRRaidSilent", "\"Keep quiet. Let Alvarez believe we are still blind.\"", new[] { "WRRaidSilent2" },
             script: S(VarPhotoPayoff, "silent"));
-        Say("WRRaidSilent2", null, "\"Then I'll move the ships every night, and his cameras can photograph empty water.\"",
-            "\"Then the ships move every night, Your Majesty, and the cameras get empty water.\"", exit);
+        Say("WRRaidSilent2", null, "\"Then I'll move our ships every night. His cameras can waste their film on empty water.\"",
+            "\"Understood, Your Majesty. We shift berths every night, and their lenses get empty water.\"", exit);
 
         Say("WRCaught", $"{photoOpen} and {Eq(VarPhotoBoats, "shadow")}",
-            "\"Our destroyers followed one of the Lespian patrol boats to the Isor banks at dawn, as you asked. Politely. It met a Wehzek " +
-            "trawler there and handed over a canvas bag.\"",
-            "\"Our destroyers followed a Lespian patrol boat to the Isor banks at dawn, Your Majesty. It handed a canvas bag to a Wehzek " +
-            "trawler.\"", "WRCaught2");
+            "\"As ordered, our destroyers tailed a Lespian patrol boat out to the Isor banks at dawn. Ever so politely. She pulled " +
+            "alongside a Wehzek trawler and passed across a canvas bag.\"",
+            "\"At dawn, Your Majesty, our destroyers shadowed a Lespian patrol boat out to the Isor banks. They watched her pass " +
+            "a canvas bag to a Wehzek trawler.\"", "WRCaught2");
         Say("WRCaught2", null,
-            "\"We stopped the trawler on her way home. The bag held forty rolls of film, every one of them of our harbors.\"",
-            "\"We stopped the trawler. Forty rolls of film, every one of them of our harbors.\"", "WRCaughtReturn", "WRCaughtKeep");
-        t.Choice("WRCaughtReturn", "\"Send the film back to Perla, with my compliments.\"", new[] { "WRCaughtReturn2" },
+            "\"We intercepted the trawler on her way home. Inside the bag: forty rolls of film, every last one of our harbors.\"",
+            "\"We caught up with the trawler, Your Majesty. Forty rolls of film aboard, all of our harbors.\"", "WRCaughtReturn", "WRCaughtKeep");
+        t.Choice("WRCaughtReturn", "\"Pack the film back to Perla, with my warm regards.\"", new[] { "WRCaughtReturn2" },
             script: S(VarPhotoPayoff, "returned") + Inc(NpLespia, -1));
-        Say("WRCaughtReturn2", null, "\"With a ribbon on it, if you like. He'll understand the ribbon.\"",
-            "\"It goes to Perla tonight, Your Majesty. He will understand the message.\"", exit);
-        t.Choice("WRCaughtKeep", "\"Keep the film, and the trawler's crew. Find out what else they carry.\"", new[] { "WRCaughtKeep2" },
+        Say("WRCaughtReturn2", null, "\"I'll tie a ribbon round the box, if you wish. He won't miss the joke.\"",
+            "\"It goes straight to Perla tonight, Your Majesty. He won't need the message spelled out.\"", exit);
+        t.Choice("WRCaughtKeep", "\"Hold the film, and keep the trawler's crew. Find out what else they're carrying.\"", new[] { "WRCaughtKeep2" },
             script: S(VarPhotoPayoff, "kept") + Talk.Weaken(1));
         Say("WRCaughtKeep2", null,
-            "\"The skipper is already talking. He knows the night rendezvous of every convoy out of Isor this month, and he would rather tell " +
-            "us than a Wehzek court.\"",
-            "\"The skipper is talking already, Your Majesty. He knows this month's convoy rendezvous off Isor.\"", exit);
+            "\"Their skipper barely waited for a chair before talking. He knows every convoy's night rendezvous out of Isor this " +
+            "month, and he'd much rather face us than a Wehzek court.\"",
+            "\"The skipper broke quickly, Your Majesty. He has already given us this month's convoy rendezvous off Isor.\"", exit);
 
         Say("WRPhoto", $"{strait} and {meetings} >= 2 and ({V(VarPhotoBoats)} == nil or {V(VarPhotoBoats)} == \"\")",
-            "\"One more thing. The Lespian patrol boats in the strait carry cameras. Long lenses, pointed south. They have photographed every " +
-            "ship we have at Fort Ales and Sallabes, twice.\"",
-            "\"Something else, Your Majesty. The Lespian patrol boats carry long-lens cameras, and they point them south. Every ship we have " +
-            "at Fort Ales and Sallabes has had its portrait taken.\"", "WRPhotoShadow", "WRPhotoIgnore");
-        t.Choice("WRPhotoShadow", "\"Have our destroyers shadow them. Politely.\"", new[] { "WRPhotoShadow2" },
+            "\"One more wrinkle. Those Lespian patrol boats in the strait aren't just eyeing Wehlen: they carry long-lens cameras " +
+            "aimed south. Every ship we have at Fort Ales and Sallabes has been caught on film twice.\"",
+            "\"One other matter, Your Majesty. The Lespian patrol boats carry long-lens cameras, and they keep them turned south. " +
+            "By now they have photographed every ship we moor at Fort Ales and Sallabes.\"", "WRPhotoShadow", "WRPhotoIgnore");
+        t.Choice("WRPhotoShadow", "\"Put our destroyers on their heels. Politely.\"", new[] { "WRPhotoShadow2" },
             script: S(VarPhotoBoats, "shadow") + Inc(NpLespia, -1));
-        Say("WRPhotoShadow2", null, "\"Politely. Of course. I'll tell the captains to wave.\"",
-            "\"Politely, Your Majesty. I'll tell the captains to keep their distance, and their guns covered.\"", exit);
-        t.Choice("WRPhotoIgnore", "\"Let Alvarez have his pictures. We need his ships more.\"", new[] { "WRPhotoIgnore2" },
+        Say("WRPhotoShadow2", null, "\"Ever so politely. I'll remind the captains to smile and wave.\"",
+            "\"Understood, Your Majesty. I will order our captains to stay courteous: keep their distance, keep the guns covered.\"", exit);
+        t.Choice("WRPhotoIgnore", "\"Let Alvarez keep his snapshots. Right now we need his hulls more.\"", new[] { "WRPhotoIgnore2" },
             script: S(VarPhotoBoats, "ignore"));
-        Say("WRPhotoIgnore2", null, "\"As you wish. I'll make sure they photograph the right ships.\"",
-            "\"As you wish, Your Majesty. I'll make sure they photograph the right ones.\"", exit);
+        Say("WRPhotoIgnore2", null, "\"Your call. I'll make sure their lenses catch only the ships we choose.\"",
+            "\"Very well, Your Majesty. We will be careful about which ships sit in view.\"", exit);
 
         Say("WRDefectorTwo", $"{s} <= 5 and {meetings} >= 2 and {Not(VarDefector)} and {Is(WorldVoices.VarDefector)}",
-            "\"Good news, for a change. Another deserter, after the artillery major and his maps. A Wehzek transport captain sailed into Sallabes " +
-            "last night with his lights on and his flag down.\"",
-            "\"Good news, Your Majesty, for once. Another one, after the artillery major and his maps. A Wehzek transport captain sailed into " +
-            "Sallabes last night with his flag down.\"", "WRDefector2");
+            "\"Good news, for once in this war. Right after that artillery major and his maps, we have another deserter: a Wehzek " +
+            "transport captain steamed straight into Sallabes last night, deck lights blazing and flag hauled down.\"",
+            "\"A welcome change, Your Majesty. Following that artillery major and his maps, another Wehzek has come over. A transport " +
+            "captain brought his vessel into Sallabes last night, flag struck.\"", "WRDefector2");
         Say("WRDefector", $"{s} <= 5 and {meetings} >= 2 and {Not(VarDefector)}",
-            "\"Good news, for a change. A Wehzek transport captain sailed into Sallabes last night with his lights on and his flag down.\"",
-            "\"Good news, Your Majesty, for once. A Wehzek transport captain sailed into Sallabes last night with his flag down.\"", "WRDefector2");
+            "\"Good news, for once in this war. A Wehzek transport captain steamed straight into Sallabes last night, lights blazing " +
+            "and flag hauled down.\"",
+            "\"A welcome change, Your Majesty. Last night a Wehzek transport captain brought his vessel into Sallabes with his " +
+            "flag struck.\"", "WRDefector2");
         Say("WRDefector2", null,
-            "\"He has asked for asylum, and he brought eleven hundred tons of artillery shells with him.\"",
-            "\"He wants asylum, and he brought eleven hundred tons of artillery shells.\"", "WRDefectorYes");
-        t.Choice("WRDefectorYes", "\"Give him asylum. And a medal, if he wants one.\"", new[] { "WRDefector3" },
+            "\"He wants asylum, and to sweeten the deal, he brought eleven hundred tons of artillery shells in his hold.\"",
+            "\"He seeks asylum, and his hold carries eleven hundred tons of artillery shells.\"", "WRDefectorYes");
+        t.Choice("WRDefectorYes", "\"Grant him asylum. Pin a medal on him too, if he likes.\"", new[] { "WRDefector3" },
             script: T(VarDefector) + Talk.Weaken(1));
-        Say("WRDefector3", null, "\"He wants a house by the sea and a Rizian passport. The medal he'll take as well, I think.\"",
-            "\"He asked for a house by the sea, Your Majesty. I think he'll take the medal too.\"", exit);
+        Say("WRDefector3", null, "\"What he asked for is a Rizian passport and a house by the sea. Still, I doubt he'll turn down " +
+                                 "the medal.\"",
+            "\"He asked for a quiet house by the sea, Your Majesty. Though I suspect he will gladly take the medal.\"", exit);
     }
 
     /// <summary>
@@ -210,206 +220,234 @@ internal static partial class SupplyWar
         Say("WRClosedAgain", $"{closed} and {again}",
             "\"The strait, then. Another month of Lespian inspections. Their captains get slower every week, and the Wehzek night runners " +
             "bolder.\"",
-            "\"The strait, Your Majesty. Another month of Lespian inspections, slower every week, and the Wehzek night runners bolder.\"",
+            "\"The strait again, Your Majesty. Another month of Lespian inspections dragging slower by the week, while Wehlen's " +
+            "night runners grow bolder.\"",
             "WRState");
         foreach ((string port, string lands, string to, string at) in landings)
         {
             Say("WROpenFleet" + port, $"{open} and {inStrait} and {lands}",
-                $"\"Now the strait. Nobody guards it but us, Your Majesty. What crosses {to} tonight crosses under our guns, and it costs them.\"",
-                $"\"Now the strait, Your Majesty. The Lespians are not there, and we are. What crosses {to} tonight crosses under our guns.\"",
+                $"\"As for the strait, we hold it alone, Your Majesty. Anything sailing {to} tonight passes under our guns, and " +
+                $"pays dearly for it.\"",
+                $"\"Now the strait, Your Majesty. No Lespian ships out there, only ours. Any transport heading {to} tonight has " +
+                $"to run past our guns.\"",
                 "WRState");
             Say("WROpenAgain" + port, $"{open} and not {inStrait} and {again} and {lands}",
-                $"\"The strait is still open, Your Majesty. Every night we leave it alone, another trainload of men comes off the ships {at}.\"",
-                $"\"The strait is still open, Your Majesty. Every night we leave it alone, another battalion comes ashore {at}.\"", "WROpen2");
+                $"\"The strait stays wide open, Your Majesty. Each night we leave those waters uncontested, Wehlen unloads another " +
+                $"trainload of troops {at}.\"",
+                $"\"The strait remains open, Your Majesty. Every night we let them cross unchallenged, another battalion steps " +
+                $"ashore {at}.\"", "WROpen2");
             Say("WROpen" + port, $"not {inStrait} and {lands}",
-                $"\"Now the strait. Nobody is closing it, Your Majesty. Not Lespia, not us. Wehlen brings men and shells across {to} every night.\"",
-                $"\"Now the strait, Your Majesty. Nobody is closing it. Wehlen brings men and shells across {to} every night.\"", "WROpen2");
+                $"\"The strait lies wide open, Your Majesty. Neither Lespia nor our fleet is blocking it. Every night, Wehlen ferries " +
+                $"men and shells {to}.\"",
+                $"\"Now the strait, Your Majesty. No one is blocking it. Every night, Wehlen pushes fresh men and shells across " +
+                $"{to}.\"", "WROpen2");
         }
 
         Say("WRGone", $"{open} and not {inStrait} and {Is(VarLespiaWithdrawn)} and {N(Count(Lever.Lespia))} > 0",
             // the withdrawal may be hours old (files published, or Alvarez's call, earlier in this step): no "within the week"
-            "\"Now the strait. Lespia has pulled its ships out of it, and nothing stands between the Wehzek convoys and Zille now. Smolak " +
-            "will have had a telegram about it before we did.\"",
-            "\"Now the strait, Your Majesty. Lespia has pulled its ships out, and nothing stands between the Wehzek convoys and Zille now.\"", "WROpen2");
+            "\"On the strait: Lespia has pulled every ship out. Nothing sits between the Wehzek convoys and Zille anymore, and " +
+            "I'd wager Smolak had the telegram on his desk before we did.\"",
+            "\"Now the strait, Your Majesty. Lespia has recalled its ships. Nothing sits between Wehlen's convoys and Zille now.\"", "WROpen2");
         Say("WRThin", $"{closed} and {Is(VarStraitThin)}",
-            "\"Now the strait. The Lespians are still out there, but fewer of them since Perla took offense. More gets through every week.\"",
-            "\"Now the strait, Your Majesty. The Lespian patrols have thinned out, and more gets through every week.\"", "WRState");
+            "\"As for the strait, Lespia's flag is still out there, just thinner since Perla got its feelings hurt. More slips " +
+            "through every week.\"",
+            "\"The strait, Your Majesty. Lespia has thinned its patrols, and more Wehzek shipping slips through with every week.\"", "WRState");
         Say("WRClosed", closed,
-            "\"Now the strait. The Lespians stop and search most of what crosses it. Most. The rest runs at night along the Wehzek coast, " +
-            "with a destroyer for escort.\"",
-            "\"Now the strait, Your Majesty. The Lespians stop most of what crosses. What slips past them runs at night along the Wehzek " +
-            "coast, under escort.\"", "WRState");
+            "\"As for the strait, the Lespians stop and search most of the traffic. Most, mind you. The rest hugs the Wehzek coast " +
+            "after dark with a destroyer guarding its flank.\"",
+            "\"Now the strait, Your Majesty. Lespian patrols halt most crossings, but whatever evades them runs the Wehzek coastline " +
+            "by night under armed escort.\"", "WRState");
         Say("WROpen2", null,
-            "\"If our ships stay in port, we will meet more of them in Zille than we counted today.\"",
-            "\"If our ships stay in port, we will find more of them in Zille than we counted today.\"", "WRState");
+            "\"Leave our hulls tied up in port, and we'll meet far more Wehzeks in Zille than the map shows today.\"",
+            "\"Keep our fleet in port, Your Majesty, and our troops will face more men in Zille than we counted today.\"", "WRState");
 
         // ---- what we have at sea
         t.Logic("WRState", new[] { "WRNone", "WRSubsOnly", "WRLast", "WRFew", "WRGoodAgain", "WRGoodLater", "WRGood" });
         Say("WRGoodAgain", $"{later} and {again}",
-            "\"The fleet has come through another month in fair shape, and the crews keep asking when they get to finish the job.\"",
-            "\"The fleet has come through another month in fair shape, Your Majesty.\"", "WROrders");
+            "\"The fleet weathered another month in solid shape. If you ask the crews, they're itching to go out and finish this.\"",
+            "\"Another month at war, Your Majesty, and the fleet is still in fighting shape.\"", "WROrders");
         Say("WRNone", $"{ships} + {subs} <= 0",
-            "\"And we have nothing left at sea that could fight there. Whatever happens in the strait now, Lespia or the weather will decide it.\"",
-            "\"And we have nothing left at sea that could fight there, Your Majesty.\"", exit);
+            "\"Not that we have a hull left fit to contest it. From here on, whatever happens in the strait is up to Lespia or " +
+            "the weather.\"",
+            "\"As for us, Your Majesty, we have not a single hull left fit to contest it.\"", exit);
         Say("WRSubsOnly", $"{ships} <= 0",
-            "\"Our surface fleet is gone. What we have left is under the water.\"",
-            "\"The surface fleet is gone, Your Majesty. What we have left is under the water.\"", "WRSubs");
+            "\"The surface fleet is finished. All we have left now sails below the waves.\"",
+            "\"Our surface fleet is lost, Your Majesty. Everything we have left operates beneath the surface.\"", "WRSubs");
         Say("WRLast", $"{ships} <= 1",
-            "\"We have one ship left that can fight. If we lose her, the Royal Navy is a museum.\"",
-            "\"We have one ship left that can fight, Your Majesty. If she goes down, there is no navy.\"", "WROrders");
+            "\"One fighting ship left. Lose her, and the Royal Navy is nothing but portraits on a wall.\"",
+            "\"We are down to a single fighting ship, Your Majesty. If the sea takes her, Rizia has no navy left.\"", "WROrders");
         Say("WRFew", $"{ships} + {subs} <= 2",
-            "\"What's left of the fleet is tired and short of spares. I can send it once more, perhaps twice.\"",
-            "\"What's left of the fleet is worn out, Your Majesty. Once more, perhaps twice.\"", "WROrders");
-        Say("WRGoodLater", later, "\"The fleet is in good order, and the crews want another go at them.\"",
-            "\"The fleet is in good order, Your Majesty, and the crews are eager.\"", "WROrders");
+            "\"What remains of our fleet is worn thin and scraping for spare parts. One more sortie is in them, two at a stretch.\"",
+            "\"The surviving ships are ragged, Your Majesty. We can send them out once more, twice at most.\"", "WROrders");
+        Say("WRGoodLater", later, "\"The fleet is sharp and ready, and the crews are spoiling for another round.\"",
+            "\"Our ships are in fighting trim, Your Majesty, and morale on deck is high.\"", "WROrders");
         Say("WRGood", null,
-            "\"The fleet is in good order, and the crews want another go at them. Where do you want it?\"",
-            "\"The fleet is in good order, Your Majesty, and the crews are eager. Where do you want it?\"", "WROrders");
+            "\"The fleet is sharp and ready, and the crews are spoiling for a fight. Where shall I point them?\"",
+            "\"Our ships are in fighting trim, Your Majesty, and the crews are eager. What are your orders for them?\"", "WROrders");
 
         // ---- later councils: the standing orders, to keep or change
         t.Logic("WROrders", new[] { "WROrdStraitAgain", "WROrdStrait", "WROrdCoastInlandNanta", "WROrdCoastInlandIsor", "WROrdCoastInland", "WROrdCoastNoGuns",
             "WROrdCoastAgain", "WROrdCoast", "WROrdHomeAgain", "WROrdHome", "WRMenu" });
         Say("WROrdStraitAgain", $"{later} and {inStrait} and {again}",
-            "\"The fleet has been hunting in the strait for two months now. It's thinner for it, and so are their convoys. One more month " +
-            "out there, or do we bring it home?\"",
-            "\"The fleet has been in the strait two months now, Your Majesty. Thinner for it, and so are their convoys. One more month?\"",
+            "\"Two months our fleet has been prowling that strait. It's cost us steel, though their convoys have bled harder. " +
+            "Do we keep them hunting another month, or pull them home?\"",
+            "\"Two months in the strait now, Your Majesty. Our line is thinner for the work, and so are Wehlen's convoys. Do they " +
+            "stay another month?\"",
             "WRMenu");
         Say("WROrdCoastNoGuns", $"{later} and {offCoast} and ({coastal}) and not ({batteries})",
-            "\"The destroyers are still off the coast, but there are no coastal guns left on it to shoot at. They can watch the quays at Isor, or come home.\"",
-            "\"The destroyers are still off the coast, Your Majesty, but there are no coastal guns left to shoot at. They can watch Isor's quays, or come home.\"",
+            "\"Our destroyers are still prowling off the coast, with not a single coastal battery left to shell. They can bottle " +
+            "up the quays at Isor, or head back to port.\"",
+            "\"The destroyers remain off the coast, Your Majesty, though Wehlen's coastal guns are all silenced. They can watch " +
+            "Isor's quays, or come home.\"",
             "WRMenu");
         Say("WROrdCoastAgain", $"{later} and {offCoast} and ({coastal}) and {again}",
-            "\"The destroyers are still off the coast. Their batteries have learned to fire once and move. Do they stay?\"",
-            "\"The destroyers are still off the coast, Your Majesty. Their batteries fire once and move now. Do they stay?\"", "WRMenu");
+            "\"Our destroyers are still off the coast. Wehlen's batteries caught on: one salvo, then they pack up and run. Keep " +
+            "them there?\"",
+            "\"The destroyers remain off the coast, Your Majesty. Enemy guns fire once and relocate now. Do they hold station?\"", "WRMenu");
         Say("WROrdHomeAgain", $"{later} and {again}",
-            "\"The fleet is still at Sallabes. The crews have started painting things that don't need painting. Do you want it out this time?\"",
-            "\"The fleet is still at Sallabes, Your Majesty. Do you want it out this time?\"", "WRMenu");
+            "\"The fleet is still sitting idle in Sallabes. The sailors have begun repainting bulkheads that were already dry. " +
+            "Ready to put them to sea?\"",
+            "\"Our ships are still tied up at Sallabes, Your Majesty. Do we put them to sea this month?\"", "WRMenu");
         Say("WROrdStrait", $"{later} and {inStrait}",
-            "\"It's still in the strait on your orders, hunting their convoys. Every month out there costs us a ship. Do we keep it there?\"",
-            "\"It's still in the strait on your orders, Your Majesty. Every month out there costs us a ship. Do we keep it there?\"", "WRMenu");
+            "\"The fleet is still in the strait as ordered, tearing into their convoys. Every month on that beat costs us a hull. " +
+            "Keep them at it?\"",
+            "\"The fleet holds the strait under your orders, Your Majesty. Each month out there costs us a ship. Do you want them " +
+            "kept on station?\"", "WRMenu");
         foreach ((string port, string waits) in new[] { ("Nanta", $"not {nantaOurs}"), ("Isor", $"{nantaOurs} and not {isorOurs}") })
         {
             Say("WROrdCoastInland" + port, $"{later} and {offCoast} and not ({coastal}) and {waits}",
-                $"\"The destroyers are still off the coast, but Auremina is far out of reach of their guns. They can wait there for {port}, or go " +
-                "somewhere more useful.\"",
-                $"\"The destroyers are still off the coast, Your Majesty, but Auremina is out of their reach. They can wait for {port}, or go elsewhere.\"",
+                $"\"Our destroyers are still patrolling the coast, though Auremina sits well beyond their guns. They can loiter " +
+                $"there waiting for {port}, or we can put them to real work.\"",
+                $"\"The destroyers are still off the coast, Your Majesty, and Auremina lies well beyond their range. They can stand " +
+                $"by for {port}, or we can reassign them.\"",
                 "WRMenu");
         }
 
         Say("WROrdCoastInland", $"{later} and {offCoast} and not ({coastal})",
-            "\"The destroyers are still off the coast, but Auremina is far out of reach of their guns. They would be more use somewhere else.\"",
-            "\"The destroyers are still off the coast, Your Majesty, but Auremina is out of their reach. They would be more use elsewhere.\"",
+            "\"The destroyers are still sitting off the coast, and Auremina is miles past their guns. They are wasted out there.\"",
+            "\"Our destroyers remain off the coast, Your Majesty, though Auremina lies out of their range. They would serve us " +
+            "better elsewhere.\"",
             "WRMenu");
         Say("WROrdCoast", $"{later} and {offCoast}",
-            "\"The destroyers are still off the coast on your orders. Their batteries have learned to keep their heads down.\"",
-            "\"The destroyers are still off the coast on your orders, Your Majesty. Their batteries keep their heads down.\"", "WRMenu");
+            "\"The destroyers are still working the coast as ordered. By now, Wehlen's gun crews know better than to poke their " +
+            "heads out.\"",
+            "\"Our destroyers hold the coast on your orders, Your Majesty. Enemy batteries have stayed dug in and quiet.\"", "WRMenu");
         Say("WROrdHome", later,
-            "\"The fleet is still in port at Sallabes, as you ordered. Do you want it out?\"",
-            "\"The fleet is still in port at Sallabes, Your Majesty. Do you want it out?\"", "WRMenu");
+            "\"The fleet is still tied up at Sallabes on your orders. Ready to let them loose?\"",
+            "\"The ships are still moored at Sallabes, Your Majesty. Shall I give them sailing orders?\"", "WRMenu");
 
         // ---- the King's naval order
         t.Logic("WRMenu", new[] { "WRWhy", "WRKeepStrait", "WRSendOpen", "WRSendClosed", "WRKeepCoast", "WRCoast", "WRKeepHome", "WRBringHome", "WRHome" });
-        t.Choice("WRWhy", "\"If the Lespians are already closing the strait, what good is our fleet up there?\"", new[] { "WRWhy1" },
+        t.Choice("WRWhy", "\"If Lespia already has the strait corked, what use is sending our own ships up there?\"", new[] { "WRWhy1" },
             condition: $"{closed} and {Not(askedWhy)}", script: T(askedWhy));
         Say("WRWhy1", null,
-            "\"The Lespians stop and search, Your Majesty. They don't shoot. So the Wehzeks run their transports inside their own waters at " +
-            "night, with a destroyer alongside, and Perla's captains let them pass.\"",
-            "\"The Lespians stop and search, Your Majesty. They don't shoot. So the Wehzeks run their transports at night inside their own " +
-            "waters, under escort, and the Lespian captains let them pass.\"", "WRWhy2");
-        Say("WRWhy2", null, "\"Our captains won't. We can hunt those escorts, and whatever they're escorting.\"",
-            "\"Our captains won't. We can hunt those escorts, and whatever they're escorting.\"", "WRWhy3");
+            "\"Lespians board and inspect, Your Majesty, they never open fire. Wehlen saw through that fast: their transports " +
+            "hug home waters after dark with a destroyer alongside, and Perla's captains look the other way.\"",
+            "\"Lespian patrols conduct inspections, Your Majesty, not combat. Wehlen exploits that: their transports hug home " +
+            "waters at night under armed escort, and Lespian captains stand clear rather than risk a fight.\"", "WRWhy2");
+        Say("WRWhy2", null, "\"Our captains won't blink. We can hunt down those escorts and everything they are shepherding.\"",
+            "\"Our captains will not stand clear. We can hunt those escorts, and whatever they guard.\"", "WRWhy3");
         t.Logic("WRWhy3", new[] { "WRWhyHarbor", "WRWhyPortsIsor", "WRWhyPorts", "WRWhyHome" });
         Say("WRWhyHarbor", harbor,
-            "\"Or the fleet stands off Zille and shells the coastal batteries, so the army doesn't have to take them with bayonets.\"",
+            "\"Or we park the fleet off Zille to hammer their coastal batteries, saving our infantry from charging them with bayonets.\"",
             null, "WRWhyHome");
         // Isor has no coastal battery: with Nanta ours, the fleet can only keep the transports off its quays.
         Say("WRWhyPortsIsor", $"({ports}) and {nantaOurs}",
-            "\"Or the fleet stands off Isor and keeps their transports away from the quays, so the garrison fights on what it already has.\"",
+            "\"Or the ships hold off Isor and drive every transport from the quays, forcing the garrison to fight on whatever " +
+            "stores it has left.\"",
             null, "WRWhyHome");
         Say("WRWhyPorts", ports,
-            "\"Or the fleet stands off Nanta and shells the coastal batteries, so the army doesn't have to take them with bayonets.\"",
+            "\"Or we anchor the fleet off Nanta and pound their coastal batteries, so our infantry won't have to take them at " +
+            "bayonet point.\"",
             null, "WRWhyHome");
         Say("WRWhyHome", null,
-            "\"Or we keep it home and let Alvarez do the work for free. He'll send us the bill either way.\"",
-            "\"Or we keep it in port and let Prime Minister Alvarez do the work. He will send us the bill either way.\"", "WRMenu");
+            "\"Or we leave the fleet docked and let Alvarez do the heavy lifting. Don't worry, he'll still hand us the bill.\"",
+            "\"Or we hold the ships in port and leave the policing to Prime Minister Alvarez. Either way, he will expect payment.\"", "WRMenu");
 
         string sendScript = S(navy, "Strait") + Inc(Count(Lever.RoyalNavy), 1) + Inc(Ships, -1) + Talk.Weaken(1);
-        t.Choice("WRKeepStrait", "\"Keep it in the strait.\"", new[] { "WRKept" },
+        t.Choice("WRKeepStrait", "\"Keep hunting the strait.\"", new[] { "WRKept" },
             condition: $"{later} and {inStrait} and {ships} >= 1", cost: "-1 Battle Ship", script: sendScript);
-        Say("WRKept", null, "\"Then it stays. We'll go on sinking what crosses, and go on paying for it.\"",
-            "\"Then it stays, Your Majesty. We'll go on sinking what crosses, and paying for it.\"", "WRSentLanding");
-        t.Choice("WRSendOpen", "\"Send the fleet into the strait. Sink their convoys.\"", new[] { "WRSent" },
+        Say("WRKept", null, "\"Then they hold the strait. We keep sending their ships down, and keep paying the toll.\"",
+            "\"Understood, Your Majesty. They stay on station, sinking what crosses and taking the losses.\"", "WRSentLanding");
+        t.Choice("WRSendOpen", "\"Put the fleet into the strait. Send their convoys down.\"", new[] { "WRSent" },
             condition: $"{open} and {ships} >= 1 and not {inStrait}", cost: "-1 Battle Ship", script: sendScript);
-        t.Choice("WRSendClosed", "\"Send the fleet after their escorts.\"", new[] { "WRSent" },
+        t.Choice("WRSendClosed", "\"Unleash the fleet on their escorts.\"", new[] { "WRSent" },
             condition: $"{closed} and {ships} >= 1 and not {inStrait}", cost: "-1 Battle Ship", script: sendScript);
         Say("WRSent", null,
-            "\"The order goes to Sallabes tonight. We'll sink transports, and likely an escort. We'll lose a ship of our own too. Their coastal " +
-            "guns are good.\"",
-            "\"The order goes to Sallabes tonight, Your Majesty. We'll sink transports, and we'll lose a ship. Their coastal guns are good.\"",
+            "\"Sallabes gets the signal tonight. We'll send down transports, maybe an escort too, and it'll cost us a ship of " +
+            "our own. Their coastal gunners are sharp.\"",
+            "\"Orders reach Sallabes tonight, Your Majesty. We will sink transports, and we will lose a ship doing it. Their coastal " +
+            "gunners shoot straight.\"",
             "WRSentLanding");
         t.Logic("WRSentLanding", new[] { "WRSentLanding2", "WRSubs" });
         Say("WRSentLanding2", landing,
-            "\"And the landing goes in without the fleet behind it. Their batteries will still be firing.\"",
-            "\"And the landing goes in without the fleet behind it, Your Majesty. Their batteries will still be firing.\"", "WRSubs");
+            "\"That leaves the landing bare, without the fleet at its back. Their batteries will still be firing.\"",
+            "\"Bear in mind, Your Majesty: the landing goes in without the fleet behind it. Their batteries will still be firing.\"", "WRSubs");
 
-        t.Choice("WRKeepCoast", "\"Keep the destroyers off the coast.\"", new[] { "WRCoastKept" },
+        t.Choice("WRKeepCoast", "\"The destroyers stay posted off the coast.\"", new[] { "WRCoastKept" },
             condition: $"{later} and {offCoast} and {ships} >= 2", script: S(navy, "Coast"));
         t.Logic("WRCoastKept", new[] { "WRCoastKeptGuns", "WRCoastKeptQuays", "WRCoastKeptPlain" });
-        Say("WRCoastKeptGuns", batteries, "\"They stay on station. The batteries won't enjoy it.\"",
-            "\"They stay on station, Your Majesty.\"", "WRCoast3");
-        Say("WRCoastKeptQuays", $"not {isorOurs}", "\"They stay on station off Isor. Nothing will tie up at those quays while they're there.\"",
-            "\"They stay on station off Isor, Your Majesty.\"", "WRCoast3");
-        Say("WRCoastKeptPlain", null, "\"They stay on station.\"", "\"They stay on station, Your Majesty.\"", "WRCoast3");
-        t.Choice("WRCoast", "\"Put the fleet off the coast. Their batteries are the target.\"", new[] { "WRCoast2" },
+        Say("WRCoastKeptGuns", batteries, "\"They hold station. Their batteries won't get a moment's peace.\"",
+            "\"I'll keep them on station, Your Majesty.\"", "WRCoast3");
+        Say("WRCoastKeptQuays", $"not {isorOurs}", "\"They hold station off Isor. Nothing puts a line ashore at those quays while " +
+                                                   "our ships are there.\"",
+            "\"I'll keep them on watch off Isor, Your Majesty.\"", "WRCoast3");
+        Say("WRCoastKeptPlain", null, "\"They hold station, then.\"", "\"As ordered, Your Majesty. They hold station.\"", "WRCoast3");
+        t.Choice("WRCoast", "\"Move the fleet off the coast. I want those batteries silenced.\"", new[] { "WRCoast2" },
             condition: $"{coastal} and ({batteries}) and {ships} >= 2 and not {offCoast}", script: S(navy, "Coast"));
         Say("WRCoast2", null,
-            "\"The destroyers will be on station by dawn. Once those guns are quiet, our boats can come into the bay.\"",
-            "\"The destroyers will be on station by dawn, Your Majesty. Once those guns are quiet, the bay is ours.\"", "WRCoast3");
+            "\"Our destroyers take station by dawn. Once they shut those guns up, our boats have a clear run into the bay.\"",
+            "\"I'll have the destroyers on station by dawn, Your Majesty. Once those guns fall silent, the bay is ours.\"", "WRCoast3");
         t.Logic("WRCoast3", new[] { "WRCoastOpen", "WRSubs" });
-        Say("WRCoastOpen", open, "\"The convoys will have the strait to themselves while we're at it.\"",
-            "\"The convoys will have the strait to themselves while we're at it, Your Majesty.\"", "WRSubs");
+        Say("WRCoastOpen", open, "\"Of course, their convoys get the run of the strait while we're at it.\"",
+            "\"That leaves the strait wide open to their convoys in the meantime, Your Majesty.\"", "WRSubs");
 
-        t.Choice("WRKeepHome", "\"Leave it in port.\"", new[] { "WRHome2" }, condition: $"{later} and {inPort}", script: S(navy, "Home"));
-        t.Choice("WRBringHome", "\"Bring the fleet back to Sallabes.\"", new[] { "WRHome2" }, condition: $"{later} and not ({inPort})",
+        t.Choice("WRKeepHome", "\"It stays in port.\"", new[] { "WRHome2" }, condition: $"{later} and {inPort}", script: S(navy, "Home"));
+        t.Choice("WRBringHome", "\"Order the fleet home to Sallabes.\"", new[] { "WRHome2" }, condition: $"{later} and not ({inPort})",
             script: S(navy, "Home"));
-        t.Choice("WRHome", "\"Keep the fleet in port. We may need it later.\"", new[] { "WRHome2" }, condition: $"not ({later})", script: S(navy, "Home"));
+        t.Choice("WRHome", "\"Hold the fleet in port. We may need it yet.\"", new[] { "WRHome2" }, condition: $"not ({later})", script: S(navy, "Home"));
         t.Logic("WRHome2", new[] { "WRHomeOpen", "WRHomeClosed" });
-        Say("WRHomeOpen", open, "\"As you wish. Then expect fresh Wehzek battalions at the front by the time we get there.\"",
-            "\"As you wish, Your Majesty. Then expect fresh Wehzek battalions at the front.\"", "WRSubs");
-        Say("WRHomeClosed", null, "\"Then the strait is Perla's business. Let's hope he keeps minding it.\"",
-            "\"Then the strait is the Lespians' business, Your Majesty. Let's hope they keep minding it.\"", "WRSubs");
+        Say("WRHomeOpen", open, "\"As you wish. Fresh Wehzek battalions will be waiting to greet us at the front when we arrive.\"",
+            "\"Understood, Your Majesty. We should plan for fresh Wehzek battalions at the front, then.\"", "WRSubs");
+        Say("WRHomeClosed", null, "\"Then we leave the strait in Perla's hands. Let's hope he bothers to watch it.\"",
+            "\"Then the strait is in Lespian hands, Your Majesty. Let's hope they hold up their end.\"", "WRSubs");
 
         // ---- the submarines (not while Hegel has their word that they stay south)
         string patrol = T(WarCouncil.VarSubsOut) + Inc(Count(Lever.Submarines), 1) + Inc(VarSubPatrols, 1) + Talk.Weaken(1);
         string patrolLoss = T(WarCouncil.VarSubsOut) + Inc(Count(Lever.Submarines), 1) + Inc(Subs, -1) + $"{V(VarSubPatrols)} = 0; " + Talk.Weaken(1);
         t.Logic("WRSubs", new[] { "WRSubsOutLucky", "WRSubsOut", "WRSubsLucky", "WRSubsFresh", exit });
         Say("WRSubsOutLucky", $"{subsOut} and {subs} > 0 and {Not(VarSubsGrounded)} and {N(VarSubPatrols)} >= 1",
-            "\"The submarines are still out. They've been lucky so far, but the convoys have escorts now. Another month out there will cost us a boat.\"",
-            "\"The submarines are still out, Your Majesty. The convoys have escorts now. Another month will cost us a boat.\"",
+            "\"Our submarines are still out, and their luck is running thin. Wehlen has put escorts on the convoys now. Leave " +
+            "them out another month and we lose a boat.\"",
+            "\"Our submarines are still at sea, Your Majesty. Those convoys have escorts now. Keep them out another month, and " +
+            "we lose a boat.\"",
             "WRSubsKeepLoss", "WRSubsRecall");
         Say("WRSubsOut", $"{subsOut} and {subs} > 0 and {Not(VarSubsGrounded)}",
-            "\"The submarines are still out in the strait, and the Wehzek captains have learned to dread the dark.\"",
-            "\"The submarines are still out in the strait, Your Majesty. The Wehzek captains have learned to dread the dark.\"",
+            "\"Our submarines are still working the strait, and the Wehzek captains have learned to dread nightfall.\"",
+            "\"Our submarines are still running the strait, Your Majesty. Wehzek captains don't sleep easy after dark anymore.\"",
             "WRSubsKeep", "WRSubsRecall");
         t.Choice("WRSubsKeep", "\"Keep them out.\"", new[] { "WRSubsKept" }, script: patrol);
-        t.Choice("WRSubsKeepLoss", "\"Keep them out anyway.\"", new[] { "WRSubsKept" }, cost: "-1 Submarine", script: patrolLoss);
-        Say("WRSubsKept", null, "\"Then they stay on patrol. I'll have the depot ship sent out to meet them.\"",
-            "\"Then they stay on patrol, Your Majesty.\"", exit);
+        t.Choice("WRSubsKeepLoss", "\"Keep them out. So be it.\"", new[] { "WRSubsKept" }, cost: "-1 Submarine", script: patrolLoss);
+        Say("WRSubsKept", null, "\"They stay on patrol, then. I'll signal the depot ship to go out and meet them.\"",
+            "\"I'll signal them to hold patrol, Your Majesty.\"", exit);
         t.Choice("WRSubsRecall", "\"Bring them home.\"", new[] { "WRSubsRecalled" }, script: $"{V(WarCouncil.VarSubsOut)} = false; ");
         Say("WRSubsRecalled", null, "\"They'll be back in Sallabes by the end of the week.\"",
             "\"They'll be back in Sallabes by the end of the week, Your Majesty.\"", exit);
         Say("WRSubsLucky", $"{subs} > 0 and {Not(VarSubsGrounded)} and {N(VarSubPatrols)} >= 1",
-            "\"The submarines were lucky last time. The Wehzeks have put destroyers on the convoys since. If they go again, we'll lose one.\"",
-            "\"The submarines were lucky last time, Your Majesty. The convoys have escorts now. If they sail again, we'll lose one.\"",
+            "\"Our submarines got lucky last time. Wehlen has put destroyers on those convoys since, and luck doesn't hold twice. " +
+            "Send them back out, and we lose a boat.\"",
+            "\"The submarines had luck on their side last time, Your Majesty. The convoys carry escorts now. Send them out again, " +
+            "and one won't come back.\"",
             "WRSubsYesLoss", "WRSubsNo");
         Say("WRSubsFresh", $"{subs} > 0 and {Not(VarSubsGrounded)}",
-            "\"And the submarines. Quieter than the fleet, and cheaper in lives. Every Wehzek captain who crosses will spend the night " +
-            "staring at the water.\"",
-            "\"And the submarines, Your Majesty. Every Wehzek captain who crosses will spend the night staring at the water.\"",
+            "\"Now for the submarines. Quieter than the fleet, and cheaper in lives. Send them out, and every Wehzek captain on " +
+            "the crossing spends the night watching dark water.\"",
+            "\"Now for the submarines, Your Majesty. Send them out, and no Wehzek captain making that crossing will take his eyes " +
+            "off the water.\"",
             "WRSubsYes", "WRSubsNo");
         t.Choice("WRSubsYes", "\"Send the submarines.\"", new[] { "WRSubs2" }, script: patrol);
         t.Choice("WRSubsYesLoss", "\"Send them anyway.\"", new[] { "WRSubs2" }, cost: "-1 Submarine", script: patrolLoss);
-        Say("WRSubs2", null, "\"They'll sail on the evening tide.\"", "\"They sail on the evening tide, Your Majesty.\"", exit);
-        t.Choice("WRSubsNo", "\"Keep them in port for now.\"", new[] { exit });
+        Say("WRSubs2", null, "\"They slip out on the evening tide.\"", "\"I'll have them out on the evening tide, Your Majesty.\"", exit);
+        t.Choice("WRSubsNo", "\"Not yet. Keep them in port.\"", new[] { exit });
     }
 }

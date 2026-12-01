@@ -62,57 +62,69 @@ internal static class VanillaDecrees
 
         SweepEarlyKit.News("RD_V_IncreaseProvincialLevies", (s, _) => SweepEarlyKit.P(
             When(s,
-                "The King has demanded more levies from every province, and nobody in Brenas pretends they will spend the year drilling on the " +
-                "parade ground. The new recruits are going north, to Zille, to a war the King declared alone in a foreign capital.",
-                "The war in Zille is over, and the King has demanded more levies from every province all the same. Somebody in the palace " +
-                "has decided that the army that went to Zille must be made bigger, not sent home."),
-            "The Palace has left it to the provinces to fill the new quotas, with volunteers preferred. We do not encourage anyone to sign " +
-            "up. If the Crown wants more sons, let it ask the families who have already buried one.",
-            "Some hope remains that certain nobles will stand up to this demand. Our readers are counting on you, House Sazon."));
+                "The King is demanding fresh levies from every province, and not a soul in Brenas thinks they will pass the year " +
+                "drilling on a parade ground. These recruits are headed north to Zille, straight into a war the King declared " +
+                "alone in a foreign capital.",
+                "The war in Zille is finished, yet the King has demanded more levies from every province anyway. Someone behind " +
+                "the palace gates clearly thinks the army sent to Zille ought to grow bigger, not come home."),
+            "The Palace has dumped the new quotas on the provinces, adding politely that volunteers are preferred. Our advice " +
+            "is blunt: do not sign your name. If the Crown needs more sons, let it knock on the doors of families who have already " +
+            "buried one.",
+            "A shred of hope remains that some nobles still have the spine to refuse this demand. Our readers are counting on " +
+            "you, House Sazon."));
 
         SweepEarlyKit.News("RD_G_Buy_TanksOne", (s, _) => SweepEarlyKit.P(
-            "Rizia has confirmed the acquisition of a new fleet of battle tanks. " +
-            When(s, "The purchase comes while the Royal Army is fighting Wehlen for Zille, and the first battalions are expected at the front within weeks.",
-                "The purchase comes after the war over Zille, and officials describe it as replacing the armor lost there."),
-            "Diplomats in Konstantium note that Rizia already stands accused at the Alliance of changing a border by force, and that its " +
-            "neighbors will read the order in that light."));
+            "A new fleet of battle tanks is bound for Rizia, the Kingdom has confirmed. " +
+            When(s, "With the Royal Army still locked in combat against Wehlen for Zille, the first battalions are expected to " +
+                    "reach the front within weeks.",
+                "Arriving in the wake of the Zille war, the shipment is billed by officials as a simple replacement for armor " +
+                "lost there."),
+            "In Konstantium, diplomats observe that Rizia already faces accusations at the Alliance of redrawing a border by force, " +
+            "a record its neighbors are unlikely to ignore when sizing up the order."));
         SweepEarlyKit.News("RD_V_Buy_TanksOne", (s, _) => SweepEarlyKit.P(
-            When(s, "News of King Romus ordering several battalions of battle tanks has ignited outrage. The army already has a war in Zille, " +
-                    "and the King's answer to its casualty lists is to buy more machines to send after them.",
-                "News of King Romus ordering several battalions of battle tanks has ignited outrage. The war in Zille is barely over, and " +
-                "the King is already buying the armor for the next one."),
-            "While the monarch sits in his palace, it is the people who bear the cost of his militarism. How long will Rizians remain silent " +
-            "while their future is gambled away?"));
+            When(s, "Word that King Romus has ordered several battalions of battle tanks has sparked open fury. The army is already " +
+                    "fighting in Zille, and the King answers its casualty lists by buying more machines to send after our men.",
+                "Word that King Romus has ordered several battalions of battle tanks has sparked open fury. The smoke has barely " +
+                "cleared from Zille, and the King is already shopping for the armor to fight his next war."),
+            "Safe inside his palace, the monarch indulges his militarism while ordinary citizens foot the bill. How much longer " +
+            "will Rizians hold their tongues while their future is gambled away?"));
         SweepEarlyKit.News("RD_G_Buy_FighterPlanesOne", (s, _) => SweepEarlyKit.P(
-            "The Kingdom of Rizia has acquired a squadron of modern fighter aircraft. " +
-            When(s, "Officials say the planes are needed over Zille, where Wehzek aircraft have contested the skies since the war began.",
-                "Officials say the planes replace aircraft lost in the war over Zille and will guard the kingdom's northern skies."),
-            "Skeptics argue that the purchase diverts money from domestic reforms, and that Rizia's neighbors have reason to watch its air force closely."));
+            "The Kingdom of Rizia has added a squadron of modern fighter aircraft to its roster. " +
+            When(s, "Officials insist the planes are urgently needed over Zille, where Wehzek aircraft have contested the skies " +
+                    "since fighting opened.",
+                "Officials frame the buy as a replacement for aircraft lost over Zille, tasked with patrolling the kingdom's northern " +
+                "skies."),
+            "Critics counter that the outlay drains funds badly needed for domestic reform, while leaving neighboring capitals " +
+            "with fresh cause to keep a wary eye on Rizian air power."));
         SweepEarlyKit.News("RD_V_Buy_FighterPlanesOne", (s, _) => SweepEarlyKit.P(
-            When(s, "As the government pours money into new fighter planes for the war in Zille, one must ask how many more machines the King " +
-                    "will buy before he asks what diplomacy could have done.",
-                "The war in Zille is over, and the government is still pouring money into fighter planes. One must ask why the King keeps " +
-                "buying weapons when the war he chose has ended."),
-            "The message is clear: while the kingdom pours money into its military, meaningful dialogue and peace-building are shamefully neglected!"));
+            When(s, "As the government sinks more money into new fighter planes for the war in Zille, Rizians have every right " +
+                    "to ask how many machines the King will buy before he considers what diplomacy could have done.",
+                "The guns in Zille have fallen silent, yet the government is still throwing money at fighter planes. Someone ought " +
+                "to explain why the King is still stockpiling weapons now that the war he chose is finished."),
+            "The message could not be plainer: the kingdom opens its purse wide for the military, while serious dialogue and peace-building " +
+            "are shamefully left to gather dust!"));
         SweepEarlyKit.News("RD_G_Buy_BomberPlanesOne", (s, _) => SweepEarlyKit.P(
-            "The Kingdom of Rizia has acquired a fleet of modern bomber aircraft. " +
-            When(s, "The purchase comes in the middle of Rizia's war with Wehlen, and analysts expect the bombers over Zille before the next operation.",
-                "The purchase comes after Rizia's war with Wehlen over Zille, and regional analysts caution that it projects force toward " +
-                "neighbors who already have reason to fear it."),
-            "Officials herald the purchase as crucial for national defense. Critics note that domestic prosperity and global trade make " +
-            "for a strange companion to a growing bomber fleet."));
+            "The Kingdom of Rizia has expanded its air arm with a fleet of modern bombers. " +
+            When(s, "Acquired in the thick of Rizia's war with Wehlen, the aircraft are widely expected by analysts to appear " +
+                    "over Zille ahead of the next operation.",
+                "Coming on the heels of Rizia's war with Wehlen over Zille, the purchase draws warnings from regional analysts " +
+                "that it projects force toward neighbors with ample reason to fear it."),
+            "Officials champion the order as essential to national defense. Critics point out that domestic prosperity and global " +
+            "trade make uneasy bedfellows with an expanding bomber fleet."));
         SweepEarlyKit.News("RD_G_Buy_SupportVehiclesOne", (s, _) => SweepEarlyKit.P(
-            "The Kingdom's Royal Defense Department has announced the procurement of a fleet of military support vehicles from " +
-            "international manufacturers, to strengthen the army's logistics and supply lines.",
-            When(s, "The trucks are expected on the roads to Zille within weeks, where the Royal Army has struggled to keep its front supplied.",
-                "The order follows Rizia's war with Wehlen over Zille, which showed how far the army's supply lines could be stretched.")));
+            "Rizia's Royal Defense Department has announced the purchase of a fleet of military support vehicles from international " +
+            "manufacturers, moving to shore up the army's logistics and supply lines.",
+            When(s, "Within weeks, those trucks are expected to hit the roads toward Zille, where the Royal Army has had a hard " +
+                    "time keeping its front supplied.",
+                "The order follows Rizia's war with Wehlen over Zille, a conflict that exposed just how thin the army's supply " +
+                "lines can stretch.")));
         SweepEarlyKit.News("RD_V_Buy_SupportVehiclesOne", (s, _) => SweepEarlyKit.P(
-            When(s, "The King's latest purchase of military support vehicles is for the war in Zille, and every truck bought is a truck that " +
-                    "will carry our sons to the front.",
-                "The war in Zille is over, and the King is buying military support vehicles as if it were not. Despite repeated calls for " +
-                "negotiation, Romus' answer to every problem is still a bigger army."),
-            "Critics warn that this unchecked militarization risks dragging the nation into yet another costly conflict, endangering both " +
-            "lives and the economy."));
+            When(s, "Make no mistake about the King's new military support vehicles: they are bound for the war in Zille, and " +
+                    "every truck bought is another built to haul our sons to the front.",
+                "The war in Zille is over, yet the King is ordering military support vehicles as if the front were still open. " +
+                "Despite repeated calls for negotiation, Romus still meets every problem with the same answer: a bigger army."),
+            "Critics warn that this unchecked militarization threatens to drag the country into yet another ruinous conflict, " +
+            "putting both lives and the economy in harm's way."));
 
         // Free press while the General Staff's wartime censorship still reads every line about Zille (WarDecrees)
         Func<string, bool> censored = _ => Latched(LatchCensored, () =>
@@ -125,18 +137,21 @@ internal static class VanillaDecrees
 
         // Permanent permits for Wehzek workers, during or just after a war with Wehlen
         SweepEarlyKit.AppendNews("RD_RH_LaborHandsLegalized", s => When(s,
-            "That the permits extend to Wehzek miners while our soldiers face their countrymen in Zille has raised eyebrows in Brenas, but " +
-            "His Majesty has judged that the pits must keep running.",
-            "That the permits extend to Wehzek workers so soon after the war in Zille has raised eyebrows in Brenas, but His Majesty has " +
-            "judged that the pits must keep running."));
+            "Extending these permits to Wehzek miners while our troops face their countrymen in Zille has prompted sharp talk " +
+            "in Brenas, yet His Majesty has judged that the pits cannot be allowed to fall idle.",
+            "Extending these permits to Wehzek workers so soon after the war in Zille has prompted sharp talk in Brenas, yet His " +
+            "Majesty has judged that the pits cannot be allowed to fall idle."));
         SweepEarlyKit.AppendNews("RD_V_LaborHandsLegalized", s => When(s,
-            "And yes, that includes Wehzeks. The war in Zille is Smolak's, not that of the miners who have dug Brenas coal for twenty years.",
-            "And yes, that includes Wehzeks. The war in Zille was Smolak's, not that of the miners who have dug Brenas coal for twenty years."));
+            "And yes, that covers Wehzeks too. The war in Zille belongs to Smolak, not to the miners who have hauled Brenas coal " +
+            "out of the dark for twenty years.",
+            "And yes, that covers Wehzeks too. The war in Zille belonged to Smolak, not to the miners who have hauled Brenas coal " +
+            "out of the dark for twenty years."));
 
         // The oil field begun before the war, completed with Mave Nortus behind the Wehzek line (its energy is withheld meanwhile)
         SweepEarlyKit.News("RD_RH_BuildMaveNortusOilField_Completed", (_, _) => SweepEarlyKit.P(
-                "His Majesty's engineers have completed the Mave Nortus Oil Field, a project begun before Wehzek soldiers reached the town. " +
-                "Today it stands behind the Wehzek line. The derricks are idle, and not a barrel will reach Rizia until Mave Nortus is ours again.",
+                "His Majesty's engineers have completed the Mave Nortus Oil Field, a project launched before Wehzek troops set " +
+                "foot in the town. Today it sits behind the Wehzek line with its derricks silent, and not a single barrel will " +
+                "flow to Rizia until the day Mave Nortus is ours again.",
                 "The Royal Herald is confident that day will come, and that the field will then repay every guilder the Crown has put into it."),
             _ => "Mave Nortus Oil Field Completed Behind the Line",
             _ => Latched(LatchMaveOil, () => Variables.GetBool(WarFlags.Occupied("Mave Nortus"))));
@@ -714,9 +729,9 @@ internal static class VanillaDecrees
         NewsWire.Publish("VDec_WarTax", "V", "War Profiteers Taxed", NewsWire.P(
             "If the war in Zille must be fought, then at the very least our corporations should not grow fat on it. His Majesty " +
             "has decreed a heavy tax on war profits, and for once the Palace and this newspaper agree on something.",
-            "The arms works of Cardesse-Montaklar have run day and night since Konstantium, and the families of Brenas pay for " +
-            "this war in sons. We can only hope His Majesty is ready for the howls of House Azaro, which will be heard from " +
-            "here to the Alca."));
+            "Ever since Konstantium, the arms works of Cardesse-Montaklar have been churning day and night while the families " +
+            "of Brenas pay the bill in sons. One can only hope His Majesty has braced himself for the howls of House Azaro, loud " +
+            "enough to ring from here to the Alca."));
     }
 
     /// <summary>V7: the hub completed while the army fights in Zille: its agents find the garrison's weak points.</summary>
@@ -737,10 +752,10 @@ internal static class VanillaDecrees
         ZilleCampaign.Strength = before - 1;
         Core.Log.Msg($"VanillaDecrees: Wehzek garrison strength {before} -> {ZilleCampaign.Strength} (Mave Nortus intelligence hub).");
         NewsWire.Publish("VDec_IntelHub", "RH", "Eyes Behind the Wehzek Lines", NewsWire.P(
-            "The new military intelligence hub in Mave Nortus has opened its doors, and its first reports are already on the desks " +
-            "of the war room. The General Staff says they have located Wehzek supply depots and gun positions in Zille that the " +
-            "garrison believed hidden.",
-            "\"The enemy has fewer secrets this week than he had last week,\" an officer told the Royal Herald. \"He will have fewer " +
-            "still next week.\""));
+            "Mave Nortus's new military intelligence hub has begun operations, and its first dispatches are already landing on " +
+            "war room desks. The General Staff confirms it has pinpointed Wehzek supply depots and gun positions in Zille that " +
+            "the garrison took for safely hidden.",
+            "\"The enemy woke up with fewer secrets this week than he had last,\" an officer dryly told the Royal Herald. \"By " +
+            "next week, he will have fewer still.\""));
     }
 }
