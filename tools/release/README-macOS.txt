@@ -1,8 +1,10 @@
 SUZERAIN: THE ZILLE WAR (WLEEAF EDITION), macOS PACKAGE (EXPERIMENTAL)
 A story mod for Suzerain: Kingdom of Rizia. Version 1.5.0.
 
-At the Turn 4 Alliance of Nations session, King Romus can answer Smolak by
-declaring war on Wehlen. If you never declare war, the story stays vanilla.
+On Turn 4 King Romus can declare war on Wehlen: from the podium of the
+Alliance of Nations, or that evening from the balcony of Palas Rezna. If you
+keep to the talks, the story stays vanilla, apart from that evening's
+decision and the new Royal Decrees (22 of them are in every Rizia game).
 This is a fan mod. It is not affiliated with Torpor Games.
 
 EXPERIMENTAL
@@ -39,6 +41,22 @@ CHECKING THAT IT WORKS
 The main menu shows THE ZILLE WAR under the Suzerain logo.
 MelonLoader/Latest.log in the game folder shows "The Zille War (Wleeaf
 Edition) initialized."
+
+DECLARING THE WAR
+There are two ways, both on Turn 4.
+- At the Alliance session, Smolak delays the return of Zille. Answer him by
+  condemning Wehlen ("I hope you all see Wehlen's failure to return
+  Zille..." or "The AN Threat Mitigation Protocol can only be invoked under
+  extreme circumstances..."), then "Any intelligent person can see
+  through..." or "The bombing was a tragedy...", then accuse Wehlen
+  ("...chilling implications...", "...United Contana." or "The people of
+  Zille yearn for their home..."). The next set of choices includes
+  "Declare war on Wehlen."
+- If you don't declare at the session, whatever you answered Smolak, the
+  evening after Konstantium brings a talk with Laurento, Lucita and Hugo
+  at Palas Rezna. Keep to the talks (the story stays vanilla), or prepare a
+  declaration and give it in a speech from the palace balcony. After a
+  soft answer to Smolak it is a harder reversal, and your advisors say so.
 
 UNINSTALL (ONE CLICK)
 Quit the game, then right-click "Uninstall The Zille War.command" > Open.

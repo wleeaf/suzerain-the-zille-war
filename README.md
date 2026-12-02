@@ -1,7 +1,8 @@
 # Suzerain: The Zille War (Wleeaf Edition)
 
 A story mod for Suzerain: Kingdom of Rizia. King Romus can declare war on Wehlen at the
-Turn 4 Alliance session and take Zille back by force, alongside the existing Pales war.
+Turn 4 Alliance session, or from the palace balcony that evening, and take Zille back by force,
+alongside the existing Pales war.
 Peace games stay vanilla. A fan mod, not affiliated with Torpor Games.
 
 ## Playing it
