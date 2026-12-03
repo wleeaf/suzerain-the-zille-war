@@ -71,7 +71,7 @@ Uninstall: close the game and run "Uninstall The Zille War.bat" on Windows or "u
   - The Treaty of Kreleck after a victory: reparations, a disarmed strait, the isles of Rotsla and Wals, Wehlen's Kreleck flotilla. You can't take everything, but a strong hand can take a great deal.
   - The Mave Nortus treaty after an armistice.
   - Smolak's terms after a defeat.
-- **A victory that counts:** a parade in Zille, a jump in public opinion, and power projection that can reach Overwhelming.
+- **A victory that counts:** a parade in Zille, a jump in public opinion, and a rise in power projection.
 - **The maps follow the front.** The national and world maps show who holds what: occupied towns, a divided Zille, the returned isles.
 - **50 new Royal Decrees.**
   - **22 in every Rizia game, war or peace:**
@@ -129,4 +129,8 @@ Uninstall: close the game and run "Uninstall The Zille War.bat" on Windows or "u
 - Optional file: Suzerain-The-Zille-War-Wleeaf-Edition-1.5.0-macOS-experimental.zip, marked experimental.
 - Version: 1.5.0. Install method: manual (no Vortex).
 - Permissions: bundles MelonLoader (Apache-2.0), the Suzerain Modding Kit (ISC) and .NET (MIT) under their licenses; the license files are in the zip's LICENSES folder.
-- Images: carousel slides and the decree poster in ~/Pictures/ZilleWar-reddit. The poster still says 47 decrees; the 3 action-point decrees came after it.
+- Header banner: ~/Pictures/ZilleWar-nexus/banner/header-1300x372.jpg (a 2600x744 copy beside it; made by tools/carousel/make_banner.py and render_html.py --scale 2).
+- Images, in upload order:
+  - the ten gallery shots in ~/Pictures/ZilleWar-nexus/gallery (01 to 10 JPEGs; made by tools/carousel/make_gallery.py and render_html.py --scale 1), the Zille war map first; it is also the primary image;
+  - then the three Royal Decrees pages in ~/Pictures/ZilleWar-nexus/decrees (JPEGs; made by make_decrees.py and render_html.py).
+  - The two treaty shots in gallery/src have the stale "+10 Power Projection" line painted out (the treaty now gives +3).
