@@ -91,7 +91,7 @@ internal static class Scheduler
         }
     }
 
-    private static bool IsOurs(string n) => n.StartsWith("ZilleWar", StringComparison.Ordinal) || n.StartsWith("ZW_", StringComparison.Ordinal);
+    internal static bool IsOurs(string n) => n.StartsWith("ZilleWar", StringComparison.Ordinal) || n.StartsWith("ZW_", StringComparison.Ordinal);
 
     /// <summary>
     /// True while something this item follows is still pending. With <paramref name="lastMayBeActive"/>, a single remaining
@@ -319,5 +319,6 @@ internal static class Patch_ClearScheduleOnLoad
     {
         Scheduler.Clear();
         WarCouncil.ForgetInjections();
+        ContinueGuard.Clear();
     }
 }

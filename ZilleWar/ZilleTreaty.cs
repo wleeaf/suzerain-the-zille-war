@@ -135,7 +135,7 @@ internal static class ZilleTreaty
         new(PanelLib, "The Treaty of Kreleck",
             "Wehlen comes to this table beaten, and Rizia holds the strongest hand it has held in a century. Strong, not endless: " +
             "every demand spends leverage, every favor granted to Smolak buys some back. Push the balance below zero, and he puts " +
-            "down his pen. A dictated peace raises the Kingdom's standing on its own [+10 Power Projection].",
+            "down his pen. A dictated peace raises the Kingdom's standing on its own [+3 Power Projection].",
             new PageSpec[]
             {
                 new("LibZille", "Zille", "How finally Wehlen gives up Zille.", 1, 1, new Opt[]
@@ -537,7 +537,7 @@ internal static class ZilleTreaty
         }
     }
 
-    /// <summary>The same sum as WorldModifiers' Kreleck rows: 10 for the signing, and its hardest terms.</summary>
+    /// <summary>The same sum as WorldModifiers' Kreleck rows: 3 for the signing, and its hardest terms.</summary>
     private static int KreleckPowerProjection()
     {
         if (!Variables.GetBool(ZilleCampaign.VarLiberated) || !Variables.GetBool(VarSigned))
@@ -545,7 +545,7 @@ internal static class ZilleTreaty
             return 0;
         }
 
-        return 10 + (On("Renounce") ? 2 : 0) + (On("Army") ? 2 : 0) + (On("Demil") ? 2 : On("DemilTerm") ? 1 : 0) + (On("Fleet") ? 2 : 0) +
+        return 3 + (On("Renounce") ? 2 : 0) + (On("Army") ? 2 : 0) + (On("Demil") ? 2 : On("DemilTerm") ? 1 : 0) + (On("Fleet") ? 2 : 0) +
                (On("Isles") ? 1 : 0);
     }
 

@@ -228,9 +228,9 @@ internal static class WorldModifiers
         // a liberation weighs more than vanilla's Pales victory (+4): a Merkopan army beaten and a province taken back
         ("PowerProjection_War_Outcome", "ZilleWar.War_Zille_Liberated == true", "RiziaDLC.Country_Military_PowerProjection += 5;"),
         // The Treaty of Kreleck: a Merkopan power made to sign a dictated peace. The signing alone lifts the Kingdom's standing
-        // by ten, the hardest terms by up to nine more, so a harsh treaty reaches Overwhelming (25) from where a won war stands.
+        // by three, the hardest terms by up to nine more.
         // ZilleTreaty.KreleckPowerProjection keeps the same sum for the upkeep rows below.
-        ("PowerProjection_War_Outcome", "ZilleWar.War_Zille_Liberated == true && ZilleWar.Treaty_Signed == true", "RiziaDLC.Country_Military_PowerProjection += 10;"),
+        ("PowerProjection_War_Outcome", "ZilleWar.War_Zille_Liberated == true && ZilleWar.Treaty_Signed == true", "RiziaDLC.Country_Military_PowerProjection += 3;"),
         ("PowerProjection_War_Outcome", "ZilleWar.War_Zille_Liberated == true && ZilleWar.Treaty_Signed == true && ZilleWar.Treaty_T_Renounce == true", "RiziaDLC.Country_Military_PowerProjection += 2;"),
         ("PowerProjection_War_Outcome", "ZilleWar.War_Zille_Liberated == true && ZilleWar.Treaty_Signed == true && ZilleWar.Treaty_T_Army == true", "RiziaDLC.Country_Military_PowerProjection += 2;"),
         ("PowerProjection_War_Outcome", "ZilleWar.War_Zille_Liberated == true && ZilleWar.Treaty_Signed == true && ZilleWar.Treaty_T_Demil == true", "RiziaDLC.Country_Military_PowerProjection += 2;"),
@@ -248,10 +248,13 @@ internal static class WorldModifiers
             "RiziaDLC.Budget_Modifier_MilitaryExpenditures = -3;\nRiziaDLC.Budget_Modifier_WarExpenditures = -3;"),
         ("Budget_MilitaryExpenditure", $"{TreatyPP} >= 1 && RiziaDLCSetup.CurrentTurn >= 2 && (RiziaDLC.Country_Military_PowerProjection - {TreatyPP}) <= 0",
             "RiziaDLC.Budget_Modifier_MilitaryExpenditures = -2;\nRiziaDLC.Budget_Modifier_WarExpenditures = -2;"),
-        ("PowerProjection_War_Outcome", "ZilleWar.War_Zille_Defeated == true && ZilleWar.ZilleCity_Held == false", "RiziaDLC.Country_Military_PowerProjection -= 4;"),
+        // a war that ended without Zille: lost (Zille city Wehzek, by defeat or a ceasefire) -5; divided (Zille city held, the rest
+        // not, by an armistice or a ceasefire) -2
+        ("PowerProjection_War_Outcome", "ZilleWar.War_Over == true && ZilleWar.War_Zille_Liberated == false && ZilleWar.ZilleCity_Held == false", "RiziaDLC.Country_Military_PowerProjection -= 5;"),
+        ("PowerProjection_War_Outcome", "ZilleWar.War_Over == true && ZilleWar.War_Zille_Liberated == false && ZilleWar.ZilleCity_Held == true", "RiziaDLC.Country_Military_PowerProjection -= 2;"),
         // turning down Smolak's ceasefire shows nerve, unless the war is then lost
         ("PowerProjection_War_Outcome", "ZilleWar.Smolak_RefusedCeasefire == true", "RiziaDLC.Country_Military_PowerProjection += 1;"),
-        ("PowerProjection_War_Outcome", "ZilleWar.Smolak_RefusedCeasefire == true && ZilleWar.War_Zille_Defeated == true && ZilleWar.ZilleCity_Held == false", "RiziaDLC.Country_Military_PowerProjection -= 1;"),
+        ("PowerProjection_War_Outcome", "ZilleWar.Smolak_RefusedCeasefire == true && ZilleWar.War_Over == true && ZilleWar.War_Zille_Liberated == false && ZilleWar.ZilleCity_Held == false", "RiziaDLC.Country_Military_PowerProjection -= 1;"),
         // while the war is fought, the region judges the army by the ground it wins and loses: the harbor as vanilla's first Pales
         // operation won (+2), each further city taken +1, each Rizian town Wehlen holds -1 (the outcome rows above take over at the end)
         ("PowerProjection_War_Outcome", "ZilleWar.War_Active == true && ZilleWar.ZilleCity_Held == true", "RiziaDLC.Country_Military_PowerProjection += 2;"),
@@ -262,8 +265,6 @@ internal static class WorldModifiers
         ("PowerProjection_War_Outcome", "ZilleWar.War_Active == true && ZilleWar.Dapalle_Occupied == true", "RiziaDLC.Country_Military_PowerProjection -= 1;"),
         ("PowerProjection_War_Outcome", "ZilleWar.War_Active == true && ZilleWar.Balle_Occupied == true", "RiziaDLC.Country_Military_PowerProjection -= 1;"),
         ("PowerProjection_War_Outcome", "ZilleWar.War_Active == true && ZilleWar.Jales_Occupied == true", "RiziaDLC.Country_Military_PowerProjection -= 1;"),
-        // the war stopped with Zille city Rizian, by a ceasefire or an armistice after the last phase, and nothing signed yet
-        ("PowerProjection_War_Outcome", "(ZilleWar.War_Zille_Ceasefire == true || ZilleWar.War_Zille_Defeated == true) && ZilleWar.ZilleCity_Held == true && ZilleWar.War_Zille_Liberated == false && ZilleWar.Treaty_Signed == false", "RiziaDLC.Country_Military_PowerProjection += 1;"),
         // House Sazon (Brenas lost Zille in 1927) never forgives a signature that gives Zille, or part of it, away: Wehzek Zille
         // recognized (the Terms of Wraclawitz, or Smolak's Turn 9 call), or the line made a border (Mave Nortus, or the call)
         // the reform movement (vanilla rebuilds its strength every step, Reform_Movement): a won war takes the wind out of it, a
