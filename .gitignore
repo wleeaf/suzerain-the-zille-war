@@ -12,3 +12,6 @@ sweep-partial/
 dist/
 __pycache__/
 tools/rewrite/work/
+
+# Nexus and Reddit media (screenshots, rendered posters, banner); kept beside the repo, not in it
+media/

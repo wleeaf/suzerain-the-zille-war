@@ -2,7 +2,7 @@
 """Royal Decrees posters: every decree the mod adds, one page per group (every game, during the war, after the war), with
 when it can be signed, what it does and what it costs, as the decree panel lists the effects.
 
-Usage: tools/carousel/make_decrees.py [out_dir]          (default ~/Pictures/ZilleWar-nexus/decrees)
+Usage: tools/carousel/make_decrees.py [out_dir]          (default media/nexus/decrees in the repo)
 Writes decrees-1-every-game.html, decrees-2-during-the-war.html, decrees-3-after-the-war.html and their fonts into out_dir;
 tools/carousel/render_html.py turns them into PNGs (headless Chromium through Playwright).
 Titles and effects are read from the source (RoyalDecrees.cs, ActionPointDecrees.cs, WarDecrees.cs, WarDecreesPostWar.cs);
@@ -17,7 +17,7 @@ import sys
 import urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-OUT = os.path.expanduser(sys.argv[1] if len(sys.argv) > 1 else "~/Pictures/ZilleWar-nexus/decrees")
+OUT = os.path.expanduser(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "media", "nexus", "decrees")
 FONTS = os.path.expanduser("~/.cache/zillewar-fonts")
 GF = "https://github.com/google/fonts/raw/main/ofl/"
 FONT_URLS = {

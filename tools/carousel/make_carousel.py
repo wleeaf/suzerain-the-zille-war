@@ -2,7 +2,7 @@
 """Builds the Reddit/Instagram carousel (1080x1350 slides) from the gameplay screenshots.
 
 Usage: tools/carousel/make_carousel.py [screenshot dir] [out dir]
-Defaults: ~/Pictures/ZilleWar-reddit and ~/Pictures/ZilleWar-reddit/carousel.
+Defaults: media/reddit and media/reddit/carousel in the repo.
 Fonts (OFL, Google Fonts) are downloaded once into ~/.cache/zillewar-fonts.
 """
 import os
@@ -11,7 +11,7 @@ import glob
 import urllib.request
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
 
-SRC = os.path.expanduser(sys.argv[1] if len(sys.argv) > 1 else "~/Pictures/ZilleWar-reddit")
+SRC = os.path.expanduser(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "media", "reddit")
 OUT = os.path.expanduser(sys.argv[2] if len(sys.argv) > 2 else os.path.join(SRC, "carousel"))
 FONTS = os.path.expanduser("~/.cache/zillewar-fonts")
 GF = "https://github.com/google/fonts/raw/main/ofl/"

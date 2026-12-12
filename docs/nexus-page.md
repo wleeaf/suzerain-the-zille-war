@@ -129,8 +129,8 @@ Uninstall: close the game and run "Uninstall The Zille War.bat" on Windows or "u
 - Optional file: Suzerain-The-Zille-War-Wleeaf-Edition-1.5.0-macOS-experimental.zip, marked experimental.
 - Version: 1.5.0. Install method: manual (no Vortex).
 - Permissions: bundles MelonLoader (Apache-2.0), the Suzerain Modding Kit (ISC) and .NET (MIT) under their licenses; the license files are in the zip's LICENSES folder.
-- Header banner: ~/Pictures/ZilleWar-nexus/banner/header-1300x372.jpg (a 2600x744 copy beside it; made by tools/carousel/make_banner.py and render_html.py --scale 2).
+- Header banner: media/nexus (in the repo folder, not tracked)/banner/header-1300x372.jpg (a 2600x744 copy beside it; made by tools/carousel/make_banner.py and render_html.py --scale 2).
 - Images, in upload order:
-  - the ten gallery shots in ~/Pictures/ZilleWar-nexus/gallery (01 to 10 JPEGs; made by tools/carousel/make_gallery.py and render_html.py --scale 1), the Zille war map first; it is also the primary image;
-  - then the three Royal Decrees pages in ~/Pictures/ZilleWar-nexus/decrees (JPEGs; made by make_decrees.py and render_html.py).
+  - the ten gallery shots in media/nexus/gallery (01 to 10 JPEGs; made by tools/carousel/make_gallery.py and render_html.py --scale 1), the Zille war map first; it is also the primary image;
+  - then the three Royal Decrees pages in media/nexus/decrees (JPEGs; made by make_decrees.py and render_html.py).
   - The two treaty shots in gallery/src have the stale "+10 Power Projection" line painted out (the treaty now gives +3).

@@ -34,8 +34,8 @@ Modding Kit 2.4, the mod, its map assets, the licenses, `Uninstall The Zille War
 `uninstall-the-zille-war.sh`) and `...-macOS-experimental.zip` (MelonLoader 0.7.3 macOS with
 `tools/release/macos/launch-addon.sh` appended to its launcher, a setup and an uninstall `.command`).
 
-`tools/carousel/make_carousel.py` turns the screenshots in `~/Pictures/ZilleWar-reddit` into the
-1080x1350 carousel slides in `~/Pictures/ZilleWar-reddit/carousel`.
+`tools/carousel/make_carousel.py` turns the screenshots in `media/reddit` into the
+1080x1350 carousel slides in `media/reddit/carousel`.
 
 Built on [Suzerain Modding Kit](https://github.com/suzerain-modding/suzerain-modding-kit)
 (SMK) and MelonLoader.
