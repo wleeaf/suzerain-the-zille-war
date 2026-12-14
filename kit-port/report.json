@@ -1,7 +1,7 @@
 {
  "inputs": {
   "repo": "/home/taceddinsancak/Desktop/Projects/suzerain/zille-war",
-  "commit": "429143c568ac6ce20a21b385de0bdbc652c45d71",
+  "commit": "6f0d29792e63b56400750797a556d5224d5be112",
   "version": "1.5.0",
   "gameIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 7",
   "dialogueIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 7",
@@ -18,10 +18,10 @@
    "skipped": 37
   },
   "slice": {
-   "conversations": 11,
-   "lines": 2234,
-   "options": 360,
-   "actionOptions": 14,
+   "conversations": 13,
+   "lines": 2545,
+   "options": 448,
+   "actionOptions": 19,
    "items": {
     "unittype": 8,
     "warmap": 1,
@@ -32,18 +32,21 @@
     "relation": 3,
     "news": 193,
     "decision": 16,
-    "routine": 93,
+    "routine": 100,
     "decree": 50,
     "lasting": 160,
     "resource": 69,
     "situation": 36,
     "decreeedit": 78,
     "textedit": 107,
-    "codex": 2
+    "codex": 2,
+    "choicepanel": 3,
+    "mappaint": 4,
+    "mapstatus": 4
    },
-   "variables": 748,
-   "dataFiles": 24,
-   "kitFiles": 4
+   "variables": 821,
+   "dataFiles": 28,
+   "kitFiles": 5
   },
   "skippedBySource": [
    [
@@ -452,7 +455,61 @@
    "route": "automatic"
   },
   {
-   "what": "748 memory items (of 1036 the 3.1 mod registered)",
+   "what": "the public’s verdict when the war ends: +6 for a liberation, +2 with Zille city held, -1 after a ceasefire the King sought, -3 for a lost war",
+   "from": "VictoryParade.OnWarEnded (VictoryParade.cs:62)",
+   "to": "routine ZilleWar_Routine_WarEndOpinion",
+   "route": "hand-mapped"
+  },
+  {
+   "what": "the treaty’s three panels of terms (19 pages, 75 terms) with the leverage bar",
+   "from": "ZilleTreaty.Panels, Install (ZilleTreaty.cs:318)",
+   "to": "choice panels ZilleWar_Panel_TreatyKreleck, ZilleWar_Panel_TreatyMaveNortus, ZilleWar_Panel_TreatyWraclawitz",
+   "route": "automatic"
+  },
+  {
+   "what": "the treaty talks with Smolak (408 nodes, with ReactionsForeign’s; 27 shared sections, 5 action options, 0 music cues): the hub before the draft, the panel, the verdict, the trims and threats, the signing read aloud",
+   "from": "ZilleWar/Late/Treaty (ZilleTreaty.RegisterTalk ZilleTreaty.cs:714, ReactionsForeign.cs)",
+   "to": "conversation ZilleWar_Treaty_Lib with 17 more times",
+   "route": "automatic"
+  },
+  {
+   "what": "what the signed treaty does to the map: Auremina to Rizia, Mave Nortus freed, Rizia’s troops out of the Zille cities after a recognition; and the threat made at the table, for the perception rows",
+   "from": "ZilleTreaty.OnStep, ApplyMap (ZilleTreaty.cs:613)",
+   "to": "routines ZilleWar_Routine_TreatyMap, ZilleWar_Routine_TreatyThreatGas, ZilleWar_Routine_TreatyThreatArmed",
+   "route": "hand-mapped"
+  },
+  {
+   "what": "the papers on the signed treaty: 0 of its 5 kinds",
+   "from": "ZilleTreaty.Publish (ZilleTreaty.cs:1269)",
+   "to": "routines ZilleWar_Routine_TreatyNews_*",
+   "route": "automatic"
+  },
+  {
+   "what": "the victory parade in Zille, or the homecoming in Zille city (48 nodes; 5 shared sections, 0 action options, 0 music cues)",
+   "from": "ZilleWar/Late/VictoryParade (VictoryParade.RegisterTalk VictoryParade.cs:131)",
+   "to": "conversation ZilleWar_Victory_Parade with 17 more times",
+   "route": "automatic"
+  },
+  {
+   "what": "the part of Zille Rizia holds, painted in the colours of the Zille layer the game shows (Brenas or the Crown’s), with the orange Wehzek band along the front (45 districts: 4 follow their city, the rest the land tiles the operation leaves Rizia), and the Kreleck isles once the Treaty of Kreleck returns them",
+   "from": "StrategicMap.ApplyLayer, Compose, ApplyIsles (StrategicMap.cs:65); art/build/strategic/zille_tile_index.png, zille_isles_index.png",
+   "to": "map paints ZilleWar_Paint_DividedBrenas, ZilleWar_Paint_IslesBrenas, ZilleWar_Paint_DividedCrown, ZilleWar_Paint_IslesCrown; pictures zille_districts, kreleck_isles (the mod’s own index pictures; the layer’s colours are read in the game)",
+   "route": "hand-mapped"
+  },
+  {
+   "what": "the map’s badges: Front Line and Divided Territory on the Zille event, Under Occupation on 2 Rizian towns while Wehlen holds them",
+   "from": "StrategicMap.OnStep, EnsureBadges (StrategicMap.cs:548)",
+   "to": "map place statuses ZilleWar_Status_FrontLine, ZilleWar_Status_Divided, ZilleWar_Status_Occupied_MaveNortus, ZilleWar_Status_Occupied_Jales",
+   "route": "hand-mapped"
+  },
+  {
+   "what": "Zille city’s own token while Rizia holds the city (military, then civil administration)",
+   "from": "StrategicMap.cs:548",
+   "to": "routines ZilleWar_Routine_ZilleTokenMilitary, ZilleWar_Routine_ZilleTokenCivil, ZilleWar_Routine_ZilleTokenOff",
+   "route": "hand-mapped"
+  },
+  {
+   "what": "821 memory items (of 1036 the 3.1 mod registered)",
    "from": "Variables.Register, types from use",
    "to": "memory items",
    "route": "automatic"
@@ -629,6 +686,46 @@
    "why": "they come with the vanilla reactions they belong to (slice 8)"
   },
   {
+   "what": "the list of cities withdrawn after a recognition (ZilleWar.Treaty_Withdrawn)",
+   "where": "ZilleTreaty.cs:648",
+   "why": "3.1 kept their names for later texts; nothing in the port reads it yet (Auremina, Isor, Nanta are the candidates)"
+  },
+  {
+   "what": "the papers on the treaty (renounced)",
+   "where": "ZilleTreaty.cs:1276",
+   "why": "the 3.1 code reads string.Join of a value read from the game, which the translator can’t express as a kit rule or change"
+  },
+  {
+   "what": "the papers on the treaty (border)",
+   "where": "ZilleTreaty.cs:1276",
+   "why": "the 3.1 code reads string.Join of a value read from the game, which the translator can’t express as a kit rule or change"
+  },
+  {
+   "what": "the papers on the treaty (accord)",
+   "where": "ZilleTreaty.cs:1276",
+   "why": "the 3.1 code reads string.Join of a value read from the game, which the translator can’t express as a kit rule or change"
+  },
+  {
+   "what": "the papers on the treaty (recognized)",
+   "where": "ZilleTreaty.cs:1276",
+   "why": "the 3.1 code reads string.Join of a value read from the game, which the translator can’t express as a kit rule or change"
+  },
+  {
+   "what": "the papers on the treaty (terms)",
+   "where": "ZilleTreaty.cs:1276",
+   "why": "the 3.1 code reads string.Join of a value read from the game, which the translator can’t express as a kit rule or change"
+  },
+  {
+   "what": "the war counted in the Turn 6 House of Delegates election and the phase-by-phase public opinion",
+   "where": "VictoryParade.Register, OnPhaseResult (VictoryParade.cs:83)",
+   "why": "the election is a change to a game conversation’s script (slice 8, the game conversation patches); the per-phase opinion is not ported yet"
+  },
+  {
+   "what": "the Kreleck isles on the world map",
+   "where": "StrategicMap.cs:165",
+   "why": "the world map’s Zille layer is a small texture that does not cover the isles; 3.1 shifted a clone of it. Map paints draw inside a layer’s own picture"
+  },
+  {
    "what": "the type of ZilleWar.War_Zille_Operation_Won",
    "why": "never compared, set or read with a type in 3.1; kept as yes/no"
   }
@@ -753,6 +850,31 @@
    "what": "a story’s text as 3.1 printed it",
    "where": "NewsWire.Publish (NewsWire.cs:228)",
    "why": "an article or report whose paragraphs change with the war is a text made of parts written once, when it is published; a value 3.1 printed in a sentence (a name, a number) is shown from its memory item when the game shows the text, so it stays current"
+  },
+  {
+   "what": "when the treaty talks come up",
+   "where": "ZilleTreaty.Schedule (ZilleTreaty.cs:495)",
+   "why": "3.1 added the scene from C# the turn after the war ended, from step 9, until the talks were held; the port places it with a scene of step 9 of each turn from 5 to 10 (Turn05_FPnT_MorellaNegotiationsFeedback, Turn06_P_LucitaAzaroUpdate, Turn07_FPnT_RumburgMeeting, Turn08_A_RustyPhoneCall, Turn9_FPnT_ZilleReferendum, Turn10_War_Pales_Loss), shown when ZilleWar.War_Declared == true && ZilleWar.War_Over == true && ZilleWar.Treaty_Kind == \"\" && ZilleWar.World_EndTurn > 0 && RiziaDLCSetup.CurrentTurn > ZilleWar.World_EndTurn, titled per outcome (Kreleck, Mave Nortus, Wraclawitz)"
+  },
+  {
+   "what": "the subtitle of the Mave Nortus talks while Mave Nortus is occupied",
+   "where": "ZilleTreaty.cs:495",
+   "why": "3.1 chose “Schoolhouse north of Mave Nortus” when the town was Rizian; the port keeps “Schoolhouse on the armistice line”"
+  },
+  {
+   "what": "when the parade or the homecoming comes up",
+   "where": "VictoryParade.OnStep (VictoryParade.cs:91)",
+   "why": "3.1 added it from C# at any step of the turns after the war, once the talks were held, up to turn 9; the port places it in step 10 of turns 5 to 9 (the step after the talks) and in the first step of turns 6 to 9, shown when ZilleWar.War_Declared == true && ZilleWar.War_Over == true && ZilleWar.Victory_ParadeOffered == false && ZilleWar.Treaty_Kind != \"\" && ZilleWar.World_EndTurn > 0 && RiziaDLCSetup.CurrentTurn > ZilleWar.World_EndTurn && RiziaDLCSetup.CurrentTurn <= 9 and the outcome fits"
+  },
+  {
+   "what": "Divided Territory: “Rizia holds part of Zille”",
+   "where": "StrategicMap.cs:53",
+   "why": "3.1 counted the Zille tiles Rizia held; the badge reads the four Zille city flags, so ground held without a city does not show it"
+  },
+  {
+   "what": "Under Occupation",
+   "where": "StrategicMap.cs:548",
+   "why": "3.1 put the game’s own status on the towns; a map place status of the kit is a record of the mod, with its own text in the game’s icon and colour"
   },
   {
    "what": "11 comparisons with nil",
