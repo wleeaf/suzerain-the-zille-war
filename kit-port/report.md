@@ -1,6 +1,6 @@
 # Zille War import report
 
-Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 4880b95311 (version 1.5.0). Game index 4.0.0.1.218|db 88|runtime 0.1.0|index 9, dialogue index 4.0.0.1.218|db 88|runtime 0.1.0|index 8, war index 4.0.0.1.218|runtime 0.1.0|war-index 1.
+Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 223daf0272 (version 1.5.0). Game index 4.0.0.1.218|db 88|runtime 0.1.0|index 9, dialogue index 4.0.0.1.218|db 88|runtime 0.1.0|index 8, war index 4.0.0.1.218|runtime 0.1.0|war-index 1.
 
 ## Coverage
 
@@ -38,7 +38,7 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 4880b95311 (
    "textedit": 224,
    "codex": 5,
    "choicepanel": 3,
-   "mappaint": 4,
+   "mappaint": 5,
    "mapstatus": 4,
    "rowsedit": 2,
    "credits": 1,
@@ -282,7 +282,7 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 4880b95311 (
 - **what the signed treaty does to the map: Auremina to Rizia, Mave Nortus freed, Rizia’s troops out of the Zille cities after a recognition; and the threat made at the table, for the perception rows**: ZilleTreaty.OnStep, ApplyMap (ZilleTreaty.cs:613) → routines ZilleWar_Routine_TreatyMap, ZilleWar_Routine_TreatyThreatGas, ZilleWar_Routine_TreatyThreatArmed (hand-mapped)
 - **the papers on the signed treaty: 5 of its 5 kinds**: ZilleTreaty.Publish (ZilleTreaty.cs:1269) → routines ZilleWar_Routine_TreatyNews_* (automatic)
 - **the victory parade in Zille, or the homecoming in Zille city (48 nodes; 5 shared sections, 0 action options, 0 music cues)**: ZilleWar/Late/VictoryParade (VictoryParade.RegisterTalk VictoryParade.cs:131) → conversation ZilleWar_Victory_Parade with 17 more times (automatic)
-- **the part of Zille Rizia holds, painted in the colours of the Zille layer the game shows (Brenas or the Crown’s), with the orange Wehzek band along the front (45 districts: 4 follow their city, the rest the land tiles the operation leaves Rizia), and the Kreleck isles once the Treaty of Kreleck returns them**: StrategicMap.ApplyLayer, Compose, ApplyIsles (StrategicMap.cs:65); art/build/strategic/zille_tile_index.png, zille_isles_index.png → map paints ZilleWar_Paint_DividedBrenas, ZilleWar_Paint_IslesBrenas, ZilleWar_Paint_DividedCrown, ZilleWar_Paint_IslesCrown; pictures zille_districts, kreleck_isles (the mod’s own index pictures; the layer’s colours are read in the game) (hand-mapped)
+- **the part of Zille Rizia holds, painted in the colours of the Zille layer the game shows (Brenas or the Crown’s), with the orange Wehzek band along the front (45 districts: 4 follow their city, the rest the land tiles the operation leaves Rizia), and the Kreleck isles once the Treaty of Kreleck returns them**: StrategicMap.ApplyLayer, Compose, ApplyIsles (StrategicMap.cs:65); art/build/strategic/zille_tile_index.png, zille_isles_index.png, world_isles_index.png → map paints ZilleWar_Paint_DividedBrenas, ZilleWar_Paint_IslesBrenas, ZilleWar_Paint_DividedCrown, ZilleWar_Paint_IslesCrown, ZilleWar_Paint_IslesWorld; pictures zille_districts, kreleck_isles, kreleck_isles_world (the mod’s own index pictures; the layer’s colours are read in the game; the world map’s isles drawn moved 64 px west, off its small Zille layer, as 3.1 moved its clone) (hand-mapped)
 - **the map’s badges: Front Line and Divided Territory on Zille city, Under Occupation on 2 Rizian towns while Wehlen holds them**: StrategicMap.OnStep, EnsureBadges (StrategicMap.cs:548) → map place statuses ZilleWar_Status_FrontLine, ZilleWar_Status_Divided, ZilleWar_Status_Occupied_MaveNortus, ZilleWar_Status_Occupied_Jales (hand-mapped)
 - **Zille city’s own token while Rizia holds the city (military, then civil administration)**: StrategicMap.cs:548 → routines ZilleWar_Routine_ZilleTokenMilitary, ZilleWar_Routine_ZilleTokenCivil, ZilleWar_Routine_ZilleTokenOff (hand-mapped)
 - **the Zille War on the summary page (liberated, divided along the armistice line or a new border, lost) and “the Restorer” among the ruler’s titles**: LateState.UpdateSummary, UpdateTitle (LateState.cs:471) → summary or title rows ZilleWar_Rows_Summary, ZilleWar_Rows_Title; facts ZilleWar_Facts_SummaryWords (hand-mapped)
@@ -355,7 +355,6 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 4880b95311 (
 - **the game’s report Turn05_Zille_ATASuppliesReceived, as it read the day it ran** (AuditT45.cs:70): the 3.1 code reads a value computed with changes, which the translator can’t express as a kit rule or change
 - **the game’s report Turn05_Zille_SOSuppliesReceived, as it read the day it ran** (AuditT45.cs:70): the 3.1 code reads a value computed with changes, which the translator can’t express as a kit rule or change
 - **the decision texts and the texts of decrees, policies, situations and the journal rewritten in a war game (about 150 call sites)** (SweepEarlyKit.Decision, SweepMiddle.Text, SweepLateKit TextEdit): they come with the vanilla reactions they belong to (slice 8)
-- **the Kreleck isles on the world map** (StrategicMap.cs:165): the world map’s Zille layer is a small texture that does not cover the isles; 3.1 shifted a clone of it. Map paints draw inside a layer’s own picture
 - **a rule in a game conversation** (FinishManus.cs:265): compares with nil
 - **a rule in a game conversation** (FinishManus.cs:265): compares with nil
 - **a rule in a game conversation** (FinishManus.cs:196): compares with nil

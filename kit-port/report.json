@@ -1,7 +1,7 @@
 {
  "inputs": {
   "repo": "/home/taceddinsancak/Desktop/Projects/suzerain/zille-war",
-  "commit": "4880b953118fc5013321920109057d5eaf20d9f9",
+  "commit": "223daf027248e35d17bd6110144ce1ee1c31df39",
   "version": "1.5.0",
   "gameIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 9",
   "dialogueIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 8",
@@ -41,7 +41,7 @@
     "textedit": 224,
     "codex": 5,
     "choicepanel": 3,
-    "mappaint": 4,
+    "mappaint": 5,
     "mapstatus": 4,
     "rowsedit": 2,
     "credits": 1,
@@ -570,8 +570,8 @@
   },
   {
    "what": "the part of Zille Rizia holds, painted in the colours of the Zille layer the game shows (Brenas or the Crown’s), with the orange Wehzek band along the front (45 districts: 4 follow their city, the rest the land tiles the operation leaves Rizia), and the Kreleck isles once the Treaty of Kreleck returns them",
-   "from": "StrategicMap.ApplyLayer, Compose, ApplyIsles (StrategicMap.cs:65); art/build/strategic/zille_tile_index.png, zille_isles_index.png",
-   "to": "map paints ZilleWar_Paint_DividedBrenas, ZilleWar_Paint_IslesBrenas, ZilleWar_Paint_DividedCrown, ZilleWar_Paint_IslesCrown; pictures zille_districts, kreleck_isles (the mod’s own index pictures; the layer’s colours are read in the game)",
+   "from": "StrategicMap.ApplyLayer, Compose, ApplyIsles (StrategicMap.cs:65); art/build/strategic/zille_tile_index.png, zille_isles_index.png, world_isles_index.png",
+   "to": "map paints ZilleWar_Paint_DividedBrenas, ZilleWar_Paint_IslesBrenas, ZilleWar_Paint_DividedCrown, ZilleWar_Paint_IslesCrown, ZilleWar_Paint_IslesWorld; pictures zille_districts, kreleck_isles, kreleck_isles_world (the mod’s own index pictures; the layer’s colours are read in the game; the world map’s isles drawn moved 64 px west, off its small Zille layer, as 3.1 moved its clone)",
    "route": "hand-mapped"
   },
   {
@@ -712,11 +712,6 @@
    "what": "the decision texts and the texts of decrees, policies, situations and the journal rewritten in a war game (about 150 call sites)",
    "where": "SweepEarlyKit.Decision, SweepMiddle.Text, SweepLateKit TextEdit",
    "why": "they come with the vanilla reactions they belong to (slice 8)"
-  },
-  {
-   "what": "the Kreleck isles on the world map",
-   "where": "StrategicMap.cs:165",
-   "why": "the world map’s Zille layer is a small texture that does not cover the isles; 3.1 shifted a clone of it. Map paints draw inside a layer’s own picture"
   },
   {
    "what": "a rule in a game conversation",

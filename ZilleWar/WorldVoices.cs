@@ -431,7 +431,10 @@ internal static class WorldVoices
 
     // ------------------------------------------------------------------ two wars at once
 
-    /// <summary>The first of Mave Nortus, Dapalle and Balle that Wehlen does not hold (a front town that is Rizian hands).</summary>
+    /// <summary>
+    /// The first of Mave Nortus, Dapalle and Balle that Wehlen does not hold (a front town that is in Rizian hands), else Iza
+    /// (which Wehlen never reaches), as <see cref="AfterAction.RearTown"/>. It once fell back to Mave Nortus, an occupied town.
+    /// </summary>
     private static string SafeTown()
     {
         foreach (string t in new[] { "Mave Nortus", "Dapalle", "Balle" })
@@ -442,7 +445,7 @@ internal static class WorldVoices
             }
         }
 
-        return "Mave Nortus";
+        return "Iza";
     }
 
     private static void TwoWars()
