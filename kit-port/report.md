@@ -1,6 +1,6 @@
 # Zille War import report
 
-Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 32c5672ddf (version 1.5.0). Game index 4.0.0.1.218|db 88|runtime 0.1.0|index 9, dialogue index 4.0.0.1.218|db 88|runtime 0.1.0|index 8, war index 4.0.0.1.218|runtime 0.1.0|war-index 1.
+Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 4880b95311 (version 1.5.0). Game index 4.0.0.1.218|db 88|runtime 0.1.0|index 9, dialogue index 4.0.0.1.218|db 88|runtime 0.1.0|index 8, war index 4.0.0.1.218|runtime 0.1.0|war-index 1.
 
 ## Coverage
 
@@ -23,11 +23,11 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 32c5672ddf (
    "unittype": 8,
    "warmap": 1,
    "convedit": 106,
-   "report": 220,
+   "report": 210,
    "warop": 1,
    "facts": 12,
    "relation": 3,
-   "news": 439,
+   "news": 406,
    "decision": 16,
    "routine": 114,
    "decree": 50,
@@ -43,11 +43,12 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 32c5672ddf (
    "rowsedit": 2,
    "credits": 1,
    "scenegate": 14,
-   "instgate": 18
+   "instgate": 18,
+   "saveimport": 1
   },
   "variables": 1017,
   "dataFiles": 30,
-  "kitFiles": 6
+  "kitFiles": 7
  },
  "vanilla": {
   "conversations": 103,
@@ -289,6 +290,7 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 32c5672ddf (
 - **the war's lines in 103 game conversations (of 103 3.1 patched): 606 places where lines are added (of 606), 289 options (of 289), 129 texts replaced (of 129), 430 lines shown only while a rule holds (of 430), 20 changes (of 20)**: 3412 nodes hung off the game's lines (1791 line hooks, 332 option hooks), 986 Vanilla.Require, 20 Vanilla.AppendScript (EarlyT4-T7, LateT8-T10, Sweep*, Audit*, Finish*, Reactions*) → game conversation edits ZilleWar_V_*, each applying only while ZilleWar.War_Declared == true (automatic)
 - **3.1's gates on the game's scenes (14 scenes, from 15 gates) and instructions (18, from 18 gates)**: AuditT6.cs, EarlyBookkeeping.cs, EarlyT4.cs, EarlyT5.cs, EarlyT7.cs, FinishManus.cs, LateState.cs, WorldEmbargo.cs, WorldPress.cs → game scene gates and game instruction gates: ZilleWar_Turn5DecisionZilleResistanceFundingOnlyWhileARuleHolds, ZilleWar_Turn7DecisionSecondZilleResistanceFundingOnlyWhileARuleHolds, ZilleWar_Turn4DecisionSordlandOffersInvestmentNotInAWarGame, ZilleWar_Turn4FPnTSordlandBondPurchaseNotInAWarGame, ZilleWar_Turn5FPnTWehlenNegotiationsNotInAWarGame, ZilleWar_Turn7DecisionWarBothWehlenDrugsNotInAWarGame, ZilleWar_Turn8FPnTZilleNegotiationsNotInAWarGame, ZilleWar_Turn9FPnTZilleReferendumNotInAWarGame, ZilleWar_Turn9FPnTZilleReferendumInterferenceNotInAWarGame, ZilleWar_Turn9FPnTCallWithSmolakNotInAWarGame, ZilleWar_Turn8DecisionMediateDerdiaWehlenNotInAWarGame, ZilleWar_Turn10DecisionPalesReconstructionAnnexNoReformWehlenNotInAWarGame, ZilleWar_Turn5DecisionEastTradeReducedPenaltyNotInAWarGame, ZilleWar_Turn6DecisionRoyalYachtRestorationExtraCostsOnlyWhileARuleHolds, ZilleWar_NarrativeSupportZillePart1ReportsTurn04ZilleLargeGatheringBanNotInAWarG, ZilleWar_NarrativeSupportZillePart1ReportsTurn05ZilleWehzekCitizensPriviligedNot, ZilleWar_NarrativeSupportZillePart1NewsTurn05GWatchtowerConcernedZilleNotInAWarG, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleWehlenEncouragesMigrationNo, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleATAFlyerCampaignNotInAWarGa, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleSORailwayAttackFailNotInAWa, ZilleWar_NarrativeSupportZillePart1ReportsTurn07ATAAssembliesFormNotInAWarGame, ZilleWar_NarrativeSupportZillePart2ReportsTurn07ZilleATAActivityWaningNotInAWarG, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleSORailwayAttackOnlyWhileARu, ZilleWar_NarrativeSupportZillePart2ReportsTurn07ZilleSOHarborExplosionOnlyWhileA, ZilleWar_NarrativeSupportZillePart2ReportsTurn07ZilleDerdianMercenariesOnlyWhile, ZilleWar_NarrativeSupportZillePart2ReportsTurn07MaveNortusIntelligenceInsertionO, ZilleWar_LateTraitsTurn08Step08TraitPacifistKingNotInAWarGame, ZilleWar_LateTraitsTurn09Step015TraitPacifistKingNotInAWarGame, ZilleWar_LateTraitsTurn10Step018TraitPacifistKingNotInAWarGame, ZilleWar_NarrativeSupportZillePart3ReportsTurn10ZilleWehzekExodusNotInAWarGame, ZilleWar_WarIsManusDeadEveryRowOnlyWhileARuleHolds, ZilleWar_WarManusMIATurn10Step7EveryRowOnlyWhileARuleHolds (automatic)
 - **1017 memory items (of 1036 the 3.1 mod registered)**: Variables.Register, types from use → memory items (automatic)
+- **saves of 3.1 (its values in SuzerainModdingKit’s moddingkit/<save>.json)**: SuzerainModdingKit (Variables), ZilleCampaign (State_*, War_Zille_Operation<k>_*), WorldSystems.Once (World_Done), WarFlags (<town>_Occupied), ZilleOperation.FragmentName, UnitTypes (City_<town>) → older saves “Saves of the Zille War 3.1”: the values of the same name copied, 190 rows (the phases played and kept, each phase’s aim, objective, result and cities, the cities held, 59 stories printed, 115 guards of stories 3.1 had printed), 11 names of the war board (automatic)
 
 ## Mapped by hand
 
@@ -331,6 +333,7 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 32c5672ddf (
 - **the summary’s eight fact rows (casualties, the operation, the ceasefire, the treaty, prisoners, the embargo, the square, the strait)** (LateState.cs:471): a summary segment shows only its first row that holds, and in an ended war one of 3.1’s three war rows before them always holds, so 3.1 never showed them; the port leaves them out
 - **30 comparisons with nil** (WarCouncil.cs:621 (ChoosePlan) and others): 3.1 asked whether a value was never set; a memory item of the kit starts at its starting value, so they compare with that
 - **11 memory items the 3.1 mod used without registering them: ZilleWar.Late_Asked, ZilleWar.Late_V_Hegel, ZilleWar.Late_V_Alvarez, ZilleWar.Late_V_Walker, ZilleWar.Late_V_Beatrice, ZilleWar.Late_V_Azmal, ZilleWar.Late_V_Saltana, ZilleWar.Late_V_Reinhart, ZilleWar.Late_V_Rayne, ZilleWar.Late_V_VanHoorten, ZilleWar.Late_ANVote** (LateT8.cs (the AN session’s vote) and others): 3.1’s Lua treated them as nil until set (and its saves didn’t keep them); here they start at 0, no or nothing, which is what its rules assumed
+- **the pictures of the mod’s own codex entries (The Zille War, Strait of Kreleck, Bludish Freedom Front, Auremina, Isor)** (CodexEntries (3.1 used the game’s codex pictures)): the game’s pictures are not shipped; each entry shows a square piece of the mod’s own war map, toned like the codex’s paper (tools/zille-import/codex.py)
 
 ## Not converted
 
@@ -383,6 +386,7 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 32c5672ddf (
 - **a line of the war in Rizia/Turn 9/FPnT_GRACERumburgMeeting**: reads ZilleWar.War_Zille_Strength with the default 8
 - **a rule in a game conversation** (ReactionsForeign.cs:388): compares with nil
 - **the type of ZilleWar.War_Zille_Operation_Won**: never compared, set or read with a type in 3.1; kept as yes/no
+- **12 stories 3.1 wrote but never printed: “Smolak Dismisses His Generals”, “Smolak Visits the Front”, “Thornbourgh Takes Credit”, “Thornbourgh Counts Its Money”, “Hegel Offers to Mediate”, “Hegel Waits”, “Arcasia Asks About Civilians”, “Contanan Cargo Waits in Port”, “Contanan Advisers in Zille”, “Lespia Counts Its Losses”, “The Lespian Patrols Report”, “Perla Raises Its Price”** (NewsWire.OperationReports (NewsWire.cs:1754) and others): the code that prints them never runs (Phase III is always the operation’s last, and the war-end coverage speaks instead); the port leaves them out
 
 ## Problems
 
@@ -390,7 +394,7 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 32c5672ddf (
 
 ## Compile check
 
-0 errors, 34 warnings.
+0 errors, 22 warnings.
 
 - Every way out of a question menu is “only once” or has a rule. When none of them shows, the player is stuck in the menu.
 - Every way out of a question menu is “only once” or has a rule. When none of them shows, the player is stuck in the menu.
@@ -414,15 +418,3 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 32c5672ddf (
 - Event 32 happens when the enemy takes tile 40, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.
 - Event 34 happens when the enemy takes tile 45, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.
 - Event 35 happens when the player takes tile 52, but the player already holds it when the operation starts, so it only happens after the tile is lost and taken back.
-- No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.
-- No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.
-- No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.
-- No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.
-- No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.
-- No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.
-- No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.
-- No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.
-- No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.
-- No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.
-- No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.
-- No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.

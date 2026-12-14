@@ -1,7 +1,7 @@
 {
  "inputs": {
   "repo": "/home/taceddinsancak/Desktop/Projects/suzerain/zille-war",
-  "commit": "32c5672ddfb20d837784aa80733cf5445895f6a7",
+  "commit": "4880b953118fc5013321920109057d5eaf20d9f9",
   "version": "1.5.0",
   "gameIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 9",
   "dialogueIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 8",
@@ -26,11 +26,11 @@
     "unittype": 8,
     "warmap": 1,
     "convedit": 106,
-    "report": 220,
+    "report": 210,
     "warop": 1,
     "facts": 12,
     "relation": 3,
-    "news": 439,
+    "news": 406,
     "decision": 16,
     "routine": 114,
     "decree": 50,
@@ -46,11 +46,12 @@
     "rowsedit": 2,
     "credits": 1,
     "scenegate": 14,
-    "instgate": 18
+    "instgate": 18,
+    "saveimport": 1
    },
    "variables": 1017,
    "dataFiles": 30,
-   "kitFiles": 6
+   "kitFiles": 7
   },
   "vanilla": {
    "conversations": 103,
@@ -614,6 +615,12 @@
    "from": "Variables.Register, types from use",
    "to": "memory items",
    "route": "automatic"
+  },
+  {
+   "what": "saves of 3.1 (its values in SuzerainModdingKit’s moddingkit/<save>.json)",
+   "from": "SuzerainModdingKit (Variables), ZilleCampaign (State_*, War_Zille_Operation<k>_*), WorldSystems.Once (World_Done), WarFlags (<town>_Occupied), ZilleOperation.FragmentName, UnitTypes (City_<town>)",
+   "to": "older saves “Saves of the Zille War 3.1”: the values of the same name copied, 190 rows (the phases played and kept, each phase’s aim, objective, result and cities, the cities held, 59 stories printed, 115 guards of stories 3.1 had printed), 11 names of the war board",
+   "route": "automatic"
   }
  ],
  "notConverted": [
@@ -848,6 +855,11 @@
   {
    "what": "the type of ZilleWar.War_Zille_Operation_Won",
    "why": "never compared, set or read with a type in 3.1; kept as yes/no"
+  },
+  {
+   "what": "12 stories 3.1 wrote but never printed: “Smolak Dismisses His Generals”, “Smolak Visits the Front”, “Thornbourgh Takes Credit”, “Thornbourgh Counts Its Money”, “Hegel Offers to Mediate”, “Hegel Waits”, “Arcasia Asks About Civilians”, “Contanan Cargo Waits in Port”, “Contanan Advisers in Zille”, “Lespia Counts Its Losses”, “The Lespian Patrols Report”, “Perla Raises Its Price”",
+   "where": "NewsWire.OperationReports (NewsWire.cs:1754) and others",
+   "why": "the code that prints them never runs (Phase III is always the operation’s last, and the war-end coverage speaks instead); the port leaves them out"
   }
  ],
  "handMapped": [
@@ -1045,6 +1057,11 @@
    "what": "11 memory items the 3.1 mod used without registering them: ZilleWar.Late_Asked, ZilleWar.Late_V_Hegel, ZilleWar.Late_V_Alvarez, ZilleWar.Late_V_Walker, ZilleWar.Late_V_Beatrice, ZilleWar.Late_V_Azmal, ZilleWar.Late_V_Saltana, ZilleWar.Late_V_Reinhart, ZilleWar.Late_V_Rayne, ZilleWar.Late_V_VanHoorten, ZilleWar.Late_ANVote",
    "where": "LateT8.cs (the AN session’s vote) and others",
    "why": "3.1’s Lua treated them as nil until set (and its saves didn’t keep them); here they start at 0, no or nothing, which is what its rules assumed"
+  },
+  {
+   "what": "the pictures of the mod’s own codex entries (The Zille War, Strait of Kreleck, Bludish Freedom Front, Auremina, Isor)",
+   "where": "CodexEntries (3.1 used the game’s codex pictures)",
+   "why": "the game’s pictures are not shipped; each entry shows a square piece of the mod’s own war map, toned like the codex’s paper (tools/zille-import/codex.py)"
   }
  ],
  "problems": [
@@ -1074,19 +1091,7 @@
    "Event 30 happens when the enemy takes tile 39, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.",
    "Event 32 happens when the enemy takes tile 40, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.",
    "Event 34 happens when the enemy takes tile 45, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.",
-   "Event 35 happens when the player takes tile 52, but the player already holds it when the operation starts, so it only happens after the tile is lost and taken back.",
-   "No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.",
-   "No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.",
-   "No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.",
-   "No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.",
-   "No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.",
-   "No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.",
-   "No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.",
-   "No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.",
-   "No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.",
-   "No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.",
-   "No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule.",
-   "No change in your mod shows it, so it never appears. Use “Show report” in a change, or show it by a rule."
+   "Event 35 happens when the player takes tile 52, but the player already holds it when the operation starts, so it only happens after the tile is lost and taken back."
   ]
  },
  "refs": {
