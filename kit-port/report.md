@@ -1,6 +1,6 @@
 # Zille War import report
 
-Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 7cfc6ff1f5 (version 1.5.0). Game index 4.0.0.1.218|db 88|runtime 0.1.0|index 6, dialogue index 4.0.0.1.218|db 88|runtime 0.1.0|index 6, war index 4.0-offline.
+Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 127cc4e667 (version 1.5.0). Game index 4.0.0.1.218|db 88|runtime 0.1.0|index 7, dialogue index 4.0.0.1.218|db 88|runtime 0.1.0|index 7, war index 4.0-offline.
 
 ## Coverage
 
@@ -15,24 +15,25 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 7cfc6ff1f5 (
   "skipped": 37
  },
  "slice": {
-  "conversations": 4,
-  "lines": 1666,
-  "options": 229,
-  "actionOptions": 11,
+  "conversations": 10,
+  "lines": 2223,
+  "options": 357,
+  "actionOptions": 14,
   "items": {
    "unittype": 8,
    "warmap": 1,
    "convedit": 2,
    "report": 15,
    "warop": 1,
-   "facts": 2,
-   "relation": 1,
+   "facts": 4,
+   "relation": 3,
    "news": 34,
-   "decision": 16
+   "decision": 16,
+   "routine": 11
   },
-  "variables": 219,
+  "variables": 324,
   "dataFiles": 17,
-  "kitFiles": 3
+  "kitFiles": 4
  },
  "skippedBySource": [
   [
@@ -191,10 +192,22 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 7cfc6ff1f5 (
 - **Wehlen at war while the war lasts**: WarState.Apply and the Relations_Wehlen patch (WarState.cs:28-110) → foreign relation ZilleWar_Relation_WehlenAtWar (automatic)
 - **16 city events (4 with a second text for a return), 34 news articles and 7 reports they publish**: CityEvents.All (CityEvents.cs:106-401), run in the interpreter with each option’s consequences recorded → decisions ZW_Decision_War_*, news ZilleWar_News_City_*, reports ZilleWar_Report_City_* (automatic)
 - **16 war map events (a capture and a loss on each city tile of Phase I)**: ZilleOperation.CityChangeEvents (ZilleOperation.cs:360-386) → events of ZilleWar_Op_NorthernCrown (automatic)
+- **the council’s music (66 cues)**: ZilleWar/Council/War: the 3.1 sequence PlaySceneMusic(Security); WaitForMessage(Continue); → a “Play music” change (S_Security, as the game’s own scenes play it) before the line; the wait for Continue is what every 4.0 line does (automatic)
 - **the War Council (2230 nodes; 59 shared sections, 1 action options), coming up 3 times**: ZilleWar/Council/War (WarCouncil.cs:697) → conversation ZilleWar_Council with times ZilleWar_Council_2, ZilleWar_Council_3 (automatic)
 - **what the council talks about: 64 facts (7 lists of names, 12 first-that-holds, 7 copies, 38 yes/no)**: WarCouncil.Prepare (WarCouncil.cs:382-478), run at each council → facts ZilleWar_Facts_Council (hand-mapped)
 - **Wehzek landings before Phases II and III**: PhaseResume.Reinforce (PhaseResume.cs:155-215), SupplyWar.StraitReinforcements (SupplyWarRoom.cs:30-40) → two “units land” events of ZilleWar_Op_NorthernCrown (phase 2 and 3, war turn 1), units by the strait orders and the garrison's tier, near the first port Wehlen holds (Nanta, Isor, Zille) (hand-mapped)
-- **219 memory items (of 952 the 3.1 mod registered)**: Variables.Register, types from use → memory items (automatic)
+- **what the calls read about the last phase: 7 facts (phases fought, its aim, held, its kind, the city won and lost, more than its aim)**: SupplyWar.PrepareCallState (SupplyWar.cs:622-655), Front.Kind (WorldSystems.cs:214) → facts ZilleWar_Facts_Calls (hand-mapped)
+- **10 routines: the embargo at the declaration, Beatrice’s patience (seeded, the priority, the warning, two wars), the gas grudge, the strait’s cost each turn, the Wraclawitz file, Valgsland’s ports, the ceasefire thanks**: SupplyWar.OnWarDeclared, PrepareBeatrice, Grudges, NewTurn (SupplyWar.cs:350-550) → ZilleWar_Routine_EmbargoAtDeclaration, ZilleWar_Routine_RumburgPatience, ZilleWar_Routine_RumburgPriority, ZilleWar_Routine_RumburgWarned, ZilleWar_Routine_RumburgTwoWars, ZilleWar_Routine_GasGrudge, ZilleWar_Routine_StraitBites, ZilleWar_Routine_Dossier, ZilleWar_Routine_ValgslandPortsReopen, ZilleWar_Routine_RumburgCeasefire (hand-mapped)
+- **which calls come up each war turn: Beatrice unless Rumburg said no, Alvarez when he has something to say, and at most two of the consulate, Smolak, Hegel and Saltana, most urgent first**: SupplyWar.Offer and its Ready rules (SupplyWar.cs:554-822) → routine ZilleWar_Routine_Calls (once every turn, as the turn begins), read by the calls’ rules (hand-mapped)
+- **the call “The Consulate Files” (45 nodes; 2 shared sections, 0 action options, 2 music cues), coming up with each council**: ZilleWar/Calls/Consulate (SupplyWar.cs:824) → conversation ZilleWar_Call_Consulate with times ZilleWar_Call_Consulate_2, ZilleWar_Call_Consulate_3 (automatic)
+- **the call “A Call from Thornbourgh” (199 nodes; 10 shared sections, 0 action options, 0 music cues), coming up with each council**: ZilleWar/Calls/Beatrice (SupplyWar.cs:824) → conversation ZilleWar_Call_Beatrice with times ZilleWar_Call_Beatrice_2, ZilleWar_Call_Beatrice_3 (automatic)
+- **the call “Call With Prime Minister Alvarez” (369 nodes; 26 shared sections, 3 action options, 0 music cues), coming up with each council**: ZilleWar/Calls/Alvarez (SupplyWar.cs:824) → conversation ZilleWar_Call_Alvarez with times ZilleWar_Call_Alvarez_2, ZilleWar_Call_Alvarez_3 (automatic)
+- **the call “Call With Prime Minister Saltana” (28 nodes; 2 shared sections, 0 action options, 0 music cues), coming up with each council**: ZilleWar/Calls/Saltana (SupplyWar.cs:824) → conversation ZilleWar_Call_Saltana with times ZilleWar_Call_Saltana_2, ZilleWar_Call_Saltana_3 (automatic)
+- **the call “A Cable from Valgsland” / “Call from Chancellor Hegel” (66 nodes; 5 shared sections, 0 action options, 1 music cues), coming up with each council**: ZilleWar/Calls/Hegel (SupplyWar.cs:824) → conversation ZilleWar_Call_Hegel_Cable with times ZilleWar_Call_Hegel_Cable_2, ZilleWar_Call_Hegel_Cable_3, ZilleWar_Call_Hegel_Call, ZilleWar_Call_Hegel_Call_2, ZilleWar_Call_Hegel_Call_3 (automatic)
+- **the call “A Call from Wraclawitz” (78 nodes; 4 shared sections, 0 action options, 0 music cues), coming up with each council**: ZilleWar/Calls/Smolak (SupplyWar.cs:824) → conversation ZilleWar_Call_Smolak with times ZilleWar_Call_Smolak_2, ZilleWar_Call_Smolak_3 (automatic)
+- **Valgsland at war in all but name: its standing drops by four at the declaration and stays at Unfriendly or below until the CSP base or a peace treaty (a Malenyevist King is spared)**: SupplyWar.ForeignGrudges (SupplyGrudges.cs:85-111) → foreign relation ZilleWar_Relation_Valgsland (automatic)
+- **Lespia’s grievance: broken faith at the Meftiem or every offer refused; it costs two standing once, cancels Lespia’s vote against sanctions and, once Alvarez has said it, thins the strait patrols every turn**: SupplyWar.ForeignGrudges (SupplyGrudges.cs:113-133) → facts ZilleWar_Facts_LespiaGrievance, foreign relation ZilleWar_Relation_Lespia (automatic)
+- **324 memory items (of 952 the 3.1 mod registered)**: Variables.Register, types from use → memory items (automatic)
 
 ## Mapped by hand
 
@@ -213,7 +226,8 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 7cfc6ff1f5 (
 - **when the council comes up** (WarCouncil.OfferCouncil (WarCouncil.cs:310-337)): 3.1 offered it each war turn from C#; the port places it after the balcony speech (turn 4), with the Wehlen negotiations (turn 5) and with the workers' strike (turn 6), shown when ZilleWar.War_Active == true && !(ZilleWar.Unit_City_Zille_Captured == true && ZilleWar.Unit_City_Auremina_Captured == true && ZilleWar.Unit_City_Isor_Captured == true && ZilleWar.Unit_City_Nanta_Captured == true)
 - **the last phase as the council reads it** (WarCouncil.Prepare, LastPhaseFacts (WarCouncil.cs:382-512)): 3.1 read the phase's record (cities won and lost, the aim, the map it started from); the port keeps the aim, the cities, the land tiles held and the losses when the council gives the order (its ending changes) and compares at the next council. The ground counts net tiles, so a phase that won and lost as many reads as "none"
 - **the standing naval orders lapsing** (WarCouncil.LapseStandingOrders (WarCouncil.cs:366-380)): changes when the council begins
-- **6 comparisons with nil** (WarCouncil.cs:621 (ChoosePlan) and others): 3.1 asked whether a value was never set; a memory item of the kit starts at its starting value, so they compare with that
+- **when the calls come up, and in what order** (SupplyWar.Offer (SupplyWar.cs:554-612), Scheduler.Tiers (Scheduler.cs:21-28)): 3.1 added each call as a scene from C# and held it back by tier; the port places every call with each of the three councils (turn 4 after the balcony, turn 5 with the Wehlen negotiations, turn 6 with the workers' strike), shown when the turn's routine offered it, with scene orders for the tiers: the consulate first, then Beatrice, Alvarez and Saltana after the step's own scenes, then Hegel, then Smolak (whose ceasefire can end the war), then the council
+- **10 comparisons with nil** (WarCouncil.cs:621 (ChoosePlan) and others): 3.1 asked whether a value was never set; a memory item of the kit starts at its starting value, so they compare with that
 
 ## Not converted
 
@@ -222,15 +236,17 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 7cfc6ff1f5 (
 - **holding the line at the first council** (WarCouncil.cs:1304): the phases are fixed in order; when the King holds at the first council, Phase I is skipped and the next council offers Phase II on a board with no phase to resume from (not tested)
 - **phases fought by the General Staff (F9)** (AutoResolve.cs): the council’s option to give the Staff full authority is kept, but its phases are still fought on the map: the kit has no auto-resolve (gap 2)
 - **the liberation’s surrender of the last garrisons** (ZilleCampaign.cs:473-497): the Rizian towns still occupied stay occupied after a liberation
-- **ZilleWar/Council/War: the council’s music and its “continue” pauses (66 lines)**: a sequence (PlaySceneMusic(Security); WaitForMessage(Continue);) the kit has no field for; the council plays without its music cue
 - **ZilleWar/Council/War: a line or link**: reads ZilleWar.War_Zille_Strength with the default 8
+- **the war room call (ZilleWar/Calls/WarRoom)** (SupplyWarRoom.cs): 3.1 kept it only for old saves; the naval orders are part of the War Council, ported in slice 3
+- **Alvarez’s call after the war that drops the strait surcharge (ZilleWar/Calls/AlvarezRent)** (SupplyWar.LateAlvarez (SupplyWar.cs:742-788)): a call of the turns after the war; it comes with the late turns (slice 5)
+- **the lever news and reports, the supply lines of the resource panel (Rumburg’s credit, the Lespian gas, Valgsland’s ports), the ceasefire terms kept for the papers** (SupplyWar.ReportNewLevers, SupplyModifiers, GasContract, CeasefireTerms, SupplyNews): news and the resource panel come with slices 5 and 6; the levers themselves are counted by the calls and read by the council and the landings
+- **the guarantee Hegel’s call checks (Valgsland_Breach)** (ReactionsForeign.Breach (ReactionsForeign.cs:308-347)): kept up to date by the home and foreign reactions (a later slice); until then it reads as never broken
 - **the type of ZilleWar.Council_LastStaff**: never compared, set or read with a type in 3.1; kept as yes/no
 - **the type of ZilleWar.Decree_BrenasReserves**: never compared, set or read with a type in 3.1; kept as yes/no
 - **the type of ZilleWar.Decree_DeserterSafeConduct**: never compared, set or read with a type in 3.1; kept as yes/no
 - **the type of ZilleWar.Decree_MerchantFleet**: never compared, set or read with a type in 3.1; kept as yes/no
 - **the type of ZilleWar.Decree_WarFooting**: never compared, set or read with a type in 3.1; kept as yes/no
 - **the type of ZilleWar.Decree_ZilleanLegion**: never compared, set or read with a type in 3.1; kept as yes/no
-- **the type of ZilleWar.Morella_Aircraft**: never compared, set or read with a type in 3.1; kept as yes/no
 - **the type of ZilleWar.War_Zille_Operation_Won**: never compared, set or read with a type in 3.1; kept as yes/no
 
 ## Problems
@@ -239,8 +255,10 @@ None.
 
 ## Compile check
 
-0 errors, 20 warnings.
+0 errors, 22 warnings.
 
+- Every way out of a question menu is “only once” or has a rule. When none of them shows, the player is stuck in the menu.
+- Every way out of a question menu is “only once” or has a rule. When none of them shows, the player is stuck in the menu.
 - Every way out of a question menu is “only once” or has a rule. When none of them shows, the player is stuck in the menu.
 - Every way out of a question menu is “only once” or has a rule. When none of them shows, the player is stuck in the menu.
 - Event 2 happens when the enemy takes tile 1, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.
