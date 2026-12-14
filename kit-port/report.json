@@ -1,11 +1,11 @@
 {
  "inputs": {
   "repo": "/home/taceddinsancak/Desktop/Projects/suzerain/zille-war",
-  "commit": "40b21b7d4d0b48c0de8434b5869fe5a92498b67d",
+  "commit": "04ed7de3c84e0ed7375322e9569b46df306bdc86",
   "version": "1.5.0",
-  "gameIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 8",
+  "gameIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 9",
   "dialogueIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 8",
-  "warIndex": "4.0-offline",
+  "warIndex": "4.0.0.1.218|runtime 0.1.0|war-index 1",
   "db31": true
  },
  "coverage": {
@@ -28,27 +28,29 @@
     "convedit": 106,
     "report": 131,
     "warop": 1,
-    "facts": 10,
+    "facts": 12,
     "relation": 3,
     "news": 208,
     "decision": 16,
-    "routine": 105,
+    "routine": 106,
     "decree": 50,
     "lasting": 160,
     "resource": 69,
     "situation": 36,
     "decreeedit": 78,
-    "textedit": 107,
+    "textedit": 220,
     "codex": 2,
     "choicepanel": 3,
     "mappaint": 4,
     "mapstatus": 4,
+    "rowsedit": 2,
+    "credits": 1,
     "scenegate": 14,
     "instgate": 18
    },
-   "variables": 903,
-   "dataFiles": 28,
-   "kitFiles": 5
+   "variables": 907,
+   "dataFiles": 30,
+   "kitFiles": 6
   },
   "vanilla": {
    "conversations": 103,
@@ -266,9 +268,15 @@
    "route": "automatic"
   },
   {
-   "what": "phases fought by the General Staff under the King’s full authority: settled without the war map while ZilleWar.Plan_Delegated == true; 10 kinds of units counted with 3.1’s weights, the plan’s fit and the standing as 17 facts, the garrison the map would set as the enemy’s strength, 9 outcomes (3.1’s seven results, two of them split by the two-city aim)",
+   "what": "phases fought by the General Staff under the King’s full authority: settled without the war map while ZilleWar.Plan_Delegated == true; 12 kinds of units counted with 3.1’s weights, the plan’s fit and the standing as 17 facts, the garrison the map would set as the enemy’s strength, 9 outcomes (3.1’s seven results, two of them split by the two-city aim)",
    "from": "AutoResolve.Assess, Move, ApplyLosses (AutoResolve.cs:122-489)",
    "to": "ZilleWar_Op_NorthernCrown (settled without the war map), facts ZilleWar_Facts_Staff",
+   "route": "hand-mapped"
+  },
+  {
+   "what": "the phase-by-phase public opinion: +1 for a phase that took its aim or won a city, -1 for one that lost a city, once per phase",
+   "from": "VictoryParade.OnPhaseResult (VictoryParade.cs:83), ZilleCampaign.cs:516",
+   "to": "routine ZilleWar_Routine_PhaseOpinion",
    "route": "hand-mapped"
   },
   {
@@ -428,6 +436,24 @@
    "route": "automatic"
   },
   {
+   "what": "texts of game decrees changed only in a war game (5): Order_ConscriptionLevy_IncreaseProvincialLevies (a paragraph), Economy_Taxes_WarProfitsTax (a paragraph), Economy_InvestInPharmaceuticals (cost), Economy_InvestInPharmaceuticals (a paragraph), Economy_InvestInTimberIndustry (a paragraph)",
+   "from": "VanillaDecrees.Register (VanillaDecrees.cs:210-330), ApplyFields (VanillaDecrees.cs:422)",
+   "to": "versions of the game decree edits’ wording, shown while the war is declared; a peace game shows the game’s own text",
+   "route": "automatic"
+  },
+  {
+   "what": "cost lines that follow the world energy price or a memory item (16)",
+   "from": "VanillaDecreesAll.CostFn (VanillaDecreesAll.cs:139, 160, 290, 451)",
+   "to": "versions of the game decree edits’ cost line, one per price (or value) case, the line at the average price as the text itself",
+   "route": "automatic"
+  },
+  {
+   "what": "the game’s decree news slips that say the wrong thing, corrected (2)",
+   "from": "VanillaDecreesAll.FixDecreeNews (VanillaDecreesAll.cs:79)",
+   "to": "game text edits ZilleWar_SlipFix_RD_RH_Buy_BomberPlanesOne, ZilleWar_SlipFix_RD_V_BuildMaveNortusOilField",
+   "route": "hand-mapped"
+  },
+  {
    "what": "what happens when a game decree is signed or completed (6): the intelligence hub and the war tax in the war, the land tax, levies and religious tax cuts’ new lines, the provincial police journal",
    "from": "VanillaDecrees.Watch (VanillaDecrees.cs:690), VanillaDecreesAll.Watch (VanillaDecreesAll.cs:590)",
    "to": "ZilleWar_Routine_Watch_VDec_IntelHub, ZilleWar_Routine_Watch_VDec_WarTax, ZilleWar_Routine_Watch_VDec_All_LandTax, ZilleWar_Routine_Watch_VDec_All_Levies, ZilleWar_Routine_Watch_VDec_All_Police, ZilleWar_Routine_Watch_VDec_All_TaxCuts",
@@ -482,7 +508,7 @@
    "route": "automatic"
   },
   {
-   "what": "the codex in a war game: 2 of its 5 new entries (unlocked at the declaration) and 16 of the 22 game entries amended while the war is declared, each a text made of parts kept up to date",
+   "what": "the codex in a war game: 2 of its 5 new entries (unlocked at the declaration) and 18 of the 22 game entries amended while the war is declared, each a text made of parts kept up to date",
    "from": "WorldCodex.NewText and Edit (WorldCodex.cs)",
    "to": "codex entries ZilleWar_Codex_*, game text edits ZilleWar_CodexEdit_*",
    "route": "automatic"
@@ -491,6 +517,12 @@
    "what": "the game’s articles and reports a war rewrites in place (the AN announcement, the Aureus ruling and others): 8 text edits, each while its rule holds",
    "from": "WorldPress.OnStep, Rewrite (WorldPress.cs)",
    "to": "game text edits ZilleWar_Press_*",
+   "route": "automatic"
+  },
+  {
+   "what": "the game’s articles and reports a war rewrites, kept as they read the day they ran: 93 of 97 (the Pales incident stories among them), 109 text edits written the day the game shows them",
+   "from": "SweepEarlyKit.News, Report, AppendNews, AppendReport, ApplyPress (SweepEarlyKit.cs:157-219), called from SweepEarly*, SweepMiddle and PalesIncidentPress",
+   "to": "game text edits ZilleWar_Ran_* (from the day the game shows them); facts ZilleWar_Facts_PressState",
    "route": "automatic"
   },
   {
@@ -536,7 +568,7 @@
    "route": "hand-mapped"
   },
   {
-   "what": "the map’s badges: Front Line and Divided Territory on the Zille event, Under Occupation on 2 Rizian towns while Wehlen holds them",
+   "what": "the map’s badges: Front Line and Divided Territory on Zille city, Under Occupation on 2 Rizian towns while Wehlen holds them",
    "from": "StrategicMap.OnStep, EnsureBadges (StrategicMap.cs:548)",
    "to": "map place statuses ZilleWar_Status_FrontLine, ZilleWar_Status_Divided, ZilleWar_Status_Occupied_MaveNortus, ZilleWar_Status_Occupied_Jales",
    "route": "hand-mapped"
@@ -545,6 +577,18 @@
    "what": "Zille city’s own token while Rizia holds the city (military, then civil administration)",
    "from": "StrategicMap.cs:548",
    "to": "routines ZilleWar_Routine_ZilleTokenMilitary, ZilleWar_Routine_ZilleTokenCivil, ZilleWar_Routine_ZilleTokenOff",
+   "route": "hand-mapped"
+  },
+  {
+   "what": "the Zille War on the summary page (liberated, divided along the armistice line or a new border, lost) and “the Restorer” among the ruler’s titles",
+   "from": "LateState.UpdateSummary, UpdateTitle (LateState.cs:471)",
+   "to": "summary or title rows ZilleWar_Rows_Summary, ZilleWar_Rows_Title; facts ZilleWar_Facts_SummaryWords",
+   "route": "hand-mapped"
+  },
+  {
+   "what": "the credits line: the mod’s title and its makers at the head of Rizia’s credits",
+   "from": "CreditsLine (CreditsLine.cs)",
+   "to": "credits lines ZilleWar_Credits",
    "route": "hand-mapped"
   },
   {
@@ -560,7 +604,7 @@
    "route": "automatic"
   },
   {
-   "what": "903 memory items (of 1036 the 3.1 mod registered)",
+   "what": "907 memory items (of 1036 the 3.1 mod registered)",
    "from": "Variables.Register, types from use",
    "to": "memory items",
    "route": "automatic"
@@ -602,11 +646,6 @@
    "why": "kept up to date by the home and foreign reactions (a later slice); until then it reads as never broken"
   },
   {
-   "what": "the decree panel’s notification when a mod decree first becomes available",
-   "where": "WarDecrees.cs:1058",
-   "why": "the kit has no change that lights the panel’s notification; the decrees are listed without it"
-  },
-  {
    "what": "a row of the recount SuOmina_Power: RiziaDLC.Iza_SuOminaSuppressed = true",
    "where": "WarDecrees.AddRow (WarDecrees.cs:459), Decree.Rows",
    "why": "not a change of a number by a whole amount"
@@ -622,19 +661,24 @@
    "why": "a situation’s text can’t change with the map in the kit; the cards keep their written text"
   },
   {
-   "what": "texts of game decrees changed only in a war game: Order_ConscriptionLevy_IncreaseProvincialLevies (a paragraph), Economy_Taxes_WarProfitsTax (a paragraph), Economy_InvestInPharmaceuticals (a paragraph), Economy_InvestInPharmaceuticals (cost), Economy_InvestInTimberIndustry (a paragraph)",
-   "where": "VanillaDecrees.Register (VanillaDecrees.cs:210-330)",
-   "why": "a decree’s title, description and cost line are one text for every game in the kit; peace games keep the game’s text (the war’s rules, blocks and effects are converted)"
+   "what": "the cost line of the game decree Economy_Taxes_RemoveBaseIncomeTax, as the world price stands",
+   "where": "VanillaDecreesAll.cs:313",
+   "why": "the 3.1 code reads text built from a value read from the game, which the translator can’t express as a kit rule or change"
   },
   {
-   "what": "cost lines that follow the world energy price or a memory item: Economy_Resources_BuyMediumEnergyAmountOne, Economy_Resources_BuyMediumEnergyAmountTwo, Economy_Resources_BuyMediumEnergyAmountThree, Economy_Resources_BuyMediumEnergyAmountFour, Economy_Resources_BuyLargeEnergyAmountOne, Economy_Resources_BuyLargeEnergyAmountTwo, Economy_Resources_BuyLargeEnergyAmountThree, Economy_Resources_SellMediumEnergyAmountOne, Economy_Resources_SellMediumEnergyAmountTwo, Economy_Resources_SellMediumEnergyAmountThree, Economy_Resources_SellMediumEnergyAmountFour, Economy_Resources_SellLargeEnergyAmountOne, Economy_Resources_SellLargeEnergyAmountTwo, Economy_Resources_SellLargeEnergyAmountThree, Economy_Taxes_RemoveBaseIncomeTax, Economy_Taxes_RemoveIncreasedIncomeTax, Religion_RemoveTaxCutsForReligiousOrgs",
+   "what": "the cost line of the game decree Economy_Taxes_RemoveIncreasedIncomeTax, as the world price stands",
+   "where": "VanillaDecreesAll.cs:313",
+   "why": "the 3.1 code reads text built from a value read from the game, which the translator can’t express as a kit rule or change"
+  },
+  {
+   "what": "cost lines that follow the world energy price or a memory item: Economy_Taxes_RemoveBaseIncomeTax, Economy_Taxes_RemoveIncreasedIncomeTax",
    "where": "VanillaDecreesAll.CostFn (VanillaDecreesAll.cs:139, 160, 290, 451)",
    "why": "a decree’s cost line is one text in the kit; it keeps the game’s line (what enacting the decree does, and when it is blocked, do follow the price)"
   },
   {
-   "what": "the papers’ articles on the levies and on arms purchases rewritten for a war game, and the game’s decree news slips fixed",
-   "where": "VanillaDecrees.DecreePress (VanillaDecrees.cs:59), VanillaDecreesAll.FixDecreeNews (VanillaDecreesAll.cs:79)",
-   "why": "the articles keep the war’s state of the day they ran (SweepEarlyKit.News), like the other game articles of that kind (see the press); the slips (an article switched on by another decree’s item, two texts that say the wrong thing) are fixes of the game’s own content, kept for the vanilla patches (slice 8)"
+   "what": "the Nurity state religion article switched on by the Zpana dam’s item",
+   "where": "VanillaDecreesAll.FixDecreeNews (VanillaDecreesAll.cs:90)",
+   "why": "a fix of which memory item shows a game article; a game text edit changes texts, not that item"
   },
   {
    "what": "the supply war’s story “Dossier”",
@@ -687,16 +731,6 @@
    "why": "the 3.1 code reads an expression of kind idx, which the translator can’t express as a kit rule or change"
   },
   {
-   "what": "the codex entry Locations_Regions_ZilleTerritory_Brenas amended in a war game",
-   "where": "WorldCodex.cs:414",
-   "why": "the 3.1 code reads an amendment with no text, which the translator can’t express as a kit rule or change"
-  },
-  {
-   "what": "the codex entry Locations_Regions_ZilleTerritory_RiziaImperii amended in a war game",
-   "where": "WorldCodex.cs:414",
-   "why": "the 3.1 code reads an amendment with no text, which the translator can’t express as a kit rule or change"
-  },
-  {
    "what": "the codex entry Locations_Cities_Zille amended in a war game",
    "where": "WorldCodex.cs:453",
    "why": "the 3.1 code reads Replace on a value read from the game, which the translator can’t express as a kit rule or change"
@@ -717,24 +751,34 @@
    "why": "a codex entry of the kit shows a picture of the mod’s; the game’s pictures are not copied"
   },
   {
+   "what": "the game’s article Turn04_RH_Gossip_Winery, as it read the day it ran",
+   "where": "SweepEarlyT5Family.cs:244",
+   "why": "the 3.1 code reads a list of values read from the game, which the translator can’t express as a kit rule or change"
+  },
+  {
+   "what": "the game’s article Turn04_RH_Gossip_Winery_Lucita, as it read the day it ran",
+   "where": "SweepEarlyT5Family.cs:244",
+   "why": "the 3.1 code reads a list of values read from the game, which the translator can’t express as a kit rule or change"
+  },
+  {
+   "what": "the game’s report Turn05_Zille_ATASuppliesReceived, as it read the day it ran",
+   "where": "AuditT45.cs:70",
+   "why": "the 3.1 code reads a value computed with changes, which the translator can’t express as a kit rule or change"
+  },
+  {
+   "what": "the game’s report Turn05_Zille_SOSuppliesReceived, as it read the day it ran",
+   "where": "AuditT45.cs:70",
+   "why": "the 3.1 code reads a value computed with changes, which the translator can’t express as a kit rule or change"
+  },
+  {
    "what": "the papers’ and the embassies’ coverage of each phase (the Herald, Geopolitico, the Voice and the Mark Farus column; the home front, the Staff, the border, the taken cities and the foreign reports)",
    "where": "NewsWire.PublishOperationResult, OperationReports (NewsWire.cs:940-2190), from ZilleCampaign.OnPhaseEnded",
    "why": "it reads the phase as the map fought it (AfterAction: the tiles, the cities, the losses, the landings), which the port has as the dispatch’s parts (dispatch.ts) and the phase’s war facts; the papers need the same reading extended to their texts (next step)"
   },
   {
-   "what": "the game’s articles and reports rewritten with the war’s state of the day they ran (about 43, among them the 16 Pales incident stories)",
-   "where": "SweepEarlyKit.News, Report, AppendNews, AppendReport (SweepEarlyKit.cs:157-219), PalesIncidentPress.cs",
-   "why": "3.1 kept the war’s state in a text when the game’s item was first shown; a kit text edit is kept up to date or written once by a rule, and the rule would need the game’s own “shown” memory item of each record, which the dialogue index doesn’t list yet"
-  },
-  {
    "what": "the decision texts and the texts of decrees, policies, situations and the journal rewritten in a war game (about 150 call sites)",
    "where": "SweepEarlyKit.Decision, SweepMiddle.Text, SweepLateKit TextEdit",
    "why": "they come with the vanilla reactions they belong to (slice 8)"
-  },
-  {
-   "what": "the war counted in the Turn 6 House of Delegates election and the phase-by-phase public opinion",
-   "where": "VictoryParade.Register, OnPhaseResult (VictoryParade.cs:83)",
-   "why": "the election is a change to a game conversation’s script (slice 8, the game conversation patches); the per-phase opinion is not ported yet"
   },
   {
    "what": "the Kreleck isles on the world map",
@@ -952,6 +996,11 @@
    "why": "the strengths and results are 3.1’s; the garrison’s size is not rounded and not kept at its tanks plus two, Wehlen’s warships are not kept at zero or more, the share of Zille it holds counts every land tile of the board the player doesn’t hold (99 land tiles, 45 of them Zille’s), and the game has no paratroopers or marines on its war table (3.1 counted them; they are always none). Units on ground that is lost are lost with it; 3.1 sent the deployed units back to the reserve first. Scenes of city events are not opened in a settled phase"
   },
   {
+   "what": "when a phase’s opinion is booked",
+   "where": "ZilleCampaign.cs:516",
+   "why": "3.1 booked it in the C# that ended the phase; the port books it at the first step after the phase, once the War Council’s facts on the last phase (cities won and lost since the order) are current"
+  },
+  {
    "what": "when the council comes up",
    "where": "WarCouncil.OfferCouncil (WarCouncil.cs:310-337)",
    "why": "3.1 offered it each war turn from C#; the port places it after the balcony speech (turn 4), with the Wehlen negotiations (turn 5) and with the workers' strike (turn 6), shown when ZilleWar.War_Active == true && !(ZilleWar.Unit_City_Zille_Captured == true && ZilleWar.Unit_City_Auremina_Captured == true && ZilleWar.Unit_City_Isor_Captured == true && ZilleWar.Unit_City_Nanta_Captured == true)"
@@ -982,6 +1031,11 @@
    "why": "3.1 diffed the map at the phase’s start and end; the port reads the council’s facts on the last phase (cities won and lost against the map the council ordered the phase on), the operation’s phase war facts, and keeps each phase’s losses when it ends (ZilleWar.Dispatch_Dead1 = ZilleWar.War_Op_NorthernCrown_PhaseOurLosses; ZilleWar.Dispatch_Dead2 = ZilleWar.War_Op_NorthernCrown_PhaseOurLosses; ZilleWar.Dispatch_Dead3 = ZilleWar.War_Op_NorthernCrown_PhaseOurLosses;); the event notes are marked told when the next phase is ordered"
   },
   {
+   "what": "the decree panel’s notification when a mod decree first becomes available",
+   "where": "WarDecrees.cs:1058",
+   "why": "the game (4.0) lights it itself when a decree turns available during play (ChangeNotifications.EvaluateDecrees, read in its code), so the port sets nothing; not yet seen in a run (no war decree turned available in the runs)"
+  },
+  {
    "what": "the embargo line",
    "where": "WorldEmbargo.cs:56",
    "why": "3.1 widened the game’s line Rizia_Budget_Modifier_EastTradeReduced and changed its words; here the game’s line is hidden while the war’s rule holds and two lines of the mod show RiziaDLC.Budget_Modifier_EastTradeReduced with the embargo’s words. (3.1 also re-worded the game’s line for a King shielded by the game’s own exceptions; that case keeps the game’s words.)"
@@ -1000,6 +1054,11 @@
    "what": "a story printed once",
    "where": "WorldSystems.Once (WorldSystems.cs:153)",
    "why": "3.1 kept one list of the stories printed; the port keeps a yes/no per story (ZilleWar.World_Done_*), set by the block that prints it. A story named with the turn in it (“HomeFront_T5”) is named per case of the rule it is printed under"
+  },
+  {
+   "what": "the day a game article keeps",
+   "where": "SweepEarlyKit.ApplyPress (SweepEarlyKit.cs:180)",
+   "why": "3.1 kept the war’s state the first step the item was enabled in a declared war, so an item shown before the declaration was rewritten when the war began; the port writes it the day the game first shows it, and an item shown before the declaration keeps the game’s text"
   },
   {
    "what": "a story’s text as 3.1 printed it",
@@ -1027,6 +1086,11 @@
    "why": "3.1 added it from C# at any step of the turns after the war, once the talks were held, up to turn 9; the port places it in step 10 of turns 5 to 9 (the step after the talks) and in the first step of turns 6 to 9, shown when ZilleWar.War_Declared == true && ZilleWar.War_Over == true && ZilleWar.Victory_ParadeOffered == false && ZilleWar.Treaty_Kind != \"\" && ZilleWar.World_EndTurn > 0 && RiziaDLCSetup.CurrentTurn > ZilleWar.World_EndTurn && RiziaDLCSetup.CurrentTurn <= 9 and the outcome fits"
   },
   {
+   "what": "Front Line and Divided Territory",
+   "where": "StrategicMap.cs:548",
+   "why": "3.1 put them on the Zille event place; the game (4.0) shows no statuses on an event place, so they are on Zille city’s place and seen while Rizia holds the city"
+  },
+  {
    "what": "Divided Territory: “Rizia holds part of Zille”",
    "where": "StrategicMap.cs:53",
    "why": "3.1 counted the Zille tiles Rizia held; the badge reads the four Zille city flags, so ground held without a city does not show it"
@@ -1035,6 +1099,11 @@
    "what": "Under Occupation",
    "where": "StrategicMap.cs:548",
    "why": "3.1 put the game’s own status on the towns; a map place status of the kit is a record of the mod, with its own text in the game’s icon and colour"
+  },
+  {
+   "what": "the summary’s eight fact rows (casualties, the operation, the ceasefire, the treaty, prisoners, the embargo, the square, the strait)",
+   "where": "LateState.cs:471",
+   "why": "a summary segment shows only its first row that holds, and in an ended war one of 3.1’s three war rows before them always holds, so 3.1 never showed them; the port leaves them out"
   },
   {
    "what": "30 comparisons with nil",
