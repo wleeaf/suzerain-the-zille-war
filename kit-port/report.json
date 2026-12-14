@@ -1,7 +1,7 @@
 {
  "inputs": {
   "repo": "/home/taceddinsancak/Desktop/Projects/suzerain/zille-war",
-  "commit": "c07214a79a96c603ee66f67963d5ee0d19463753",
+  "commit": "7cfc6ff1f5092c8f3e6dbc94537b7fa2145ad32c",
   "version": "1.5.0",
   "gameIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 6",
   "dialogueIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 6",
@@ -33,7 +33,7 @@
     "news": 34,
     "decision": 16
    },
-   "variables": 216,
+   "variables": 219,
    "dataFiles": 17,
    "kitFiles": 3
   },
@@ -188,7 +188,7 @@
   {
    "what": "after-action dispatch, phase 2, Harbor, won",
    "from": "AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome",
-   "to": "report ZilleWar_Report_Phase2_Won (version for ZilleWar.Council_LastObjective == \"Harbor\") (phase 2 against Zille and 1 phase(s) missed, tiles 30, 33, 1, 1 taken, 4 Rizian and 9 Wehzek units lost)",
+   "to": "report ZilleWar_Report_Phase2_Won (version for ZilleWar.Council_Phase2Objective == \"Harbor\") (phase 2 against Zille and 1 phase(s) missed, tiles 30, 33, 1, 1 taken, 4 Rizian and 9 Wehzek units lost)",
    "route": "automatic"
   },
   {
@@ -200,7 +200,7 @@
   {
    "what": "after-action dispatch, phase 2, Harbor, lost",
    "from": "AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome",
-   "to": "report ZilleWar_Report_Phase2_Lost (version for ZilleWar.Council_LastObjective == \"Harbor\") (phase 2 against Zille and 1 phase(s) missed, no ground taken, 4 Rizian and 9 Wehzek units lost)",
+   "to": "report ZilleWar_Report_Phase2_Lost (version for ZilleWar.Council_Phase2Objective == \"Harbor\") (phase 2 against Zille and 1 phase(s) missed, no ground taken, 4 Rizian and 9 Wehzek units lost)",
    "route": "automatic"
   },
   {
@@ -212,13 +212,13 @@
   {
    "what": "after-action dispatch, phase 3, Harbor, won",
    "from": "AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome",
-   "to": "report ZilleWar_Report_Phase3_Won (version for ZilleWar.Council_LastObjective == \"Harbor\") (phase 3 against Zille and 2 phase(s) missed, tiles 30, 33, 1, 1 taken, 4 Rizian and 9 Wehzek units lost)",
+   "to": "report ZilleWar_Report_Phase3_Won (version for ZilleWar.Council_Phase3Objective == \"Harbor\") (phase 3 against Zille and 2 phase(s) missed, tiles 30, 33, 1, 1 taken, 4 Rizian and 9 Wehzek units lost)",
    "route": "automatic"
   },
   {
    "what": "after-action dispatch, phase 3, Wall, won",
    "from": "AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome",
-   "to": "report ZilleWar_Report_Phase3_Won (version for ZilleWar.Council_LastObjective == \"Wall\") (phase 3 against Auremina after Harbor won and 1 phase(s) missed, tiles 11, 13, 4, 4 taken, 4 Rizian and 9 Wehzek units lost)",
+   "to": "report ZilleWar_Report_Phase3_Won (version for ZilleWar.Council_Phase3Objective == \"Wall\") (phase 3 against Auremina after Harbor won and 1 phase(s) missed, tiles 11, 13, 4, 4 taken, 4 Rizian and 9 Wehzek units lost)",
    "route": "automatic"
   },
   {
@@ -230,13 +230,13 @@
   {
    "what": "after-action dispatch, phase 3, Harbor, lost",
    "from": "AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome",
-   "to": "report ZilleWar_Report_Phase3_Lost (version for ZilleWar.Council_LastObjective == \"Harbor\") (phase 3 against Zille and 2 phase(s) missed, no ground taken, 4 Rizian and 9 Wehzek units lost)",
+   "to": "report ZilleWar_Report_Phase3_Lost (version for ZilleWar.Council_Phase3Objective == \"Harbor\") (phase 3 against Zille and 2 phase(s) missed, no ground taken, 4 Rizian and 9 Wehzek units lost)",
    "route": "automatic"
   },
   {
    "what": "after-action dispatch, phase 3, Wall, lost",
    "from": "AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome",
-   "to": "report ZilleWar_Report_Phase3_Lost (version for ZilleWar.Council_LastObjective == \"Wall\") (phase 3 against Auremina after Harbor won and 1 phase(s) missed, no ground taken, 4 Rizian and 9 Wehzek units lost)",
+   "to": "report ZilleWar_Report_Phase3_Lost (version for ZilleWar.Council_Phase3Objective == \"Wall\") (phase 3 against Auremina after Harbor won and 1 phase(s) missed, no ground taken, 4 Rizian and 9 Wehzek units lost)",
    "route": "automatic"
   },
   {
@@ -306,7 +306,7 @@
    "route": "hand-mapped"
   },
   {
-   "what": "216 memory items (of 952 the 3.1 mod registered)",
+   "what": "219 memory items (of 952 the 3.1 mod registered)",
    "from": "Variables.Register, types from use",
    "to": "memory items",
    "route": "automatic"

@@ -482,6 +482,24 @@
    "description": "Zille War (3.1): registered by the mod."
   },
   {
+   "name": "ZilleWar.Council_Phase1Objective",
+   "type": "String",
+   "value": "",
+   "description": "Zille War (3.1)."
+  },
+  {
+   "name": "ZilleWar.Council_Phase2Objective",
+   "type": "String",
+   "value": "",
+   "description": "Zille War (3.1)."
+  },
+  {
+   "name": "ZilleWar.Council_Phase3Objective",
+   "type": "String",
+   "value": "",
+   "description": "Zille War (3.1)."
+  },
+  {
    "name": "ZilleWar.Council_PlanAdapt",
    "type": "String",
    "value": "",
@@ -50786,7 +50804,7 @@
     "text": [
      {
       "id": "z94ec7d9e0f49",
-      "rule": "ZilleWar.Council_LastObjective == \"Harbor\"",
+      "rule": "ZilleWar.Council_Phase2Objective == \"Harbor\"",
       "text": "On the second attempt, Zille has fallen. The General Staff reports that Phase II of Operation Northern Crown, directed against the objective the opening phase could not take, has secured it. The ground gained was measured in villages rather than valleys.\n\nThe assault advanced on a broad front without slowing, and the Wehzek line gave way in three places at once. The fleet remained in home waters, and the army fought the phase alone.\n\nRizian losses are the heaviest of the war so far, at 3565 men killed, wounded or missing. Several battalions have been merged with neighboring units because too few men remained to keep them as separate battalions. \"I have broken good units this month,\" General Carlos Robles Azaro said. \"I will have to answer for that, and I will.\" Wehzek casualties are estimated at 7786 men. A column of prisoners was marched south through Rizian lines, with residents of the border villages turning out to watch it pass in silence.\n\nThe Wehzek garrison remains as strong as at the outset of the war, with Wehlen having replaced its losses in full. One phase remains, directed against Auremina. \"The troops know it is the final push,\" General Robles Azaro said. \"I told them as much, and I intend to keep my word.\""
      }
     ]
@@ -50807,7 +50825,7 @@
     "text": [
      {
       "id": "z38d0b85acb92",
-      "rule": "ZilleWar.Council_LastObjective == \"Harbor\"",
+      "rule": "ZilleWar.Council_Phase2Objective == \"Harbor\"",
       "text": "For the second time, Zille has held. Phase II of Operation Northern Crown renewed the assault on the objective the opening phase had failed to take, and the General Staff reports that it fell short as well. The front line remains where it stood a month ago.\n\nThe assault went in on a broad front, and the Wehzek line bent everywhere and broke nowhere. The fleet remained in home waters, and the army fought the phase alone.\n\nRizian losses are the heaviest of the war so far, at 3565 men killed, wounded or missing. Several battalions have been merged with neighboring units because too few men remained to keep them as separate battalions. \"I have broken good units this month,\" General Carlos Robles Azaro said. \"I will have to answer for that, and I will.\" Wehzek casualties are estimated at 7786 men. A column of prisoners was marched south through Rizian lines, with residents of the border villages turning out to watch it pass in silence.\n\nThe Wehzek garrison remains as strong as at the outset of the war, with Wehlen having replaced its losses in full. In the final phase, the army must advance against Zille once more. \"One more attempt is all the army has left in it,\" General Robles Azaro told the Royal Council, \"so it had better be the right one.\""
      }
     ]
@@ -50828,12 +50846,12 @@
     "text": [
      {
       "id": "za5e036a7c5f6",
-      "rule": "ZilleWar.Council_LastObjective == \"Harbor\"",
+      "rule": "ZilleWar.Council_Phase3Objective == \"Harbor\"",
       "text": "On the third attempt, Zille has fallen. The General Staff reports that Phase III of Operation Northern Crown, directed against the objective every phase before it could not take, has secured it. What ground was gained was taken a field at a time.\n\nFatigued troops conducted the final assault, and it succeeded. The fleet did not leave home waters, and the final phase was fought by the army alone.\n\nThe last phase was the costliest: 3565 Rizian soldiers killed, wounded or missing. \"No one who was there will call it anything but a slaughter,\" General Carlos Robles Azaro said, \"and I will not ask them to.\" The Wehzek garrison lost an estimated 7786 men in the final phase alone.\n\nThe Wehzek garrison remains as strong as at the outset of the war, with Wehlen having replaced its losses in full. One phase remains, directed against Auremina. \"The troops know it is the final push,\" General Robles Azaro said. \"I told them as much, and I intend to keep my word.\""
      },
      {
       "id": "za4e03514a1f3",
-      "rule": "ZilleWar.Council_LastObjective == \"Wall\"",
+      "rule": "ZilleWar.Council_Phase3Objective == \"Wall\"",
       "text": "On the second attempt, Auremina has fallen. The General Staff reports that Phase III of Operation Northern Crown, directed against the objective the last phase could not take, has secured it. What ground was gained was taken a field at a time.\n\nFatigued troops conducted the final assault, and it succeeded. The fleet did not leave home waters, and the final phase was fought by the army alone.\n\nThe last phase was the costliest: 3565 Rizian soldiers killed, wounded or missing. \"No one who was there will call it anything but a slaughter,\" General Carlos Robles Azaro said, \"and I will not ask them to.\" The Wehzek garrison lost an estimated 7786 men in the final phase alone.\n\nThe Wehzek garrison remains as strong as at the outset of the war, with Wehlen having replaced its losses in full. One phase remains, directed against Isor and Nanta. \"The troops know it is the final push,\" General Robles Azaro said. \"I told them as much, and I intend to keep my word.\""
      }
     ]
@@ -50854,12 +50872,12 @@
     "text": [
      {
       "id": "zdf354465c4da",
-      "rule": "ZilleWar.Council_LastObjective == \"Harbor\"",
+      "rule": "ZilleWar.Council_Phase3Objective == \"Harbor\"",
       "text": "For the third time, Zille has held. Phase III of Operation Northern Crown renewed the assault on the objective every phase before it had failed to take, and the General Staff reports that it fell short as well. The front line ended the phase almost where it began.\n\nThe final assault was fought by fatigued Rizian troops against equally exhausted Wehzek defenders, and stalled. The fleet did not leave home waters, and the final phase was fought by the army alone.\n\nThe last phase was the costliest: 3565 Rizian soldiers killed, wounded or missing. \"No one who was there will call it anything but a slaughter,\" General Carlos Robles Azaro said, \"and I will not ask them to.\" The Wehzek garrison lost an estimated 7786 men in the final phase alone.\n\nThe Wehzek garrison remains as strong as at the outset of the war, with Wehlen having replaced its losses in full. In the final phase, the army must advance against Zille once more. \"One more attempt is all the army has left in it,\" General Robles Azaro told the Royal Council, \"so it had better be the right one.\""
      },
      {
       "id": "zde3542d2a0d8",
-      "rule": "ZilleWar.Council_LastObjective == \"Wall\"",
+      "rule": "ZilleWar.Council_Phase3Objective == \"Wall\"",
       "text": "For the second time, Auremina has held. Phase III of Operation Northern Crown renewed the assault on the objective the last phase had failed to take, and the General Staff reports that it fell short as well. The front line ended the phase almost where it began.\n\nThe final assault was fought by fatigued Rizian troops against equally exhausted Wehzek defenders, and stalled. The fleet did not leave home waters, and the final phase was fought by the army alone.\n\nThe last phase was the costliest: 3565 Rizian soldiers killed, wounded or missing. \"No one who was there will call it anything but a slaughter,\" General Carlos Robles Azaro said, \"and I will not ask them to.\" The Wehzek garrison lost an estimated 7786 men in the final phase alone.\n\nThe Wehzek garrison remains as strong as at the outset of the war, with Wehlen having replaced its losses in full. In the final phase, the army must advance against Auremina once more. \"One more attempt is all the army has left in it,\" General Robles Azaro told the Royal Council, \"so it had better be the right one.\""
      }
     ]
@@ -50905,7 +50923,7 @@
      },
      "token": "Rizia_Event_Zille",
      "condition": "ZilleWar.War_Declared == true && ZilleWar.Council_OrderTurn == RiziaDLCSetup.CurrentTurn",
-     "onEnd": "if (ZilleWar.Council_LastObjective == \"Harbor\" && ZilleWar.Unit_City_Zille_Captured == true) || (ZilleWar.Council_LastObjective == \"Wall\" && ZilleWar.Unit_City_Auremina_Captured == true) || (ZilleWar.Council_LastObjective == \"Ports\" && ZilleWar.Unit_City_Isor_Captured == true && ZilleWar.Unit_City_Nanta_Captured == true) then\nEnableReport(\"ZilleWar_Report_Phase1_Won\");\nelse\nEnableReport(\"ZilleWar_Report_Phase1_Lost\");\nend"
+     "onEnd": "ZilleWar.Council_Phase1Objective = ZilleWar.Council_LastObjective;\nif (ZilleWar.Council_LastObjective == \"Harbor\" && ZilleWar.Unit_City_Zille_Captured == true) || (ZilleWar.Council_LastObjective == \"Wall\" && ZilleWar.Unit_City_Auremina_Captured == true) || (ZilleWar.Council_LastObjective == \"Ports\" && ZilleWar.Unit_City_Isor_Captured == true && ZilleWar.Unit_City_Nanta_Captured == true) then\nEnableReport(\"ZilleWar_Report_Phase1_Won\");\nelse\nEnableReport(\"ZilleWar_Report_Phase1_Lost\");\nend"
     },
     {
      "title": "Operation: Northern Crown - Phase II",
@@ -50916,7 +50934,7 @@
      },
      "token": "Rizia_Event_Zille",
      "condition": "ZilleWar.War_Active == true && ZilleWar.Council_OrderTurn == RiziaDLCSetup.CurrentTurn",
-     "onEnd": "if (ZilleWar.Council_LastObjective == \"Harbor\" && ZilleWar.Unit_City_Zille_Captured == true) || (ZilleWar.Council_LastObjective == \"Wall\" && ZilleWar.Unit_City_Auremina_Captured == true) || (ZilleWar.Council_LastObjective == \"Ports\" && ZilleWar.Unit_City_Isor_Captured == true && ZilleWar.Unit_City_Nanta_Captured == true) then\nEnableReport(\"ZilleWar_Report_Phase2_Won\");\nelse\nEnableReport(\"ZilleWar_Report_Phase2_Lost\");\nend"
+     "onEnd": "ZilleWar.Council_Phase2Objective = ZilleWar.Council_LastObjective;\nif (ZilleWar.Council_LastObjective == \"Harbor\" && ZilleWar.Unit_City_Zille_Captured == true) || (ZilleWar.Council_LastObjective == \"Wall\" && ZilleWar.Unit_City_Auremina_Captured == true) || (ZilleWar.Council_LastObjective == \"Ports\" && ZilleWar.Unit_City_Isor_Captured == true && ZilleWar.Unit_City_Nanta_Captured == true) then\nEnableReport(\"ZilleWar_Report_Phase2_Won\");\nelse\nEnableReport(\"ZilleWar_Report_Phase2_Lost\");\nend"
     },
     {
      "title": "Operation: Northern Crown - Phase III",
@@ -50927,7 +50945,7 @@
      },
      "token": "Rizia_Event_Zille",
      "condition": "ZilleWar.War_Active == true && ZilleWar.Council_OrderTurn == RiziaDLCSetup.CurrentTurn",
-     "onEnd": "if (ZilleWar.Council_LastObjective == \"Harbor\" && ZilleWar.Unit_City_Zille_Captured == true) || (ZilleWar.Council_LastObjective == \"Wall\" && ZilleWar.Unit_City_Auremina_Captured == true) || (ZilleWar.Council_LastObjective == \"Ports\" && ZilleWar.Unit_City_Isor_Captured == true && ZilleWar.Unit_City_Nanta_Captured == true) then\nEnableReport(\"ZilleWar_Report_Phase3_Won\");\nelse\nEnableReport(\"ZilleWar_Report_Phase3_Lost\");\nend"
+     "onEnd": "ZilleWar.Council_Phase3Objective = ZilleWar.Council_LastObjective;\nif (ZilleWar.Council_LastObjective == \"Harbor\" && ZilleWar.Unit_City_Zille_Captured == true) || (ZilleWar.Council_LastObjective == \"Wall\" && ZilleWar.Unit_City_Auremina_Captured == true) || (ZilleWar.Council_LastObjective == \"Ports\" && ZilleWar.Unit_City_Isor_Captured == true && ZilleWar.Unit_City_Nanta_Captured == true) then\nEnableReport(\"ZilleWar_Report_Phase3_Won\");\nelse\nEnableReport(\"ZilleWar_Report_Phase3_Lost\");\nend"
     }
    ],
    "board": {

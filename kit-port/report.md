@@ -1,6 +1,6 @@
 # Zille War import report
 
-Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at c07214a79a (version 1.5.0). Game index 4.0.0.1.218|db 88|runtime 0.1.0|index 6, dialogue index 4.0.0.1.218|db 88|runtime 0.1.0|index 6, war index 4.0-offline.
+Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 7cfc6ff1f5 (version 1.5.0). Game index 4.0.0.1.218|db 88|runtime 0.1.0|index 6, dialogue index 4.0.0.1.218|db 88|runtime 0.1.0|index 6, war index 4.0-offline.
 
 ## Coverage
 
@@ -30,7 +30,7 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at c07214a79a (
    "news": 34,
    "decision": 16
   },
-  "variables": 216,
+  "variables": 219,
   "dataFiles": 17,
   "kitFiles": 3
  },
@@ -174,15 +174,15 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at c07214a79a (
 - **the declaration of war at the AN (120 nodes; 3 shared sections, 5 action options)**: AnDeclaration.Register (AnDeclaration.cs:78), a ConversationInjection gated on 3 lines → game conversation edit ZilleWar_Edit_ANDeclaration: an option added to the menus after 3 lines (automatic)
 - **after-action dispatch, phase 1, Harbor, won**: AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome → report ZilleWar_Report_Phase1_Won (phase 1 against Zille, tiles 30, 33, 1, 1 taken, 4 Rizian and 9 Wehzek units lost) (automatic)
 - **after-action dispatch, phase 1, Harbor, lost**: AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome → report ZilleWar_Report_Phase1_Lost (phase 1 against Zille, no ground taken, 4 Rizian and 9 Wehzek units lost) (automatic)
-- **after-action dispatch, phase 2, Harbor, won**: AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome → report ZilleWar_Report_Phase2_Won (version for ZilleWar.Council_LastObjective == "Harbor") (phase 2 against Zille and 1 phase(s) missed, tiles 30, 33, 1, 1 taken, 4 Rizian and 9 Wehzek units lost) (automatic)
+- **after-action dispatch, phase 2, Harbor, won**: AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome → report ZilleWar_Report_Phase2_Won (version for ZilleWar.Council_Phase2Objective == "Harbor") (phase 2 against Zille and 1 phase(s) missed, tiles 30, 33, 1, 1 taken, 4 Rizian and 9 Wehzek units lost) (automatic)
 - **after-action dispatch, phase 2, Wall, won**: AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome → report ZilleWar_Report_Phase2_Won (phase 2 against Auremina after Harbor won, tiles 11, 13, 4, 4 taken, 4 Rizian and 9 Wehzek units lost) (automatic)
-- **after-action dispatch, phase 2, Harbor, lost**: AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome → report ZilleWar_Report_Phase2_Lost (version for ZilleWar.Council_LastObjective == "Harbor") (phase 2 against Zille and 1 phase(s) missed, no ground taken, 4 Rizian and 9 Wehzek units lost) (automatic)
+- **after-action dispatch, phase 2, Harbor, lost**: AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome → report ZilleWar_Report_Phase2_Lost (version for ZilleWar.Council_Phase2Objective == "Harbor") (phase 2 against Zille and 1 phase(s) missed, no ground taken, 4 Rizian and 9 Wehzek units lost) (automatic)
 - **after-action dispatch, phase 2, Wall, lost**: AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome → report ZilleWar_Report_Phase2_Lost (phase 2 against Auremina after Harbor won, no ground taken, 4 Rizian and 9 Wehzek units lost) (automatic)
-- **after-action dispatch, phase 3, Harbor, won**: AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome → report ZilleWar_Report_Phase3_Won (version for ZilleWar.Council_LastObjective == "Harbor") (phase 3 against Zille and 2 phase(s) missed, tiles 30, 33, 1, 1 taken, 4 Rizian and 9 Wehzek units lost) (automatic)
-- **after-action dispatch, phase 3, Wall, won**: AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome → report ZilleWar_Report_Phase3_Won (version for ZilleWar.Council_LastObjective == "Wall") (phase 3 against Auremina after Harbor won and 1 phase(s) missed, tiles 11, 13, 4, 4 taken, 4 Rizian and 9 Wehzek units lost) (automatic)
+- **after-action dispatch, phase 3, Harbor, won**: AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome → report ZilleWar_Report_Phase3_Won (version for ZilleWar.Council_Phase3Objective == "Harbor") (phase 3 against Zille and 2 phase(s) missed, tiles 30, 33, 1, 1 taken, 4 Rizian and 9 Wehzek units lost) (automatic)
+- **after-action dispatch, phase 3, Wall, won**: AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome → report ZilleWar_Report_Phase3_Won (version for ZilleWar.Council_Phase3Objective == "Wall") (phase 3 against Auremina after Harbor won and 1 phase(s) missed, tiles 11, 13, 4, 4 taken, 4 Rizian and 9 Wehzek units lost) (automatic)
 - **after-action dispatch, phase 3, Ports, won**: AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome → report ZilleWar_Report_Phase3_Won (phase 3 against Isor and Nanta after Harbor, Wall won, tiles 18, 7, 37, 3, 3, 2 taken, 4 Rizian and 9 Wehzek units lost) (automatic)
-- **after-action dispatch, phase 3, Harbor, lost**: AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome → report ZilleWar_Report_Phase3_Lost (version for ZilleWar.Council_LastObjective == "Harbor") (phase 3 against Zille and 2 phase(s) missed, no ground taken, 4 Rizian and 9 Wehzek units lost) (automatic)
-- **after-action dispatch, phase 3, Wall, lost**: AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome → report ZilleWar_Report_Phase3_Lost (version for ZilleWar.Council_LastObjective == "Wall") (phase 3 against Auremina after Harbor won and 1 phase(s) missed, no ground taken, 4 Rizian and 9 Wehzek units lost) (automatic)
+- **after-action dispatch, phase 3, Harbor, lost**: AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome → report ZilleWar_Report_Phase3_Lost (version for ZilleWar.Council_Phase3Objective == "Harbor") (phase 3 against Zille and 2 phase(s) missed, no ground taken, 4 Rizian and 9 Wehzek units lost) (automatic)
+- **after-action dispatch, phase 3, Wall, lost**: AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome → report ZilleWar_Report_Phase3_Lost (version for ZilleWar.Council_Phase3Objective == "Wall") (phase 3 against Auremina after Harbor won and 1 phase(s) missed, no ground taken, 4 Rizian and 9 Wehzek units lost) (automatic)
 - **after-action dispatch, phase 3, Ports, lost**: AfterAction.FullReport (AfterAction.cs:198-259), run on a set outcome → report ZilleWar_Report_Phase3_Lost (phase 3 against Isor and Nanta after Harbor, Wall won, no ground taken, 4 Rizian and 9 Wehzek units lost) (automatic)
 - **the operation’s verdict, won and lost**: ZilleReports.Register (ZilleReports.cs:15-30) → reports ZilleWar_Report_Operation_Won, ZilleWar_Report_Operation_Lost (automatic)
 - **Operation: Northern Crown - Phase I: 4 garrison layouts by the strength meter (Strong, Default, Strained, Starved), 108 tile setups, 3 supply lines, 8 cities**: ZilleOperation.BuildNext / BuildWarOperation (ZilleOperation.cs:56-330), Plan, Garrison, run in the interpreter → war operation ZilleWar_Op_NorthernCrown (automatic)
@@ -194,7 +194,7 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at c07214a79a (
 - **the War Council (2230 nodes; 59 shared sections, 1 action options), coming up 3 times**: ZilleWar/Council/War (WarCouncil.cs:697) → conversation ZilleWar_Council with times ZilleWar_Council_2, ZilleWar_Council_3 (automatic)
 - **what the council talks about: 64 facts (7 lists of names, 12 first-that-holds, 7 copies, 38 yes/no)**: WarCouncil.Prepare (WarCouncil.cs:382-478), run at each council → facts ZilleWar_Facts_Council (hand-mapped)
 - **Wehzek landings before Phases II and III**: PhaseResume.Reinforce (PhaseResume.cs:155-215), SupplyWar.StraitReinforcements (SupplyWarRoom.cs:30-40) → two “units land” events of ZilleWar_Op_NorthernCrown (phase 2 and 3, war turn 1), units by the strait orders and the garrison's tier, near the first port Wehlen holds (Nanta, Isor, Zille) (hand-mapped)
-- **216 memory items (of 952 the 3.1 mod registered)**: Variables.Register, types from use → memory items (automatic)
+- **219 memory items (of 952 the 3.1 mod registered)**: Variables.Register, types from use → memory items (automatic)
 
 ## Mapped by hand
 
