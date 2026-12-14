@@ -1,7 +1,7 @@
 {
  "inputs": {
   "repo": "/home/taceddinsancak/Desktop/Projects/suzerain/zille-war",
-  "commit": "6f0d29792e63b56400750797a556d5224d5be112",
+  "commit": "d7775441dc6f606a1e0078b57202e3d8dfa7e0b1",
   "version": "1.5.0",
   "gameIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 7",
   "dialogueIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 7",
@@ -25,14 +25,14 @@
    "items": {
     "unittype": 8,
     "warmap": 1,
-    "convedit": 3,
-    "report": 129,
+    "convedit": 106,
+    "report": 131,
     "warop": 1,
-    "facts": 9,
+    "facts": 10,
     "relation": 3,
-    "news": 193,
+    "news": 208,
     "decision": 16,
-    "routine": 100,
+    "routine": 105,
     "decree": 50,
     "lasting": 160,
     "resource": 69,
@@ -44,9 +44,46 @@
     "mappaint": 4,
     "mapstatus": 4
    },
-   "variables": 821,
+   "variables": 902,
    "dataFiles": 28,
    "kitFiles": 5
+  },
+  "vanilla": {
+   "conversations": 103,
+   "items": 103,
+   "source": {
+    "hooks": 2123,
+    "lineHooks": 1791,
+    "optionHooks": 332,
+    "requires": 986,
+    "appends": 20,
+    "nodes": 3412
+   },
+   "edits": {
+    "branch": {
+     "written": 606,
+     "applied": 606
+    },
+    "option": {
+     "written": 289,
+     "applied": 289
+    },
+    "text": {
+     "written": 129,
+     "applied": 129
+    },
+    "hide": {
+     "written": 430,
+     "applied": 430
+    },
+    "changes": {
+     "written": 20,
+     "applied": 20
+    }
+   },
+   "notApplied": [],
+   "unresolved": [],
+   "missed": []
   },
   "skippedBySource": [
    [
@@ -479,7 +516,7 @@
    "route": "hand-mapped"
   },
   {
-   "what": "the papers on the signed treaty: 0 of its 5 kinds",
+   "what": "the papers on the signed treaty: 5 of its 5 kinds",
    "from": "ZilleTreaty.Publish (ZilleTreaty.cs:1269)",
    "to": "routines ZilleWar_Routine_TreatyNews_*",
    "route": "automatic"
@@ -509,7 +546,13 @@
    "route": "hand-mapped"
   },
   {
-   "what": "821 memory items (of 1036 the 3.1 mod registered)",
+   "what": "the war's lines in 103 game conversations (of 103 3.1 patched): 606 places where lines are added (of 606), 289 options (of 289), 129 texts replaced (of 129), 430 lines shown only while a rule holds (of 430), 20 changes (of 20)",
+   "from": "3412 nodes hung off the game's lines (1791 line hooks, 332 option hooks), 986 Vanilla.Require, 20 Vanilla.AppendScript (EarlyT4-T7, LateT8-T10, Sweep*, Audit*, Finish*, Reactions*)",
+   "to": "game conversation edits ZilleWar_V_*, each applying only while ZilleWar.War_Declared == true",
+   "route": "automatic"
+  },
+  {
+   "what": "902 memory items (of 1036 the 3.1 mod registered)",
    "from": "Variables.Register, types from use",
    "to": "memory items",
    "route": "automatic"
@@ -618,7 +661,7 @@
   {
    "what": "the papers on the end of the war (ceasefire)",
    "where": "NewsWire.cs:2344",
-   "why": "the 3.1 code reads a count compared with 1, which the translator can’t express as a kit rule or change"
+   "why": "the 3.1 code reads text from a ClassRef in a text (ZilleWar.Front.HeldWords), which the translator can’t express as a kit rule or change"
   },
   {
    "what": "the codex entry “The Zille War”",
@@ -686,36 +729,6 @@
    "why": "they come with the vanilla reactions they belong to (slice 8)"
   },
   {
-   "what": "the list of cities withdrawn after a recognition (ZilleWar.Treaty_Withdrawn)",
-   "where": "ZilleTreaty.cs:648",
-   "why": "3.1 kept their names for later texts; nothing in the port reads it yet (Auremina, Isor, Nanta are the candidates)"
-  },
-  {
-   "what": "the papers on the treaty (renounced)",
-   "where": "ZilleTreaty.cs:1276",
-   "why": "the 3.1 code reads string.Join of a value read from the game, which the translator can’t express as a kit rule or change"
-  },
-  {
-   "what": "the papers on the treaty (border)",
-   "where": "ZilleTreaty.cs:1276",
-   "why": "the 3.1 code reads string.Join of a value read from the game, which the translator can’t express as a kit rule or change"
-  },
-  {
-   "what": "the papers on the treaty (accord)",
-   "where": "ZilleTreaty.cs:1276",
-   "why": "the 3.1 code reads string.Join of a value read from the game, which the translator can’t express as a kit rule or change"
-  },
-  {
-   "what": "the papers on the treaty (recognized)",
-   "where": "ZilleTreaty.cs:1276",
-   "why": "the 3.1 code reads string.Join of a value read from the game, which the translator can’t express as a kit rule or change"
-  },
-  {
-   "what": "the papers on the treaty (terms)",
-   "where": "ZilleTreaty.cs:1276",
-   "why": "the 3.1 code reads string.Join of a value read from the game, which the translator can’t express as a kit rule or change"
-  },
-  {
    "what": "the war counted in the Turn 6 House of Delegates election and the phase-by-phase public opinion",
    "where": "VictoryParade.Register, OnPhaseResult (VictoryParade.cs:83)",
    "why": "the election is a change to a game conversation’s script (slice 8, the game conversation patches); the per-phase opinion is not ported yet"
@@ -724,6 +737,140 @@
    "what": "the Kreleck isles on the world map",
    "where": "StrategicMap.cs:165",
    "why": "the world map’s Zille layer is a small texture that does not cover the isles; 3.1 shifted a clone of it. Map paints draw inside a layer’s own picture"
+  },
+  {
+   "what": "a rule in a game conversation",
+   "where": "FinishManus.cs:265",
+   "why": "compares with nil"
+  },
+  {
+   "what": "a rule in a game conversation",
+   "where": "FinishManus.cs:265",
+   "why": "compares with nil"
+  },
+  {
+   "what": "a rule in a game conversation",
+   "where": "FinishManus.cs:196",
+   "why": "compares with nil"
+  },
+  {
+   "what": "a rule in a game conversation",
+   "where": "FinishManus.cs:199",
+   "why": "compares with nil"
+  },
+  {
+   "what": "a rule in a game conversation",
+   "where": "AuditT6.cs:446",
+   "why": "compares with nil"
+  },
+  {
+   "what": "a rule in a game conversation",
+   "where": "SweepEarlyT6Home.cs:123",
+   "why": "compares with nil"
+  },
+  {
+   "what": "a rule in a game conversation",
+   "where": "AuditT6.cs:446",
+   "why": "compares with nil"
+  },
+  {
+   "what": "a rule in a game conversation",
+   "where": "SweepEarlyT6Home.cs:123",
+   "why": "compares with nil"
+  },
+  {
+   "what": "a rule in a game conversation",
+   "where": "AuditT6.cs:446",
+   "why": "compares with nil"
+  },
+  {
+   "what": "a rule in a game conversation",
+   "where": "SweepEarlyT6Home.cs:123",
+   "why": "compares with nil"
+  },
+  {
+   "what": "a rule in a game conversation",
+   "where": "AuditT6.cs:446",
+   "why": "compares with nil"
+  },
+  {
+   "what": "a rule in a game conversation",
+   "where": "SweepEarlyT6Home.cs:123",
+   "why": "compares with nil"
+  },
+  {
+   "what": "changes in a game conversation",
+   "where": "FinishManus.cs:168",
+   "why": "reads ZilleWar.War_Zille_Strength with the default 8"
+  },
+  {
+   "what": "a line of the war in Rizia/Turn 7/FPnT_RumburgMeeting",
+   "why": "reads ZilleWar.War_Zille_Strength with the default 8"
+  },
+  {
+   "what": "a line of the war in Rizia/Turn 7/FPnT_RumburgMeeting",
+   "why": "reads ZilleWar.War_Zille_Strength with the default 8"
+  },
+  {
+   "what": "a line of the war in Rizia/Turn 7/FPnT_RumburgMeeting",
+   "why": "reads ZilleWar.War_Zille_Strength with the default 8"
+  },
+  {
+   "what": "a line of the war in Rizia/Turn 7/FPnT_RumburgMeeting",
+   "why": "reads ZilleWar.War_Zille_Strength with the default 8"
+  },
+  {
+   "what": "a line of the war in Rizia/Turn 7/FPnT_RumburgMeeting",
+   "why": "reads ZilleWar.War_Zille_Strength with the default 8"
+  },
+  {
+   "what": "a rule in a game conversation",
+   "where": "EarlyT7Diplomacy.cs:326",
+   "why": "compares with nil"
+  },
+  {
+   "what": "a rule in a game conversation",
+   "where": "FinishGold.cs:115",
+   "why": "compares with nil"
+  },
+  {
+   "what": "a rule in a game conversation",
+   "where": "FinishGold.cs:115",
+   "why": "compares with nil"
+  },
+  {
+   "what": "a rule in a game conversation",
+   "where": "FinishGold.cs:115",
+   "why": "compares with nil"
+  },
+  {
+   "what": "a line of the war in Rizia/Turn 8/FPnT_AlvarezVisit",
+   "why": "compares with nil"
+  },
+  {
+   "what": "a line of the war in Rizia/Turn 8/FPnT_AlvarezVisit",
+   "why": "compares with nil"
+  },
+  {
+   "what": "a line of the war in Rizia/Turn 8/SnO_SecurityBriefAndZille",
+   "why": "reads ZilleWar.War_Zille_Strength with the default 8"
+  },
+  {
+   "what": "a line of the war in Rizia/Turn 8/SnO_SecurityBriefAndZille",
+   "why": "reads ZilleWar.War_Zille_Strength with the default 8"
+  },
+  {
+   "what": "a line of the war in Rizia/Turn 9/FPnT_GRACERumburgMeeting",
+   "why": "reads ZilleWar.War_Zille_Strength with the default 8"
+  },
+  {
+   "what": "a line of the war in Rizia/Turn 9/FPnT_GRACERumburgMeeting",
+   "why": "reads ZilleWar.War_Zille_Strength with the default 8"
+  },
+  {
+   "what": "a rule in a game conversation",
+   "where": "ReactionsForeign.cs:388",
+   "why": "compares with nil"
   },
   {
    "what": "the type of ZilleWar.War_Zille_Operation_Won",
@@ -785,6 +932,11 @@
    "what": "each city story told once per playthrough",
    "where": "CityEvents.News and Dispatch (CityEvents.cs:80-97)",
    "why": "WorldSystems.Once; a kit news article or report is published once whatever asks for it again"
+  },
+  {
+   "what": "each phase’s result for the game’s own conversations",
+   "where": "ZilleCampaign.OnPhaseResult (ZilleCampaign.cs:458, 515)",
+   "why": "set by the phase’s ending changes: won when the aim the council chose was taken, partial when a city of the aim was won in the phase but not all"
   },
   {
    "what": "the old wall broken, Fort Moridia ours",
@@ -862,6 +1014,11 @@
    "why": "3.1 chose “Schoolhouse north of Mave Nortus” when the town was Rizian; the port keeps “Schoolhouse on the armistice line”"
   },
   {
+   "what": "the cities Rizia’s troops leave after a recognition",
+   "where": "ZilleTreaty.cs:613",
+   "why": "3.1 kept their names in one text (ZilleWar.Treaty_Withdrawn); the port keeps a yes/no per city (ZilleWar.Treaty_Withdrawn_Zille, ZilleWar.Treaty_Withdrawn_Auremina, ZilleWar.Treaty_Withdrawn_Isor, ZilleWar.Treaty_Withdrawn_Nanta), which the papers on the treaty read"
+  },
+  {
    "what": "when the parade or the homecoming comes up",
    "where": "VictoryParade.OnStep (VictoryParade.cs:91)",
    "why": "3.1 added it from C# at any step of the turns after the war, once the talks were held, up to turn 9; the port places it in step 10 of turns 5 to 9 (the step after the talks) and in the first step of turns 6 to 9, shown when ZilleWar.War_Declared == true && ZilleWar.War_Over == true && ZilleWar.Victory_ParadeOffered == false && ZilleWar.Treaty_Kind != \"\" && ZilleWar.World_EndTurn > 0 && RiziaDLCSetup.CurrentTurn > ZilleWar.World_EndTurn && RiziaDLCSetup.CurrentTurn <= 9 and the outcome fits"
@@ -877,9 +1034,14 @@
    "why": "3.1 put the game’s own status on the towns; a map place status of the kit is a record of the mod, with its own text in the game’s icon and colour"
   },
   {
-   "what": "11 comparisons with nil",
+   "what": "30 comparisons with nil",
    "where": "WarCouncil.cs:621 (ChoosePlan) and others",
    "why": "3.1 asked whether a value was never set; a memory item of the kit starts at its starting value, so they compare with that"
+  },
+  {
+   "what": "11 memory items the 3.1 mod used without registering them: ZilleWar.Late_Asked, ZilleWar.Late_V_Hegel, ZilleWar.Late_V_Alvarez, ZilleWar.Late_V_Walker, ZilleWar.Late_V_Beatrice, ZilleWar.Late_V_Azmal, ZilleWar.Late_V_Saltana, ZilleWar.Late_V_Reinhart, ZilleWar.Late_V_Rayne, ZilleWar.Late_V_VanHoorten, ZilleWar.Late_ANVote",
+   "where": "LateT8.cs (the AN session’s vote) and others",
+   "why": "3.1’s Lua treated them as nil until set (and its saves didn’t keep them); here they start at 0, no or nothing, which is what its rules assumed"
   }
  ],
  "problems": [

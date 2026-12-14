@@ -1,6 +1,6 @@
 # Zille War import report
 
-Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6f0d29792e (version 1.5.0). Game index 4.0.0.1.218|db 88|runtime 0.1.0|index 7, dialogue index 4.0.0.1.218|db 88|runtime 0.1.0|index 7, war index 4.0-offline.
+Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at d7775441dc (version 1.5.0). Game index 4.0.0.1.218|db 88|runtime 0.1.0|index 7, dialogue index 4.0.0.1.218|db 88|runtime 0.1.0|index 7, war index 4.0-offline.
 
 ## Coverage
 
@@ -22,14 +22,14 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6f0d29792e (
   "items": {
    "unittype": 8,
    "warmap": 1,
-   "convedit": 3,
-   "report": 129,
+   "convedit": 106,
+   "report": 131,
    "warop": 1,
-   "facts": 9,
+   "facts": 10,
    "relation": 3,
-   "news": 193,
+   "news": 208,
    "decision": 16,
-   "routine": 100,
+   "routine": 105,
    "decree": 50,
    "lasting": 160,
    "resource": 69,
@@ -41,9 +41,46 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6f0d29792e (
    "mappaint": 4,
    "mapstatus": 4
   },
-  "variables": 821,
+  "variables": 902,
   "dataFiles": 28,
   "kitFiles": 5
+ },
+ "vanilla": {
+  "conversations": 103,
+  "items": 103,
+  "source": {
+   "hooks": 2123,
+   "lineHooks": 1791,
+   "optionHooks": 332,
+   "requires": 986,
+   "appends": 20,
+   "nodes": 3412
+  },
+  "edits": {
+   "branch": {
+    "written": 606,
+    "applied": 606
+   },
+   "option": {
+    "written": 289,
+    "applied": 289
+   },
+   "text": {
+    "written": 129,
+    "applied": 129
+   },
+   "hide": {
+    "written": 430,
+    "applied": 430
+   },
+   "changes": {
+    "written": 20,
+    "applied": 20
+   }
+  },
+  "notApplied": [],
+  "unresolved": [],
+  "missed": []
  },
  "skippedBySource": [
   [
@@ -232,12 +269,13 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6f0d29792e (
 - **the treaty’s three panels of terms (19 pages, 75 terms) with the leverage bar**: ZilleTreaty.Panels, Install (ZilleTreaty.cs:318) → choice panels ZilleWar_Panel_TreatyKreleck, ZilleWar_Panel_TreatyMaveNortus, ZilleWar_Panel_TreatyWraclawitz (automatic)
 - **the treaty talks with Smolak (408 nodes, with ReactionsForeign’s; 27 shared sections, 5 action options, 0 music cues): the hub before the draft, the panel, the verdict, the trims and threats, the signing read aloud**: ZilleWar/Late/Treaty (ZilleTreaty.RegisterTalk ZilleTreaty.cs:714, ReactionsForeign.cs) → conversation ZilleWar_Treaty_Lib with 17 more times (automatic)
 - **what the signed treaty does to the map: Auremina to Rizia, Mave Nortus freed, Rizia’s troops out of the Zille cities after a recognition; and the threat made at the table, for the perception rows**: ZilleTreaty.OnStep, ApplyMap (ZilleTreaty.cs:613) → routines ZilleWar_Routine_TreatyMap, ZilleWar_Routine_TreatyThreatGas, ZilleWar_Routine_TreatyThreatArmed (hand-mapped)
-- **the papers on the signed treaty: 0 of its 5 kinds**: ZilleTreaty.Publish (ZilleTreaty.cs:1269) → routines ZilleWar_Routine_TreatyNews_* (automatic)
+- **the papers on the signed treaty: 5 of its 5 kinds**: ZilleTreaty.Publish (ZilleTreaty.cs:1269) → routines ZilleWar_Routine_TreatyNews_* (automatic)
 - **the victory parade in Zille, or the homecoming in Zille city (48 nodes; 5 shared sections, 0 action options, 0 music cues)**: ZilleWar/Late/VictoryParade (VictoryParade.RegisterTalk VictoryParade.cs:131) → conversation ZilleWar_Victory_Parade with 17 more times (automatic)
 - **the part of Zille Rizia holds, painted in the colours of the Zille layer the game shows (Brenas or the Crown’s), with the orange Wehzek band along the front (45 districts: 4 follow their city, the rest the land tiles the operation leaves Rizia), and the Kreleck isles once the Treaty of Kreleck returns them**: StrategicMap.ApplyLayer, Compose, ApplyIsles (StrategicMap.cs:65); art/build/strategic/zille_tile_index.png, zille_isles_index.png → map paints ZilleWar_Paint_DividedBrenas, ZilleWar_Paint_IslesBrenas, ZilleWar_Paint_DividedCrown, ZilleWar_Paint_IslesCrown; pictures zille_districts, kreleck_isles (the mod’s own index pictures; the layer’s colours are read in the game) (hand-mapped)
 - **the map’s badges: Front Line and Divided Territory on the Zille event, Under Occupation on 2 Rizian towns while Wehlen holds them**: StrategicMap.OnStep, EnsureBadges (StrategicMap.cs:548) → map place statuses ZilleWar_Status_FrontLine, ZilleWar_Status_Divided, ZilleWar_Status_Occupied_MaveNortus, ZilleWar_Status_Occupied_Jales (hand-mapped)
 - **Zille city’s own token while Rizia holds the city (military, then civil administration)**: StrategicMap.cs:548 → routines ZilleWar_Routine_ZilleTokenMilitary, ZilleWar_Routine_ZilleTokenCivil, ZilleWar_Routine_ZilleTokenOff (hand-mapped)
-- **821 memory items (of 1036 the 3.1 mod registered)**: Variables.Register, types from use → memory items (automatic)
+- **the war's lines in 103 game conversations (of 103 3.1 patched): 606 places where lines are added (of 606), 289 options (of 289), 129 texts replaced (of 129), 430 lines shown only while a rule holds (of 430), 20 changes (of 20)**: 3412 nodes hung off the game's lines (1791 line hooks, 332 option hooks), 986 Vanilla.Require, 20 Vanilla.AppendScript (EarlyT4-T7, LateT8-T10, Sweep*, Audit*, Finish*, Reactions*) → game conversation edits ZilleWar_V_*, each applying only while ZilleWar.War_Declared == true (automatic)
+- **902 memory items (of 1036 the 3.1 mod registered)**: Variables.Register, types from use → memory items (automatic)
 
 ## Mapped by hand
 
@@ -252,6 +290,7 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6f0d29792e (
 - **the liberated and defeated flags** (ZilleCampaign.cs:498-503): 3.1 set them when the last phase was booked; here they are facts of the operation’s own result (ZilleWar.War_Op_NorthernCrown_Over, ZilleWar.War_Op_NorthernCrown_Won)
 - **the garrison weakened by an event choice** (CityEvents.Weaken (CityEvents.cs:63-69)): a C# if; it is an “if … then” change: if ZilleWar.War_Zille_Strength > 3 then ZilleWar.War_Zille_Strength -= 1
 - **each city story told once per playthrough** (CityEvents.News and Dispatch (CityEvents.cs:80-97)): WorldSystems.Once; a kit news article or report is published once whatever asks for it again
+- **each phase’s result for the game’s own conversations** (ZilleCampaign.OnPhaseResult (ZilleCampaign.cs:458, 515)): set by the phase’s ending changes: won when the aim the council chose was taken, partial when a city of the aim was won in the phase but not all
 - **the old wall broken, Fort Moridia ours** (WarCouncil.Prepare (WarCouncil.cs:451-456)): 3.1 read them off the map; here a change when each of the 9 wall tiles (Zille ground touching Rizian ground) or Fort Moridia's tile (52) changes hands keeps a yes/no, and a fact joins the wall's
 - **the General Staff’s phase, as the kit settles it** (AutoResolve.cs:122-489): the strengths and results are 3.1’s; the garrison’s size is not rounded and not kept at its tanks plus two, Wehlen’s warships are not kept at zero or more, the share of Zille it holds counts every land tile of the board the player doesn’t hold (99 land tiles, 45 of them Zille’s), and the game has no paratroopers or marines on its war table (3.1 counted them; they are always none). Units on ground that is lost are lost with it; 3.1 sent the deployed units back to the reserve first. Scenes of city events are not opened in a settled phase
 - **when the council comes up** (WarCouncil.OfferCouncil (WarCouncil.cs:310-337)): 3.1 offered it each war turn from C#; the port places it after the balcony speech (turn 4), with the Wehlen negotiations (turn 5) and with the workers' strike (turn 6), shown when ZilleWar.War_Active == true && !(ZilleWar.Unit_City_Zille_Captured == true && ZilleWar.Unit_City_Auremina_Captured == true && ZilleWar.Unit_City_Isor_Captured == true && ZilleWar.Unit_City_Nanta_Captured == true)
@@ -267,10 +306,12 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6f0d29792e (
 - **a story’s text as 3.1 printed it** (NewsWire.Publish (NewsWire.cs:228)): an article or report whose paragraphs change with the war is a text made of parts written once, when it is published; a value 3.1 printed in a sentence (a name, a number) is shown from its memory item when the game shows the text, so it stays current
 - **when the treaty talks come up** (ZilleTreaty.Schedule (ZilleTreaty.cs:495)): 3.1 added the scene from C# the turn after the war ended, from step 9, until the talks were held; the port places it with a scene of step 9 of each turn from 5 to 10 (Turn05_FPnT_MorellaNegotiationsFeedback, Turn06_P_LucitaAzaroUpdate, Turn07_FPnT_RumburgMeeting, Turn08_A_RustyPhoneCall, Turn9_FPnT_ZilleReferendum, Turn10_War_Pales_Loss), shown when ZilleWar.War_Declared == true && ZilleWar.War_Over == true && ZilleWar.Treaty_Kind == "" && ZilleWar.World_EndTurn > 0 && RiziaDLCSetup.CurrentTurn > ZilleWar.World_EndTurn, titled per outcome (Kreleck, Mave Nortus, Wraclawitz)
 - **the subtitle of the Mave Nortus talks while Mave Nortus is occupied** (ZilleTreaty.cs:495): 3.1 chose “Schoolhouse north of Mave Nortus” when the town was Rizian; the port keeps “Schoolhouse on the armistice line”
+- **the cities Rizia’s troops leave after a recognition** (ZilleTreaty.cs:613): 3.1 kept their names in one text (ZilleWar.Treaty_Withdrawn); the port keeps a yes/no per city (ZilleWar.Treaty_Withdrawn_Zille, ZilleWar.Treaty_Withdrawn_Auremina, ZilleWar.Treaty_Withdrawn_Isor, ZilleWar.Treaty_Withdrawn_Nanta), which the papers on the treaty read
 - **when the parade or the homecoming comes up** (VictoryParade.OnStep (VictoryParade.cs:91)): 3.1 added it from C# at any step of the turns after the war, once the talks were held, up to turn 9; the port places it in step 10 of turns 5 to 9 (the step after the talks) and in the first step of turns 6 to 9, shown when ZilleWar.War_Declared == true && ZilleWar.War_Over == true && ZilleWar.Victory_ParadeOffered == false && ZilleWar.Treaty_Kind != "" && ZilleWar.World_EndTurn > 0 && RiziaDLCSetup.CurrentTurn > ZilleWar.World_EndTurn && RiziaDLCSetup.CurrentTurn <= 9 and the outcome fits
 - **Divided Territory: “Rizia holds part of Zille”** (StrategicMap.cs:53): 3.1 counted the Zille tiles Rizia held; the badge reads the four Zille city flags, so ground held without a city does not show it
 - **Under Occupation** (StrategicMap.cs:548): 3.1 put the game’s own status on the towns; a map place status of the kit is a record of the mod, with its own text in the game’s icon and colour
-- **11 comparisons with nil** (WarCouncil.cs:621 (ChoosePlan) and others): 3.1 asked whether a value was never set; a memory item of the kit starts at its starting value, so they compare with that
+- **30 comparisons with nil** (WarCouncil.cs:621 (ChoosePlan) and others): 3.1 asked whether a value was never set; a memory item of the kit starts at its starting value, so they compare with that
+- **11 memory items the 3.1 mod used without registering them: ZilleWar.Late_Asked, ZilleWar.Late_V_Hegel, ZilleWar.Late_V_Alvarez, ZilleWar.Late_V_Walker, ZilleWar.Late_V_Beatrice, ZilleWar.Late_V_Azmal, ZilleWar.Late_V_Saltana, ZilleWar.Late_V_Reinhart, ZilleWar.Late_V_Rayne, ZilleWar.Late_V_VanHoorten, ZilleWar.Late_ANVote** (LateT8.cs (the AN session’s vote) and others): 3.1’s Lua treated them as nil until set (and its saves didn’t keep them); here they start at 0, no or nothing, which is what its rules assumed
 
 ## Not converted
 
@@ -294,7 +335,7 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6f0d29792e (
 - **the supply war’s story “SmolakAccepted”** (ZilleCampaign.cs:285): the 3.1 code reads ZilleData.Tiles, which holds state of the game, which the translator can’t express as a kit rule or change
 - **The war in the papers: the editorials (WorldVoices.Editorials)** (WorldSystems.cs:250): the 3.1 code reads a new Phase, which the translator can’t express as a kit rule or change
 - **the papers on the end of the war (divided)** (NewsWire.cs:926): the 3.1 code reads Math.Min of a value read from the game, which the translator can’t express as a kit rule or change
-- **the papers on the end of the war (ceasefire)** (NewsWire.cs:2344): the 3.1 code reads a count compared with 1, which the translator can’t express as a kit rule or change
+- **the papers on the end of the war (ceasefire)** (NewsWire.cs:2344): the 3.1 code reads text from a ClassRef in a text (ZilleWar.Front.HeldWords), which the translator can’t express as a kit rule or change
 - **the codex entry “The Zille War”** (WorldSystems.cs:269): the 3.1 code reads Enumerable.Range, which the translator can’t express as a kit rule or change
 - **the codex entry “Auremina”** (WorldSystems.cs:269): the 3.1 code reads Enumerable.Range, which the translator can’t express as a kit rule or change
 - **the codex entry “Isor”** (WorldSystems.cs:269): the 3.1 code reads Enumerable.Range, which the translator can’t express as a kit rule or change
@@ -308,14 +349,37 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6f0d29792e (
 - **the papers’ and the embassies’ coverage of each phase (the Herald, Geopolitico, the Voice and the Mark Farus column; the home front, the Staff, the border, the taken cities and the foreign reports)** (NewsWire.PublishOperationResult, OperationReports (NewsWire.cs:940-2190), from ZilleCampaign.OnPhaseEnded): it reads the phase as the map fought it (AfterAction: the tiles, the cities, the losses, the landings), which the port has as the dispatch’s parts (dispatch.ts) and the phase’s war facts; the papers need the same reading extended to their texts (next step)
 - **the game’s articles and reports rewritten with the war’s state of the day they ran (about 43, among them the 16 Pales incident stories)** (SweepEarlyKit.News, Report, AppendNews, AppendReport (SweepEarlyKit.cs:157-219), PalesIncidentPress.cs): 3.1 kept the war’s state in a text when the game’s item was first shown; a kit text edit is kept up to date or written once by a rule, and the rule would need the game’s own “shown” memory item of each record, which the dialogue index doesn’t list yet
 - **the decision texts and the texts of decrees, policies, situations and the journal rewritten in a war game (about 150 call sites)** (SweepEarlyKit.Decision, SweepMiddle.Text, SweepLateKit TextEdit): they come with the vanilla reactions they belong to (slice 8)
-- **the list of cities withdrawn after a recognition (ZilleWar.Treaty_Withdrawn)** (ZilleTreaty.cs:648): 3.1 kept their names for later texts; nothing in the port reads it yet (Auremina, Isor, Nanta are the candidates)
-- **the papers on the treaty (renounced)** (ZilleTreaty.cs:1276): the 3.1 code reads string.Join of a value read from the game, which the translator can’t express as a kit rule or change
-- **the papers on the treaty (border)** (ZilleTreaty.cs:1276): the 3.1 code reads string.Join of a value read from the game, which the translator can’t express as a kit rule or change
-- **the papers on the treaty (accord)** (ZilleTreaty.cs:1276): the 3.1 code reads string.Join of a value read from the game, which the translator can’t express as a kit rule or change
-- **the papers on the treaty (recognized)** (ZilleTreaty.cs:1276): the 3.1 code reads string.Join of a value read from the game, which the translator can’t express as a kit rule or change
-- **the papers on the treaty (terms)** (ZilleTreaty.cs:1276): the 3.1 code reads string.Join of a value read from the game, which the translator can’t express as a kit rule or change
 - **the war counted in the Turn 6 House of Delegates election and the phase-by-phase public opinion** (VictoryParade.Register, OnPhaseResult (VictoryParade.cs:83)): the election is a change to a game conversation’s script (slice 8, the game conversation patches); the per-phase opinion is not ported yet
 - **the Kreleck isles on the world map** (StrategicMap.cs:165): the world map’s Zille layer is a small texture that does not cover the isles; 3.1 shifted a clone of it. Map paints draw inside a layer’s own picture
+- **a rule in a game conversation** (FinishManus.cs:265): compares with nil
+- **a rule in a game conversation** (FinishManus.cs:265): compares with nil
+- **a rule in a game conversation** (FinishManus.cs:196): compares with nil
+- **a rule in a game conversation** (FinishManus.cs:199): compares with nil
+- **a rule in a game conversation** (AuditT6.cs:446): compares with nil
+- **a rule in a game conversation** (SweepEarlyT6Home.cs:123): compares with nil
+- **a rule in a game conversation** (AuditT6.cs:446): compares with nil
+- **a rule in a game conversation** (SweepEarlyT6Home.cs:123): compares with nil
+- **a rule in a game conversation** (AuditT6.cs:446): compares with nil
+- **a rule in a game conversation** (SweepEarlyT6Home.cs:123): compares with nil
+- **a rule in a game conversation** (AuditT6.cs:446): compares with nil
+- **a rule in a game conversation** (SweepEarlyT6Home.cs:123): compares with nil
+- **changes in a game conversation** (FinishManus.cs:168): reads ZilleWar.War_Zille_Strength with the default 8
+- **a line of the war in Rizia/Turn 7/FPnT_RumburgMeeting**: reads ZilleWar.War_Zille_Strength with the default 8
+- **a line of the war in Rizia/Turn 7/FPnT_RumburgMeeting**: reads ZilleWar.War_Zille_Strength with the default 8
+- **a line of the war in Rizia/Turn 7/FPnT_RumburgMeeting**: reads ZilleWar.War_Zille_Strength with the default 8
+- **a line of the war in Rizia/Turn 7/FPnT_RumburgMeeting**: reads ZilleWar.War_Zille_Strength with the default 8
+- **a line of the war in Rizia/Turn 7/FPnT_RumburgMeeting**: reads ZilleWar.War_Zille_Strength with the default 8
+- **a rule in a game conversation** (EarlyT7Diplomacy.cs:326): compares with nil
+- **a rule in a game conversation** (FinishGold.cs:115): compares with nil
+- **a rule in a game conversation** (FinishGold.cs:115): compares with nil
+- **a rule in a game conversation** (FinishGold.cs:115): compares with nil
+- **a line of the war in Rizia/Turn 8/FPnT_AlvarezVisit**: compares with nil
+- **a line of the war in Rizia/Turn 8/FPnT_AlvarezVisit**: compares with nil
+- **a line of the war in Rizia/Turn 8/SnO_SecurityBriefAndZille**: reads ZilleWar.War_Zille_Strength with the default 8
+- **a line of the war in Rizia/Turn 8/SnO_SecurityBriefAndZille**: reads ZilleWar.War_Zille_Strength with the default 8
+- **a line of the war in Rizia/Turn 9/FPnT_GRACERumburgMeeting**: reads ZilleWar.War_Zille_Strength with the default 8
+- **a line of the war in Rizia/Turn 9/FPnT_GRACERumburgMeeting**: reads ZilleWar.War_Zille_Strength with the default 8
+- **a rule in a game conversation** (ReactionsForeign.cs:388): compares with nil
 - **the type of ZilleWar.War_Zille_Operation_Won**: never compared, set or read with a type in 3.1; kept as yes/no
 
 ## Problems
