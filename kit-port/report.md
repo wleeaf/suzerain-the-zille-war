@@ -1,6 +1,6 @@
 # Zille War import report
 
-Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at d7775441dc (version 1.5.0). Game index 4.0.0.1.218|db 88|runtime 0.1.0|index 7, dialogue index 4.0.0.1.218|db 88|runtime 0.1.0|index 7, war index 4.0-offline.
+Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 40b21b7d4d (version 1.5.0). Game index 4.0.0.1.218|db 88|runtime 0.1.0|index 8, dialogue index 4.0.0.1.218|db 88|runtime 0.1.0|index 8, war index 4.0-offline.
 
 ## Coverage
 
@@ -39,9 +39,11 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at d7775441dc (
    "codex": 2,
    "choicepanel": 3,
    "mappaint": 4,
-   "mapstatus": 4
+   "mapstatus": 4,
+   "scenegate": 14,
+   "instgate": 18
   },
-  "variables": 902,
+  "variables": 903,
   "dataFiles": 28,
   "kitFiles": 5
  },
@@ -275,7 +277,8 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at d7775441dc (
 - **the map’s badges: Front Line and Divided Territory on the Zille event, Under Occupation on 2 Rizian towns while Wehlen holds them**: StrategicMap.OnStep, EnsureBadges (StrategicMap.cs:548) → map place statuses ZilleWar_Status_FrontLine, ZilleWar_Status_Divided, ZilleWar_Status_Occupied_MaveNortus, ZilleWar_Status_Occupied_Jales (hand-mapped)
 - **Zille city’s own token while Rizia holds the city (military, then civil administration)**: StrategicMap.cs:548 → routines ZilleWar_Routine_ZilleTokenMilitary, ZilleWar_Routine_ZilleTokenCivil, ZilleWar_Routine_ZilleTokenOff (hand-mapped)
 - **the war's lines in 103 game conversations (of 103 3.1 patched): 606 places where lines are added (of 606), 289 options (of 289), 129 texts replaced (of 129), 430 lines shown only while a rule holds (of 430), 20 changes (of 20)**: 3412 nodes hung off the game's lines (1791 line hooks, 332 option hooks), 986 Vanilla.Require, 20 Vanilla.AppendScript (EarlyT4-T7, LateT8-T10, Sweep*, Audit*, Finish*, Reactions*) → game conversation edits ZilleWar_V_*, each applying only while ZilleWar.War_Declared == true (automatic)
-- **902 memory items (of 1036 the 3.1 mod registered)**: Variables.Register, types from use → memory items (automatic)
+- **3.1's gates on the game's scenes (14 scenes, from 15 gates) and instructions (18, from 18 gates)**: AuditT6.cs, EarlyBookkeeping.cs, EarlyT4.cs, EarlyT5.cs, EarlyT7.cs, FinishManus.cs, LateState.cs, WorldEmbargo.cs, WorldPress.cs → game scene gates and game instruction gates: ZilleWar_Turn5DecisionZilleResistanceFundingOnlyWhileARuleHolds, ZilleWar_Turn7DecisionSecondZilleResistanceFundingOnlyWhileARuleHolds, ZilleWar_Turn4DecisionSordlandOffersInvestmentNotInAWarGame, ZilleWar_Turn4FPnTSordlandBondPurchaseNotInAWarGame, ZilleWar_Turn5FPnTWehlenNegotiationsNotInAWarGame, ZilleWar_Turn7DecisionWarBothWehlenDrugsNotInAWarGame, ZilleWar_Turn8FPnTZilleNegotiationsNotInAWarGame, ZilleWar_Turn9FPnTZilleReferendumNotInAWarGame, ZilleWar_Turn9FPnTZilleReferendumInterferenceNotInAWarGame, ZilleWar_Turn9FPnTCallWithSmolakNotInAWarGame, ZilleWar_Turn8DecisionMediateDerdiaWehlenNotInAWarGame, ZilleWar_Turn10DecisionPalesReconstructionAnnexNoReformWehlenNotInAWarGame, ZilleWar_Turn5DecisionEastTradeReducedPenaltyNotInAWarGame, ZilleWar_Turn6DecisionRoyalYachtRestorationExtraCostsOnlyWhileARuleHolds, ZilleWar_NarrativeSupportZillePart1ReportsTurn04ZilleLargeGatheringBanNotInAWarG, ZilleWar_NarrativeSupportZillePart1ReportsTurn05ZilleWehzekCitizensPriviligedNot, ZilleWar_NarrativeSupportZillePart1NewsTurn05GWatchtowerConcernedZilleNotInAWarG, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleWehlenEncouragesMigrationNo, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleATAFlyerCampaignNotInAWarGa, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleSORailwayAttackFailNotInAWa, ZilleWar_NarrativeSupportZillePart1ReportsTurn07ATAAssembliesFormNotInAWarGame, ZilleWar_NarrativeSupportZillePart2ReportsTurn07ZilleATAActivityWaningNotInAWarG, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleSORailwayAttackOnlyWhileARu, ZilleWar_NarrativeSupportZillePart2ReportsTurn07ZilleSOHarborExplosionOnlyWhileA, ZilleWar_NarrativeSupportZillePart2ReportsTurn07ZilleDerdianMercenariesOnlyWhile, ZilleWar_NarrativeSupportZillePart2ReportsTurn07MaveNortusIntelligenceInsertionO, ZilleWar_LateTraitsTurn08Step08TraitPacifistKingNotInAWarGame, ZilleWar_LateTraitsTurn09Step015TraitPacifistKingNotInAWarGame, ZilleWar_LateTraitsTurn10Step018TraitPacifistKingNotInAWarGame, ZilleWar_NarrativeSupportZillePart3ReportsTurn10ZilleWehzekExodusNotInAWarGame, ZilleWar_WarIsManusDeadEveryRowOnlyWhileARuleHolds, ZilleWar_WarManusMIATurn10Step7EveryRowOnlyWhileARuleHolds (automatic)
+- **903 memory items (of 1036 the 3.1 mod registered)**: Variables.Register, types from use → memory items (automatic)
 
 ## Mapped by hand
 
@@ -329,7 +332,6 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at d7775441dc (
 - **texts of game decrees changed only in a war game: Order_ConscriptionLevy_IncreaseProvincialLevies (a paragraph), Economy_Taxes_WarProfitsTax (a paragraph), Economy_InvestInPharmaceuticals (a paragraph), Economy_InvestInPharmaceuticals (cost), Economy_InvestInTimberIndustry (a paragraph)** (VanillaDecrees.Register (VanillaDecrees.cs:210-330)): a decree’s title, description and cost line are one text for every game in the kit; peace games keep the game’s text (the war’s rules, blocks and effects are converted)
 - **cost lines that follow the world energy price or a memory item: Economy_Resources_BuyMediumEnergyAmountOne, Economy_Resources_BuyMediumEnergyAmountTwo, Economy_Resources_BuyMediumEnergyAmountThree, Economy_Resources_BuyMediumEnergyAmountFour, Economy_Resources_BuyLargeEnergyAmountOne, Economy_Resources_BuyLargeEnergyAmountTwo, Economy_Resources_BuyLargeEnergyAmountThree, Economy_Resources_SellMediumEnergyAmountOne, Economy_Resources_SellMediumEnergyAmountTwo, Economy_Resources_SellMediumEnergyAmountThree, Economy_Resources_SellMediumEnergyAmountFour, Economy_Resources_SellLargeEnergyAmountOne, Economy_Resources_SellLargeEnergyAmountTwo, Economy_Resources_SellLargeEnergyAmountThree, Economy_Taxes_RemoveBaseIncomeTax, Economy_Taxes_RemoveIncreasedIncomeTax, Religion_RemoveTaxCutsForReligiousOrgs** (VanillaDecreesAll.CostFn (VanillaDecreesAll.cs:139, 160, 290, 451)): a decree’s cost line is one text in the kit; it keeps the game’s line (what enacting the decree does, and when it is blocked, do follow the price)
 - **the papers’ articles on the levies and on arms purchases rewritten for a war game, and the game’s decree news slips fixed** (VanillaDecrees.DecreePress (VanillaDecrees.cs:59), VanillaDecreesAll.FixDecreeNews (VanillaDecreesAll.cs:79)): the articles keep the war’s state of the day they ran (SweepEarlyKit.News), like the other game articles of that kind (see the press); the slips (an article switched on by another decree’s item, two texts that say the wrong thing) are fixes of the game’s own content, kept for the vanilla patches (slice 8)
-- **a game scene gated by a rule: Turn05_Decision_EastTradeReduced_Penalty** (WorldEmbargo.cs:32): the kit has no edit of this game record; it stays as in the game
 - **the supply war’s story “Dossier”** (SupplyNews.cs:232): the 3.1 code reads a lambda reading the game, which the translator can’t express as a kit rule or change
 - **the supply war’s story “LespiaFuel”** (SupplyNews.cs:334): the 3.1 code reads a lambda reading the game, which the translator can’t express as a kit rule or change
 - **the supply war’s story “SmolakAccepted”** (ZilleCampaign.cs:285): the 3.1 code reads ZilleData.Tiles, which holds state of the game, which the translator can’t express as a kit rule or change

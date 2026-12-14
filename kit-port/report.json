@@ -1,10 +1,10 @@
 {
  "inputs": {
   "repo": "/home/taceddinsancak/Desktop/Projects/suzerain/zille-war",
-  "commit": "d7775441dc6f606a1e0078b57202e3d8dfa7e0b1",
+  "commit": "40b21b7d4d0b48c0de8434b5869fe5a92498b67d",
   "version": "1.5.0",
-  "gameIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 7",
-  "dialogueIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 7",
+  "gameIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 8",
+  "dialogueIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 8",
   "warIndex": "4.0-offline",
   "db31": true
  },
@@ -42,9 +42,11 @@
     "codex": 2,
     "choicepanel": 3,
     "mappaint": 4,
-    "mapstatus": 4
+    "mapstatus": 4,
+    "scenegate": 14,
+    "instgate": 18
    },
-   "variables": 902,
+   "variables": 903,
    "dataFiles": 28,
    "kitFiles": 5
   },
@@ -552,7 +554,13 @@
    "route": "automatic"
   },
   {
-   "what": "902 memory items (of 1036 the 3.1 mod registered)",
+   "what": "3.1's gates on the game's scenes (14 scenes, from 15 gates) and instructions (18, from 18 gates)",
+   "from": "AuditT6.cs, EarlyBookkeeping.cs, EarlyT4.cs, EarlyT5.cs, EarlyT7.cs, FinishManus.cs, LateState.cs, WorldEmbargo.cs, WorldPress.cs",
+   "to": "game scene gates and game instruction gates: ZilleWar_Turn5DecisionZilleResistanceFundingOnlyWhileARuleHolds, ZilleWar_Turn7DecisionSecondZilleResistanceFundingOnlyWhileARuleHolds, ZilleWar_Turn4DecisionSordlandOffersInvestmentNotInAWarGame, ZilleWar_Turn4FPnTSordlandBondPurchaseNotInAWarGame, ZilleWar_Turn5FPnTWehlenNegotiationsNotInAWarGame, ZilleWar_Turn7DecisionWarBothWehlenDrugsNotInAWarGame, ZilleWar_Turn8FPnTZilleNegotiationsNotInAWarGame, ZilleWar_Turn9FPnTZilleReferendumNotInAWarGame, ZilleWar_Turn9FPnTZilleReferendumInterferenceNotInAWarGame, ZilleWar_Turn9FPnTCallWithSmolakNotInAWarGame, ZilleWar_Turn8DecisionMediateDerdiaWehlenNotInAWarGame, ZilleWar_Turn10DecisionPalesReconstructionAnnexNoReformWehlenNotInAWarGame, ZilleWar_Turn5DecisionEastTradeReducedPenaltyNotInAWarGame, ZilleWar_Turn6DecisionRoyalYachtRestorationExtraCostsOnlyWhileARuleHolds, ZilleWar_NarrativeSupportZillePart1ReportsTurn04ZilleLargeGatheringBanNotInAWarG, ZilleWar_NarrativeSupportZillePart1ReportsTurn05ZilleWehzekCitizensPriviligedNot, ZilleWar_NarrativeSupportZillePart1NewsTurn05GWatchtowerConcernedZilleNotInAWarG, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleWehlenEncouragesMigrationNo, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleATAFlyerCampaignNotInAWarGa, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleSORailwayAttackFailNotInAWa, ZilleWar_NarrativeSupportZillePart1ReportsTurn07ATAAssembliesFormNotInAWarGame, ZilleWar_NarrativeSupportZillePart2ReportsTurn07ZilleATAActivityWaningNotInAWarG, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleSORailwayAttackOnlyWhileARu, ZilleWar_NarrativeSupportZillePart2ReportsTurn07ZilleSOHarborExplosionOnlyWhileA, ZilleWar_NarrativeSupportZillePart2ReportsTurn07ZilleDerdianMercenariesOnlyWhile, ZilleWar_NarrativeSupportZillePart2ReportsTurn07MaveNortusIntelligenceInsertionO, ZilleWar_LateTraitsTurn08Step08TraitPacifistKingNotInAWarGame, ZilleWar_LateTraitsTurn09Step015TraitPacifistKingNotInAWarGame, ZilleWar_LateTraitsTurn10Step018TraitPacifistKingNotInAWarGame, ZilleWar_NarrativeSupportZillePart3ReportsTurn10ZilleWehzekExodusNotInAWarGame, ZilleWar_WarIsManusDeadEveryRowOnlyWhileARuleHolds, ZilleWar_WarManusMIATurn10Step7EveryRowOnlyWhileARuleHolds",
+   "route": "automatic"
+  },
+  {
+   "what": "903 memory items (of 1036 the 3.1 mod registered)",
    "from": "Variables.Register, types from use",
    "to": "memory items",
    "route": "automatic"
@@ -627,11 +635,6 @@
    "what": "the papers’ articles on the levies and on arms purchases rewritten for a war game, and the game’s decree news slips fixed",
    "where": "VanillaDecrees.DecreePress (VanillaDecrees.cs:59), VanillaDecreesAll.FixDecreeNews (VanillaDecreesAll.cs:79)",
    "why": "the articles keep the war’s state of the day they ran (SweepEarlyKit.News), like the other game articles of that kind (see the press); the slips (an article switched on by another decree’s item, two texts that say the wrong thing) are fixes of the game’s own content, kept for the vanilla patches (slice 8)"
-  },
-  {
-   "what": "a game scene gated by a rule: Turn05_Decision_EastTradeReduced_Penalty",
-   "where": "WorldEmbargo.cs:32",
-   "why": "the kit has no edit of this game record; it stays as in the game"
   },
   {
    "what": "the supply war’s story “Dossier”",

@@ -3626,6 +3626,12 @@
    "description": "Zille War (3.1): registered by the mod."
   },
   {
+   "name": "ZilleWar.SE_Fam_YachtHospital",
+   "type": "Boolean",
+   "value": "False",
+   "description": "Zille War (3.1): registered by the mod."
+  },
+  {
    "name": "ZilleWar.SE_Home_RustyZilleGold",
    "type": "String",
    "value": "",
@@ -248393,6 +248399,312 @@
     }
    ],
    "only": "ZilleWar.War_Declared == true"
+  },
+  {
+   "id": "z13a02d7a6027",
+   "type": "scenegate",
+   "key": "ZilleWar_Turn5DecisionZilleResistanceFundingOnlyWhileARuleHolds",
+   "autoKey": true,
+   "title": "Turn 5 Decision Zille Resistance Funding: only while a rule holds",
+   "scene": "Turn05_Decision_ZilleResistanceFunding",
+   "rule": "ZilleWar.War_Zille_Liberated == false"
+  },
+  {
+   "id": "z72f29db8acee",
+   "type": "scenegate",
+   "key": "ZilleWar_Turn7DecisionSecondZilleResistanceFundingOnlyWhileARuleHolds",
+   "autoKey": true,
+   "title": "Turn 7 Decision Second Zille Resistance Funding: only while a rule holds",
+   "scene": "Turn07_Decision_SecondZilleResistanceFunding",
+   "rule": "ZilleWar.War_Zille_Liberated == false && (ZilleWar.War_Declared == false || ZilleWar.Unit_City_Zille_Captured == false || ZilleWar.Unit_City_Auremina_Captured == false || ZilleWar.Unit_City_Isor_Captured == false || ZilleWar.Unit_City_Nanta_Captured == false)"
+  },
+  {
+   "id": "z63677935afe3",
+   "type": "scenegate",
+   "key": "ZilleWar_Turn4DecisionSordlandOffersInvestmentNotInAWarGame",
+   "autoKey": true,
+   "title": "Turn 4 Decision Sordland Offers Investment: not in a war game",
+   "scene": "Turn04_Decision_SordlandOffersInvestment",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "z6f79cbaf2abb",
+   "type": "scenegate",
+   "key": "ZilleWar_Turn4FPnTSordlandBondPurchaseNotInAWarGame",
+   "autoKey": true,
+   "title": "Turn 4 FPn T Sordland Bond Purchase: not in a war game",
+   "scene": "Turn04_FPnT_SordlandBondPurchase",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "z793243bc8720",
+   "type": "scenegate",
+   "key": "ZilleWar_Turn5FPnTWehlenNegotiationsNotInAWarGame",
+   "autoKey": true,
+   "title": "Turn 5 FPn T Wehlen Negotiations: not in a war game",
+   "scene": "Turn05_FPnT_WehlenNegotiations",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "z7cab838ccf00",
+   "type": "scenegate",
+   "key": "ZilleWar_Turn7DecisionWarBothWehlenDrugsNotInAWarGame",
+   "autoKey": true,
+   "title": "Turn 7 Decision War Both Wehlen Drugs: not in a war game",
+   "scene": "Turn07_Decision_War_Both_WehlenDrugs",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "z8f30e5d640f9",
+   "type": "scenegate",
+   "key": "ZilleWar_Turn8FPnTZilleNegotiationsNotInAWarGame",
+   "autoKey": true,
+   "title": "Turn 8 FPn T Zille Negotiations: not in a war game",
+   "scene": "Turn08_FPnT_ZilleNegotiations",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "z5989aae8dcb8",
+   "type": "scenegate",
+   "key": "ZilleWar_Turn9FPnTZilleReferendumNotInAWarGame",
+   "autoKey": true,
+   "title": "Turn 9 FPn T Zille Referendum: not in a war game",
+   "scene": "Turn9_FPnT_ZilleReferendum",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "zb214cac017bb",
+   "type": "scenegate",
+   "key": "ZilleWar_Turn9FPnTZilleReferendumInterferenceNotInAWarGame",
+   "autoKey": true,
+   "title": "Turn 9 FPn T Zille Referendum Interference: not in a war game",
+   "scene": "Turn9_FPnT_ZilleReferendumInterference",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "z8868970ac7a5",
+   "type": "scenegate",
+   "key": "ZilleWar_Turn9FPnTCallWithSmolakNotInAWarGame",
+   "autoKey": true,
+   "title": "Turn 9 FPn T Call With Smolak: not in a war game",
+   "scene": "Turn9_FPnT_CallWithSmolak",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "zb510a3131b30",
+   "type": "scenegate",
+   "key": "ZilleWar_Turn8DecisionMediateDerdiaWehlenNotInAWarGame",
+   "autoKey": true,
+   "title": "Turn 8 Decision Mediate Derdia Wehlen: not in a war game",
+   "scene": "Turn08_Decision_MediateDerdiaWehlen",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "z6d5228576e55",
+   "type": "scenegate",
+   "key": "ZilleWar_Turn10DecisionPalesReconstructionAnnexNoReformWehlenNotInAWarGame",
+   "autoKey": true,
+   "title": "Turn 10 Decision Pales Reconstruction Annex No Reform Wehlen: not in a war game",
+   "scene": "Turn10_Decision_PalesReconstruction_Annex_NoReform_Wehlen",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "z4a1707c36441",
+   "type": "scenegate",
+   "key": "ZilleWar_Turn5DecisionEastTradeReducedPenaltyNotInAWarGame",
+   "autoKey": true,
+   "title": "Turn 5 Decision East Trade Reduced Penalty: not in a war game",
+   "scene": "Turn05_Decision_EastTradeReduced_Penalty",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "ze8599c4b0f11",
+   "type": "scenegate",
+   "key": "ZilleWar_Turn6DecisionRoyalYachtRestorationExtraCostsOnlyWhileARuleHolds",
+   "autoKey": true,
+   "title": "Turn 6 Decision Royal Yacht Restoration Extra Costs: only while a rule holds",
+   "scene": "Turn06_Decision_RoyalYachtRestorationExtraCosts",
+   "rule": "ZilleWar.War_Declared == false || ZilleWar.SE_Fam_YachtHospital == false"
+  },
+  {
+   "id": "z2fab16566154",
+   "type": "instgate",
+   "key": "ZilleWar_NarrativeSupportZillePart1ReportsTurn04ZilleLargeGatheringBanNotInAWarG",
+   "autoKey": true,
+   "title": "Narrative Support Zille Part1, Reports Turn04 Zille Large Gathering Ban: not in a war game",
+   "instruction": "NarrativeSupport_Zille_Part1",
+   "mentions": "Reports_Turn04_Zille_LargeGatheringBan",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "ze010e009c290",
+   "type": "instgate",
+   "key": "ZilleWar_NarrativeSupportZillePart1ReportsTurn05ZilleWehzekCitizensPriviligedNot",
+   "autoKey": true,
+   "title": "Narrative Support Zille Part1, Reports Turn05 Zille Wehzek Citizens Priviliged: not in a war game",
+   "instruction": "NarrativeSupport_Zille_Part1",
+   "mentions": "Reports_Turn05_Zille_WehzekCitizensPriviliged",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "z15da19208755",
+   "type": "instgate",
+   "key": "ZilleWar_NarrativeSupportZillePart1NewsTurn05GWatchtowerConcernedZilleNotInAWarG",
+   "autoKey": true,
+   "title": "Narrative Support Zille Part1, News Turn05 G Watchtower Concerned Zille: not in a war game",
+   "instruction": "NarrativeSupport_Zille_Part1",
+   "mentions": "News_Turn05_G_WatchtowerConcernedZille",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "z3d90a1f7e0ae",
+   "type": "instgate",
+   "key": "ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleWehlenEncouragesMigrationNo",
+   "autoKey": true,
+   "title": "Narrative Support Zille Part1, Reports Turn06 Zille Wehlen Encourages Migration: not in a war game",
+   "instruction": "NarrativeSupport_Zille_Part1",
+   "mentions": "Reports_Turn06_Zille_WehlenEncouragesMigration",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "z83b60e86de98",
+   "type": "instgate",
+   "key": "ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleATAFlyerCampaignNotInAWarGa",
+   "autoKey": true,
+   "title": "Narrative Support Zille Part1, Reports Turn06 Zille ATAFlyer Campaign: not in a war game",
+   "instruction": "NarrativeSupport_Zille_Part1",
+   "mentions": "Reports_Turn06_Zille_ATAFlyerCampaign",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "z1644b15f6c23",
+   "type": "instgate",
+   "key": "ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleSORailwayAttackFailNotInAWa",
+   "autoKey": true,
+   "title": "Narrative Support Zille Part1, Reports Turn06 Zille SORailway Attack Fail: not in a war game",
+   "instruction": "NarrativeSupport_Zille_Part1",
+   "mentions": "Reports_Turn06_Zille_SORailwayAttackFail",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "z752e50f96fe9",
+   "type": "instgate",
+   "key": "ZilleWar_NarrativeSupportZillePart1ReportsTurn07ATAAssembliesFormNotInAWarGame",
+   "autoKey": true,
+   "title": "Narrative Support Zille Part1, Reports Turn07 ATAAssemblies Form: not in a war game",
+   "instruction": "NarrativeSupport_Zille_Part1",
+   "mentions": "Reports_Turn07_ATAAssembliesForm",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "z6882d736bcf8",
+   "type": "instgate",
+   "key": "ZilleWar_NarrativeSupportZillePart2ReportsTurn07ZilleATAActivityWaningNotInAWarG",
+   "autoKey": true,
+   "title": "Narrative Support Zille Part2, Reports Turn07 Zille ATAActivity Waning: not in a war game",
+   "instruction": "NarrativeSupport_Zille_Part2",
+   "mentions": "Reports_Turn07_Zille_ATAActivityWaning",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "ze5fd8eb5c227",
+   "type": "instgate",
+   "key": "ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleSORailwayAttackOnlyWhileARu",
+   "autoKey": true,
+   "title": "Narrative Support Zille Part1, Reports Turn06 Zille SORailway Attack: only while a rule holds",
+   "instruction": "NarrativeSupport_Zille_Part1",
+   "mentions": "Reports_Turn06_Zille_SORailwayAttack = true",
+   "rule": "ZilleWar.War_Zille_Liberated == false && ZilleWar.ZilleCity_Held == false && ZilleWar.Unit_City_Nanta_Captured == false"
+  },
+  {
+   "id": "z69dc059a405c",
+   "type": "instgate",
+   "key": "ZilleWar_NarrativeSupportZillePart2ReportsTurn07ZilleSOHarborExplosionOnlyWhileA",
+   "autoKey": true,
+   "title": "Narrative Support Zille Part2, Reports Turn07 Zille SOHarbor Explosion: only while a rule holds",
+   "instruction": "NarrativeSupport_Zille_Part2",
+   "mentions": "Reports_Turn07_Zille_SOHarborExplosion",
+   "rule": "ZilleWar.War_Zille_Liberated == false && ZilleWar.ZilleCity_Held == false"
+  },
+  {
+   "id": "z60a78c5f85c1",
+   "type": "instgate",
+   "key": "ZilleWar_NarrativeSupportZillePart2ReportsTurn07ZilleDerdianMercenariesOnlyWhile",
+   "autoKey": true,
+   "title": "Narrative Support Zille Part2, Reports Turn07 Zille Derdian Mercenaries: only while a rule holds",
+   "instruction": "NarrativeSupport_Zille_Part2",
+   "mentions": "Reports_Turn07_Zille_DerdianMercenaries",
+   "rule": "ZilleWar.War_Zille_Liberated == false"
+  },
+  {
+   "id": "zfb8ec3acaebe",
+   "type": "instgate",
+   "key": "ZilleWar_NarrativeSupportZillePart2ReportsTurn07MaveNortusIntelligenceInsertionO",
+   "autoKey": true,
+   "title": "Narrative Support Zille Part2, Reports Turn07 Mave Nortus Intelligence Insertion: only while a rule holds",
+   "instruction": "NarrativeSupport_Zille_Part2",
+   "mentions": "Reports_Turn07_MaveNortus_IntelligenceInsertion",
+   "rule": "ZilleWar.War_Zille_Liberated == false && ZilleWar.ZilleCity_Held == false"
+  },
+  {
+   "id": "z381a4e77c769",
+   "type": "instgate",
+   "key": "ZilleWar_LateTraitsTurn08Step08TraitPacifistKingNotInAWarGame",
+   "autoKey": true,
+   "title": "Late Traits Turn08 Step08, Trait Pacifist King: not in a war game",
+   "instruction": "LateTraits_Turn08_Step08",
+   "mentions": "Trait_PacifistKing = true",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "z908ae12cb7a0",
+   "type": "instgate",
+   "key": "ZilleWar_LateTraitsTurn09Step015TraitPacifistKingNotInAWarGame",
+   "autoKey": true,
+   "title": "Late Traits Turn09 Step015, Trait Pacifist King: not in a war game",
+   "instruction": "LateTraits_Turn09_Step015",
+   "mentions": "Trait_PacifistKing = true",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "zb3e27a598586",
+   "type": "instgate",
+   "key": "ZilleWar_LateTraitsTurn10Step018TraitPacifistKingNotInAWarGame",
+   "autoKey": true,
+   "title": "Late Traits Turn10 Step018, Trait Pacifist King: not in a war game",
+   "instruction": "LateTraits_Turn10_Step018",
+   "mentions": "Trait_PacifistKing = true",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "zd7fe4ffd0157",
+   "type": "instgate",
+   "key": "ZilleWar_NarrativeSupportZillePart3ReportsTurn10ZilleWehzekExodusNotInAWarGame",
+   "autoKey": true,
+   "title": "Narrative Support Zille Part3, Reports Turn10 Zille Wehzek Exodus: not in a war game",
+   "instruction": "NarrativeSupport_Zille_Part3",
+   "mentions": "Reports_Turn10_Zille_WehzekExodus",
+   "rule": "ZilleWar.War_Declared == false"
+  },
+  {
+   "id": "ze5659a2b48f1",
+   "type": "instgate",
+   "key": "ZilleWar_WarIsManusDeadEveryRowOnlyWhileARuleHolds",
+   "autoKey": true,
+   "title": "War Is Manus Dead, every row: only while a rule holds",
+   "instruction": "War_IsManusDead",
+   "mentions": "",
+   "rule": "ZilleWar.Fin_ManusZille == false"
+  },
+  {
+   "id": "z37806ceb492b",
+   "type": "instgate",
+   "key": "ZilleWar_WarManusMIATurn10Step7EveryRowOnlyWhileARuleHolds",
+   "autoKey": true,
+   "title": "War Manus MIA Turn10 Step7, every row: only while a rule holds",
+   "instruction": "War_ManusMIA_Turn10_Step7",
+   "mentions": "",
+   "rule": "(ZilleWar.Fin_ManusZille == false || ZilleWar.Fin_ManusMissing == true)"
   }
  ],
  "images": [
