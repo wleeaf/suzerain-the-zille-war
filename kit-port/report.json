@@ -1,7 +1,7 @@
 {
  "inputs": {
   "repo": "/home/taceddinsancak/Desktop/Projects/suzerain/zille-war",
-  "commit": "223daf027248e35d17bd6110144ce1ee1c31df39",
+  "commit": "a35c6c0c58fd42f50f137756f68eb06503e556c8",
   "version": "1.5.0",
   "gameIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 9",
   "dialogueIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 8",
@@ -45,13 +45,14 @@
     "mapstatus": 4,
     "rowsedit": 2,
     "credits": 1,
+    "menulook": 1,
     "scenegate": 14,
     "instgate": 18,
     "saveimport": 1
    },
    "variables": 1017,
    "dataFiles": 30,
-   "kitFiles": 7
+   "kitFiles": 8
   },
   "vanilla": {
    "conversations": 103,
@@ -599,6 +600,12 @@
    "route": "hand-mapped"
   },
   {
+   "what": "the main menu badge: “THE ZILLE WAR” between two gold rules and “Wleeaf Edition” beneath, under the SUZERAIN logo",
+   "from": "MainMenuBadge (MainMenuBadge.cs)",
+   "to": "main menu look ZilleWar_MainMenuLook",
+   "route": "hand-mapped"
+  },
+  {
    "what": "the war's lines in 103 game conversations (of 103 3.1 patched): 606 places where lines are added (of 606), 289 options (of 289), 129 texts replaced (of 129), 430 lines shown only while a rule holds (of 430), 20 changes (of 20)",
    "from": "3412 nodes hung off the game's lines (1791 line hooks, 332 option hooks), 986 Vanilla.Require, 20 Vanilla.AppendScript (EarlyT4-T7, LateT8-T10, Sweep*, Audit*, Finish*, Reactions*)",
    "to": "game conversation edits ZilleWar_V_*, each applying only while ZilleWar.War_Declared == true",
@@ -1064,30 +1071,7 @@
  ],
  "compile": {
   "errors": [],
-  "warnings": [
-   "Every way out of a question menu is “only once” or has a rule. When none of them shows, the player is stuck in the menu.",
-   "Every way out of a question menu is “only once” or has a rule. When none of them shows, the player is stuck in the menu.",
-   "Every way out of a question menu is “only once” or has a rule. When none of them shows, the player is stuck in the menu.",
-   "Every way out of a question menu is “only once” or has a rule. When none of them shows, the player is stuck in the menu.",
-   "Event 2 happens when the enemy takes tile 1, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.",
-   "Event 4 happens when the enemy takes tile 2, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.",
-   "Event 6 happens when the enemy takes tile 3, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.",
-   "Event 8 happens when the enemy takes tile 4, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.",
-   "Event 9 happens when the player takes tile 46, but the player already holds it when the operation starts, so it only happens after the tile is lost and taken back.",
-   "Event 11 happens when the player takes tile 47, but the player already holds it when the operation starts, so it only happens after the tile is lost and taken back.",
-   "Event 13 happens when the player takes tile 48, but the player already holds it when the operation starts, so it only happens after the tile is lost and taken back.",
-   "Event 15 happens when the player takes tile 49, but the player already holds it when the operation starts, so it only happens after the tile is lost and taken back.",
-   "Event 18 happens when the enemy takes tile 9, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.",
-   "Event 20 happens when the enemy takes tile 12, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.",
-   "Event 22 happens when the enemy takes tile 22, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.",
-   "Event 24 happens when the enemy takes tile 26, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.",
-   "Event 26 happens when the enemy takes tile 30, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.",
-   "Event 28 happens when the enemy takes tile 34, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.",
-   "Event 30 happens when the enemy takes tile 39, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.",
-   "Event 32 happens when the enemy takes tile 40, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.",
-   "Event 34 happens when the enemy takes tile 45, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.",
-   "Event 35 happens when the player takes tile 52, but the player already holds it when the operation starts, so it only happens after the tile is lost and taken back."
-  ]
+  "warnings": []
  },
  "refs": {
   "total": {

@@ -1,6 +1,6 @@
 # Zille War import report
 
-Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 223daf0272 (version 1.5.0). Game index 4.0.0.1.218|db 88|runtime 0.1.0|index 9, dialogue index 4.0.0.1.218|db 88|runtime 0.1.0|index 8, war index 4.0.0.1.218|runtime 0.1.0|war-index 1.
+Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at a35c6c0c58 (version 1.5.0). Game index 4.0.0.1.218|db 88|runtime 0.1.0|index 9, dialogue index 4.0.0.1.218|db 88|runtime 0.1.0|index 8, war index 4.0.0.1.218|runtime 0.1.0|war-index 1.
 
 ## Coverage
 
@@ -42,13 +42,14 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 223daf0272 (
    "mapstatus": 4,
    "rowsedit": 2,
    "credits": 1,
+   "menulook": 1,
    "scenegate": 14,
    "instgate": 18,
    "saveimport": 1
   },
   "variables": 1017,
   "dataFiles": 30,
-  "kitFiles": 7
+  "kitFiles": 8
  },
  "vanilla": {
   "conversations": 103,
@@ -287,6 +288,7 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 223daf0272 (
 - **Zille city’s own token while Rizia holds the city (military, then civil administration)**: StrategicMap.cs:548 → routines ZilleWar_Routine_ZilleTokenMilitary, ZilleWar_Routine_ZilleTokenCivil, ZilleWar_Routine_ZilleTokenOff (hand-mapped)
 - **the Zille War on the summary page (liberated, divided along the armistice line or a new border, lost) and “the Restorer” among the ruler’s titles**: LateState.UpdateSummary, UpdateTitle (LateState.cs:471) → summary or title rows ZilleWar_Rows_Summary, ZilleWar_Rows_Title; facts ZilleWar_Facts_SummaryWords (hand-mapped)
 - **the credits line: the mod’s title and its makers at the head of Rizia’s credits**: CreditsLine (CreditsLine.cs) → credits lines ZilleWar_Credits (hand-mapped)
+- **the main menu badge: “THE ZILLE WAR” between two gold rules and “Wleeaf Edition” beneath, under the SUZERAIN logo**: MainMenuBadge (MainMenuBadge.cs) → main menu look ZilleWar_MainMenuLook (hand-mapped)
 - **the war's lines in 103 game conversations (of 103 3.1 patched): 606 places where lines are added (of 606), 289 options (of 289), 129 texts replaced (of 129), 430 lines shown only while a rule holds (of 430), 20 changes (of 20)**: 3412 nodes hung off the game's lines (1791 line hooks, 332 option hooks), 986 Vanilla.Require, 20 Vanilla.AppendScript (EarlyT4-T7, LateT8-T10, Sweep*, Audit*, Finish*, Reactions*) → game conversation edits ZilleWar_V_*, each applying only while ZilleWar.War_Declared == true (automatic)
 - **3.1's gates on the game's scenes (14 scenes, from 15 gates) and instructions (18, from 18 gates)**: AuditT6.cs, EarlyBookkeeping.cs, EarlyT4.cs, EarlyT5.cs, EarlyT7.cs, FinishManus.cs, LateState.cs, WorldEmbargo.cs, WorldPress.cs → game scene gates and game instruction gates: ZilleWar_Turn5DecisionZilleResistanceFundingOnlyWhileARuleHolds, ZilleWar_Turn7DecisionSecondZilleResistanceFundingOnlyWhileARuleHolds, ZilleWar_Turn4DecisionSordlandOffersInvestmentNotInAWarGame, ZilleWar_Turn4FPnTSordlandBondPurchaseNotInAWarGame, ZilleWar_Turn5FPnTWehlenNegotiationsNotInAWarGame, ZilleWar_Turn7DecisionWarBothWehlenDrugsNotInAWarGame, ZilleWar_Turn8FPnTZilleNegotiationsNotInAWarGame, ZilleWar_Turn9FPnTZilleReferendumNotInAWarGame, ZilleWar_Turn9FPnTZilleReferendumInterferenceNotInAWarGame, ZilleWar_Turn9FPnTCallWithSmolakNotInAWarGame, ZilleWar_Turn8DecisionMediateDerdiaWehlenNotInAWarGame, ZilleWar_Turn10DecisionPalesReconstructionAnnexNoReformWehlenNotInAWarGame, ZilleWar_Turn5DecisionEastTradeReducedPenaltyNotInAWarGame, ZilleWar_Turn6DecisionRoyalYachtRestorationExtraCostsOnlyWhileARuleHolds, ZilleWar_NarrativeSupportZillePart1ReportsTurn04ZilleLargeGatheringBanNotInAWarG, ZilleWar_NarrativeSupportZillePart1ReportsTurn05ZilleWehzekCitizensPriviligedNot, ZilleWar_NarrativeSupportZillePart1NewsTurn05GWatchtowerConcernedZilleNotInAWarG, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleWehlenEncouragesMigrationNo, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleATAFlyerCampaignNotInAWarGa, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleSORailwayAttackFailNotInAWa, ZilleWar_NarrativeSupportZillePart1ReportsTurn07ATAAssembliesFormNotInAWarGame, ZilleWar_NarrativeSupportZillePart2ReportsTurn07ZilleATAActivityWaningNotInAWarG, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleSORailwayAttackOnlyWhileARu, ZilleWar_NarrativeSupportZillePart2ReportsTurn07ZilleSOHarborExplosionOnlyWhileA, ZilleWar_NarrativeSupportZillePart2ReportsTurn07ZilleDerdianMercenariesOnlyWhile, ZilleWar_NarrativeSupportZillePart2ReportsTurn07MaveNortusIntelligenceInsertionO, ZilleWar_LateTraitsTurn08Step08TraitPacifistKingNotInAWarGame, ZilleWar_LateTraitsTurn09Step015TraitPacifistKingNotInAWarGame, ZilleWar_LateTraitsTurn10Step018TraitPacifistKingNotInAWarGame, ZilleWar_NarrativeSupportZillePart3ReportsTurn10ZilleWehzekExodusNotInAWarGame, ZilleWar_WarIsManusDeadEveryRowOnlyWhileARuleHolds, ZilleWar_WarManusMIATurn10Step7EveryRowOnlyWhileARuleHolds (automatic)
 - **1017 memory items (of 1036 the 3.1 mod registered)**: Variables.Register, types from use → memory items (automatic)
@@ -393,27 +395,5 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 223daf0272 (
 
 ## Compile check
 
-0 errors, 22 warnings.
+0 errors, 0 warnings.
 
-- Every way out of a question menu is “only once” or has a rule. When none of them shows, the player is stuck in the menu.
-- Every way out of a question menu is “only once” or has a rule. When none of them shows, the player is stuck in the menu.
-- Every way out of a question menu is “only once” or has a rule. When none of them shows, the player is stuck in the menu.
-- Every way out of a question menu is “only once” or has a rule. When none of them shows, the player is stuck in the menu.
-- Event 2 happens when the enemy takes tile 1, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.
-- Event 4 happens when the enemy takes tile 2, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.
-- Event 6 happens when the enemy takes tile 3, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.
-- Event 8 happens when the enemy takes tile 4, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.
-- Event 9 happens when the player takes tile 46, but the player already holds it when the operation starts, so it only happens after the tile is lost and taken back.
-- Event 11 happens when the player takes tile 47, but the player already holds it when the operation starts, so it only happens after the tile is lost and taken back.
-- Event 13 happens when the player takes tile 48, but the player already holds it when the operation starts, so it only happens after the tile is lost and taken back.
-- Event 15 happens when the player takes tile 49, but the player already holds it when the operation starts, so it only happens after the tile is lost and taken back.
-- Event 18 happens when the enemy takes tile 9, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.
-- Event 20 happens when the enemy takes tile 12, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.
-- Event 22 happens when the enemy takes tile 22, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.
-- Event 24 happens when the enemy takes tile 26, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.
-- Event 26 happens when the enemy takes tile 30, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.
-- Event 28 happens when the enemy takes tile 34, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.
-- Event 30 happens when the enemy takes tile 39, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.
-- Event 32 happens when the enemy takes tile 40, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.
-- Event 34 happens when the enemy takes tile 45, but the enemy already holds it when the operation starts, so it only happens after the tile is lost and taken back.
-- Event 35 happens when the player takes tile 52, but the player already holds it when the operation starts, so it only happens after the tile is lost and taken back.
