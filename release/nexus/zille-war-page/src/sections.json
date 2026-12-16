@@ -1,0 +1,10 @@
+[
+ {"id": "header-what-it-is", "title": "What it is", "kicker": "Turn 4, Kingdom of Rizia"},
+ {"id": "header-install", "title": "Install", "kicker": "Windows, Linux, Steam Deck"},
+ {"id": "header-updating", "title": "Updating from 1.5", "kicker": "Your saves carry over"},
+ {"id": "header-start-the-war", "title": "Starting the war", "kicker": "Two roads"},
+ {"id": "header-features", "title": "Features", "kicker": "What the war brings"},
+ {"id": "header-requirements", "title": "Requirements", "kicker": "Compatibility"},
+ {"id": "header-faq", "title": "FAQ", "kicker": "Questions"},
+ {"id": "header-credits", "title": "Credits", "kicker": "Rights and thanks"}
+]

@@ -1,0 +1,80 @@
+{
+ "name": "The Zille War (Wleeaf Edition)",
+ "name_note": "The page's current name; unchanged.",
+ "author": "Wleeaf",
+ "version": "2.0.0",
+ "category": "Miscellaneous",
+ "category_note": "Suzerain's mod section has a single category, Miscellaneous.",
+ "summary": "King Romus can take Zille back by force. Declare war on Wehlen at the Alliance of Nations or from the palace balcony, plan Operation Northern Crown in War Councils, fight it on its own war map, and end it with Zille liberated, divided or lost. Version 2.0.0 for Suzerain 4.0: needs the Suzerain Story Kit and Kingdom of Rizia. 1.5 saves carry over.",
+ "tags": [
+  "Gameplay",
+  "Overhaul",
+  "Balance",
+  "English",
+  "AI-Generated Content",
+  "AI Media"
+ ],
+ "tags_note": "From Nexus's tag list (read from its API for Suzerain, game id 6637, on 2026-12-16). If the form offers the newer tag set instead: Gameplay, DLC Required, Lore-friendly.",
+ "language": "English",
+ "install_method": "Manual (no Vortex)",
+ "adult_content": "No",
+ "ai_content": "AI-generated content: yes. The story's text was written and revised with AI models (Gemini), and the war map's terrain art was made with an AI image model (tools/mapgen/prompts). Tick both AI-generated content and AI media. The page's own images are real game screenshots framed by HTML/CSS (src/); none of them is AI-generated.",
+ "file": {
+  "name": "The Zille War 2.0.0 (Suzerain 4.0, Story Kit)",
+  "file_name": "Suzerain-The-Zille-War-2.0.0.zip",
+  "path": "modkit/dist/Suzerain-The-Zille-War-2.0.0.zip",
+  "category": "Main files",
+  "version": "2.0.0",
+  "size": "11.9 MB",
+  "bytes": "12436843",
+  "sha256": "cef2253bacc20bef89332c19e569aa9fa3ad9e4c4596c22e49929b1d7f0e5775",
+  "description": "The story mod for Suzerain 4.0. Install the Suzerain Story Kit first, then extract this zip into the game folder: the mod lands in StoryMods\\zille-war. Needs the Kingdom of Rizia DLC. Saves from 1.5.0 carry over."
+ },
+ "old_files": [
+  "Wleeaf Edition 1.5.0 Windows_Linux_SteamDeck (file id 54): move to Archived files.",
+  "Wleeaf Edition 1.5.0 macOS Experimental (file id 53): move to Archived files.",
+  "Archived file description, both: For Suzerain 3.1 with MelonLoader. Does not run on Suzerain 4.0; use 2.0.0."
+ ],
+ "changelog": {
+  "2.0.0": [
+   "Rebuilt for Suzerain 4.0 as a story mod for the Suzerain Story Kit. MelonLoader and the Suzerain Modding Kit are no longer used.",
+   "The same story as 1.5.0: both roads to war, Operation Northern Crown on its war map, the War Councils and calls, the papers and reports, the codex, the decrees, the treaties and the endings.",
+   "Saves from 1.5.0 carry over: the mod reads the old values from the \"moddingkit\" save folder, and a war in progress resumes on the war map.",
+   "Windows, Linux and Steam Deck. The macOS file is gone: the Story Kit can't load on the Mac version.",
+   "The whole mod opens in the Story Kit's editor at storykit.wleeaf.dev."
+  ]
+ },
+ "requirements": {
+  "nexus": "Suzerain Story Kit, https://www.nexusmods.com/suzerain/mods/22. Note: \"Install the Story Kit first.\"",
+  "dlc": "Kingdom of Rizia",
+  "off_site": "None",
+  "note": "Remove the old 1.5 requirement notes about MelonLoader, if the page has any."
+ },
+ "permissions": {
+  "credits": "Story, text, art and data by Wleeaf. Runs on the Suzerain Story Kit. Thanks to Torpor Games and to the r/suzerain players who sent feedback.",
+  "upload": "No",
+  "modification": "No (ask for permission)",
+  "conversion": "No (ask for permission)",
+  "asset_use": "No (ask for permission)",
+  "asset_use_in_paid_files": "No",
+  "donation_points": "Off",
+  "custom_text": "The Zille War's story, text, art and data are the author's. You may play it, link to it and study it, also in the Story Kit's editor. Don't re-upload it or reuse its parts in other mods or projects without permission, and never sell it or put it behind a paywall. The Suzerain Story Kit it runs on is MIT licensed; that licence does not cover this mod. Suzerain belongs to Torpor Games."
+ },
+ "source": [
+  "https://github.com/wleeaf/suzerain-the-zille-war",
+  "https://github.com/wleeaf/suzerain-the-zille-war/releases/tag/v2.0.0 (mirror: the same files; its zip differs only in the files' timestamps, sha256 dbb43b9f1aa43d3b4c43c7ac26c0783dad09218f52e32f373364e21f2515c309)"
+ ],
+ "website": "https://storykit.wleeaf.dev",
+ "virustotal": [
+  [
+   "Suzerain-The-Zille-War-2.0.0.zip (this upload)",
+   "cef2253bacc20bef89332c19e569aa9fa3ad9e4c4596c22e49929b1d7f0e5775",
+   "0 / 39"
+  ],
+  [
+   "Suzerain-The-Zille-War-2.0.0.zip (GitHub release)",
+   "dbb43b9f1aa43d3b4c43c7ac26c0783dad09218f52e32f373364e21f2515c309",
+   "0 / 63"
+  ]
+ ]
+}

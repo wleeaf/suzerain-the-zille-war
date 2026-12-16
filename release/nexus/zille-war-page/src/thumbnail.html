@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Zille War: main image</title>
+<link rel="stylesheet" href="zw.css">
+<style>
+  body { width: 1920px; height: 1080px; }
+  .folder { width: 1920px; height: 1080px; }
+  .flag { width: 30px; }
+  .text { position: absolute; left: 120px; top: 110px; }
+  .kicker { font-size: 34px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; margin: 0 0 26px; }
+  h1 { font-size: 222px; margin: 0; white-space: nowrap; text-shadow: 0 6px 30px rgba(0,0,0,.2); }
+  .pic { position: absolute; right: 90px; top: 480px; width: 860px; height: 500px; transform: rotate(3deg); }
+  .tape.big { position: absolute; left: 110px; top: 560px; font-size: 52px; transform: rotate(-1.2deg); }
+  .stamp.s1 { position: absolute; left: 150px; top: 760px; font-size: 54px; transform: rotate(-5deg); }
+</style></head>
+<body>
+<div class="folder">
+  <div class="flag"><i></i><i></i></div>
+  <div class="photo pic"><img src="shots/war-map.png" style="object-position: 30% 40%"></div>
+  <div class="text">
+    <p class="kicker">Suzerain · Kingdom of Rizia</p>
+    <h1 class="stencil">The Zille War</h1>
+  </div>
+  <span class="tape big">Take Zille back by force <span class="stop">stop</span></span>
+  <div class="stamp s1">Wleeaf Edition 2.0<small>Suzerain 4.0 · Story Kit</small></div>
+</div>
+<script type="module">
+  await Promise.all([...document.images].map(i => i.decode()));
+  await document.fonts.ready; document.body.dataset.ready = '1';
+</script>
+</body></html>

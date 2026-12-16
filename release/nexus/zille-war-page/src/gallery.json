@@ -1,0 +1,218 @@
+[
+ {
+  "id": "01-declaration",
+  "where": [
+   "Konstantium",
+   "Turn 4"
+  ],
+  "title": "Declare war at the Alliance of Nations",
+  "sub": "Smolak puts off Zille's return again. Answer him from the podium.",
+  "panels": [
+   {
+    "shot": "an-declaration.png",
+    "tag": "The podium",
+    "label": "say it once, and there's no calling it back",
+    "src": [
+     625,
+     0,
+     740,
+     860
+    ],
+    "fit": "cover",
+    "align": [
+     0.5,
+     0.0
+    ]
+   },
+   {
+    "shot": "an-walkout.png",
+    "tag": "The floor",
+    "label": "Wehlen walks out",
+    "src": [
+     625,
+     0,
+     740,
+     860
+    ],
+    "fit": "cover",
+    "align": [
+     0.5,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "id": "02-balcony",
+  "where": [
+   "Palas Rezna",
+   "Turn 4"
+  ],
+  "title": "Or tell the country from the balcony",
+  "sub": "That evening, talk it over at the palace. The next morning, face the crowd.",
+  "panels": [
+   {
+    "shot": "road-to-war.png",
+    "tag": "Evening",
+    "label": "the study at Palas Rezna",
+    "src": [
+     625,
+     110,
+     740,
+     880
+    ],
+    "fit": "cover",
+    "align": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "shot": "balcony.png",
+    "tag": "Morning",
+    "label": "the balcony speech",
+    "src": [
+     625,
+     110,
+     740,
+     880
+    ],
+    "fit": "cover",
+    "align": [
+     0.5,
+     0.5
+    ]
+   }
+  ]
+ },
+ {
+  "id": "03-war-council",
+  "shot": "war-council.png",
+  "where": [
+   "Council Chambers",
+   "before each phase"
+  ],
+  "title": "Plan each phase in a War Council",
+  "sub": "Tactics follow the units you have. Then the fleet, the guns, and who commands."
+ },
+ {
+  "id": "04-war-map",
+  "where": [
+   "Zille war map",
+   "Phase I"
+  ],
+  "title": "Operation Northern Crown, tile by tile",
+  "sub": "Its own war map of Zille: 134 tiles, three phases, cities to take.",
+  "shot": "war-map.png"
+ },
+ {
+  "id": "05-report",
+  "shot": "report-phase1.png",
+  "where": [
+   "General Staff",
+   "after each phase"
+  ],
+  "title": "A report after every phase",
+  "sub": "Written from what happened. Here Zille held, and Mave Nortus fell.",
+  "crop": [
+   0,
+   0,
+   1600,
+   900
+  ]
+ },
+ {
+  "id": "06-royal-herald",
+  "shot": "news-declaration.png",
+  "where": [
+   "Royal Herald",
+   "the next morning"
+  ],
+  "title": "The papers report every battle",
+  "sub": "The Royal Herald reports the war as you fight it, from the declaration to the peace.",
+  "crop": [
+   160,
+   0,
+   1600,
+   900
+  ]
+ },
+ {
+  "id": "07-codex",
+  "where": [
+   "Codex",
+   "History, Regions"
+  ],
+  "title": "The codex keeps the war's history",
+  "sub": "Entries on the war, the strait, Auremina, Isor and the BFF, written as it goes.",
+  "panels": [
+   {
+    "shot": "codex-zille-war.png",
+    "tag": "History",
+    "label": "The Zille War",
+    "src": [
+     1318,
+     240,
+     540,
+     820
+    ],
+    "fit": "cover",
+    "align": [
+     0.5,
+     0.0
+    ]
+   },
+   {
+    "shot": "codex-kreleck.png",
+    "tag": "Regions",
+    "label": "Strait of Kreleck",
+    "src": [
+     1318,
+     240,
+     540,
+     820
+    ],
+    "fit": "cover",
+    "align": [
+     0.5,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "id": "08-ending",
+  "shot": "report-end.png",
+  "where": [
+   "Northern Crown",
+   "the last phase"
+  ],
+  "title": "Liberated, divided or lost",
+  "sub": "How the war ends decides the treaty, the papers and the summary. This run lost it.",
+  "crop": [
+   0,
+   40,
+   1600,
+   940
+  ]
+ },
+ {
+  "id": "09-main-menu",
+  "shot": "main-menu.png",
+  "where": [
+   "Main menu",
+   "Suzerain 4.0"
+  ],
+  "title": "The Zille War on the main menu",
+  "sub": "Its own heading under the logo. Top left, the Story Kit names what it loaded.",
+  "zoomRect": [
+   1290,
+   205,
+   360,
+   62,
+   120,
+   380,
+   2.4
+  ]
+ }
+]

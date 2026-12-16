@@ -1,0 +1,147 @@
+NEXUS MODS PAGE: THE ZILLE WAR (WLEEAF EDITION) 2.0.0
+=====================================================
+Every field of the page, ready to copy. Not uploaded. Built from src/fields.json, src/gallery.json and
+description.bbcode by src/build-page.py; edit those, then run it again.
+
+Name:              The Zille War (Wleeaf Edition)
+Author:            Wleeaf  (Nexus uploader: wleeaf)
+Version:           2.0.0
+Category:          Miscellaneous
+                   Suzerain's mod section has a single category, Miscellaneous.
+Language:          English
+Install method:    Manual (no Vortex)
+Adult content:     No
+
+Summary (348 of 350 characters):
+  King Romus can take Zille back by force. Declare war on Wehlen at the Alliance of Nations or from
+  the palace balcony, plan Operation Northern Crown in War Councils, fight it on its own war map,
+  and end it with Zille liberated, divided or lost. Version 2.0.0 for Suzerain 4.0: needs the
+  Suzerain Story Kit and Kingdom of Rizia. 1.5 saves carry over.
+
+Tags:              Gameplay, Overhaul, Balance, English, AI-Generated Content, AI Media
+                   From Nexus's tag list (read from its API for Suzerain, game id 6637, on 2026-12-16). If the form
+                   offers the newer tag set instead: Gameplay, DLC Required, Lore-friendly.
+
+AI content:        AI-generated content: yes. The story's text was written and revised with AI models (Gemini), and the
+                   war map's terrain art was made with an AI image model (tools/mapgen/prompts).
+                   Tick both AI-generated content and AI media. The page's own images are real game
+                   screenshots framed by HTML/CSS (src/); none of them is AI-generated.
+
+FILE
+----
+Upload:            Suzerain-The-Zille-War-2.0.0.zip (modkit/dist/Suzerain-The-Zille-War-2.0.0.zip, 12436843 bytes)
+File name:         The Zille War 2.0.0 (Suzerain 4.0, Story Kit)
+Category:          Main files
+Version:           2.0.0
+Description (212 chars): The story mod for Suzerain 4.0. Install the Suzerain Story Kit first, then extract this zip into the
+                   game folder: the mod lands in StoryMods\zille-war. Needs the Kingdom of Rizia
+                   DLC. Saves from 1.5.0 carry over.
+SHA-256:           cef2253bacc20bef89332c19e569aa9fa3ad9e4c4596c22e49929b1d7f0e5775
+
+OLD FILES (1.5.0)
+-----------------
+  Wleeaf Edition 1.5.0 Windows_Linux_SteamDeck (file id 54): move to Archived files.
+  Wleeaf Edition 1.5.0 macOS Experimental (file id 53): move to Archived files.
+  Archived file description, both: For Suzerain 3.1 with MelonLoader. Does not run on Suzerain 4.0;
+    use 2.0.0.
+
+CHANGELOG
+---------
+2.0.0:
+  - Rebuilt for Suzerain 4.0 as a story mod for the Suzerain Story Kit. MelonLoader and the Suzerain
+    Modding Kit are no longer used.
+  - The same story as 1.5.0: both roads to war, Operation Northern Crown on its war map, the War
+    Councils and calls, the papers and reports, the codex, the decrees, the treaties and the
+    endings.
+  - Saves from 1.5.0 carry over: the mod reads the old values from the "moddingkit" save folder, and a
+    war in progress resumes on the war map.
+  - Windows, Linux and Steam Deck. The macOS file is gone: the Story Kit can't load on the Mac version.
+  - The whole mod opens in the Story Kit's editor at storykit.wleeaf.dev.
+
+REQUIREMENTS
+------------
+nexus:             Suzerain Story Kit, https://www.nexusmods.com/suzerain/mods/22. Note: "Install the Story Kit first."
+dlc:               Kingdom of Rizia
+off_site:          None
+note:              Remove the old 1.5 requirement notes about MelonLoader, if the page has any.
+
+PERMISSIONS AND CREDITS
+-----------------------
+credits:                 Story, text, art and data by Wleeaf. Runs on the Suzerain Story Kit. Thanks to Torpor Games and to
+                         the r/suzerain players who sent feedback.
+upload:                  No
+modification:            No (ask for permission)
+conversion:              No (ask for permission)
+asset_use:               No (ask for permission)
+asset_use_in_paid_files: No
+donation_points:         Off
+custom_text:             The Zille War's story, text, art and data are the author's. You may play it, link to it and study
+                         it, also in the Story Kit's editor. Don't re-upload it or reuse its parts
+                         in other mods or projects without permission, and never sell it or put it
+                         behind a paywall. The Suzerain Story Kit it runs on is MIT licensed; that
+                         licence does not cover this mod. Suzerain belongs to Torpor Games.
+
+SOURCE / MIRRORS
+----------------
+  https://github.com/wleeaf/suzerain-the-zille-war
+  https://github.com/wleeaf/suzerain-the-zille-war/releases/tag/v2.0.0 (mirror: the same files; its zip differs only in the files' timestamps, sha256 dbb43b9f1aa43d3b4c43c7ac26c0783dad09218f52e32f373364e21f2515c309)
+  Website: https://storykit.wleeaf.dev
+
+VIRUSTOTAL (looked up by hash on 2026-12-16; detections / engines that gave a result)
+----------
+  Suzerain-The-Zille-War-2.0.0.zip (this upload): 0 / 39
+    https://www.virustotal.com/gui/file/cef2253bacc20bef89332c19e569aa9fa3ad9e4c4596c22e49929b1d7f0e5775
+  Suzerain-The-Zille-War-2.0.0.zip (GitHub release): 0 / 63
+    https://www.virustotal.com/gui/file/dbb43b9f1aa43d3b4c43c7ac26c0783dad09218f52e32f373364e21f2515c309
+
+IMAGES, IN UPLOAD ORDER (images/)
+---------------------------------
+  Header image:  header-2600x744.jpg (header-1300x372.jpg if Nexus asks for the smaller size)
+  Main image:    main-image-1920x1080.jpg, set as the primary image (thumbnail). Caption: "The Zille War (Wleeaf Edition)"
+   1. gallery/01-declaration.jpg
+      Title:   Declare war at the Alliance of Nations
+      Caption: Smolak puts off Zille's return again. Answer him from the podium.
+   2. gallery/02-balcony.jpg
+      Title:   Or tell the country from the balcony
+      Caption: That evening, talk it over at the palace. The next morning, face the crowd.
+   3. gallery/03-war-council.jpg
+      Title:   Plan each phase in a War Council
+      Caption: Tactics follow the units you have. Then the fleet, the guns, and who commands.
+   4. gallery/04-war-map.jpg
+      Title:   Operation Northern Crown, tile by tile
+      Caption: Its own war map of Zille: 134 tiles, three phases, cities to take.
+   5. gallery/05-report.jpg
+      Title:   A report after every phase
+      Caption: Written from what happened. Here Zille held, and Mave Nortus fell.
+   6. gallery/06-royal-herald.jpg
+      Title:   The papers report every battle
+      Caption: The Royal Herald reports the war as you fight it, from the declaration to the peace.
+   7. gallery/07-codex.jpg
+      Title:   The codex keeps the war's history
+      Caption: Entries on the war, the strait, Auremina, Isor and the BFF, written as it goes.
+   8. gallery/08-ending.jpg
+      Title:   Liberated, divided or lost
+      Caption: How the war ends decides the treaty, the papers and the summary. This run lost it.
+   9. gallery/09-main-menu.jpg
+      Title:   The Zille War on the main menu
+      Caption: Its own heading under the logo. Top left, the Story Kit names what it loaded.
+
+  Description images (upload them to the mod's gallery too, or to Nexus's image share, then replace
+  each {IMG:name} in description.bbcode with the image's URL):
+    {IMG:header-what-it-is}  ->  images/sections/header-what-it-is.png
+    {IMG:header-install}  ->  images/sections/header-install.png
+    {IMG:header-updating}  ->  images/sections/header-updating.png
+    {IMG:header-start-the-war}  ->  images/sections/header-start-the-war.png
+    {IMG:header-features}  ->  images/sections/header-features.png
+    {IMG:header-requirements}  ->  images/sections/header-requirements.png
+    {IMG:header-faq}  ->  images/sections/header-faq.png
+    {IMG:header-credits}  ->  images/sections/header-credits.png
+    {IMG:gallery-01-declaration}  ->  images/gallery/01-declaration.jpg
+    {IMG:gallery-02-balcony}  ->  images/gallery/02-balcony.jpg
+    {IMG:gallery-03-war-council}  ->  images/gallery/03-war-council.jpg
+    {IMG:gallery-04-war-map}  ->  images/gallery/04-war-map.jpg
+    {IMG:gallery-05-report}  ->  images/gallery/05-report.jpg
+    {IMG:gallery-06-royal-herald}  ->  images/gallery/06-royal-herald.jpg
+    {IMG:gallery-07-codex}  ->  images/gallery/07-codex.jpg
+    {IMG:gallery-08-ending}  ->  images/gallery/08-ending.jpg
+    {IMG:gallery-09-main-menu}  ->  images/gallery/09-main-menu.jpg

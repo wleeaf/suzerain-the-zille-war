@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Preview: The Zille War on Nexus Mods (local mock-up)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* A rough stand-in for a Nexus Mods mod page in its dark theme, to judge the images and the description.
+     Not Nexus's own code or assets: layout and colours are approximations. */
+  :root { --bg: #101113; --panel: #1b1c1f; --panel-2: #232428; --line: #2f3136; --text: #d7d9dc; --muted: #9a9ea5; --link: #e0904a; --head: #ffffff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  a { color: var(--link); }
+  .mock { background: #2a1d0f; color: #f3c98f; text-align: center; font-size: 13px; padding: 6px; border-bottom: 1px solid #4a3215; }
+  .topbar { height: 56px; background: #17181a; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 28px; padding: 0 28px; color: var(--muted); font-size: 14px; }
+  .topbar b { color: #fff; letter-spacing: .02em; }
+  .topbar .search { margin-left: auto; width: 320px; height: 32px; border-radius: 4px; background: #222327; border: 1px solid var(--line); }
+  .crumbs { max-width: 1340px; margin: 0 auto; padding: 14px 24px 0; font-size: 13px; color: var(--muted); }
+  .hero { max-width: 1340px; margin: 10px auto 0; padding: 0 24px; }
+  .hero .banner { display: block; width: 100%; aspect-ratio: 1300 / 372; object-fit: cover; border-radius: 6px; }
+  .titlebar { max-width: 1340px; margin: 0 auto; padding: 18px 24px 0; display: flex; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .titlebar h1 { margin: 0; color: var(--head); font-size: 30px; line-height: 1.15; }
+  .titlebar .by { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .titlebar .actions { margin-left: auto; display: flex; gap: 10px; }
+  .btn { display: inline-block; padding: 9px 16px; border-radius: 4px; background: var(--panel-2); border: 1px solid var(--line); color: #fff; font-weight: 600; font-size: 14px; text-decoration: none; }
+  .btn.dl { background: #c76f2a; border-color: #c76f2a; }
+  .stats { max-width: 1340px; margin: 14px auto 0; padding: 0 24px; display: flex; gap: 28px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+  .stats b { display: block; color: #fff; font-size: 15px; }
+  .layout { max-width: 1340px; margin: 18px auto 60px; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 28px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 0; }
+  .tabs span { padding: 10px 16px; color: var(--muted); font-weight: 600; font-size: 14px; }
+  .tabs span.on { color: #fff; border-bottom: 3px solid var(--link); }
+  .tabs span i { font-style: normal; background: var(--panel-2); border-radius: 10px; padding: 0 7px; margin-left: 6px; font-size: 12px; }
+  .media { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px; margin: 18px 0; }
+  .media .big { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; background: #000; cursor: zoom-in; }
+  .media .cap { margin: 10px 2px 2px; color: var(--muted); font-size: 14px; min-height: 1.6em; }
+  .media .cap b { color: #fff; }
+  .strip { display: flex; gap: 8px; overflow-x: auto; margin-top: 12px; padding-bottom: 4px; }
+  .strip img { width: 150px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3px; border: 2px solid transparent; cursor: pointer; flex: none; opacity: .8; }
+  .strip img.on, .strip img:hover { border-color: var(--link); opacity: 1; }
+  .desc { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 22px 26px; }
+  .desc h2.about { margin: 0 0 14px; font-size: 18px; color: #fff; }
+  .side .box { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; margin-bottom: 18px; font-size: 14px; }
+  .side h3 { margin: 0 0 10px; font-size: 15px; color: #fff; }
+  .side dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; }
+  .side dt { color: var(--muted); }
+  .side dd { margin: 0; color: #fff; }
+  .side .thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; display: block; }
+  .side .tile { background: #15161a; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
+  .side .tile div { padding: 10px 12px; }
+  .side .tile b { color: #fff; display: block; }
+  .side .tile small { color: var(--muted); }
+  .tags span { display: inline-block; background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 1px 10px; margin: 0 6px 6px 0; font-size: 12.5px; }
+  /* BBCode output */
+  .bb img { max-width: 100%; height: auto; display: inline-block; }
+  .bb .center { text-align: center; }
+  .bb ul, .bb ol { margin: .4em 0 .9em; padding-left: 1.6em; }
+  .bb li { margin: .25em 0; }
+  .bb pre { background: #0d0e10; border: 1px solid var(--line); padding: 10px 12px; border-radius: 4px; overflow-x: auto; font: 13px/1.5 Consolas, "DejaVu Sans Mono", monospace; color: #e7e7e7; white-space: pre; }
+  .bb hr { border: none; border-top: 1px solid var(--line); margin: 22px 0; }
+  .bb details { background: #15161a; border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; margin: 10px 0; }
+  .bb summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+  .bb .s1 { font-size: 10px; } .bb .s2 { font-size: 13px; } .bb .s3 { font-size: 16px; } .bb .s4 { font-size: 18px; } .bb .s5 { font-size: 24px; } .bb .s6 { font-size: 32px; }
+  .bb .mono { font-family: "Courier New", monospace; }
+  .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.9); display: none; align-items: center; justify-content: center; padding: 30px; z-index: 9; cursor: zoom-out; }
+  .lightbox.on { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; }
+  @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+</style></head>
+<body>
+<div class="mock">Local preview of the Nexus Mods page, not the real site. Layout and colours are approximate; the images and the description are the real ones.</div>
+<div class="topbar"><b>MOD SITE</b><span>Games</span><span>Mods</span><span>Collections</span><span>Media</span><span>Community</span><span class="search"></span></div>
+<div class="crumbs">Suzerain › Mods › Miscellaneous</div>
+<div class="hero"><img class="banner" src="images/header-2600x744.jpg" alt="Header image"></div>
+<div class="titlebar">
+  <div><h1>The Zille War (Wleeaf Edition)</h1><div class="by">Created by Wleeaf · Uploaded by Wleeaf</div></div>
+  <div class="actions"><span class="btn">Track</span><span class="btn">Endorse</span><span class="btn dl">Manual download</span></div>
+</div>
+<div class="stats"><span><b>2.0.0</b>Version</span><span><b>11.9 MB</b>Download size</span><span><b>—</b>Endorsements</span><span><b>—</b>Unique DLs</span><span><b>on upload</b>Last updated</span></div>
+<div class="layout">
+  <main>
+    <div class="tabs"><span class="on">Description</span><span>Files<i>1</i></span><span>Images<i>10</i></span><span>Posts<i>0</i></span><span>Bugs<i>0</i></span><span>Logs</span><span>Stats</span></div>
+    <div class="media">
+      <img class="big" id="big" alt="">
+      <p class="cap" id="cap"></p>
+      <div class="strip" id="strip"></div>
+    </div>
+    <div class="desc"><h2 class="about">About this mod</h2><p style="margin-top:-6px;color:var(--muted)">King Romus can take Zille back by force. Declare war on Wehlen at the Alliance of Nations or from the palace balcony, plan Operation Northern Crown in War Councils, fight it on its own war map, and end it with Zille liberated, divided or lost. Version 2.0.0 for Suzerain 4.0: needs the Suzerain Story Kit and Kingdom of Rizia. 1.5 saves carry over.</p><hr style="border:none;border-top:1px solid var(--line);margin:16px 0 20px">
+      <div class="bb" id="bb"></div></div>
+  </main>
+  <aside class="side">
+    <div class="box"><h3>As a tile in mod lists</h3><div class="tile"><img class="thumb" src="images/main-image-1920x1080.jpg" alt=""><div><b>The Zille War (Wleeaf Edition)</b><small>Miscellaneous · by Wleeaf</small><p style="margin:.5em 0 0;color:var(--muted);font-size:13px">King Romus can take Zille back by force. Declare war on Wehlen at the Alliance of Nations or from the palace balcony, plan Operation Northern Crown in War Councils, fight it on its own war map, and end it with Zille liberated, divided or lost. Version 2.0.0 for Suzerain 4.0: needs the Suzerain Story Kit and Kingdom of Rizia. 1.5 saves carry over.</p></div></div></div>
+    <div class="box"><h3>Requirements</h3><p style="margin:0;color:var(--muted)">Nexus requirements: <a href="https://www.nexusmods.com/suzerain/mods/22">Suzerain Story Kit</a> (Install the Story Kit first.)<br>DLC: Kingdom of Rizia</p></div>
+    <div class="box"><h3>Tags</h3><div class="tags"><span>Gameplay</span><span>Overhaul</span><span>Balance</span><span>English</span><span>AI-Generated Content</span><span>AI Media</span></div></div>
+    <div class="box"><h3>File</h3><dl><dt>Name</dt><dd>Suzerain-The-Zille-War-2.0.0.zip</dd><dt>Version</dt><dd>2.0.0</dd><dt>Size</dt><dd>11.9 MB</dd><dt>Source</dt><dd><a href="https://github.com/wleeaf/suzerain-the-zille-war">GitHub</a></dd></dl></div>
+  </aside>
+</div>
+<div class="lightbox" id="lb"><img id="lbimg" alt=""></div>
+<script>
+const GALLERY = [{"src": "images/main-image-1920x1080.jpg", "title": "Main image", "caption": "The Zille War (Wleeaf Edition)"}, {"src": "images/gallery/01-declaration.jpg", "title": "Declare war at the Alliance of Nations", "caption": "Smolak puts off Zille's return again. Answer him from the podium."}, {"src": "images/gallery/02-balcony.jpg", "title": "Or tell the country from the balcony", "caption": "That evening, talk it over at the palace. The next morning, face the crowd."}, {"src": "images/gallery/03-war-council.jpg", "title": "Plan each phase in a War Council", "caption": "Tactics follow the units you have. Then the fleet, the guns, and who commands."}, {"src": "images/gallery/04-war-map.jpg", "title": "Operation Northern Crown, tile by tile", "caption": "Its own war map of Zille: 134 tiles, three phases, cities to take."}, {"src": "images/gallery/05-report.jpg", "title": "A report after every phase", "caption": "Written from what happened. Here Zille held, and Mave Nortus fell."}, {"src": "images/gallery/06-royal-herald.jpg", "title": "The papers report every battle", "caption": "The Royal Herald reports the war as you fight it, from the declaration to the peace."}, {"src": "images/gallery/07-codex.jpg", "title": "The codex keeps the war's history", "caption": "Entries on the war, the strait, Auremina, Isor and the BFF, written as it goes."}, {"src": "images/gallery/08-ending.jpg", "title": "Liberated, divided or lost", "caption": "How the war ends decides the treaty, the papers and the summary. This run lost it."}, {"src": "images/gallery/09-main-menu.jpg", "title": "The Zille War on the main menu", "caption": "Its own heading under the logo. Top left, the Story Kit names what it loaded."}];
+const BBCODE = "[center][size=5][b]Take Zille back by force[/b][/size]\n[size=3]A story mod for Suzerain: Kingdom of Rizia. Version 2.0.0, for Suzerain 4.0.[/size]\n[size=2][i]Needs the [url=https://www.nexusmods.com/suzerain/mods/22]Suzerain Story Kit[/url] and the Kingdom of Rizia DLC. A free fan mod, not affiliated with Torpor Games.[/i][/size][/center]\n\n[img]{IMG:header-what-it-is}[/img]\nOn Turn 4, at the Alliance of Nations, President Smolak puts off the return of Zille once more. The Zille War lets King Romus answer him with war: from the podium in Konstantium, in front of the whole world, or that evening from the balcony of Palas Rezna.\n\nWhat follows is [b]Operation Northern Crown[/b]: three phases on a war map of Zille, each one planned in a War Council and fought tile by tile. Rizia pays for it at home and abroad: Rumburg's patience, Lespia's price for the strait, Valgsland's anger, the press, the Houses and the people. The war ends with Zille liberated, divided or lost, and with a peace written at the negotiating table.\n\nIf you keep to the talks, the war never starts.\n\n[b]New in 2.0.0:[/b] the same story as 1.5.0, rebuilt for Suzerain 4.0 as a story mod for the Suzerain Story Kit. Version 1.5.0 ran on MelonLoader and doesn't work on Suzerain 4.0. Your 1.5 saves carry over (see Updating from 1.5).\n[center][img]{IMG:gallery-04-war-map}[/img][/center]\n\n[img]{IMG:header-install}[/img]\n[b]Install the [url=https://www.nexusmods.com/suzerain/mods/22]Suzerain Story Kit[/url] first.[/b] It's the loader that plays story mods, and you install it once. The step-by-step [url=https://storykit.wleeaf.dev/#/setup]Set up guide[/url] on its website covers Windows, Linux and Steam Deck. Then:\n\n[b]Windows[/b]\n[list=1]\n[*]Download The Zille War 2.0.0 from the Files tab.\n[*]Open the game folder: in Steam, right-click Suzerain > Manage > Browse local files.\n[*]Extract the zip into that folder. The mod lands in [font=Courier New]StoryMods\\zille-war[/font].\n[*]Start the game. The main menu shows [i]THE ZILLE WAR[/i] under the Suzerain logo, and [i]Suzerain Story Kit 0.1.0 \u00b7 The Zille War 2.0.0[/i] in the top-left corner.\n[*]Start a Kingdom of Rizia game, or load a save. The war is offered on Turn 4.\n[/list]\n[b]Linux and Steam Deck (Proton)[/b]\nThe same steps. The Story Kit needs one Steam launch option, [font=Courier New]WINEDLLOVERRIDES=\"version=n,b\" %command%[/font], which its page and the Set up guide explain. The Zille War needs nothing more. On Steam Deck, install in Desktop Mode, then play in Game Mode.\n\n[b]macOS:[/b] not supported. The Mac version of Suzerain can't load the Story Kit.\n\n[b]Is it working?[/b] [font=Courier New]KitLoader.log[/font] in the game folder lists [i]zille-war[/i] among the story mods, and [font=Courier New]StoryMods\\load-report.json[/font] shows what it loaded.\n\n[spoiler]\n[b]Uninstall[/b]\nClose the game and delete the [font=Courier New]StoryMods\\zille-war[/font] folder and [font=Courier New]README - The Zille War.txt[/font]. Your saves are kept. A game played with the mod should be continued with it.\n\n[b]Updating to a later 2.x[/b]\nDelete [font=Courier New]StoryMods\\zille-war[/font], then extract the new zip.\n[/spoiler]\n\n[img]{IMG:header-updating}[/img]\nVersion 1.5.0 ran on Suzerain 3.1 with MelonLoader. Suzerain 4.0 can't run it, and 2.0.0 replaces it.\n[list=1]\n[*][b]Remove MelonLoader and the old mod.[/b] Close the game. If the game folder has [font=Courier New]Uninstall The Zille War.bat[/font] (Windows) or [font=Courier New]uninstall-the-zille-war.sh[/font] (Linux and Steam Deck), run it. [b]When it says you can delete the \"moddingkit\" save folder, don't:[/b] 2.0.0 reads your old saves from it. Without the uninstaller, the Story Kit's README lists the files to delete.\n[*][b]Install the Story Kit, then The Zille War 2.0.0[/b], as above. On Linux and Steam Deck the launch option stays the same.\n[*][b]Load your save.[/b] The mod reads what 1.5 kept in the \"moddingkit\" folder: the war, the phases already fought, the cities held, what the papers already printed. The game goes on from there, and a war in progress resumes on the war map as you left it.\n[/list]\n\n[img]{IMG:header-start-the-war}[/img]\nThere are two roads to war on Turn 4.\n[list]\n[*][b]At the Alliance of Nations.[/b] When Smolak puts off the return of Zille, condemn Wehlen, then accuse it. The next set of choices lets you declare war from the podium. Back home, your family and staff ask why they had to hear it from there.\n[*][b]From the balcony.[/b] If you don't declare at the session, that evening at Palas Rezna you talk it over with Laurento, Lucita and Hugo. Keep to the talks, or have the declaration drafted and give it from the palace balcony, where the crowd answers what you say. After a soft answer to Smolak, it's a harder turn, and your advisors say so.\n[/list]\n[center][img]{IMG:gallery-02-balcony}[/img][/center]\n\n[img]{IMG:header-features}[/img]\n[list]\n[*][b]Two roads to war:[/b] the podium in Konstantium or the balcony of Palas Rezna.\n[*][b]Operation Northern Crown[/b] on a war map of Zille the size of the Pales one: Zille on Turn 4, Auremina on Turn 5, Isor and Nanta on Turn 6. Between phases your army stays where it stood, and Wehlen lands reinforcements across the strait. Mountains slow everyone but mountaineers.\n[*][b]A War Council before each phase.[/b] Tactics follow the units you have (a feint, an armored thrust, a landing, airborne troops, mountaineers), with orders for the fleet in the Strait of Kreleck. Or hand the phase to the General Staff.\n[*][b]The war of supply.[/b] Rumburg's support and patience, Lespia's price for the strait (gas, MITZ votes, a lease at Caleqabiz), Valgsland turning hostile, and statements from Arcasia, United Contana and others.\n[*][b]Threads that pay off later:[/b] the files on the Friendship Day bombing, the BFF, the Lespian patrols, Smolak's memory, Beatrice's promises.\n[*][b]The whole game reacts.[/b] Three papers report every battle, with after-action and country reports. Family, ministers and rivals talk about the war from Turn 4 to the epilogue, and the Turn 6 election counts it.\n[*][b]Three endings:[/b] Zille liberated, divided or lost.\n[*][b]Peace treaties on the game's own negotiating table:[/b] the Treaty of Kreleck after a victory, the Mave Nortus treaty after an armistice, Smolak's terms after a defeat. A strong hand can take a great deal, but not everything.\n[*][b]A victory that counts:[/b] a parade in Zille, a jump in public opinion and a rise in power projection.\n[*][b]The maps follow the front.[/b] The national and world maps show who holds what: occupied towns, a divided Zille, the returned isles.\n[*][b]50 new Royal Decrees:[/b] 22 in every Rizia game, war or peace (energy and arms deals, trade, labor, tax and pension reforms, three military reforms and more), 16 during the war and 12 after it, depending on how it ended.\n[*][b]The game's own decrees rebalanced,[/b] with costs and texts that match what they do.\n[*][b]Codex entries[/b] for the war, the Strait of Kreleck, Auremina, Isor and the Bludish Freedom Front.\n[/list]\n[center][img]{IMG:gallery-03-war-council}[/img][/center]\n\n[img]{IMG:header-requirements}[/img]\n[list]\n[*][b]Suzerain on Steam, game version 4.0,[/b] with the [b]Kingdom of Rizia DLC[/b].\n[*][b][url=https://www.nexusmods.com/suzerain/mods/22]Suzerain Story Kit[/url] 0.1.0 or later[/b], installed in the game folder.\n[*][b]Windows 10 or 11[/b], or [b]Linux and Steam Deck[/b] through Proton. Not macOS, consoles or mobile.\n[*][b]Manual install[/b] (no Vortex).\n[*][b]Saves:[/b] start a new Kingdom of Rizia game, or load a save from The Zille War 1.5.0. Back up your saves before modding.\n[*][b]Not with MelonLoader.[/b] Remove it and The Zille War 1.5.0 first.\n[/list]\n\n[img]{IMG:header-faq}[/img]\n[b]Does it change the game if I don't go to war?[/b]\nThe war never starts and the story stays the game's own. The new Royal Decrees and the adjusted game decrees are there in every Rizia game.\n\n[b]Is this the same story as 1.5.0?[/b]\nYes. 2.0.0 is 1.5.0 rebuilt for Suzerain 4.0 on the Story Kit, with the same scenes, choices and endings.\n\n[b]My 1.5 save shows no war.[/b]\nThe old values come from the \"moddingkit\" folder in your save folder. If the old uninstaller deleted it, they're gone, and a war started in 1.5 can't be carried over.\n\n[b]Can I open the mod in the editor?[/b]\nYes. Open the zip at [url=https://storykit.wleeaf.dev]storykit.wleeaf.dev[/url] to read every scene, news article and decree. You may study it and change it for yourself, but not publish it (see Credits).\n\n[b]Where do I report a problem?[/b]\nIn the Bugs tab or the Posts tab, with what happened, the turn, [font=Courier New]KitLoader.log[/font] and [font=Courier New]StoryMods\\load-report.json[/font]. Problems with the loader itself belong on the [url=https://www.nexusmods.com/suzerain/mods/22]Story Kit's page[/url].\n\n[img]{IMG:header-credits}[/img]\n[list]\n[*][b]Story, text, art and data:[/b] Wleeaf. The text was written and revised with the help of AI models, and the war map's terrain was drawn with an AI image model.\n[*][b]Runs on[/b] the [url=https://www.nexusmods.com/suzerain/mods/22]Suzerain Story Kit[/url] (open source, MIT licence). Its licence doesn't cover this mod.\n[*][b]Thanks[/b] to Torpor Games for Suzerain and for writing a Rizia worth fighting over, and to the r/suzerain players who played the first releases and sent detailed feedback. Much of 1.5 came from you.\n[*][b]Source:[/b] [url=https://github.com/wleeaf/suzerain-the-zille-war]github.com/wleeaf/suzerain-the-zille-war[/url], where the same zip is attached to the [url=https://github.com/wleeaf/suzerain-the-zille-war/releases/tag/v2.0.0]v2.0.0 release[/url].\n[/list]\n[b]Permissions:[/b] the story, text, art and data of The Zille War are the author's. Play it, link to it and learn from it. Don't re-upload it, or reuse its parts in other mods or projects, without permission. Never sell it or put it behind a paywall.\n\n[line]\n[center][size=2]This is a free fan mod. It is not made, endorsed or supported by Torpor Games. Suzerain and its characters belong to Torpor Games. The mod contains none of the game's files. If anyone asks you to pay for it, it didn't come from us.[/size][/center]\n";
+const IMG = {"header-what-it-is": "images/sections/header-what-it-is.png", "header-install": "images/sections/header-install.png", "header-updating": "images/sections/header-updating.png", "header-start-the-war": "images/sections/header-start-the-war.png", "header-features": "images/sections/header-features.png", "header-requirements": "images/sections/header-requirements.png", "header-faq": "images/sections/header-faq.png", "header-credits": "images/sections/header-credits.png", "gallery-01-declaration": "images/gallery/01-declaration.jpg", "gallery-02-balcony": "images/gallery/02-balcony.jpg", "gallery-03-war-council": "images/gallery/03-war-council.jpg", "gallery-04-war-map": "images/gallery/04-war-map.jpg", "gallery-05-report": "images/gallery/05-report.jpg", "gallery-06-royal-herald": "images/gallery/06-royal-herald.jpg", "gallery-07-codex": "images/gallery/07-codex.jpg", "gallery-08-ending": "images/gallery/08-ending.jpg", "gallery-09-main-menu": "images/gallery/09-main-menu.jpg"};
+// a small BBCode renderer for the tags Nexus supports and this description uses
+function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function bb(src) {
+  src = src.replace(/\{IMG:([a-z0-9-]+)\}/g, (_, k) => IMG[k] || ('missing-' + k)).replace(/\{URL:([a-z0-9-]+)\}/g, '#todo-$1');
+  const codes = [];
+  src = src.replace(/\[code\]([\s\S]*?)\[\/code\]/g, (_, c) => { codes.push(c); return `\u0000${codes.length - 1}\u0000`; });
+  let h = esc(src);
+  const rep = [
+    [/\[b\]([\s\S]*?)\[\/b\]/g, '<b>$1</b>'], [/\[i\]([\s\S]*?)\[\/i\]/g, '<i>$1</i>'], [/\[u\]([\s\S]*?)\[\/u\]/g, '<u>$1</u>'],
+    [/\[size=(\d)\]([\s\S]*?)\[\/size\]/g, '<span class="s$1">$2</span>'], [/\[color=([#a-z0-9]+)\]([\s\S]*?)\[\/color\]/g, '<span style="color:$1">$2</span>'],
+    [/\[font=[^\]]+\]([\s\S]*?)\[\/font\]/g, '<span class="mono">$1</span>'],
+    [/\[center\]\n?([\s\S]*?)\[\/center\]\n?/g, '<div class="center">$1</div>'],
+    [/\[url=([^\]]+)\]([\s\S]*?)\[\/url\]/g, '<a href="$1">$2</a>'], [/\[url\]([\s\S]*?)\[\/url\]/g, '<a href="$1">$1</a>'],
+    [/\[img\]([\s\S]*?)\[\/img\]/g, '<img src="$1" alt="">'],
+    [/\[spoiler\]\n?([\s\S]*?)\[\/spoiler\]\n?/g, '<details><summary>Spoiler: show</summary>$1</details>'],
+    [/\[line\]\n?/g, '<hr>'],
+  ];
+  for (let pass = 0; pass < 3; pass++) for (const [re, to] of rep) h = h.replace(re, to);
+  // lists (nested): [list] / [list=1], items [*]
+  for (let pass = 0; pass < 4; pass++) h = h.replace(/\[list(=1)?\]\n?((?:(?!\[list)[\s\S])*?)\[\/list\]\n?/g, (_, n, body) => {
+    const items = body.split('[*]').slice(1).map(x => `<li>${x.trim()}</li>`).join('');
+    return n ? `<ol>${items}</ol>` : `<ul>${items}</ul>`;
+  });
+  h = h.replace(/\u0000(\d+)\u0000\n?/g, (_, i) => `<pre>${esc(codes[+i])}</pre>`);
+  return h.replace(/\n/g, '<br>').replace(/(<\/(ul|ol|div|pre|details|summary)>|<hr>)<br>/g, '$1').replace(/<br>(<(ul|ol|li|\/li|\/ul|\/ol))/g, '$1');
+}
+document.getElementById('bb').innerHTML = bb(BBCODE);
+const big = document.getElementById('big'), cap = document.getElementById('cap'), strip = document.getElementById('strip');
+function show(i) {
+  const g = GALLERY[i]; big.src = g.src; cap.innerHTML = `<b>${esc(g.title)}</b> · ${esc(g.caption)}`;
+  [...strip.children].forEach((el, j) => el.classList.toggle('on', i === j));
+}
+GALLERY.forEach((g, i) => { const t = new Image(); t.src = g.src; t.alt = g.title; t.onclick = () => show(i); strip.append(t); });
+show(0);
+const lb = document.getElementById('lb');
+big.onclick = () => { document.getElementById('lbimg').src = big.src; lb.classList.add('on'); };
+lb.onclick = () => lb.classList.remove('on');
+</script>
+</body></html>

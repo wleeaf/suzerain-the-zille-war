@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Zille War: header</title>
+<link rel="stylesheet" href="zw.css">
+<style>
+  body { width: 1300px; height: 372px; }
+  .folder { width: 1300px; height: 372px; }
+  .text { position: absolute; left: 74px; top: 40px; width: 760px; }
+  .kicker { font-size: 15px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 12px; opacity: .85; }
+  h1 { font-size: 100px; margin: 0; white-space: nowrap; }
+  .lines { margin-top: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .lines .tape { font-size: 19px; }
+  .lines .tape:nth-child(1) { transform: rotate(-.6deg); }
+  .lines .tape:nth-child(2) { transform: rotate(.5deg) translateX(18px); }
+  .pic { position: absolute; right: 64px; top: 40px; width: 390px; height: 250px; transform: rotate(2.4deg); }
+  .stamp.s1 { position: absolute; right: 330px; top: 250px; font-size: 24px; transform: rotate(-7deg); background: rgba(75,79,51,.0); }
+</style></head>
+<body>
+<div class="folder">
+  <div class="flag"><i></i><i></i></div>
+  <div class="text">
+    <p class="kicker">General Staff file · Operation Northern Crown</p>
+    <h1 class="stencil">The Zille War</h1>
+    <div class="lines">
+      <span class="tape">King Romus takes Zille back by force <span class="stop">stop</span></span>
+      <span class="tape">A story mod for Suzerain: Kingdom of Rizia <span class="stop">stop</span></span>
+    </div>
+  </div>
+  <div class="photo pic"><img src="shots/war-map.png" style="object-position: 30% 40%"></div>
+  <div class="stamp s1">Wleeaf Edition<small>for Suzerain 4.0</small></div>
+</div>
+<script type="module">
+  await Promise.all([...document.images].map(i => i.decode()));
+  await document.fonts.ready; document.body.dataset.ready = '1';
+</script>
+</body></html>

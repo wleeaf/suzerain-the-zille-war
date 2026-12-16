@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Zille War: gallery image</title>
+<link rel="stylesheet" href="zw.css">
+<style>
+  body { width: 1920px; height: 1080px; }
+  .folder { width: 1920px; height: 1080px; }
+  .content { height: 100%; display: flex; flex-direction: column; }
+  /* the caption band: the dispatch's number, its title on telegraph tape, one typed line, and where it happens */
+  .band { height: 172px; flex: none; display: flex; align-items: center; gap: 34px; padding: 6px 182px 0 172px; }
+  .num { flex: none; text-align: center; line-height: 1; }
+  .num small { display: block; font-size: 17px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; margin-bottom: 4px; }
+  .num b { font-family: var(--stencil); font-weight: 400; font-size: 84px; display: block; }
+  .titles { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+  .titles .tape { font-size: 36px; transform: rotate(-.5deg); }
+  .sub { font-size: 24px; margin: 14px 0 0 4px; color: #e3ddc7; }
+  .where { margin-left: auto; flex: none; font-size: 27px; transform: rotate(-4deg); }
+  /* the screenshot, as a print */
+  .shot { flex: none; margin: 12px auto 0; width: 1556px; height: 884px; position: relative; padding: 10px; background: #f3f1ea; box-shadow: 0 22px 50px rgba(0,0,0,.45); }
+  .shot .in { position: relative; width: 100%; height: 100%; overflow: hidden; background: #111; }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+  .zoomrect { position: absolute; border: 6px solid var(--tape); box-shadow: 0 22px 50px rgba(0,0,0,.6); background-repeat: no-repeat; }
+  /* panels: two or three shots side by side, each with a label on tape */
+  .panels { flex: none; margin: 4px auto 0; width: 1600px; height: 892px; display: flex; gap: 30px; position: relative; }
+  .panel { display: flex; flex-direction: column; min-width: 0; }
+  .plabel { height: 58px; flex: none; display: flex; align-items: center; gap: 14px; font-size: 23px; white-space: nowrap; color: #e3ddc7; }
+  .plabel .tape { font-size: 21px; }
+  .pbox { flex: 1; position: relative; overflow: hidden; background: #111; border: 8px solid #f3f1ea; box-shadow: 0 22px 46px rgba(0,0,0,.45); }
+  .pbox img { position: absolute; display: block; max-width: none; }
+</style></head>
+<body>
+<div class="folder">
+  <div class="flag"><i></i><i></i></div>
+  <div class="content">
+    <div class="band">
+      <div class="num"><small>Dispatch</small><b id="num"></b></div>
+      <div class="titles"><span class="tape" id="title"></span><p class="sub" id="sub"></p></div>
+      <div class="stamp where" id="where"></div>
+    </div>
+    <div class="shot" id="shot"><div class="in" id="in"></div></div>
+    <div class="panels" id="panels" hidden></div>
+  </div>
+</div>
+<script type="module">
+  const id = new URLSearchParams(location.search).get('id');
+  const all = await (await fetch('gallery.json')).json();
+  const g = all.find(x => x.id === id), n = all.indexOf(g) + 1;
+  document.getElementById('num').textContent = String(n).padStart(2, '0');
+  document.getElementById('title').innerHTML = g.title + ' <span class="stop">stop</span>';
+  document.getElementById('sub').textContent = g.sub;
+  document.getElementById('where').innerHTML = g.where.map((w, i) => i ? `<small>${w}</small>` : w).join('');
+  if (g.panels) {
+    // each panel: {shot, tag, label, src: [x, y, w, h] of the shot (default all), flex, fit: 'contain' | 'cover', align: [ax, ay] 0..1}
+    document.getElementById('shot').remove();
+    const box = document.getElementById('panels'); box.hidden = false;
+    const els = g.panels.map(p => {
+      const el = document.createElement('div'); el.className = 'panel'; el.style.flex = p.flex ?? 1;
+      el.innerHTML = `<div class="plabel"><span class="tape">${p.tag}</span><span>${p.label ?? ''}</span></div><div class="pbox"></div>`;
+      box.append(el); return el;
+    });
+    for (const [i, p] of g.panels.entries()) {
+      const pb = els[i].querySelector('.pbox'), img = new Image(); img.src = 'shots/' + p.shot; await img.decode();
+      const [x, y, w, h] = p.src ?? [0, 0, img.naturalWidth, img.naturalHeight];
+      const W = pb.clientWidth, H = pb.clientHeight, f = (p.fit === 'cover' ? Math.max : Math.min)(W / w, H / h);
+      const [ax, ay] = p.align ?? [.5, .5];
+      Object.assign(img.style, { width: img.naturalWidth * f + 'px', height: img.naturalHeight * f + 'px',
+        left: (W - w * f) * ax - x * f + 'px', top: (H - h * f) * ay - y * f + 'px' });
+      pb.append(img);
+    }
+  } else {
+    const box = document.getElementById('in');
+    if (g.pos) box.style.setProperty('--pos', g.pos);
+    const img = new Image(); img.src = 'shots/' + g.shot; box.append(img); await img.decode();
+    // crop: [x, y, w, h] of the shot, scaled to fill the print
+    if (g.crop) {
+      const [x, y, w, h] = g.crop, W = box.clientWidth, H = box.clientHeight, f = Math.max(W / w, H / h);
+      Object.assign(img.style, { position: 'absolute', objectFit: 'fill', width: img.naturalWidth * f + 'px', height: img.naturalHeight * f + 'px',
+        left: (W - w * f) / 2 - x * f + 'px', top: (H - h * f) / 2 - y * f + 'px' });
+    }
+    // zoomRect: [sx, sy, sw, sh, dx, dy, f]: the source rectangle (px of the shot), shown f times larger at dx, dy of the print
+    if (g.zoomRect) {
+      const [sx, sy, sw, sh, dx, dy, f] = g.zoomRect, el = document.createElement('div');
+      el.className = 'zoomrect'; Object.assign(el.style, { left: dx + 'px', top: dy + 'px', width: sw * f + 'px', height: sh * f + 'px',
+        backgroundImage: `url(shots/${g.shot})`, backgroundSize: `${img.naturalWidth * f}px ${img.naturalHeight * f}px`, backgroundPosition: `${-sx * f}px ${-sy * f}px` });
+      box.append(el);
+    }
+  }
+  await document.fonts.ready; document.body.dataset.ready = '1';
+</script>
+</body></html>

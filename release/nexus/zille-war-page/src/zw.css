@@ -1,0 +1,60 @@
+/* The Zille War's look for the Nexus images: a General Staff dispatch file. An olive-drab army folder, the title
+   stencilled on it in paint, the words typed on telegraph tape pasted over it, and the censor's red rubber stamp.
+   Rizia's white and orange (the halves of the royal arms) mark the folder's tab. No game art is used as branding. */
+@font-face { font-family: 'Saira Stencil One'; src: url(fonts/saira-stencil-one-latin-400-normal.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Courier Prime'; src: url(fonts/courier-prime-latin-400-normal.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Courier Prime'; src: url(fonts/courier-prime-latin-700-normal.woff2) format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Courier Prime'; src: url(fonts/courier-prime-latin-400-italic.woff2) format('woff2'); font-weight: 400; font-style: italic; }
+
+:root {
+  --olive: #4b4f33; --olive-2: #3e4229; --olive-3: #2f321f;
+  --paint: #ece6d1;          /* stencil paint on the folder */
+  --tape: #f2eee2;           /* telegraph tape */
+  --ink: #1d2027;            /* typewriter ribbon */
+  --stamp: #b3232e;          /* the censor's stamp */
+  --orange: #e2692a; --white: #f4f1ea;   /* Rizia: the halves of the royal arms */
+  --stencil: 'Saira Stencil One', Impact, sans-serif;
+  --type: 'Courier Prime', 'Courier New', monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--type); color: var(--paint); -webkit-font-smoothing: antialiased; }
+
+/* the folder: olive drab with a cloth grain and a darker edge */
+.folder { position: relative; overflow: hidden; color: var(--paint);
+  background:
+    radial-gradient(130% 120% at 30% 20%, rgba(255,255,255,.05) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,.28) 100%),
+    var(--olive); }
+.folder::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+.folder > * { position: relative; z-index: 1; }
+/* the folder's tab stripe: Rizia's white and orange */
+.flag { position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: 14px; display: flex; flex-direction: column; }
+.flag i { flex: 1; display: block; }
+.flag i:nth-child(1) { background: var(--white); } .flag i:nth-child(2) { background: var(--orange); }
+
+/* stencilled paint: slightly uneven, as if sprayed through a plate */
+.stencil { font-family: var(--stencil); font-weight: 400; text-transform: uppercase; color: var(--paint); line-height: .9; letter-spacing: .01em;
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.07' numOctaves='4' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 3.0'/></filter><rect width='400' height='400' filter='url(%23n)'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.07' numOctaves='4' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 3.0'/></filter><rect width='400' height='400' filter='url(%23n)'/></svg>"); }
+
+/* telegraph tape: a strip of paper with typed capitals, its ends torn */
+.tape { display: inline-block; background: var(--tape); color: var(--ink); font-family: var(--type); font-weight: 700; text-transform: uppercase;
+  letter-spacing: .05em; white-space: nowrap; padding: .28em .9em .2em; box-shadow: 0 2px 0 rgba(0,0,0,.08), 0 6px 14px rgba(0,0,0,.28);
+  clip-path: polygon(0 6%, 1.2% 0, 98.6% 3%, 100% 0, 99.2% 30%, 100% 55%, 99% 80%, 100% 100%, 1% 96%, 0 100%, .8% 70%, 0 45%, .9% 22%); }
+.tape .stop { color: var(--stamp); }
+
+/* the censor's stamp: double red frame, red capitals, inked unevenly */
+.stamp { display: inline-block; color: var(--stamp); border: 5px double var(--stamp); border-radius: 6px; padding: .25em .7em .2em; font-family: var(--type); font-weight: 700;
+  text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; line-height: 1.1; text-align: center;
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='4' seed='9'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.8 1.45'/></filter><rect width='260' height='260' filter='url(%23n)'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='4' seed='9'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.8 1.45'/></filter><rect width='260' height='260' filter='url(%23n)'/></svg>"); }
+.stamp.paper { background: rgba(242,238,226,.0); }
+.stamp small { display: block; font-size: .55em; letter-spacing: .14em; }
+
+/* a photograph: a print with a white border */
+.photo { background: #f3f1ea; padding: 10px 10px 10px; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.typed { font-family: var(--type); }
+.caps { text-transform: uppercase; letter-spacing: .14em; }
