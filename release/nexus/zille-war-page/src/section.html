@@ -4,12 +4,12 @@
 <style>
   body { width: 900px; height: 110px; background: transparent; }
   .wrap { height: 110px; display: flex; align-items: center; padding: 0 14px; }
-  .tape { font-size: 30px; padding: .36em 1.1em .36em .6em; transform: rotate(-.7deg); display: flex; align-items: center; gap: .55em; line-height: 1; }
+  .tape { font-size: 30px; padding: .36em .9em .36em .6em; transform: rotate(-.7deg); display: flex; align-items: center; gap: .55em; line-height: 1; }
   .tape .n { font-family: var(--stencil); font-weight: 400; color: var(--paint); background: var(--olive); padding: .12em .32em .02em; font-size: 1.05em; letter-spacing: .02em; align-self: center; }
   .tape .k { font-weight: 400; font-size: .62em; letter-spacing: .1em; }
 </style></head>
 <body>
-<div class="wrap"><span class="tape"><span class="n" id="n"></span><span id="title"></span><span class="k" id="kicker"></span><span class="stop">stop</span></span></div>
+<div class="wrap"><span class="tape"><span class="n" id="n"></span><span id="title"></span><span class="k" id="kicker"></span></span></div>
 <script type="module">
   const id = new URLSearchParams(location.search).get('id');
   const all = await (await fetch('sections.json')).json(), s = all.find(x => x.id === id);

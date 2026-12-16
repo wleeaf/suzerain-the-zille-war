@@ -45,7 +45,7 @@
   const all = await (await fetch('gallery.json')).json();
   const g = all.find(x => x.id === id), n = all.indexOf(g) + 1;
   document.getElementById('num').textContent = String(n).padStart(2, '0');
-  document.getElementById('title').innerHTML = g.title + ' <span class="stop">stop</span>';
+  document.getElementById('title').textContent = g.title;
   document.getElementById('sub').textContent = g.sub;
   document.getElementById('where').innerHTML = g.where.map((w, i) => i ? `<small>${w}</small>` : w).join('');
   if (g.panels) {

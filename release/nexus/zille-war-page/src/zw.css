@@ -42,7 +42,6 @@ body { font-family: var(--type); color: var(--paint); -webkit-font-smoothing: an
 .tape { display: inline-block; background: var(--tape); color: var(--ink); font-family: var(--type); font-weight: 700; text-transform: uppercase;
   letter-spacing: .05em; white-space: nowrap; padding: .28em .9em .2em; box-shadow: 0 2px 0 rgba(0,0,0,.08), 0 6px 14px rgba(0,0,0,.28);
   clip-path: polygon(0 6%, 1.2% 0, 98.6% 3%, 100% 0, 99.2% 30%, 100% 55%, 99% 80%, 100% 100%, 1% 96%, 0 100%, .8% 70%, 0 45%, .9% 22%); }
-.tape .stop { color: var(--stamp); }
 
 /* the censor's stamp: double red frame, red capitals, inked unevenly */
 .stamp { display: inline-block; color: var(--stamp); border: 5px double var(--stamp); border-radius: 6px; padding: .25em .7em .2em; font-family: var(--type); font-weight: 700;

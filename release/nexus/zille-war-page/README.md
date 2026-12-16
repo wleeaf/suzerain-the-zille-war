@@ -17,7 +17,7 @@ fontTools). The pipeline is the Story Kit page's (`modkit/release/nexus/story-ki
 ## The look
 
 A General Staff dispatch file. The ground is an olive-drab army folder; the title is stencilled on it in paint
-(Saira Stencil One); every caption is typed on telegraph tape pasted over it and ends in a red STOP (Courier Prime);
+(Saira Stencil One); every caption is typed on telegraph tape pasted over it (Courier Prime);
 the censor's red rubber stamp says where each scene happens; Rizia's white and orange, the halves of the royal arms,
 run down the folder's tab. Each gallery image is a numbered dispatch with a print of the screenshot under it. The
 section headers are single strips of tape, numbered. No Torpor Games logo or key art is used as branding; the game
