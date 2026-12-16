@@ -8,6 +8,7 @@ Everything for the 2.0.0 page at https://www.nexusmods.com/suzerain/mods/20, mad
 | `description.bbcode` | the description, Nexus BBCode; each `{IMG:name}` is swapped for the image's URL after upload (list in `fields.txt`) |
 | `preview.html` | a local mock-up of the page in Nexus's dark theme (open it in a browser) |
 | `images/` | header (2600x744 and 1300x372), main image (1920x1080), `gallery/` (1920x1080 JPG), `sections/` (description headers, 1800x220 PNG), `contact-sheet.png` |
+| `upload/` | the file to upload, gitignored: the GitHub v2.0.0 asset `Suzerain-The-Zille-War-2.0.0.zip`, sha256 `dbb43b9f…c2515c309` |
 | `src/` | the sources: HTML/CSS pages rendered with Playwright (`render.mjs`), the screenshots they frame (`shots/`), the fonts (OFL), `fields.json`, `gallery.json`, `sections.json`, `build-page.py` (preview, fields.txt, contact sheet), and `playtest/`, the configs of the game runs the screenshots come from |
 
 Rebuild: `cd src && node render.mjs && python3 build-page.py` (Chrome, playwright-core, Python 3 with Pillow and
@@ -31,4 +32,6 @@ folder was a btrfs reflink copy of the player's, with the released kit zip and t
 into it and no other story mod; it was deleted afterwards, so the player's game folder, its `StoryMods` and the
 player's saves were never touched (the runs checksum the save folder before and after). The runs start from the
 playtest campaign's Turn 4 save (`~/.local/share/modkit/test-fixtures`); their configs are in `src/playtest/`.
-`main-menu.png` is the Story Kit page's menu shot of the same install.
+`main-menu.png` is the Story Kit page's menu shot of the same install. Run C (`C.json`) takes each phase's cities with
+the driver's `capture` action, so the war is won; its war is not played for real. Gallery 08 (`report-won.png`) is the final report of that run.
+Whether the enemy retakes a city before a phase ends varies from run to run, so the ending (liberated or divided) does too.

@@ -22,12 +22,12 @@
  "file": {
   "name": "The Zille War 2.0.0 (Suzerain 4.0, Story Kit)",
   "file_name": "Suzerain-The-Zille-War-2.0.0.zip",
-  "path": "modkit/dist/Suzerain-The-Zille-War-2.0.0.zip",
+  "path": "zille-war/release/nexus/zille-war-page/upload/Suzerain-The-Zille-War-2.0.0.zip",
   "category": "Main files",
   "version": "2.0.0",
   "size": "11.9 MB",
   "bytes": "12436843",
-  "sha256": "cef2253bacc20bef89332c19e569aa9fa3ad9e4c4596c22e49929b1d7f0e5775",
+  "sha256": "dbb43b9f1aa43d3b4c43c7ac26c0783dad09218f52e32f373364e21f2515c309",
   "description": "The story mod for Suzerain 4.0. Install the Suzerain Story Kit first, then extract this zip into the game folder: the mod lands in StoryMods\\zille-war. Needs the Kingdom of Rizia DLC. Saves from 1.5.0 carry over."
  },
  "old_files": [
@@ -62,17 +62,12 @@
  },
  "source": [
   "https://github.com/wleeaf/suzerain-the-zille-war",
-  "https://github.com/wleeaf/suzerain-the-zille-war/releases/tag/v2.0.0 (mirror: the same files; its zip differs only in the files' timestamps, sha256 dbb43b9f1aa43d3b4c43c7ac26c0783dad09218f52e32f373364e21f2515c309)"
+  "https://github.com/wleeaf/suzerain-the-zille-war/releases/tag/v2.0.0 (mirror: the same zip, byte for byte)"
  ],
  "website": "https://storykit.wleeaf.dev",
  "virustotal": [
   [
-   "Suzerain-The-Zille-War-2.0.0.zip (this upload)",
-   "cef2253bacc20bef89332c19e569aa9fa3ad9e4c4596c22e49929b1d7f0e5775",
-   "0 / 39"
-  ],
-  [
-   "Suzerain-The-Zille-War-2.0.0.zip (GitHub release)",
+   "Suzerain-The-Zille-War-2.0.0.zip (this upload, the same file as the GitHub release)",
    "dbb43b9f1aa43d3b4c43c7ac26c0783dad09218f52e32f373364e21f2515c309",
    "0 / 63"
   ]

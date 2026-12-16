@@ -1,0 +1,142 @@
+{
+ "pack": "StoryPack_Rizia",
+ "campaign": "ModKit Playtest",
+ "load": 4,
+ "seed": 0,
+ "maxMinutes": 70,
+ "fast": true,
+ "target": "ZilleWar_Treaty_Lib_3",
+ "play": [
+  "Turn04_FPnT_ANSouthMerkopa",
+  "ZilleWar_Council",
+  "ZilleWar_Council_2",
+  "ZilleWar_Council_3",
+  "ZilleWar_Victory_Parade",
+  "ZilleWar_Treaty_Lib",
+  "ZilleWar_Treaty_Lib_2",
+  "ZilleWar_Treaty_Lib_4"
+ ],
+ "prefer": [
+  "Answer Wehlen with war",
+  "Keep your hands off Caleqabiz. I'll pay for your fleet",
+  "Rizia's vote at the Meftiem isn't for sale",
+  "Tell me about the strait",
+  "That will be all, Prime Minister",
+  "Good day, Prime Minister",
+  "Lespia started this war, Prime Minister",
+  "Sell Reinhart whatever you like",
+  "Thank you, Prime Minister. Rizia won't forget it",
+  "You haven't heard the question",
+  "It's good to hear your voice, Beatrice",
+  "It isn't over yet",
+  "A setback. The next phase",
+  "For a little while longer",
+  "The men needed the rest",
+  "That's all for now, Beatrice",
+  "Thank you, Beatrice. That will be all",
+  "Burn it. We need Lespia's ships",
+  "Zille isn't for sale, Mr. President",
+  "Thank the Chancellor for his concern",
+  "Rizia's pilots will manage",
+  "excuses for quite long",
+  "declare war on Wehlen, here and now",
+  "in the name of the Rizian Crown",
+  "cleaning up my father",
+  "Zille was never Wehzek",
+  "comments made by President Wiktor Smolak",
+  "flagrant violation",
+  "Any intelligent person",
+  "yearn for their home",
+  "chilling implications",
+  "Sitting behind sandbags",
+  "Fair point. We keep pushing",
+  "Keep pressing",
+  "Send them back in",
+  "Then end it",
+  "Then we spend what",
+  "That debate is over",
+  "Noted, all of you",
+  "Please, General",
+  "full tally",
+  "Lay it all out",
+  "I have what I need",
+  "Enough talk. Time to issue the orders",
+  "No tricks",
+  "Put the fleet into the strait",
+  "Unleash the fleet on their escorts",
+  "Keep hunting the strait",
+  "Keep pressing",
+  "Send them back in",
+  "Then end it",
+  "I hear your warning, General, and I overrule it",
+  "Then we spend what",
+  "Hold the guns",
+  "Clear the table",
+  "For the Crown and Rizia",
+  "Enough ceremony"
+ ],
+ "picks": {
+  "IronGate_WarWithPales": "Not yet",
+  "ZW_Decision_War_Nanta_Captured": 1,
+  "ZW_Decision_War_Zille_Captured": 1,
+  "ZW_Decision_War_MaveNortus_Lost": 1,
+  "ZW_Decision_War_Auremina_Captured": 1,
+  "ZW_Decision_War_Isor_Captured": 1
+ },
+ "actions": [
+  {
+   "at": "deploy 1",
+   "deploys": 3
+  },
+  {
+   "at": "war 1 2",
+   "capture": [
+    "1"
+   ]
+  },
+  {
+   "at": "war 1 8",
+   "capture": [
+    "1"
+   ]
+  },
+  {
+   "at": "war 2 2",
+   "capture": [
+    "1",
+    "4"
+   ]
+  },
+  {
+   "at": "war 2 8",
+   "capture": [
+    "1",
+    "4"
+   ]
+  },
+  {
+   "at": "war 3 2",
+   "capture": [
+    "1",
+    "4",
+    "3",
+    "2"
+   ],
+   "shot": "war-p3t2"
+  },
+  {
+   "at": "war 3 8",
+   "capture": [
+    "1",
+    "4",
+    "3",
+    "2"
+   ]
+  },
+  {
+   "at": "after ZilleWar_Treaty_Lib_3",
+   "shot": "end",
+   "stop": true
+  }
+ ]
+}

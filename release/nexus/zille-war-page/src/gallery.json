@@ -182,18 +182,18 @@
  },
  {
   "id": "08-ending",
-  "shot": "report-end.png",
+  "shot": "report-won.png",
   "where": [
    "Northern Crown",
    "the last phase"
   ],
   "title": "Liberated, divided or lost",
-  "sub": "How the war ends decides the treaty, the papers and the summary. This run lost it.",
+  "sub": "The ending shapes the treaty and the papers. Here all four cities fell.",
   "crop": [
    0,
-   40,
+   60,
    1600,
-   940
+   960
   ]
  },
  {

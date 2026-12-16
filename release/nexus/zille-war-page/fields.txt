@@ -29,14 +29,14 @@ AI content:        AI-generated content: yes. The story's text was written and r
 
 FILE
 ----
-Upload:            Suzerain-The-Zille-War-2.0.0.zip (modkit/dist/Suzerain-The-Zille-War-2.0.0.zip, 12436843 bytes)
+Upload:            Suzerain-The-Zille-War-2.0.0.zip (zille-war/release/nexus/zille-war-page/upload/Suzerain-The-Zille-War-2.0.0.zip, 12436843 bytes)
 File name:         The Zille War 2.0.0 (Suzerain 4.0, Story Kit)
 Category:          Main files
 Version:           2.0.0
 Description (212 chars): The story mod for Suzerain 4.0. Install the Suzerain Story Kit first, then extract this zip into the
                    game folder: the mod lands in StoryMods\zille-war. Needs the Kingdom of Rizia
                    DLC. Saves from 1.5.0 carry over.
-SHA-256:           cef2253bacc20bef89332c19e569aa9fa3ad9e4c4596c22e49929b1d7f0e5775
+SHA-256:           dbb43b9f1aa43d3b4c43c7ac26c0783dad09218f52e32f373364e21f2515c309
 
 OLD FILES (1.5.0)
 -----------------
@@ -84,14 +84,12 @@ custom_text:             The Zille War's story, text, art and data are the autho
 SOURCE / MIRRORS
 ----------------
   https://github.com/wleeaf/suzerain-the-zille-war
-  https://github.com/wleeaf/suzerain-the-zille-war/releases/tag/v2.0.0 (mirror: the same files; its zip differs only in the files' timestamps, sha256 dbb43b9f1aa43d3b4c43c7ac26c0783dad09218f52e32f373364e21f2515c309)
+  https://github.com/wleeaf/suzerain-the-zille-war/releases/tag/v2.0.0 (mirror: the same zip, byte for byte)
   Website: https://storykit.wleeaf.dev
 
 VIRUSTOTAL (looked up by hash on 2026-12-16; detections / engines that gave a result)
 ----------
-  Suzerain-The-Zille-War-2.0.0.zip (this upload): 0 / 39
-    https://www.virustotal.com/gui/file/cef2253bacc20bef89332c19e569aa9fa3ad9e4c4596c22e49929b1d7f0e5775
-  Suzerain-The-Zille-War-2.0.0.zip (GitHub release): 0 / 63
+  Suzerain-The-Zille-War-2.0.0.zip (this upload, the same file as the GitHub release): 0 / 63
     https://www.virustotal.com/gui/file/dbb43b9f1aa43d3b4c43c7ac26c0783dad09218f52e32f373364e21f2515c309
 
 IMAGES, IN UPLOAD ORDER (images/)
@@ -121,7 +119,7 @@ IMAGES, IN UPLOAD ORDER (images/)
       Caption: Entries on the war, the strait, Auremina, Isor and the BFF, written as it goes.
    8. gallery/08-ending.jpg
       Title:   Liberated, divided or lost
-      Caption: How the war ends decides the treaty, the papers and the summary. This run lost it.
+      Caption: The ending shapes the treaty and the papers. Here all four cities fell.
    9. gallery/09-main-menu.jpg
       Title:   The Zille War on the main menu
       Caption: Its own heading under the logo. Top left, the Story Kit names what it loaded.
