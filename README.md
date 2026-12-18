@@ -6,7 +6,7 @@ Operation Northern Crown on a war map of its own, War Councils, the strait, fore
 treaties, and endings in which Zille is liberated, divided or lost. Peace games stay vanilla.
 A free fan mod, not affiliated with Torpor Games; it contains none of the game's files.
 
-**Version 2.0.0 runs on Suzerain 4.0** and is a story mod for the
+**Version 2.0.1 runs on Suzerain 4.0** and is a story mod for the
 [Suzerain Story Kit](https://github.com/wleeaf/suzerain-story-kit). Version 1.x (below) was a MelonLoader
 mod for Suzerain 3.1 and does not run on 4.0.
 
@@ -15,11 +15,15 @@ mod for Suzerain 3.1 and does not run on 4.0.
 1. Install the **Suzerain Story Kit** (required), following the Set up guide at
    [storykit.wleeaf.dev](https://storykit.wleeaf.dev/#/setup) (Windows, Linux and Steam Deck).
    Remove MelonLoader and Zille War 1.x first if you had them.
-2. Download `Suzerain-The-Zille-War-2.0.0.zip` from the Releases page (or Nexus Mods) and extract it into
+2. Download `Suzerain-The-Zille-War-2.0.1.zip` from the Releases page (or Nexus Mods) and extract it into
    the game folder. The mod lands in `StoryMods/zille-war`.
 3. Start a Kingdom of Rizia game (you need the Kingdom of Rizia DLC). Saves from 1.x carry over.
 
 The full player notes ship in the zip as `README - The Zille War.txt`.
+
+**2.0.1:** a won war now returns Zille to Rizia in the game's own state, so the national and world maps
+show Zille as Rizian and Wehlen stays hostile; in 2.0.0 the maps kept Zille Wehzek. Saves of a war
+already won correct themselves at the next step.
 
 ## What is in this repository
 
