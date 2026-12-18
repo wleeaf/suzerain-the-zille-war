@@ -1,7 +1,7 @@
 {
  "inputs": {
   "repo": "/home/taceddinsancak/Desktop/Projects/suzerain/zille-war",
-  "commit": "a35c6c0c58fd42f50f137756f68eb06503e556c8",
+  "commit": "851e83f3f9d1097ae76f7871db98d6fea9940101",
   "version": "1.5.0",
   "gameIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 9",
   "dialogueIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 8",
@@ -29,16 +29,16 @@
     "report": 210,
     "warop": 1,
     "facts": 12,
-    "relation": 3,
-    "news": 406,
+    "relation": 5,
+    "news": 407,
     "decision": 16,
-    "routine": 114,
+    "routine": 120,
     "decree": 50,
     "lasting": 160,
     "resource": 69,
     "situation": 36,
     "decreeedit": 78,
-    "textedit": 224,
+    "textedit": 232,
     "codex": 5,
     "choicepanel": 3,
     "mappaint": 5,
@@ -50,7 +50,7 @@
     "instgate": 18,
     "saveimport": 1
    },
-   "variables": 1017,
+   "variables": 1021,
    "dataFiles": 30,
    "kitFiles": 8
   },
@@ -540,6 +540,36 @@
    "route": "hand-mapped"
   },
   {
+   "what": "the war’s outcome in the game’s own Zille state, once per outcome: a liberation is the game’s return of Zille (ZilleReturn_Success, Zille governed by Brenas or the Crown, the Reclaimed Territories line, the AN protocol, the lease and the referendum cleared, and MapChange_Zille: Zille annexed on the national and world maps, Zille city and Nanta shown as Rizian cities); a divided or a lost Zille keeps it Wehzek; the Turn 7 debate’s answer on who governs a liberated Zille",
+   "from": "LateState.OnStep, ApplyOutcome (LateState.cs:155)",
+   "to": "routines ZilleWar_Routine_Outcome_Liberated, ZilleWar_Routine_Outcome_Administration, ZilleWar_Routine_Outcome_Divided, ZilleWar_Routine_Outcome_Lost",
+   "route": "hand-mapped"
+  },
+  {
+   "what": "Wehlen after the war: hostile, its standing held at -6 or lower, until a treaty settles Zille, then unfriendly",
+   "from": "LateState.KeepWehlenHostile, PatchRelationsInstruction (LateState.cs:218)",
+   "to": "foreign relations ZilleWar_Relation_WehlenAfterWar, ZilleWar_Relation_WehlenAfterTreaty",
+   "route": "hand-mapped"
+  },
+  {
+   "what": "the game’s Wehlen flags a war makes false (12: the peaceful king, the wedding invitation, the Intermerkopum, the trade deals, the pipeline, the referendum’s answers) and the Intermerkopum without Wehlen",
+   "from": "LateState.OnStep (LateState.cs:99)",
+   "to": "routine ZilleWar_Routine_WarKeepsWehlenFlagsOff",
+   "route": "hand-mapped"
+  },
+  {
+   "what": "the Royal Herald on Zille given to the Crown at the Turn 9 speech, after a liberation",
+   "from": "LateState.PublishImperii (LateState.cs:140)",
+   "to": "routine ZilleWar_Routine_ImperiiNews",
+   "route": "automatic"
+  },
+  {
+   "what": "the game’s texts a war’s outcome makes read wrong (the reunion article and the Nanta festival after a liberation, Operation Sanctuary’s camps while Mave Nortus is occupied): 8 text edits, each while its rule holds",
+   "from": "LateState.OverrideTexts, Swaps (LateState.cs:377)",
+   "to": "game text edits ZilleWar_Late_*",
+   "route": "automatic"
+  },
+  {
    "what": "the treaty’s three panels of terms (19 pages, 75 terms) with the leverage bar",
    "from": "ZilleTreaty.Panels, Install (ZilleTreaty.cs:318)",
    "to": "choice panels ZilleWar_Panel_TreatyKreleck, ZilleWar_Panel_TreatyMaveNortus, ZilleWar_Panel_TreatyWraclawitz",
@@ -618,7 +648,7 @@
    "route": "automatic"
   },
   {
-   "what": "1017 memory items (of 1036 the 3.1 mod registered)",
+   "what": "1021 memory items (of 1036 the 3.1 mod registered)",
    "from": "Variables.Register, types from use",
    "to": "memory items",
    "route": "automatic"
@@ -626,7 +656,7 @@
   {
    "what": "saves of 3.1 (its values in SuzerainModdingKit’s moddingkit/<save>.json)",
    "from": "SuzerainModdingKit (Variables), ZilleCampaign (State_*, War_Zille_Operation<k>_*), WorldSystems.Once (World_Done), WarFlags (<town>_Occupied), ZilleOperation.FragmentName, UnitTypes (City_<town>)",
-   "to": "older saves “Saves of the Zille War 3.1”: the values of the same name copied, 190 rows (the phases played and kept, each phase’s aim, objective, result and cities, the cities held, 59 stories printed, 115 guards of stories 3.1 had printed), 11 names of the war board",
+   "to": "older saves “Saves of the Zille War 3.1”: the values of the same name copied, 191 rows (the phases played and kept, each phase’s aim, objective, result and cities, the cities held, 59 stories printed, 116 guards of stories 3.1 had printed), 11 names of the war board",
    "route": "automatic"
   }
  ],
@@ -1011,6 +1041,16 @@
    "why": "an article or report whose paragraphs change with the war is a text made of parts written once, when it is published; a value 3.1 printed in a sentence (a name, a number) is shown from its memory item when the game shows the text, so it stays current"
   },
   {
+   "what": "who governs a liberated Zille after the Turn 7 debate",
+   "where": "LateState.cs:155",
+   "why": "3.1 changed the ownership flags and left the map as the liberation drew it; the port runs MapChange_Zille again, so the map shows the colours of the administration the King chose"
+  },
+  {
+   "what": "Wehlen’s standing after a treaty",
+   "where": "LateState.cs:218",
+   "why": "3.1 set it to -3 whenever it left -4 to -1; a foreign relation keeps it between a floor and a ceiling, so it stays at the nearer end"
+  },
+  {
    "what": "when the treaty talks come up",
    "where": "ZilleTreaty.Schedule (ZilleTreaty.cs:495)",
    "why": "3.1 added the scene from C# the turn after the war ended, from step 9, until the talks were held; the port places it with a scene of step 9 of each turn from 5 to 10 (Turn05_FPnT_MorellaNegotiationsFeedback, Turn06_P_LucitaAzaroUpdate, Turn07_FPnT_RumburgMeeting, Turn08_A_RustyPhoneCall, Turn9_FPnT_ZilleReferendum, Turn10_War_Pales_Loss), shown when ZilleWar.War_Declared == true && ZilleWar.War_Over == true && ZilleWar.Treaty_Kind == \"\" && ZilleWar.World_EndTurn > 0 && RiziaDLCSetup.CurrentTurn > ZilleWar.World_EndTurn, titled per outcome (Kreleck, Mave Nortus, Wraclawitz)"
@@ -1071,7 +1111,11 @@
  ],
  "compile": {
   "errors": [],
-  "warnings": []
+  "warnings": [
+   "A “change memory” step: SetRichPresence(): Steam’s “now playing” line. Leave it out of a mod.",
+   "A “change memory” step: SetRichPresence(): Steam’s “now playing” line. Leave it out of a mod.",
+   "A “change memory” step: SetRichPresence(): Steam’s “now playing” line. Leave it out of a mod."
+  ]
  },
  "refs": {
   "total": {
