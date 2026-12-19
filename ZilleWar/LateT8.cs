@@ -943,6 +943,15 @@ internal static class LateT8
         t.Line("RamiroFreed", Alvarez, "\"Oh, and my thanks for putting Mr. Ramiro back on a ship. He says your soldiers had lovely " +
                                        "manners.\"",
             new[] { "#41" }, condition: $"{V(VarRamiro)} == \"released\"");
+
+        // The Ramiro file was already used on Alvarez in the war (SupplyAlvarez: the free strait, the Pales arms, the
+        // confrontation call; EarlyT6: the gas price). It buys nothing twice, so the vanilla threats with the bombing
+        // evidence don't come up at his visit, and where a threat stood in for the plain answer, the plain answer comes.
+        string spent = "Variable[\"ZilleWar.Ramiro_Confronted\"] == true";
+        foreach (int option in new[] { 632, 339, 274, 250, 223, 733, 816, 817, 818 })
+            Vanilla.Require(AlvarezVisit, option, $"not ({spent})");
+        t.Logic("SpentSanctions", new[] { "#819" }, condition: spent, hooks: Talk.From(813));
+        t.Logic("SpentPales", new[] { "#724" }, condition: spent, hooks: Talk.From(730));
         t.Register();
     }
 

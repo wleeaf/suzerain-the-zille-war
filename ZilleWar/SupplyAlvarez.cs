@@ -661,7 +661,8 @@ internal static partial class SupplyWar
             "days.\"", "Hangup");
         d.Opt("PalesLeverage", $"{leverage} and {Not(VarRamiroConfronted)}",
             "\"You'll stop arming Pales for nothing. Or the world reads about Héctor Ramiro.\"", null,
-            $"{V(LespianPalesSupport)} = 0; " + Inc(NpLespia, -1) + S(VarAlvarezPalesDone, "leverage"), "PalesLeverage2");
+            $"{V(LespianPalesSupport)} = 0; " + Inc(NpLespia, -1) + S(VarAlvarezPalesDone, "leverage") + T(VarRamiroConfronted),
+            "PalesLeverage2");
         d.Say("PalesLeverage2", Alvarez,
             "\"A fast learner, Your Majesty. I can't say I'm charmed. Still, have it your way: Remaz can go shopping elsewhere " +
             "for its destroyers.\"", "Hangup");

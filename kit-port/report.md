@@ -1,6 +1,6 @@
 # Zille War import report
 
-Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 851e83f3f9 (version 1.5.0). Game index 4.0.0.1.218|db 88|runtime 0.1.0|index 9, dialogue index 4.0.0.1.218|db 88|runtime 0.1.0|index 8, war index 4.0.0.1.218|runtime 0.1.0|war-index 1.
+Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6b1979b628 (version 1.5.0). Game index 4.0.0.1.218|db 88|runtime 0.1.0|index 9, dialogue index 4.0.0.1.218|db 88|runtime 0.1.0|index 8, war index 4.0.0.1.218|runtime 0.1.0|war-index 1.
 
 ## Coverage
 
@@ -9,9 +9,9 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 851e83f3f9 (
  "source": {
   "files": 114,
   "conversations": 187,
-  "nodes": 7540,
+  "nodes": 7542,
   "variables": 1042,
-  "vanillaOps": 1498,
+  "vanillaOps": 1507,
   "skipped": 37
  },
  "slice": {
@@ -55,17 +55,17 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 851e83f3f9 (
   "conversations": 103,
   "items": 103,
   "source": {
-   "hooks": 2123,
-   "lineHooks": 1791,
+   "hooks": 2125,
+   "lineHooks": 1793,
    "optionHooks": 332,
-   "requires": 986,
+   "requires": 995,
    "appends": 20,
-   "nodes": 3412
+   "nodes": 3414
   },
   "edits": {
    "branch": {
-    "written": 606,
-    "applied": 606
+    "written": 609,
+    "applied": 609
    },
    "option": {
     "written": 289,
@@ -76,8 +76,8 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 851e83f3f9 (
     "applied": 129
    },
    "hide": {
-    "written": 430,
-    "applied": 430
+    "written": 439,
+    "applied": 439
    },
    "changes": {
     "written": 20,
@@ -146,16 +146,16 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 851e83f3f9 (
 ```
 {
  "total": {
-  "refs": 2436,
-  "resolve": 2436,
+  "refs": 2449,
+  "resolve": 2449,
   "pct": 100
  },
  "entries": {
-  "refs": 1959,
-  "resolve": 1959,
+  "refs": 1972,
+  "resolve": 1972,
   "pct": 100,
   "by": {
-   "articy": 1953,
+   "articy": 1966,
    "pin": 5,
    "articy-changed": 1
   }
@@ -294,7 +294,7 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 851e83f3f9 (
 - **the Zille War on the summary page (liberated, divided along the armistice line or a new border, lost) and “the Restorer” among the ruler’s titles**: LateState.UpdateSummary, UpdateTitle (LateState.cs:471) → summary or title rows ZilleWar_Rows_Summary, ZilleWar_Rows_Title; facts ZilleWar_Facts_SummaryWords (hand-mapped)
 - **the credits line: the mod’s title and its makers at the head of Rizia’s credits**: CreditsLine (CreditsLine.cs) → credits lines ZilleWar_Credits (hand-mapped)
 - **the main menu badge: “THE ZILLE WAR” between two gold rules and “Wleeaf Edition” beneath, under the SUZERAIN logo**: MainMenuBadge (MainMenuBadge.cs) → main menu look ZilleWar_MainMenuLook (hand-mapped)
-- **the war's lines in 103 game conversations (of 103 3.1 patched): 606 places where lines are added (of 606), 289 options (of 289), 129 texts replaced (of 129), 430 lines shown only while a rule holds (of 430), 20 changes (of 20)**: 3412 nodes hung off the game's lines (1791 line hooks, 332 option hooks), 986 Vanilla.Require, 20 Vanilla.AppendScript (EarlyT4-T7, LateT8-T10, Sweep*, Audit*, Finish*, Reactions*) → game conversation edits ZilleWar_V_*, each applying only while ZilleWar.War_Declared == true (automatic)
+- **the war's lines in 103 game conversations (of 103 3.1 patched): 609 places where lines are added (of 609), 289 options (of 289), 129 texts replaced (of 129), 439 lines shown only while a rule holds (of 439), 20 changes (of 20)**: 3414 nodes hung off the game's lines (1793 line hooks, 332 option hooks), 995 Vanilla.Require, 20 Vanilla.AppendScript (EarlyT4-T7, LateT8-T10, Sweep*, Audit*, Finish*, Reactions*) → game conversation edits ZilleWar_V_*, each applying only while ZilleWar.War_Declared == true (automatic)
 - **3.1's gates on the game's scenes (14 scenes, from 15 gates) and instructions (18, from 18 gates)**: AuditT6.cs, EarlyBookkeeping.cs, EarlyT4.cs, EarlyT5.cs, EarlyT7.cs, FinishManus.cs, LateState.cs, WorldEmbargo.cs, WorldPress.cs → game scene gates and game instruction gates: ZilleWar_Turn5DecisionZilleResistanceFundingOnlyWhileARuleHolds, ZilleWar_Turn7DecisionSecondZilleResistanceFundingOnlyWhileARuleHolds, ZilleWar_Turn4DecisionSordlandOffersInvestmentNotInAWarGame, ZilleWar_Turn4FPnTSordlandBondPurchaseNotInAWarGame, ZilleWar_Turn5FPnTWehlenNegotiationsNotInAWarGame, ZilleWar_Turn7DecisionWarBothWehlenDrugsNotInAWarGame, ZilleWar_Turn8FPnTZilleNegotiationsNotInAWarGame, ZilleWar_Turn9FPnTZilleReferendumNotInAWarGame, ZilleWar_Turn9FPnTZilleReferendumInterferenceNotInAWarGame, ZilleWar_Turn9FPnTCallWithSmolakNotInAWarGame, ZilleWar_Turn8DecisionMediateDerdiaWehlenNotInAWarGame, ZilleWar_Turn10DecisionPalesReconstructionAnnexNoReformWehlenNotInAWarGame, ZilleWar_Turn5DecisionEastTradeReducedPenaltyNotInAWarGame, ZilleWar_Turn6DecisionRoyalYachtRestorationExtraCostsOnlyWhileARuleHolds, ZilleWar_NarrativeSupportZillePart1ReportsTurn04ZilleLargeGatheringBanNotInAWarG, ZilleWar_NarrativeSupportZillePart1ReportsTurn05ZilleWehzekCitizensPriviligedNot, ZilleWar_NarrativeSupportZillePart1NewsTurn05GWatchtowerConcernedZilleNotInAWarG, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleWehlenEncouragesMigrationNo, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleATAFlyerCampaignNotInAWarGa, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleSORailwayAttackFailNotInAWa, ZilleWar_NarrativeSupportZillePart1ReportsTurn07ATAAssembliesFormNotInAWarGame, ZilleWar_NarrativeSupportZillePart2ReportsTurn07ZilleATAActivityWaningNotInAWarG, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleSORailwayAttackOnlyWhileARu, ZilleWar_NarrativeSupportZillePart2ReportsTurn07ZilleSOHarborExplosionOnlyWhileA, ZilleWar_NarrativeSupportZillePart2ReportsTurn07ZilleDerdianMercenariesOnlyWhile, ZilleWar_NarrativeSupportZillePart2ReportsTurn07MaveNortusIntelligenceInsertionO, ZilleWar_LateTraitsTurn08Step08TraitPacifistKingNotInAWarGame, ZilleWar_LateTraitsTurn09Step015TraitPacifistKingNotInAWarGame, ZilleWar_LateTraitsTurn10Step018TraitPacifistKingNotInAWarGame, ZilleWar_NarrativeSupportZillePart3ReportsTurn10ZilleWehzekExodusNotInAWarGame, ZilleWar_WarIsManusDeadEveryRowOnlyWhileARuleHolds, ZilleWar_WarManusMIATurn10Step7EveryRowOnlyWhileARuleHolds (automatic)
 - **1021 memory items (of 1036 the 3.1 mod registered)**: Variables.Register, types from use → memory items (automatic)
 - **saves of 3.1 (its values in SuzerainModdingKit’s moddingkit/<save>.json)**: SuzerainModdingKit (Variables), ZilleCampaign (State_*, War_Zille_Operation<k>_*), WorldSystems.Once (World_Done), WarFlags (<town>_Occupied), ZilleOperation.FragmentName, UnitTypes (City_<town>) → older saves “Saves of the Zille War 3.1”: the values of the same name copied, 191 rows (the phases played and kept, each phase’s aim, objective, result and cities, the cities held, 59 stories printed, 116 guards of stories 3.1 had printed), 11 names of the war board (automatic)

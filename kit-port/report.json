@@ -1,7 +1,7 @@
 {
  "inputs": {
   "repo": "/home/taceddinsancak/Desktop/Projects/suzerain/zille-war",
-  "commit": "851e83f3f9d1097ae76f7871db98d6fea9940101",
+  "commit": "6b1979b628559d207fb0894bfc4846fe3e1230e4",
   "version": "1.5.0",
   "gameIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 9",
   "dialogueIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 8",
@@ -12,9 +12,9 @@
   "source": {
    "files": 114,
    "conversations": 187,
-   "nodes": 7540,
+   "nodes": 7542,
    "variables": 1042,
-   "vanillaOps": 1498,
+   "vanillaOps": 1507,
    "skipped": 37
   },
   "slice": {
@@ -58,17 +58,17 @@
    "conversations": 103,
    "items": 103,
    "source": {
-    "hooks": 2123,
-    "lineHooks": 1791,
+    "hooks": 2125,
+    "lineHooks": 1793,
     "optionHooks": 332,
-    "requires": 986,
+    "requires": 995,
     "appends": 20,
-    "nodes": 3412
+    "nodes": 3414
    },
    "edits": {
     "branch": {
-     "written": 606,
-     "applied": 606
+     "written": 609,
+     "applied": 609
     },
     "option": {
      "written": 289,
@@ -79,8 +79,8 @@
      "applied": 129
     },
     "hide": {
-     "written": 430,
-     "applied": 430
+     "written": 439,
+     "applied": 439
     },
     "changes": {
      "written": 20,
@@ -636,8 +636,8 @@
    "route": "hand-mapped"
   },
   {
-   "what": "the war's lines in 103 game conversations (of 103 3.1 patched): 606 places where lines are added (of 606), 289 options (of 289), 129 texts replaced (of 129), 430 lines shown only while a rule holds (of 430), 20 changes (of 20)",
-   "from": "3412 nodes hung off the game's lines (1791 line hooks, 332 option hooks), 986 Vanilla.Require, 20 Vanilla.AppendScript (EarlyT4-T7, LateT8-T10, Sweep*, Audit*, Finish*, Reactions*)",
+   "what": "the war's lines in 103 game conversations (of 103 3.1 patched): 609 places where lines are added (of 609), 289 options (of 289), 129 texts replaced (of 129), 439 lines shown only while a rule holds (of 439), 20 changes (of 20)",
+   "from": "3414 nodes hung off the game's lines (1793 line hooks, 332 option hooks), 995 Vanilla.Require, 20 Vanilla.AppendScript (EarlyT4-T7, LateT8-T10, Sweep*, Audit*, Finish*, Reactions*)",
    "to": "game conversation edits ZilleWar_V_*, each applying only while ZilleWar.War_Declared == true",
    "route": "automatic"
   },
@@ -1119,16 +1119,16 @@
  },
  "refs": {
   "total": {
-   "refs": 2436,
-   "resolve": 2436,
+   "refs": 2449,
+   "resolve": 2449,
    "pct": 100
   },
   "entries": {
-   "refs": 1959,
-   "resolve": 1959,
+   "refs": 1972,
+   "resolve": 1972,
    "pct": 100,
    "by": {
-    "articy": 1953,
+    "articy": 1966,
     "pin": 5,
     "articy-changed": 1
    }
