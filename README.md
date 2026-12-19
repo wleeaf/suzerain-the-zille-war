@@ -10,16 +10,15 @@ A free fan mod, not affiliated with Torpor Games; it contains none of the game's
 [Suzerain Story Kit](https://github.com/wleeaf/suzerain-story-kit). Version 1.x (below) was a MelonLoader
 mod for Suzerain 3.1 and does not run on 4.0.
 
-## Playing it (2.0, Suzerain 4.0)
+## Playing it
 
-1. Install the **Suzerain Story Kit** (required), following the Set up guide at
-   [storykit.wleeaf.dev](https://storykit.wleeaf.dev/#/setup) (Windows, Linux and Steam Deck).
-   Remove MelonLoader and Zille War 1.x first if you had them.
-2. Download `Suzerain-The-Zille-War-2.0.1.zip` from the Releases page (or Nexus Mods) and extract it into
-   the game folder. The mod lands in `StoryMods/zille-war`.
-3. Start a Kingdom of Rizia game (you need the Kingdom of Rizia DLC). Saves from 1.x carry over.
+**Download and install it from [The Zille War on Nexus Mods](https://www.nexusmods.com/suzerain/mods/20).** That page
+has the install steps, and it links the [Suzerain Story Kit](https://www.nexusmods.com/suzerain/mods/22), which you
+install first. You need Suzerain 4.0 with the Kingdom of Rizia DLC. The same zip is attached to each
+[release](https://github.com/wleeaf/suzerain-the-zille-war/releases) here as a mirror.
 
-The full player notes ship in the zip as `README - The Zille War.txt`.
+This repository is for reading and changing the mod; to make your own story mod, use the editor at
+[storykit.wleeaf.dev](https://storykit.wleeaf.dev).
 
 **2.0.1:** a won war now returns Zille to Rizia in the game's own state, so the national and world maps
 show Zille as Rizian and Wehlen stays hostile; in 2.0.0 the maps kept Zille Wehzek. Saves of a war
