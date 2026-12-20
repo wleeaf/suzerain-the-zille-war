@@ -6134,6 +6134,12 @@
    "description": "Zille War (3.1): registered by the mod."
   },
   {
+   "name": "ZilleWar.E4_SordlandBondsWithdrawn",
+   "type": "Boolean",
+   "value": "False",
+   "description": "Zille War: Sordland shelved its turn 4 bond talks because of the war."
+  },
+  {
    "name": "ZilleWar.Late_HegelHypocrisy",
    "type": "Boolean",
    "value": "False",
@@ -671285,6 +671291,28 @@
    "instruction": "Situation_Diplomacy_TerritorialIntegrity",
    "mentions": "TerritorialIntegrity_PartiallyRestored = true",
    "rule": "ZilleWar.War_Declared == false || RiziaDLC.Situation_Diplomacy_TerritorialIntegrity_Reclaimed == false"
+  },
+  {
+   "id": "z88bb7fb053e0",
+   "type": "report",
+   "key": "ZilleWar_Report_E4_SordlandBonds",
+   "autoKey": false,
+   "title": "Sordland Puts Its Bond Sale on Hold",
+   "text": "Sordland had been seeking to sell government bonds to Rizia, with talks planned in Holsord this month. Through diplomatic channels, the Sordish finance ministry told our embassy that the talks will not proceed while the Kingdom is engaged in hostilities. The offer, the note added, \"will be revisited when the region is calmer.\"\n\nOur ambassador reads the note as Holsord keeping its distance. Sordland is calling for talks between Rizia and Wehlen, and its government does not want photographs of the King in Holsord while Wehzek towns are being shelled. Sordish bankers, he adds, remain very interested in Rizian money, though not this month.",
+   "kind": "Default",
+   "token": "Rizia_Country_Sordland",
+   "show": "change",
+   "rule": ""
+  },
+  {
+   "id": "zf6214f8895e6",
+   "type": "routine",
+   "key": "ZilleWar_Routine_E4_SordlandBonds",
+   "autoKey": false,
+   "title": "Turn 4: Sordland shelves the bond talks while the war is on",
+   "when": "once",
+   "rule": "ZilleWar.War_Declared == true && RiziaDLCSetup.CurrentTurn == 4 && RiziaDLCSetup.CurrentStep >= 8 && (RiziaDLC.Resources_Budget >= 2 || RiziaDLC.Decision_Turn04_AcceptedSordlandBondTalkOffer == true)",
+   "changes": "ZilleWar.E4_SordlandBondsWithdrawn = true;\nEnableReport(\"ZilleWar_Report_E4_SordlandBonds\");"
   },
   {
    "id": "ze939d469a856",
