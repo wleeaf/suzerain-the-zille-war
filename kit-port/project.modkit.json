@@ -6132,6 +6132,12 @@
    "type": "Boolean",
    "value": "False",
    "description": "Zille War (3.1): registered by the mod."
+  },
+  {
+   "name": "ZilleWar.Late_HegelHypocrisy",
+   "type": "Boolean",
+   "value": "False",
+   "description": "Zille War: the King called out Hegel over Heljiland at the AN."
   }
  ],
  "conversations": [
@@ -671279,6 +671285,180 @@
    "instruction": "Situation_Diplomacy_TerritorialIntegrity",
    "mentions": "TerritorialIntegrity_PartiallyRestored = true",
    "rule": "ZilleWar.War_Declared == false || RiziaDLC.Situation_Diplomacy_TerritorialIntegrity_Reclaimed == false"
+  },
+  {
+   "id": "zd8cc136f7b4e",
+   "type": "convedit",
+   "key": "ZilleWar_V_Turn_8_Heljiland_HegelReply",
+   "autoKey": false,
+   "title": "Heljiland: Hegel claims solidarity, and the King may call out the double standard",
+   "conversation": "Turn08_FPnT_ANSession",
+   "only": "ZilleWar.War_Declared == true",
+   "edits": [
+    {
+     "id": "z29140d5ce879",
+     "op": "before",
+     "anchor": "0x0100009A0000C933",
+     "expect": "067d60b3",
+     "anchorKind": "line",
+     "pin": 0,
+     "rule": "",
+     "body": [
+      {
+       "t": "if",
+       "id": "z40f91acf6e0e",
+       "cond": "ZilleWar.War_Declared == true && (RiziaDLCIsolated.ANSanctionAccusation_Valgsland_GlobalImage == true || ZilleWar.World_EmbargoAnnounced == true) && RiziaDLC.CountryRelation_Valgsland_Friendly == false && RiziaDLC.CountryRelation_Valgsland_Allied == false",
+       "then": [
+        {
+         "t": "set",
+         "id": "z6c66502db0a4",
+         "code": "AddConversant(\"Emmerich Hegel (R)\");"
+        },
+        {
+         "t": "line",
+         "id": "z495b0d2d1094",
+         "speaker": "Narrator",
+         "text": "President Nines barely opened his mouth to call the vote before Hegel stood at the Valgsland bench and pulled his microphone close."
+        },
+        {
+         "t": "line",
+         "id": "zbd631fb48050",
+         "speaker": "Emmerich Hegel (R)",
+         "text": "\"Valgsland has no hunger for Helji Island. The Helji workers called on us for help against their Agnolian landlords, and we answered.\""
+        },
+        {
+         "t": "line",
+         "id": "z85079fca53c1",
+         "speaker": "Emmerich Hegel (R)",
+         "text": "\"Call it what you like, ladies and gentlemen, but do not call it conquest. That is international solidarity, the duty every free people owes the oppressed.\""
+        },
+        {
+         "t": "set",
+         "id": "z14648945c997",
+         "code": "PlaySoundEffect(\"Chatter\");"
+        },
+        {
+         "t": "line",
+         "id": "zc5253a784f39",
+         "speaker": "Narrator",
+         "text": "I stared across the hall at him. This same man had mocked our war in Zille as the last act of a dying monarchy, and made my kingdom pay for it."
+        },
+        {
+         "t": "choice",
+         "id": "zb82793f78c07",
+         "options": [
+          {
+           "id": "z6d8d82d8af1e",
+           "menu": "\"When Rizia does it, it's imperialism. When Valgsland does it, it's international solidarity.\"",
+           "text": "\"When Rizia does it, it's imperialism. When Valgsland does it, it's international solidarity.\"",
+           "cond": "",
+           "effects": "RiziaDLC.Diplomacy_Valgsland_NegotiatingPower -= 1;\nZilleWar.Late_AgnoliaSympathy = true;\nZilleWar.Late_HegelHypocrisy = true;",
+           "body": [
+            {
+             "t": "set",
+             "id": "z9a499f430f4d",
+             "code": "PlaySoundEffect(\"AssemblyLaughter\");"
+            },
+            {
+             "t": "line",
+             "id": "zac167762be7a",
+             "speaker": "Narrator",
+             "text": "Laughter broke across the benches. Even a few members of the Agnolian delegation couldn't keep from smiling."
+            },
+            {
+             "t": "line",
+             "id": "z4a7e34e105b4",
+             "speaker": "Emmerich Hegel (R)",
+             "text": "\"A lecture on conquest, from the King of Rizia? The shell craters in Zille have barely had time to fill with rain.\""
+            },
+            {
+             "t": "set",
+             "id": "zf3014c7841a9",
+             "code": "PlaySoundEffect(\"AngryGavelBang\");"
+            },
+            {
+             "t": "line",
+             "id": "ze15a68da1526",
+             "speaker": "Narrator",
+             "text": "President Nines's gavel cracked twice across the hall."
+            },
+            {
+             "t": "line",
+             "id": "zfe36c77d6f12",
+             "speaker": "Ephraim Nines (R)",
+             "text": "\"Order in the hall. King Romus, the floor is not yours. And Chancellor Hegel, we have heard your point.\""
+            },
+            {
+             "t": "line",
+             "id": "zed564493ddbe",
+             "speaker": "Narrator",
+             "text": "Hegel sank into his seat, the smirk gone."
+            }
+           ]
+          },
+          {
+           "id": "z01b24dcb5249",
+           "menu": "Let him finish.",
+           "text": "Let him finish.",
+           "cond": "",
+           "effects": "",
+           "action": true,
+           "body": [
+            {
+             "t": "set",
+             "id": "zad2a78679338",
+             "code": "PlaySoundEffect(\"AssemblyApplause\");"
+            },
+            {
+             "t": "line",
+             "id": "ze8bc12903c85",
+             "speaker": "Narrator",
+             "text": "I kept my teeth clenched and said nothing. A few CSP delegates clapped as Hegel settled back into his seat, pleased with himself."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "t": "set",
+         "id": "z6c64396cd8ff",
+         "code": "RemoveConversant(\"Emmerich Hegel (R)\");"
+        },
+        {
+         "t": "line",
+         "id": "zb568112b6e99",
+         "speaker": "Ephraim Nines (R)",
+         "text": "\"Thank you. Provided there are no further interventions from the floor, the voting will now commence.\""
+        },
+        {
+         "t": "goto",
+         "id": "z30f2a269e90c",
+         "to": "0x0100009A0000CCA9",
+         "expect": "70bed37e"
+        }
+       ],
+       "else": []
+      }
+     ],
+     "option": {
+      "id": "zd07d3b711a05",
+      "menu": "",
+      "text": "",
+      "cond": "",
+      "effects": "",
+      "body": []
+     },
+     "text": "",
+     "menu": "",
+     "code": "",
+     "then": "same",
+     "target": "",
+     "targetExpect": "",
+     "sections": [],
+     "also": [],
+     "from": ""
+    }
+   ]
   }
  ],
  "images": [
