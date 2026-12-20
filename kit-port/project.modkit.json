@@ -671269,6 +671269,16 @@
      "now": "ZilleWar_City_Jales"
     }
    ]
+  },
+  {
+   "id": "zb1bb71c56a46",
+   "type": "instgate",
+   "key": "ZilleWar_TerritorialIntegrityReclaimedHolds",
+   "autoKey": false,
+   "title": "Territorial integrity: Zille and Pales both won back stays Reclaimed in a war game",
+   "instruction": "Situation_Diplomacy_TerritorialIntegrity",
+   "mentions": "TerritorialIntegrity_PartiallyRestored = true",
+   "rule": "ZilleWar.War_Declared == false || RiziaDLC.Situation_Diplomacy_TerritorialIntegrity_Reclaimed == false"
   }
  ],
  "images": [
