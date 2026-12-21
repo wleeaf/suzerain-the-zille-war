@@ -52919,7 +52919,7 @@
    "base": "City_Ziqes",
    "side": "RizianArmy",
    "description": "Zille, a city of the Zille region held by Wehlen.",
-   "organization": 8,
+   "organization": null,
    "attack": null,
    "defence": null,
    "landSupport": null,
@@ -52953,7 +52953,7 @@
    "base": "City_Ziqes",
    "side": "RizianArmy",
    "description": "Nanta, a city of the Zille region held by Wehlen.",
-   "organization": 6,
+   "organization": null,
    "attack": null,
    "defence": null,
    "landSupport": null,
@@ -52987,7 +52987,7 @@
    "base": "City_Ziqes",
    "side": "RizianArmy",
    "description": "Isor, a city of the Zille region held by Wehlen.",
-   "organization": 6,
+   "organization": null,
    "attack": null,
    "defence": null,
    "landSupport": null,
@@ -53021,7 +53021,7 @@
    "base": "City_Ziqes",
    "side": "RizianArmy",
    "description": "Auremina, a city of the Zille region held by Wehlen.",
-   "organization": 6,
+   "organization": null,
    "attack": null,
    "defence": null,
    "landSupport": null,
@@ -76600,23 +76600,17 @@
       "owner": "Enemy",
       "flags": [
        "shore",
-       "coastalArtillery",
-       "antiAir"
+       "coastalArtillery"
       ]
      },
      "3": {
       "owner": "Enemy",
       "flags": [
-       "shore",
-       "coastalArtillery",
-       "antiAir"
+       "shore"
       ]
      },
      "4": {
-      "owner": "Enemy",
-      "flags": [
-       "antiAir"
-      ]
+      "owner": "Enemy"
      },
      "5": {
       "owner": "Enemy",
@@ -77335,26 +77329,6 @@
         "tile": "S32",
         "unit": "NavalUnit_MilitaryShip",
         "side": "Enemy"
-       },
-       {
-        "tile": "S13",
-        "unit": "NavalUnit_MilitaryShip",
-        "side": "Enemy"
-       },
-       {
-        "tile": "S17",
-        "unit": "NavalUnit_MilitaryShip",
-        "side": "Enemy"
-       },
-       {
-        "tile": "S24",
-        "unit": "NavalUnit_Submarine",
-        "side": "Enemy"
-       },
-       {
-        "tile": "S28",
-        "unit": "NavalUnit_Submarine",
-        "side": "Enemy"
        }
       ]
      },
@@ -77480,21 +77454,6 @@
         "tile": "S32",
         "unit": "NavalUnit_MilitaryShip",
         "side": "Enemy"
-       },
-       {
-        "tile": "S13",
-        "unit": "NavalUnit_MilitaryShip",
-        "side": "Enemy"
-       },
-       {
-        "tile": "S17",
-        "unit": "NavalUnit_MilitaryShip",
-        "side": "Enemy"
-       },
-       {
-        "tile": "S24",
-        "unit": "NavalUnit_Submarine",
-        "side": "Enemy"
        }
       ]
      },
@@ -77595,16 +77554,6 @@
         "tile": "S22",
         "unit": "NavalUnit_MilitaryShip",
         "side": "Enemy"
-       },
-       {
-        "tile": "S13",
-        "unit": "NavalUnit_MilitaryShip",
-        "side": "Enemy"
-       },
-       {
-        "tile": "S24",
-        "unit": "NavalUnit_Submarine",
-        "side": "Enemy"
        }
       ]
      },
@@ -77678,16 +77627,6 @@
        },
        {
         "tile": "S6",
-        "unit": "NavalUnit_MilitaryShip",
-        "side": "Enemy"
-       },
-       {
-        "tile": "S22",
-        "unit": "NavalUnit_MilitaryShip",
-        "side": "Enemy"
-       },
-       {
-        "tile": "S13",
         "unit": "NavalUnit_MilitaryShip",
         "side": "Enemy"
        }
