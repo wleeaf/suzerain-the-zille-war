@@ -77347,7 +77347,7 @@
         "side": "Enemy"
        },
        {
-        "tile": "S3",
+        "tile": "S24",
         "unit": "NavalUnit_Submarine",
         "side": "Enemy"
        },
@@ -77492,7 +77492,7 @@
         "side": "Enemy"
        },
        {
-        "tile": "S3",
+        "tile": "S24",
         "unit": "NavalUnit_Submarine",
         "side": "Enemy"
        }
@@ -77602,7 +77602,7 @@
         "side": "Enemy"
        },
        {
-        "tile": "S3",
+        "tile": "S24",
         "unit": "NavalUnit_Submarine",
         "side": "Enemy"
        }
