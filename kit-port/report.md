@@ -1,6 +1,6 @@
 # Zille War import report
 
-Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6b1979b628 (version 1.5.0). Game index 4.0.0.1.218|db 88|runtime 0.1.0|index 9, dialogue index 4.0.0.1.218|db 88|runtime 0.1.0|index 8, war index 4.0.0.1.218|runtime 0.1.0|war-index 1.
+Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at d01962a9b1 (version 1.5.0). Game index 4.0.0.1.220|db 91|runtime 0.6.1|index 10, dialogue index 4.0.0.1.220|db 91|runtime 0.6.1|index 11, war index 4.0-offline.
 
 ## Coverage
 
@@ -15,28 +15,30 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6b1979b628 (
   "skipped": 37
  },
  "slice": {
-  "conversations": 13,
-  "lines": 2545,
-  "options": 448,
-  "actionOptions": 19,
+  "conversations": 17,
+  "lines": 2721,
+  "options": 497,
+  "actionOptions": 20,
   "items": {
    "unittype": 8,
    "warmap": 1,
    "convedit": 106,
-   "report": 210,
+   "report": 247,
    "warop": 1,
-   "facts": 12,
+   "facts": 18,
    "relation": 5,
-   "news": 407,
+   "news": 442,
    "decision": 16,
-   "routine": 120,
+   "routine": 163,
    "decree": 50,
    "lasting": 160,
    "resource": 69,
    "situation": 36,
-   "decreeedit": 78,
-   "textedit": 232,
+   "routineedit": 1,
+   "decreeedit": 80,
+   "textedit": 350,
    "codex": 5,
+   "decisionedit": 2,
    "choicepanel": 3,
    "mappaint": 5,
    "mapstatus": 4,
@@ -47,8 +49,8 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6b1979b628 (
    "instgate": 18,
    "saveimport": 1
   },
-  "variables": 1021,
-  "dataFiles": 30,
+  "variables": 1084,
+  "dataFiles": 31,
   "kitFiles": 8
  },
  "vanilla": {
@@ -233,7 +235,7 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6b1979b628 (
 - **Wehlen at war while the war lasts**: WarState.Apply and the Relations_Wehlen patch (WarState.cs:28-110) → foreign relation ZilleWar_Relation_WehlenAtWar (automatic)
 - **16 city events (4 with a second text for a return), 34 news articles and 7 reports they publish**: CityEvents.All (CityEvents.cs:106-401), run in the interpreter with each option’s consequences recorded → decisions ZW_Decision_War_*, news ZilleWar_News_City_*, reports ZilleWar_Report_City_* (automatic)
 - **16 war map events (a capture and a loss on each city tile of Phase I)**: ZilleOperation.CityChangeEvents (ZilleOperation.cs:360-386) → events of ZilleWar_Op_NorthernCrown (automatic)
-- **phases fought by the General Staff under the King’s full authority: settled without the war map while ZilleWar.Plan_Delegated == true; 12 kinds of units counted with 3.1’s weights, the plan’s fit and the standing as 17 facts, the garrison the map would set as the enemy’s strength, 9 outcomes (3.1’s seven results, two of them split by the two-city aim)**: AutoResolve.Assess, Move, ApplyLosses (AutoResolve.cs:122-489) → ZilleWar_Op_NorthernCrown (settled without the war map), facts ZilleWar_Facts_Staff (hand-mapped)
+- **phases fought by the General Staff under the King’s full authority: settled without the war map while ZilleWar.Plan_Delegated == true; 10 kinds of units counted with 3.1’s weights, the plan’s fit and the standing as 17 facts, the garrison the map would set as the enemy’s strength, 9 outcomes (3.1’s seven results, two of them split by the two-city aim)**: AutoResolve.Assess, Move, ApplyLosses (AutoResolve.cs:122-489) → ZilleWar_Op_NorthernCrown (settled without the war map), facts ZilleWar_Facts_Staff (hand-mapped)
 - **the phase-by-phase public opinion: +1 for a phase that took its aim or won a city, -1 for one that lost a city, once per phase**: VictoryParade.OnPhaseResult (VictoryParade.cs:83), ZilleCampaign.cs:516 → routine ZilleWar_Routine_PhaseOpinion (hand-mapped)
 - **the council’s music (66 cues)**: ZilleWar/Council/War: the 3.1 sequence PlaySceneMusic(Security); WaitForMessage(Continue); → a “Play music” change (S_Security, as the game’s own scenes play it) before the line; the wait for Continue is what every 4.0 line does (automatic)
 - **the War Council (2230 nodes; 59 shared sections, 1 action options), coming up 3 times**: ZilleWar/Council/War (WarCouncil.cs:697) → conversation ZilleWar_Council with times ZilleWar_Council_2, ZilleWar_Council_3 (automatic)
@@ -255,7 +257,7 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6b1979b628 (
 - **50 royal decrees (wartime, after the war, every game, action points): title, text, cost, rules, blocks, the councillors’ reactions; what signing does beyond the script (28 with news or the garrison) as changes; 11 extra 3.1 gates folded into their rules**: WarDecrees.Decrees (WarDecrees.cs:107), RegisterPostWar (WarDecreesPostWar.cs:68), RegisterRoyal (RoyalDecrees.cs), RegisterActionPointDecrees (ActionPointDecrees.cs:34) → decrees ZilleWar_Decree_BrenasReserves, ZilleWar_Decree_StandDownReserves, ZilleWar_Decree_WarCensorship, ZilleWar_Decree_LiftCensorship, ZilleWar_Decree_MerchantFleet, ZilleWar_Decree_FuelRationing, ZilleWar_Decree_DeserterSafeConduct, ZilleWar_Decree_ProtectWehzeks, ZilleWar_Decree_InternWehzeks, ZilleWar_Decree_ReleaseInternees, ZilleWar_Decree_VeteransPensions, ZilleWar_Decree_WarLoan, ZilleWar_Decree_SeizeAssets, ZilleWar_Decree_WarFooting, ZilleWar_Decree_ZilleanLegion, ZilleWar_Decree_PriceControls, ZilleWar_Decree_CivilAdmin, ZilleWar_Decree_RebuildHarbor, ZilleWar_Decree_LoyaltyOath, ZilleWar_Decree_WehzekSchools, ZilleWar_Decree_ReleasePrisoners, ZilleWar_Decree_RansomSoldiers, ZilleWar_Decree_CourtMartial, ZilleWar_Decree_Inquiry, ZilleWar_Decree_SuspendReparations, ZilleWar_Decree_RepayRumburg, ZilleWar_Decree_SettleLespia, ZilleWar_Decree_SouthernTrade, ZilleWar_Decree_ForwardGasContracts, ZilleWar_Decree_GraceArmsCredit, ZilleWar_Decree_ValgsArmsPackage, ZilleWar_Decree_ArmsExportControls, ZilleWar_Decree_ImportDuties, ZilleWar_Decree_RepealImportDuties, ZilleWar_Decree_EnergyOrdinance, ZilleWar_Decree_LiftEnergyOrdinance, ZilleWar_Decree_GoldBonds, ZilleWar_Decree_LaborDeregulation, ZilleWar_Decree_TaxInspectorate, ZilleWar_Decree_OldAgePensions, ZilleWar_Decree_MermiShelters, ZilleWar_Decree_MontaklarResorts, ZilleWar_Decree_ZilleSocieties, ZilleWar_Decree_BanAssemblies, ZilleWar_Decree_SuOminaCrackdown, ZilleWar_Decree_RepealReligiousTax, ZilleWar_Decree_InterfaithCouncil, ZilleWar_Decree_GeneralStaffCourse, ZilleWar_Decree_FieldSignalsNetwork, ZilleWar_Decree_MilitaryRailwayTimetables; 57 news articles (automatic)
 - **the treaty leverage the decrees give while in force (5)**: Decree.Leverage, summed in WarDecrees.Compute (WarDecrees.cs:924) → lasting changes of ZilleWar.Decree_TreatyLeverage: ZilleWar_Lasting_Leverage_ProtectWehzeks, ZilleWar_Lasting_Leverage_InternWehzeks, ZilleWar_Lasting_Leverage_SeizeAssets, ZilleWar_Lasting_Leverage_LoyaltyOath, ZilleWar_Lasting_Leverage_WehzekSchools (automatic)
 - **the decrees’ per-turn lines under the resources (28) and their Overview policy cards (27), each kept up to date by a fact**: WarDecrees.Lines, Cards and Compute (WarDecrees.cs:386-450, 924-984), WarDecreesPostWar.cs:117-159, RoyalDecrees.cs → facts ZilleWar_Facts_Decrees; resource lines ZilleWar_Line_Dec_ReservePay, ZilleWar_Line_Dec_Requisition, ZilleWar_Line_Dec_Internment, ZilleWar_Line_Dec_InternedMiners, ZilleWar_Line_Dec_Pensions, ZilleWar_Line_Dec_Rationing, ZilleWar_Line_Dec_Censorship, ZilleWar_Line_Dec_VeteransLoyalty, ZilleWar_Line_Dec_WarLoan, ZilleWar_Line_Dec_WarFooting, ZilleWar_Line_Dec_PriceControls, ZilleWar_Line_Dec_PrisonerCamps, ZilleWar_Line_Dec_WehzekSchools, ZilleWar_Line_Dec_LesPowerSettlement, ZilleWar_Line_Dec_SouthernTrade, ZilleWar_Line_Dec_ForwardGas, ZilleWar_Line_Dec_GraceArmsCredit, ZilleWar_Line_Dec_ImportDuties, ZilleWar_Line_Dec_EnergyOrdinance, ZilleWar_Line_Dec_GoldBonds, ZilleWar_Line_Dec_OldAgePensions, ZilleWar_Line_Dec_TaxInspectorate, ZilleWar_Line_Dec_MontaklarResorts, ZilleWar_Line_Dec_MermiShelters, ZilleWar_Line_Dec_InterfaithCouncil, ZilleWar_Line_Dec_LandOwnersTax, ZilleWar_Line_Dec_LevyUpkeep, ZilleWar_Line_Dec_ReligiousExemptions; policies ZilleWar_Military_BrenasReserves, ZilleWar_Law_WartimeCensorship, ZilleWar_Military_RequisitionedShipping, ZilleWar_Economy_FuelRationing, ZilleWar_Military_DeserterSafeConduct, ZilleWar_Order_WehzekProtection, ZilleWar_Order_WehzekInternment, ZilleWar_Welfare_VeteransPensions, ZilleWar_Economy_WarFooting, ZilleWar_Economy_PriceControls, ZilleWar_Order_ZilleCivilAdministration, ZilleWar_Economy_ZilleHarborWorks, ZilleWar_Law_ZilleLoyaltyOath, ZilleWar_Welfare_WehzekSchools, ZilleWar_Economy_SouthernTrade, ZilleWar_Economy_ReparationsSuspended, ZilleWar_Economy_ImportDuties, ZilleWar_Military_ArmsExportControls, ZilleWar_Economy_EnergyOrdinance, ZilleWar_Welfare_OldAgePensions, ZilleWar_Economy_LaborDeregulation, ZilleWar_Economy_TaxInspectorate, ZilleWar_Law_BanAssemblies, ZilleWar_Law_InterfaithCouncil, ZilleWar_Military_GeneralStaffCourse, ZilleWar_Military_FieldSignalsNetwork, ZilleWar_Military_RailwayTimetables (automatic)
-- **the rows the decrees add to the game’s recounts (perception, power projection, living standards, the Houses): 91**: WarDecrees.Rows (WarDecrees.cs:456), filled by the decrees, RoyalDecreesHouses.cs, VanillaDecreesAll.cs → lasting changes ZilleWar_Lasting_DecreeRow_1 … _91 (automatic)
+- **the rows the decrees add to the game’s recounts (perception, power projection, living standards, the Houses): 92**: WarDecrees.Rows (WarDecrees.cs:456), filled by the decrees, RoyalDecreesHouses.cs, VanillaDecreesAll.cs → lasting changes ZilleWar_Lasting_DecreeRow_1 … _92 (automatic)
 - **the decrees’ step functions as routines: the Iza works each turn, the once-only consequences after the war, the resorts and the harbor completed, the war projects completed, the turn the war ended (12)**: WarDecrees.Tick, Aftermath, ResortsCompletion, HarborCompletion, ApCompletion (WarDecrees.cs:986-1200, RoyalDecrees.cs:96, WarDecreesPostWar.cs:349, ActionPointDecrees.cs:49), WorldSystems.OnStep (WorldSystems.cs:52) → ZilleWar_Routine_Tick_FootingTick, ZilleWar_Routine_Decree_WarCensorship_Cushion, ZilleWar_Routine_Decree_FuelRationing_Ended, ZilleWar_Routine_Decree_PriceControls_Ended, ZilleWar_Routine_Decree_DeserterSafeConduct_After, ZilleWar_Routine_Decree_ZilleanLegion_After, ZilleWar_Routine_ResortsOpen, ZilleWar_Routine_HarborReopens, ZilleWar_Routine_ActionPoints_GeneralStaffCourse, ZilleWar_Routine_ActionPoints_FieldSignalsNetwork, ZilleWar_Routine_ActionPoints_MilitaryRailwayTimetables, ZilleWar_Routine_WarEndTurn (automatic)
 - **the war’s per-turn lines under the resources (32, with Valgsland’s port closures), their values each step (32 facts, with the Overview switches and the vanilla situations the war owns), the countdown of lines that last some turns, its Overview cards (9) and its recount rows (64)**: WorldModifiers.Lines, Compute, CountDown, Situations, Policies, FixedRows, FieldArmyRows (WorldModifiers.cs:84-450), SupplyModifiers.cs → facts ZilleWar_Facts_World; resource lines ZilleWar_Line_Mod_WarExpenditures, ZilleWar_Line_Mod_Occupation, ZilleWar_Line_Mod_Reconstruction, ZilleWar_Line_Mod_ZilleGold, ZilleWar_Line_Mod_ZillePort, ZilleWar_Line_Mod_Refugees, ZilleWar_Line_Mod_Shipping, ZilleWar_Line_Mod_WarBonds, ZilleWar_Line_Mod_RumburgCredit, ZilleWar_Line_Mod_RumburgRepayment, ZilleWar_Line_Mod_LespiaEscort, ZilleWar_Line_Mod_LespiaGasBudget, ZilleWar_Line_Mod_CaleqabizRent, ZilleWar_Line_Mod_BFFContracts, ZilleWar_Line_Mod_WehlenReparations, ZilleWar_Line_Mod_TreatyReparations, ZilleWar_Line_Mod_TreatyTrade, ZilleWar_Line_Mod_TreatyStrait, ZilleWar_Line_Budget_Modifier_LespiaSanctions, ZilleWar_Line_Mod_WarFuel, ZilleWar_Line_Mod_LespiaGas, ZilleWar_Line_Mod_RumburgGas, ZilleWar_Line_Mod_ZilleEnergy, ZilleWar_Line_Mod_TreatyOil, ZilleWar_Line_Mod_Fervor, ZilleWar_Line_Mod_Victory, ZilleWar_Line_Mod_Weariness, ZilleWar_Line_Mod_TwoFronts, ZilleWar_Line_Mod_Humiliation, ZilleWar_Line_Mod_CaleqabizLeaseAuthority, ZilleWar_Line_Mod_RumburgTutelage, ZilleWar_Line_Mod_ValgslandPorts; situations ZilleWar_Diplomacy_Wehlen_War, ZilleWar_Military_TwoFronts, ZilleWar_Military_ZilleOccupation, ZilleWar_Order_ZilleRefugees, ZilleWar_Economy_ZilleReconstruction, ZilleWar_Military_ZilleDefeat, ZilleWar_Military_ZilleDividedArmistice, ZilleWar_Military_ZilleArmistice, ZilleWar_Diplomacy_ZLLA_Repudiated; routine ZilleWar_Routine_LinesCountDown; lasting changes ZilleWar_Lasting_WarRow_1 … _64 (automatic)
 - **the Valgslandian and CSP embargo: its line in the war (plain and eased), announced, eased by Hegel, tightened again and lifted after the talks**: WorldEmbargo.cs → resource lines ZilleWar_Line_Embargo, ZilleWar_Line_EmbargoEased and ZilleWar_HideLine_Budget_Modifier_EastTradeReduced; routines ZilleWar_Routine_Embargo_1, ZilleWar_Routine_Embargo_2, ZilleWar_Routine_Embargo_3 (hand-mapped)
@@ -266,7 +268,7 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6b1979b628 (
 - **the game’s decree news slips that say the wrong thing, corrected (2)**: VanillaDecreesAll.FixDecreeNews (VanillaDecreesAll.cs:79) → game text edits ZilleWar_SlipFix_RD_RH_Buy_BomberPlanesOne, ZilleWar_SlipFix_RD_V_BuildMaveNortusOilField (hand-mapped)
 - **what happens when a game decree is signed or completed (6): the intelligence hub and the war tax in the war, the land tax, levies and religious tax cuts’ new lines, the provincial police journal**: VanillaDecrees.Watch (VanillaDecrees.cs:690), VanillaDecreesAll.Watch (VanillaDecreesAll.cs:590) → ZilleWar_Routine_Watch_VDec_IntelHub, ZilleWar_Routine_Watch_VDec_WarTax, ZilleWar_Routine_Watch_VDec_All_LandTax, ZilleWar_Routine_Watch_VDec_All_Levies, ZilleWar_Routine_Watch_VDec_All_Police, ZilleWar_Routine_Watch_VDec_All_TaxCuts (automatic)
 - **options of the game hidden while a decree of the mod is in force (2)**: Vanilla.Require (VanillaDecreesAll.cs:370) → game conversation edits ZilleWar_Edit_Turn04_A_HouseOfDelegates (automatic)
-- **the papers and the embassies on the supply war: 29 stories, each once, the step after the call (1 not converted)**: SupplyNews.cs → routines ZilleWar_Routine_SupNews_*, news ZilleWar_News_Sup*, reports ZilleWar_Report_Sup* (automatic)
+- **the papers and the embassies on the supply war: 30 stories, each once, the step after the call (0 not converted)**: SupplyNews.cs → routines ZilleWar_Routine_SupNews_*, news ZilleWar_News_Sup*, reports ZilleWar_Report_Sup* (automatic)
 - **the war’s calendar in the papers and the reports: 7 of its 7 parts (17 routines), each story once**: WorldVoices.cs → routines ZilleWar_Routine_Voices_*, news ZilleWar_News_W_*, reports ZilleWar_Report_W_* (automatic)
 - **the papers on the King’s policies (the refugee boats, the occupation of a liberated Zille), each story once, and the two-turn windows of their perception rows**: ReactionsPress.OnStep (ReactionsPress.cs) → routines ZilleWar_Routine_PolicyPress* (automatic)
 - **the news and reports of the supply war’s levers: 12 of 12 (lever and pull), each once when its count reaches it**: NewsWire.LeverNews (NewsWire.cs:2192), SupplyWar.ReportNewLevers (SupplyWar.cs:848) → routines ZilleWar_Routine_LeverNews_* (automatic)
@@ -276,7 +278,13 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6b1979b628 (
 - **the game’s articles and reports a war with Wehlen contradicts, hidden while it does: 47 articles, 37 reports**: Vanilla.HideNews and HideReport (Vanilla.cs:143-185), called from WorldPress, EarlyT4-T7, LateState and others → game text edits ZilleWar_Hide_* (hide while a rule holds) (automatic)
 - **the codex in a war game: 5 of its 5 new entries (unlocked at the declaration) and 22 of the 22 game entries amended while the war is declared, each a text made of parts kept up to date**: WorldCodex.NewText and Edit (WorldCodex.cs) → codex entries ZilleWar_Codex_*, game text edits ZilleWar_CodexEdit_* (automatic)
 - **the game’s articles and reports a war rewrites in place (the AN announcement, the Aureus ruling and others): 8 text edits, each while its rule holds**: WorldPress.OnStep, Rewrite (WorldPress.cs) → game text edits ZilleWar_Press_* (automatic)
-- **the game’s articles and reports a war rewrites, kept as they read the day they ran: 93 of 97 (the Pales incident stories among them), 109 text edits written the day the game shows them**: SweepEarlyKit.News, Report, AppendNews, AppendReport, ApplyPress (SweepEarlyKit.cs:157-219), called from SweepEarly*, SweepMiddle and PalesIncidentPress → game text edits ZilleWar_Ran_* (from the day the game shows them); facts ZilleWar_Facts_PressState (automatic)
+- **the game’s articles and reports a war rewrites, kept as they read the day they ran: 97 of 97 (the Pales incident stories among them), 115 text edits written the day the game shows them**: SweepEarlyKit.News, Report, AppendNews, AppendReport, ApplyPress (SweepEarlyKit.cs:157-219), called from SweepEarly*, SweepMiddle and PalesIncidentPress → game text edits ZilleWar_Ran_* (from the day the game shows them); facts ZilleWar_Facts_PressState (automatic)
+- **the war’s record the game’s conversations ask about: the phases fought, each phase’s aim, the places it won and lost, the cities ever taken**: ZilleCampaign.RecordPhase (ZilleCampaign.cs:162), Front.EverTaken, EarlyT7Diplomacy.OnStep → facts ZilleWar_Facts_WarRecord, read from what the operation keeps of each phase (hand-mapped)
+- **how the guarantee to Hegel was broken (the barrage on Isor, the internment, the oath)**: ReactionsForeign.Breach, BookBarrage (ReactionsForeign.cs:308) → facts ZilleWar_Facts_Guarantee, routines ZilleWar_Routine_BarrageIsor_* (hand-mapped)
+- **the war’s stories and reports of turns 4 to 10 and what they keep: 26 of 26 step functions**: EarlyT4-T7, Sweep*, FinishGold, FinishManus, LateT9, LateT10, ReactionsForeign (each OnStep and what it calls) → routines ZilleWar_Routine_<class>_<function>*, news and reports of the same keys as 3.1 (automatic)
+- **the game’s own texts reworded while and after a war: 77 decisions, situations and policies (83 texts), 4 decrees**: SweepEarlyKit.Decision, SweepMiddle.Text, SLK.Situation, Policy, Append, Decision, Decree → game text edits ZilleWar_Text_* (shown while a rule holds), versions of the game decree edits (automatic)
+- **the resistance funding of turns 5 and 7 and the charities of turn 6 in a war: their words, their options’ words, and what the resistance does with the money**: EarlyBookkeeping.cs, SweepEarlyReligion.cs → game text edits, routines ZilleWar_Routine_FundingAnswered_* (translated)
+- **two options of the game’s decisions: the royal yacht as a hospital ship, the surplus medicine for the Zille front**: SweepEarlyT5Family.OnDecisionShow, OnDecisionFinished; SweepMiddle.WidenMedicineOption → game decision edits ZilleWar_DecisionEdit_* (hand-mapped)
 - **the public’s verdict when the war ends: +6 for a liberation, +2 with Zille city held, -1 after a ceasefire the King sought, -3 for a lost war**: VictoryParade.OnWarEnded (VictoryParade.cs:62) → routine ZilleWar_Routine_WarEndOpinion (hand-mapped)
 - **the war’s outcome in the game’s own Zille state, once per outcome: a liberation is the game’s return of Zille (ZilleReturn_Success, Zille governed by Brenas or the Crown, the Reclaimed Territories line, the AN protocol, the lease and the referendum cleared, and MapChange_Zille: Zille annexed on the national and world maps, Zille city and Nanta shown as Rizian cities); a divided or a lost Zille keeps it Wehzek; the Turn 7 debate’s answer on who governs a liberated Zille**: LateState.OnStep, ApplyOutcome (LateState.cs:155) → routines ZilleWar_Routine_Outcome_Liberated, ZilleWar_Routine_Outcome_Administration, ZilleWar_Routine_Outcome_Divided, ZilleWar_Routine_Outcome_Lost (hand-mapped)
 - **Wehlen after the war: hostile, its standing held at -6 or lower, until a treaty settles Zille, then unfriendly**: LateState.KeepWehlenHostile, PatchRelationsInstruction (LateState.cs:218) → foreign relations ZilleWar_Relation_WehlenAfterWar, ZilleWar_Relation_WehlenAfterTreaty (hand-mapped)
@@ -294,10 +302,14 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6b1979b628 (
 - **the Zille War on the summary page (liberated, divided along the armistice line or a new border, lost) and “the Restorer” among the ruler’s titles**: LateState.UpdateSummary, UpdateTitle (LateState.cs:471) → summary or title rows ZilleWar_Rows_Summary, ZilleWar_Rows_Title; facts ZilleWar_Facts_SummaryWords (hand-mapped)
 - **the credits line: the mod’s title and its makers at the head of Rizia’s credits**: CreditsLine (CreditsLine.cs) → credits lines ZilleWar_Credits (hand-mapped)
 - **the main menu badge: “THE ZILLE WAR” between two gold rules and “Wleeaf Edition” beneath, under the SUZERAIN logo**: MainMenuBadge (MainMenuBadge.cs) → main menu look ZilleWar_MainMenuLook (hand-mapped)
+- **“The Council After Konstantium” (95 nodes)**: EarlyT5.cs:773 → conversation ZilleWar_EarlyCouncil (automatic (placement by hand))
+- **“An Evening in Monqiz” (87 nodes)**: LateT9.cs:108 → conversation ZilleWar_Late_SmolakT9 (automatic (placement by hand))
+- **“An Audience with General Carlos” (17 nodes)**: ReactionsHome.cs:142 → conversation ZilleWar_Late_CarlosAudience (automatic (placement by hand))
+- **“News from Zille” (27 nodes)**: FinishManus.cs:546 → conversation ZilleWar_Late_ManusVina (automatic (placement by hand))
 - **the war's lines in 103 game conversations (of 103 3.1 patched): 609 places where lines are added (of 609), 289 options (of 289), 129 texts replaced (of 129), 439 lines shown only while a rule holds (of 439), 20 changes (of 20)**: 3414 nodes hung off the game's lines (1793 line hooks, 332 option hooks), 995 Vanilla.Require, 20 Vanilla.AppendScript (EarlyT4-T7, LateT8-T10, Sweep*, Audit*, Finish*, Reactions*) → game conversation edits ZilleWar_V_*, each applying only while ZilleWar.War_Declared == true (automatic)
 - **3.1's gates on the game's scenes (14 scenes, from 15 gates) and instructions (18, from 18 gates)**: AuditT6.cs, EarlyBookkeeping.cs, EarlyT4.cs, EarlyT5.cs, EarlyT7.cs, FinishManus.cs, LateState.cs, WorldEmbargo.cs, WorldPress.cs → game scene gates and game instruction gates: ZilleWar_Turn5DecisionZilleResistanceFundingOnlyWhileARuleHolds, ZilleWar_Turn7DecisionSecondZilleResistanceFundingOnlyWhileARuleHolds, ZilleWar_Turn4DecisionSordlandOffersInvestmentNotInAWarGame, ZilleWar_Turn4FPnTSordlandBondPurchaseNotInAWarGame, ZilleWar_Turn5FPnTWehlenNegotiationsNotInAWarGame, ZilleWar_Turn7DecisionWarBothWehlenDrugsNotInAWarGame, ZilleWar_Turn8FPnTZilleNegotiationsNotInAWarGame, ZilleWar_Turn9FPnTZilleReferendumNotInAWarGame, ZilleWar_Turn9FPnTZilleReferendumInterferenceNotInAWarGame, ZilleWar_Turn9FPnTCallWithSmolakNotInAWarGame, ZilleWar_Turn8DecisionMediateDerdiaWehlenNotInAWarGame, ZilleWar_Turn10DecisionPalesReconstructionAnnexNoReformWehlenNotInAWarGame, ZilleWar_Turn5DecisionEastTradeReducedPenaltyNotInAWarGame, ZilleWar_Turn6DecisionRoyalYachtRestorationExtraCostsOnlyWhileARuleHolds, ZilleWar_NarrativeSupportZillePart1ReportsTurn04ZilleLargeGatheringBanNotInAWarG, ZilleWar_NarrativeSupportZillePart1ReportsTurn05ZilleWehzekCitizensPriviligedNot, ZilleWar_NarrativeSupportZillePart1NewsTurn05GWatchtowerConcernedZilleNotInAWarG, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleWehlenEncouragesMigrationNo, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleATAFlyerCampaignNotInAWarGa, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleSORailwayAttackFailNotInAWa, ZilleWar_NarrativeSupportZillePart1ReportsTurn07ATAAssembliesFormNotInAWarGame, ZilleWar_NarrativeSupportZillePart2ReportsTurn07ZilleATAActivityWaningNotInAWarG, ZilleWar_NarrativeSupportZillePart1ReportsTurn06ZilleSORailwayAttackOnlyWhileARu, ZilleWar_NarrativeSupportZillePart2ReportsTurn07ZilleSOHarborExplosionOnlyWhileA, ZilleWar_NarrativeSupportZillePart2ReportsTurn07ZilleDerdianMercenariesOnlyWhile, ZilleWar_NarrativeSupportZillePart2ReportsTurn07MaveNortusIntelligenceInsertionO, ZilleWar_LateTraitsTurn08Step08TraitPacifistKingNotInAWarGame, ZilleWar_LateTraitsTurn09Step015TraitPacifistKingNotInAWarGame, ZilleWar_LateTraitsTurn10Step018TraitPacifistKingNotInAWarGame, ZilleWar_NarrativeSupportZillePart3ReportsTurn10ZilleWehzekExodusNotInAWarGame, ZilleWar_WarIsManusDeadEveryRowOnlyWhileARuleHolds, ZilleWar_WarManusMIATurn10Step7EveryRowOnlyWhileARuleHolds (automatic)
-- **1021 memory items (of 1036 the 3.1 mod registered)**: Variables.Register, types from use → memory items (automatic)
-- **saves of 3.1 (its values in SuzerainModdingKit’s moddingkit/<save>.json)**: SuzerainModdingKit (Variables), ZilleCampaign (State_*, War_Zille_Operation<k>_*), WorldSystems.Once (World_Done), WarFlags (<town>_Occupied), ZilleOperation.FragmentName, UnitTypes (City_<town>) → older saves “Saves of the Zille War 3.1”: the values of the same name copied, 191 rows (the phases played and kept, each phase’s aim, objective, result and cities, the cities held, 59 stories printed, 116 guards of stories 3.1 had printed), 11 names of the war board (automatic)
+- **1084 memory items (of 1036 the 3.1 mod registered)**: Variables.Register, types from use → memory items (automatic)
+- **saves of 3.1 (its values in SuzerainModdingKit’s moddingkit/<save>.json)**: SuzerainModdingKit (Variables), ZilleCampaign (State_*, War_Zille_Operation<k>_*), WorldSystems.Once (World_Done), WarFlags (<town>_Occupied), ZilleOperation.FragmentName, UnitTypes (City_<town>) → older saves “Saves of the Zille War 3.1”: the values of the same name copied, 214 rows (the phases played and kept, each phase’s aim, objective, result and cities, the cities held, 59 stories printed, 139 guards of stories 3.1 had printed), 11 names of the war board (automatic)
 
 ## Mapped by hand
 
@@ -329,6 +341,9 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6b1979b628 (
 - **a story printed once** (WorldSystems.Once (WorldSystems.cs:153)): 3.1 kept one list of the stories printed; the port keeps a yes/no per story (ZilleWar.World_Done_*), set by the block that prints it. A story named with the turn in it (“HomeFront_T5”) is named per case of the rule it is printed under
 - **the phase the papers read** (NewsWire.ReadPhase (NewsWire.cs:836)): 3.1 read the phase from the map it was fought on (AfterAction); the port reads the War Council’s facts on the last phase (its aim, the places gained and lost in it), the dispatch’s (liberated, the men lost, how many phases ran at this aim) and the phase before’s kept copies, once its kept items are kept
 - **the day a game article keeps** (SweepEarlyKit.ApplyPress (SweepEarlyKit.cs:180)): 3.1 kept the war’s state the first step the item was enabled in a declared war, so an item shown before the declaration was rewritten when the war began; the port writes it the day the game first shows it, and an item shown before the declaration keeps the game’s text
+- **how many places a phase won or lost (War_Zille_Operation<k>_Gains, _Losses)** (ZilleCampaign.cs:134): every rule asks only whether there were any, so the port keeps 1 or 0
+- **what becomes of Manus Sazon at the front** (FinishManus.cs:406): 3.1 worked it out in C# from the operation after he left; the port asks each phase in turn (killed with his house’s unit, wounded in a costly phase, decorated in one that gained and lost nothing, else holding the line)
+- **sentences 3.1 put before a decision’s closing cost tag: Turn05_Decision_EsqirisFieldShutsDown_Penalty, Turn06_Decision_SuperpowerTradeWar_Penalty, Turn06_Decision_PublicTransportationWorse_Penalty, Turn06_Decision_WestTradeReduced_Penalty, Turn07_Decision_ProvincialTaxSubsidyTwo** (SweepEarlyKit.cs:103): the kit adds to the end of the game’s text, so the sentence follows the tag
 - **a story’s text as 3.1 printed it** (NewsWire.Publish (NewsWire.cs:228)): an article or report whose paragraphs change with the war is a text made of parts written once, when it is published; a value 3.1 printed in a sentence (a name, a number) is shown from its memory item when the game shows the text, so it stays current
 - **who governs a liberated Zille after the Turn 7 debate** (LateState.cs:155): 3.1 changed the ownership flags and left the map as the liberation drew it; the port runs MapChange_Zille again, so the map shows the colours of the administration the King chose
 - **Wehlen’s standing after a treaty** (LateState.cs:218): 3.1 set it to -3 whenever it left -4 to -1; a foreign relation keeps it between a floor and a ceiling, so it stays at the nearer end
@@ -340,7 +355,9 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6b1979b628 (
 - **Divided Territory: “Rizia holds part of Zille”** (StrategicMap.cs:53): 3.1 counted the Zille tiles Rizia held; the badge reads the four Zille city flags, so ground held without a city does not show it
 - **Under Occupation** (StrategicMap.cs:548): 3.1 put the game’s own status on the towns; a map place status of the kit is a record of the mod, with its own text in the game’s icon and colour
 - **the summary’s eight fact rows (casualties, the operation, the ceasefire, the treaty, prisoners, the embargo, the square, the strait)** (LateState.cs:471): a summary segment shows only its first row that holds, and in an ended war one of 3.1’s three war rows before them always holds, so 3.1 never showed them; the port leaves them out
-- **30 comparisons with nil** (WarCouncil.cs:621 (ChoosePlan) and others): 3.1 asked whether a value was never set; a memory item of the kit starts at its starting value, so they compare with that
+- **when the four scenes 3.1 added from C# come up** (EarlyT5.OnStep, LateT9.OnStep, ReactionsHome.OfferCarlos, FinishManus.OfferVina): 3.1 added them in the step their rule first held; the port places each with a scene of the game in those steps, and its rule decides
+- **Smolak’s call of turn 8 (ZilleWar/Late/SmolakT8)** (LateT8.cs:102): it needs a war still fought on turn 8, which no 3.1 game reached: left out
+- **75 comparisons with nil** (WarCouncil.cs:621 (ChoosePlan) and others): 3.1 asked whether a value was never set; a memory item of the kit starts at its starting value, so they compare with that
 - **11 memory items the 3.1 mod used without registering them: ZilleWar.Late_Asked, ZilleWar.Late_V_Hegel, ZilleWar.Late_V_Alvarez, ZilleWar.Late_V_Walker, ZilleWar.Late_V_Beatrice, ZilleWar.Late_V_Azmal, ZilleWar.Late_V_Saltana, ZilleWar.Late_V_Reinhart, ZilleWar.Late_V_Rayne, ZilleWar.Late_V_VanHoorten, ZilleWar.Late_ANVote** (LateT8.cs (the AN session’s vote) and others): 3.1’s Lua treated them as nil until set (and its saves didn’t keep them); here they start at 0, no or nothing, which is what its rules assumed
 - **the pictures of the mod’s own codex entries (The Zille War, Strait of Kreleck, Bludish Freedom Front, Auremina, Isor)** (CodexEntries (3.1 used the game’s codex pictures)): the game’s pictures are not shipped; each entry shows a square piece of the mod’s own war map, toned like the codex’s paper (tools/zille-import/codex.py)
 
@@ -352,18 +369,11 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6b1979b628 (
 - **ZilleWar/Council/War: a line or link**: reads ZilleWar.War_Zille_Strength with the default 8
 - **the war room call (ZilleWar/Calls/WarRoom)** (SupplyWarRoom.cs): 3.1 kept it only for old saves; the naval orders are part of the War Council, ported in slice 3
 - **the lever news and reports, the supply lines of the resource panel (Rumburg’s credit, the Lespian gas, Valgsland’s ports), the ceasefire terms kept for the papers** (SupplyWar.ReportNewLevers, SupplyModifiers, GasContract, CeasefireTerms, SupplyNews): news and the resource panel come with slices 5 and 6; the levers themselves are counted by the calls and read by the council and the landings
-- **the guarantee Hegel’s call checks (Valgsland_Breach)** (ReactionsForeign.Breach (ReactionsForeign.cs:308-347)): kept up to date by the home and foreign reactions (a later slice); until then it reads as never broken
-- **a row of the recount SuOmina_Power: RiziaDLC.Iza_SuOminaSuppressed = true** (WarDecrees.AddRow (WarDecrees.cs:459), Decree.Rows): not a change of a number by a whole amount
-- **a row of the recount SuOmina_Power: RiziaDLC.Iza_SuOminaPowerful = false** (WarDecrees.AddRow (WarDecrees.cs:459), Decree.Rows): not a change of a number by a whole amount
 - **the texts of the armistice and defeat cards and the refugees card that name the towns each side holds** (WorldModifiers.cs:465, WorldModifiers.cs:508): a situation’s text can’t change with the map in the kit; the cards keep their written text
 - **the Nurity state religion article switched on by the Zpana dam’s item** (VanillaDecreesAll.FixDecreeNews (VanillaDecreesAll.cs:90)): a fix of which memory item shows a game article; a game text edit changes texts, not that item
-- **the supply war’s story “SmolakAccepted”** (ZilleCampaign.cs:285): the 3.1 code reads ZilleData.Tiles, which holds state of the game, which the translator can’t express as a kit rule or change
 - **the pictures of the war’s new codex entries (the game’s own “Codex Entries/c_zille” and others)** (WorldCodex.cs:17): a codex entry of the kit shows a picture of the mod’s; the game’s pictures are not copied
-- **the game’s article Turn04_RH_Gossip_Winery, as it read the day it ran** (SweepEarlyT5Family.cs:244): the 3.1 code reads a list of values read from the game, which the translator can’t express as a kit rule or change
-- **the game’s article Turn04_RH_Gossip_Winery_Lucita, as it read the day it ran** (SweepEarlyT5Family.cs:244): the 3.1 code reads a list of values read from the game, which the translator can’t express as a kit rule or change
-- **the game’s report Turn05_Zille_ATASuppliesReceived, as it read the day it ran** (AuditT45.cs:70): the 3.1 code reads a value computed with changes, which the translator can’t express as a kit rule or change
-- **the game’s report Turn05_Zille_SOSuppliesReceived, as it read the day it ran** (AuditT45.cs:70): the 3.1 code reads a value computed with changes, which the translator can’t express as a kit rule or change
-- **the decision texts and the texts of decrees, policies, situations and the journal rewritten in a war game (about 150 call sites)** (SweepEarlyKit.Decision, SweepMiddle.Text, SweepLateKit TextEdit): they come with the vanilla reactions they belong to (slice 8)
+- **the words of the game’s token status Rizia_City_IntelHub in a war (5)** (SweepLateSystems.cs:43): the kit does not edit the game’s token statuses
+- **ZilleWar/Late/SmolakT9: a line or link**: compares with nil
 - **a rule in a game conversation** (FinishManus.cs:265): compares with nil
 - **a rule in a game conversation** (FinishManus.cs:265): compares with nil
 - **a rule in a game conversation** (FinishManus.cs:196): compares with nil
@@ -389,7 +399,9 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6b1979b628 (
 - **a line of the war in Rizia/Turn 8/FPnT_AlvarezVisit**: compares with nil
 - **a line of the war in Rizia/Turn 8/FPnT_AlvarezVisit**: compares with nil
 - **a line of the war in Rizia/Turn 8/SnO_SecurityBriefAndZille**: reads ZilleWar.War_Zille_Strength with the default 8
+- **a line of the war in Rizia/Turn 8/SnO_SecurityBriefAndZille**: compares with nil
 - **a line of the war in Rizia/Turn 8/SnO_SecurityBriefAndZille**: reads ZilleWar.War_Zille_Strength with the default 8
+- **a line of the war in Rizia/Turn 8/SnO_SecurityBriefAndZille**: compares with nil
 - **a line of the war in Rizia/Turn 9/FPnT_GRACERumburgMeeting**: reads ZilleWar.War_Zille_Strength with the default 8
 - **a line of the war in Rizia/Turn 9/FPnT_GRACERumburgMeeting**: reads ZilleWar.War_Zille_Strength with the default 8
 - **a rule in a game conversation** (ReactionsForeign.cs:388): compares with nil
@@ -402,8 +414,13 @@ Source: /home/taceddinsancak/Desktop/Projects/suzerain/zille-war at 6b1979b628 (
 
 ## Compile check
 
-0 errors, 3 warnings.
+0 errors, 8 warnings.
 
 - A “change memory” step: SetRichPresence(): Steam’s “now playing” line. Leave it out of a mod.
 - A “change memory” step: SetRichPresence(): Steam’s “now playing” line. Leave it out of a mod.
 - A “change memory” step: SetRichPresence(): Steam’s “now playing” line. Leave it out of a mod.
+- A “change memory” step: SetRichPresence(): Steam’s “now playing” line. Leave it out of a mod.
+- The game doesn’t check this routine by itself: it runs only when one of the game’s changes calls it. Your new rows run then too.
+- The rule uses “SharedSupport.News_G_WehlenCondemnsLespia”, which belongs to Sordland. In a Rizia campaign it keeps its starting value.
+- The changes uses “SharedSupport.News_G_WehlenDeploysForces”, which belongs to Sordland. In a Rizia campaign it keeps its starting value.
+- It runs after every scene and step while its rule holds, and its changes add to a value (+= or -=): it adds again each time. Set the value (=), or make the changes end the rule.

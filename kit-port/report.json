@@ -1,11 +1,11 @@
 {
  "inputs": {
   "repo": "/home/taceddinsancak/Desktop/Projects/suzerain/zille-war",
-  "commit": "6b1979b628559d207fb0894bfc4846fe3e1230e4",
+  "commit": "d01962a9b127e3f79ce87222549f1c0fc1b2ec0a",
   "version": "1.5.0",
-  "gameIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 9",
-  "dialogueIndex": "4.0.0.1.218|db 88|runtime 0.1.0|index 8",
-  "warIndex": "4.0.0.1.218|runtime 0.1.0|war-index 1",
+  "gameIndex": "4.0.0.1.220|db 91|runtime 0.6.1|index 10",
+  "dialogueIndex": "4.0.0.1.220|db 91|runtime 0.6.1|index 11",
+  "warIndex": "4.0-offline",
   "db31": true
  },
  "coverage": {
@@ -18,28 +18,30 @@
    "skipped": 37
   },
   "slice": {
-   "conversations": 13,
-   "lines": 2545,
-   "options": 448,
-   "actionOptions": 19,
+   "conversations": 17,
+   "lines": 2721,
+   "options": 497,
+   "actionOptions": 20,
    "items": {
     "unittype": 8,
     "warmap": 1,
     "convedit": 106,
-    "report": 210,
+    "report": 247,
     "warop": 1,
-    "facts": 12,
+    "facts": 18,
     "relation": 5,
-    "news": 407,
+    "news": 442,
     "decision": 16,
-    "routine": 120,
+    "routine": 163,
     "decree": 50,
     "lasting": 160,
     "resource": 69,
     "situation": 36,
-    "decreeedit": 78,
-    "textedit": 232,
+    "routineedit": 1,
+    "decreeedit": 80,
+    "textedit": 350,
     "codex": 5,
+    "decisionedit": 2,
     "choicepanel": 3,
     "mappaint": 5,
     "mapstatus": 4,
@@ -50,8 +52,8 @@
     "instgate": 18,
     "saveimport": 1
    },
-   "variables": 1021,
-   "dataFiles": 30,
+   "variables": 1084,
+   "dataFiles": 31,
    "kitFiles": 8
   },
   "vanilla": {
@@ -270,7 +272,7 @@
    "route": "automatic"
   },
   {
-   "what": "phases fought by the General Staff under the King’s full authority: settled without the war map while ZilleWar.Plan_Delegated == true; 12 kinds of units counted with 3.1’s weights, the plan’s fit and the standing as 17 facts, the garrison the map would set as the enemy’s strength, 9 outcomes (3.1’s seven results, two of them split by the two-city aim)",
+   "what": "phases fought by the General Staff under the King’s full authority: settled without the war map while ZilleWar.Plan_Delegated == true; 10 kinds of units counted with 3.1’s weights, the plan’s fit and the standing as 17 facts, the garrison the map would set as the enemy’s strength, 9 outcomes (3.1’s seven results, two of them split by the two-city aim)",
    "from": "AutoResolve.Assess, Move, ApplyLosses (AutoResolve.cs:122-489)",
    "to": "ZilleWar_Op_NorthernCrown (settled without the war map), facts ZilleWar_Facts_Staff",
    "route": "hand-mapped"
@@ -402,9 +404,9 @@
    "route": "automatic"
   },
   {
-   "what": "the rows the decrees add to the game’s recounts (perception, power projection, living standards, the Houses): 91",
+   "what": "the rows the decrees add to the game’s recounts (perception, power projection, living standards, the Houses): 92",
    "from": "WarDecrees.Rows (WarDecrees.cs:456), filled by the decrees, RoyalDecreesHouses.cs, VanillaDecreesAll.cs",
-   "to": "lasting changes ZilleWar_Lasting_DecreeRow_1 … _91",
+   "to": "lasting changes ZilleWar_Lasting_DecreeRow_1 … _92",
    "route": "automatic"
   },
   {
@@ -468,7 +470,7 @@
    "route": "automatic"
   },
   {
-   "what": "the papers and the embassies on the supply war: 29 stories, each once, the step after the call (1 not converted)",
+   "what": "the papers and the embassies on the supply war: 30 stories, each once, the step after the call (0 not converted)",
    "from": "SupplyNews.cs",
    "to": "routines ZilleWar_Routine_SupNews_*, news ZilleWar_News_Sup*, reports ZilleWar_Report_Sup*",
    "route": "automatic"
@@ -528,10 +530,46 @@
    "route": "automatic"
   },
   {
-   "what": "the game’s articles and reports a war rewrites, kept as they read the day they ran: 93 of 97 (the Pales incident stories among them), 109 text edits written the day the game shows them",
+   "what": "the game’s articles and reports a war rewrites, kept as they read the day they ran: 97 of 97 (the Pales incident stories among them), 115 text edits written the day the game shows them",
    "from": "SweepEarlyKit.News, Report, AppendNews, AppendReport, ApplyPress (SweepEarlyKit.cs:157-219), called from SweepEarly*, SweepMiddle and PalesIncidentPress",
    "to": "game text edits ZilleWar_Ran_* (from the day the game shows them); facts ZilleWar_Facts_PressState",
    "route": "automatic"
+  },
+  {
+   "what": "the war’s record the game’s conversations ask about: the phases fought, each phase’s aim, the places it won and lost, the cities ever taken",
+   "from": "ZilleCampaign.RecordPhase (ZilleCampaign.cs:162), Front.EverTaken, EarlyT7Diplomacy.OnStep",
+   "to": "facts ZilleWar_Facts_WarRecord, read from what the operation keeps of each phase",
+   "route": "hand-mapped"
+  },
+  {
+   "what": "how the guarantee to Hegel was broken (the barrage on Isor, the internment, the oath)",
+   "from": "ReactionsForeign.Breach, BookBarrage (ReactionsForeign.cs:308)",
+   "to": "facts ZilleWar_Facts_Guarantee, routines ZilleWar_Routine_BarrageIsor_*",
+   "route": "hand-mapped"
+  },
+  {
+   "what": "the war’s stories and reports of turns 4 to 10 and what they keep: 26 of 26 step functions",
+   "from": "EarlyT4-T7, Sweep*, FinishGold, FinishManus, LateT9, LateT10, ReactionsForeign (each OnStep and what it calls)",
+   "to": "routines ZilleWar_Routine_<class>_<function>*, news and reports of the same keys as 3.1",
+   "route": "automatic"
+  },
+  {
+   "what": "the game’s own texts reworded while and after a war: 77 decisions, situations and policies (83 texts), 4 decrees",
+   "from": "SweepEarlyKit.Decision, SweepMiddle.Text, SLK.Situation, Policy, Append, Decision, Decree",
+   "to": "game text edits ZilleWar_Text_* (shown while a rule holds), versions of the game decree edits",
+   "route": "automatic"
+  },
+  {
+   "what": "the resistance funding of turns 5 and 7 and the charities of turn 6 in a war: their words, their options’ words, and what the resistance does with the money",
+   "from": "EarlyBookkeeping.cs, SweepEarlyReligion.cs",
+   "to": "game text edits, routines ZilleWar_Routine_FundingAnswered_*",
+   "route": "translated"
+  },
+  {
+   "what": "two options of the game’s decisions: the royal yacht as a hospital ship, the surplus medicine for the Zille front",
+   "from": "SweepEarlyT5Family.OnDecisionShow, OnDecisionFinished; SweepMiddle.WidenMedicineOption",
+   "to": "game decision edits ZilleWar_DecisionEdit_*",
+   "route": "hand-mapped"
   },
   {
    "what": "the public’s verdict when the war ends: +6 for a liberation, +2 with Zille city held, -1 after a ceasefire the King sought, -3 for a lost war",
@@ -636,6 +674,30 @@
    "route": "hand-mapped"
   },
   {
+   "what": "“The Council After Konstantium” (95 nodes)",
+   "from": "EarlyT5.cs:773",
+   "to": "conversation ZilleWar_EarlyCouncil",
+   "route": "automatic (placement by hand)"
+  },
+  {
+   "what": "“An Evening in Monqiz” (87 nodes)",
+   "from": "LateT9.cs:108",
+   "to": "conversation ZilleWar_Late_SmolakT9",
+   "route": "automatic (placement by hand)"
+  },
+  {
+   "what": "“An Audience with General Carlos” (17 nodes)",
+   "from": "ReactionsHome.cs:142",
+   "to": "conversation ZilleWar_Late_CarlosAudience",
+   "route": "automatic (placement by hand)"
+  },
+  {
+   "what": "“News from Zille” (27 nodes)",
+   "from": "FinishManus.cs:546",
+   "to": "conversation ZilleWar_Late_ManusVina",
+   "route": "automatic (placement by hand)"
+  },
+  {
    "what": "the war's lines in 103 game conversations (of 103 3.1 patched): 609 places where lines are added (of 609), 289 options (of 289), 129 texts replaced (of 129), 439 lines shown only while a rule holds (of 439), 20 changes (of 20)",
    "from": "3414 nodes hung off the game's lines (1793 line hooks, 332 option hooks), 995 Vanilla.Require, 20 Vanilla.AppendScript (EarlyT4-T7, LateT8-T10, Sweep*, Audit*, Finish*, Reactions*)",
    "to": "game conversation edits ZilleWar_V_*, each applying only while ZilleWar.War_Declared == true",
@@ -648,7 +710,7 @@
    "route": "automatic"
   },
   {
-   "what": "1021 memory items (of 1036 the 3.1 mod registered)",
+   "what": "1084 memory items (of 1036 the 3.1 mod registered)",
    "from": "Variables.Register, types from use",
    "to": "memory items",
    "route": "automatic"
@@ -656,7 +718,7 @@
   {
    "what": "saves of 3.1 (its values in SuzerainModdingKit’s moddingkit/<save>.json)",
    "from": "SuzerainModdingKit (Variables), ZilleCampaign (State_*, War_Zille_Operation<k>_*), WorldSystems.Once (World_Done), WarFlags (<town>_Occupied), ZilleOperation.FragmentName, UnitTypes (City_<town>)",
-   "to": "older saves “Saves of the Zille War 3.1”: the values of the same name copied, 191 rows (the phases played and kept, each phase’s aim, objective, result and cities, the cities held, 59 stories printed, 116 guards of stories 3.1 had printed), 11 names of the war board",
+   "to": "older saves “Saves of the Zille War 3.1”: the values of the same name copied, 214 rows (the phases played and kept, each phase’s aim, objective, result and cities, the cities held, 59 stories printed, 139 guards of stories 3.1 had printed), 11 names of the war board",
    "route": "automatic"
   }
  ],
@@ -691,21 +753,6 @@
    "why": "news and the resource panel come with slices 5 and 6; the levers themselves are counted by the calls and read by the council and the landings"
   },
   {
-   "what": "the guarantee Hegel’s call checks (Valgsland_Breach)",
-   "where": "ReactionsForeign.Breach (ReactionsForeign.cs:308-347)",
-   "why": "kept up to date by the home and foreign reactions (a later slice); until then it reads as never broken"
-  },
-  {
-   "what": "a row of the recount SuOmina_Power: RiziaDLC.Iza_SuOminaSuppressed = true",
-   "where": "WarDecrees.AddRow (WarDecrees.cs:459), Decree.Rows",
-   "why": "not a change of a number by a whole amount"
-  },
-  {
-   "what": "a row of the recount SuOmina_Power: RiziaDLC.Iza_SuOminaPowerful = false",
-   "where": "WarDecrees.AddRow (WarDecrees.cs:459), Decree.Rows",
-   "why": "not a change of a number by a whole amount"
-  },
-  {
    "what": "the texts of the armistice and defeat cards and the refugees card that name the towns each side holds",
    "where": "WorldModifiers.cs:465, WorldModifiers.cs:508",
    "why": "a situation’s text can’t change with the map in the kit; the cards keep their written text"
@@ -716,39 +763,18 @@
    "why": "a fix of which memory item shows a game article; a game text edit changes texts, not that item"
   },
   {
-   "what": "the supply war’s story “SmolakAccepted”",
-   "where": "ZilleCampaign.cs:285",
-   "why": "the 3.1 code reads ZilleData.Tiles, which holds state of the game, which the translator can’t express as a kit rule or change"
-  },
-  {
    "what": "the pictures of the war’s new codex entries (the game’s own “Codex Entries/c_zille” and others)",
    "where": "WorldCodex.cs:17",
    "why": "a codex entry of the kit shows a picture of the mod’s; the game’s pictures are not copied"
   },
   {
-   "what": "the game’s article Turn04_RH_Gossip_Winery, as it read the day it ran",
-   "where": "SweepEarlyT5Family.cs:244",
-   "why": "the 3.1 code reads a list of values read from the game, which the translator can’t express as a kit rule or change"
+   "what": "the words of the game’s token status Rizia_City_IntelHub in a war (5)",
+   "where": "SweepLateSystems.cs:43",
+   "why": "the kit does not edit the game’s token statuses"
   },
   {
-   "what": "the game’s article Turn04_RH_Gossip_Winery_Lucita, as it read the day it ran",
-   "where": "SweepEarlyT5Family.cs:244",
-   "why": "the 3.1 code reads a list of values read from the game, which the translator can’t express as a kit rule or change"
-  },
-  {
-   "what": "the game’s report Turn05_Zille_ATASuppliesReceived, as it read the day it ran",
-   "where": "AuditT45.cs:70",
-   "why": "the 3.1 code reads a value computed with changes, which the translator can’t express as a kit rule or change"
-  },
-  {
-   "what": "the game’s report Turn05_Zille_SOSuppliesReceived, as it read the day it ran",
-   "where": "AuditT45.cs:70",
-   "why": "the 3.1 code reads a value computed with changes, which the translator can’t express as a kit rule or change"
-  },
-  {
-   "what": "the decision texts and the texts of decrees, policies, situations and the journal rewritten in a war game (about 150 call sites)",
-   "where": "SweepEarlyKit.Decision, SweepMiddle.Text, SweepLateKit TextEdit",
-   "why": "they come with the vanilla reactions they belong to (slice 8)"
+   "what": "ZilleWar/Late/SmolakT9: a line or link",
+   "why": "compares with nil"
   },
   {
    "what": "a rule in a game conversation",
@@ -869,7 +895,15 @@
   },
   {
    "what": "a line of the war in Rizia/Turn 8/SnO_SecurityBriefAndZille",
+   "why": "compares with nil"
+  },
+  {
+   "what": "a line of the war in Rizia/Turn 8/SnO_SecurityBriefAndZille",
    "why": "reads ZilleWar.War_Zille_Strength with the default 8"
+  },
+  {
+   "what": "a line of the war in Rizia/Turn 8/SnO_SecurityBriefAndZille",
+   "why": "compares with nil"
   },
   {
    "what": "a line of the war in Rizia/Turn 9/FPnT_GRACERumburgMeeting",
@@ -1036,6 +1070,21 @@
    "why": "3.1 kept the war’s state the first step the item was enabled in a declared war, so an item shown before the declaration was rewritten when the war began; the port writes it the day the game first shows it, and an item shown before the declaration keeps the game’s text"
   },
   {
+   "what": "how many places a phase won or lost (War_Zille_Operation<k>_Gains, _Losses)",
+   "where": "ZilleCampaign.cs:134",
+   "why": "every rule asks only whether there were any, so the port keeps 1 or 0"
+  },
+  {
+   "what": "what becomes of Manus Sazon at the front",
+   "where": "FinishManus.cs:406",
+   "why": "3.1 worked it out in C# from the operation after he left; the port asks each phase in turn (killed with his house’s unit, wounded in a costly phase, decorated in one that gained and lost nothing, else holding the line)"
+  },
+  {
+   "what": "sentences 3.1 put before a decision’s closing cost tag: Turn05_Decision_EsqirisFieldShutsDown_Penalty, Turn06_Decision_SuperpowerTradeWar_Penalty, Turn06_Decision_PublicTransportationWorse_Penalty, Turn06_Decision_WestTradeReduced_Penalty, Turn07_Decision_ProvincialTaxSubsidyTwo",
+   "where": "SweepEarlyKit.cs:103",
+   "why": "the kit adds to the end of the game’s text, so the sentence follows the tag"
+  },
+  {
    "what": "a story’s text as 3.1 printed it",
    "where": "NewsWire.Publish (NewsWire.cs:228)",
    "why": "an article or report whose paragraphs change with the war is a text made of parts written once, when it is published; a value 3.1 printed in a sentence (a name, a number) is shown from its memory item when the game shows the text, so it stays current"
@@ -1091,7 +1140,17 @@
    "why": "a summary segment shows only its first row that holds, and in an ended war one of 3.1’s three war rows before them always holds, so 3.1 never showed them; the port leaves them out"
   },
   {
-   "what": "30 comparisons with nil",
+   "what": "when the four scenes 3.1 added from C# come up",
+   "where": "EarlyT5.OnStep, LateT9.OnStep, ReactionsHome.OfferCarlos, FinishManus.OfferVina",
+   "why": "3.1 added them in the step their rule first held; the port places each with a scene of the game in those steps, and its rule decides"
+  },
+  {
+   "what": "Smolak’s call of turn 8 (ZilleWar/Late/SmolakT8)",
+   "where": "LateT8.cs:102",
+   "why": "it needs a war still fought on turn 8, which no 3.1 game reached: left out"
+  },
+  {
+   "what": "75 comparisons with nil",
    "where": "WarCouncil.cs:621 (ChoosePlan) and others",
    "why": "3.1 asked whether a value was never set; a memory item of the kit starts at its starting value, so they compare with that"
   },
@@ -1114,7 +1173,12 @@
   "warnings": [
    "A “change memory” step: SetRichPresence(): Steam’s “now playing” line. Leave it out of a mod.",
    "A “change memory” step: SetRichPresence(): Steam’s “now playing” line. Leave it out of a mod.",
-   "A “change memory” step: SetRichPresence(): Steam’s “now playing” line. Leave it out of a mod."
+   "A “change memory” step: SetRichPresence(): Steam’s “now playing” line. Leave it out of a mod.",
+   "A “change memory” step: SetRichPresence(): Steam’s “now playing” line. Leave it out of a mod.",
+   "The game doesn’t check this routine by itself: it runs only when one of the game’s changes calls it. Your new rows run then too.",
+   "The rule uses “SharedSupport.News_G_WehlenCondemnsLespia”, which belongs to Sordland. In a Rizia campaign it keeps its starting value.",
+   "The changes uses “SharedSupport.News_G_WehlenDeploysForces”, which belongs to Sordland. In a Rizia campaign it keeps its starting value.",
+   "It runs after every scene and step while its rule holds, and its changes add to a value (+= or -=): it adds again each time. Set the value (=), or make the changes end the rule."
   ]
  },
  "refs": {
