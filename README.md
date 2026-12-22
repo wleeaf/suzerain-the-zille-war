@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/wleeaf/suzerain-the-zille-war/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/wleeaf/suzerain-the-zille-war?label=release&color=5b6a3f"></a>
+  <a href="https://www.nexusmods.com/suzerain/mods/20?tab=files"><img alt="Latest release" src="https://img.shields.io/github/v/release/wleeaf/suzerain-the-zille-war?label=release&color=5b6a3f"></a>
   <a href="https://www.nexusmods.com/suzerain/mods/20"><img alt="Nexus Mods" src="https://img.shields.io/badge/Nexus%20Mods-download-d98f40"></a>
   <img alt="Suzerain 4.0, Kingdom of Rizia" src="https://img.shields.io/badge/Suzerain%204.0-Kingdom%20of%20Rizia-3d4a3e">
   <a href="https://www.nexusmods.com/suzerain/mods/22"><img alt="Needs the Suzerain Story Kit" src="https://img.shields.io/badge/needs-Suzerain%20Story%20Kit-1f6f62"></a>
